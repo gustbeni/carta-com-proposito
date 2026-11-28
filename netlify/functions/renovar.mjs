@@ -16,19 +16,21 @@ export default async (req) => {
   const valor = PRECO_RENOVA.toFixed(2);
   const email = reg.email || "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";
   try {
-    const o = await mp("/v1/orders", {
-      metodo: "POST", idem: refRenova(id) + "." + Date.now(),
+    const pedir = min => mp("/v1/orders", {
+      metodo: "POST", idem: refRenova(id) + "." + Date.now() + "." + min,
       corpo: {
         type: "online", processing_mode: "automatic", total_amount: valor, external_reference: refRenova(id),
         description: DESCRICAO + " para sempre", payer: { email },
-        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT15M" }] },
+        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT" + min + "M" }] },
       },
     });
+    let minutos = 7, o; // 7 minutos (desde 28/11); se o Mercado Pago não aceitar, 15
+    try { o = await pedir(7); } catch (e) { console.error("renovar 7min", e.message); minutos = 15; o = await pedir(15); }
     const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
     if (!pm.qr_code) return resposta({ erro: "pix_recusado" }, 402);
     reg.renova = { order: o.id, criado: Date.now() };
     await loja().setJSON("c/" + id, reg);
-    return resposta({ pix: { qr: pm.qr_code_base64, copia: pm.qr_code } });
+    return resposta({ pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos } });
   } catch (e) {
     console.error("renovar", e.message);
     return resposta({ erro: "pagamento" }, 502);

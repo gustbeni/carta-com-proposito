@@ -36,7 +36,7 @@ export default async (req, context) => {
     if (reserva) {
       const nome = plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO;
       const centavos = Math.round(PRECO * 100);
-      const vence = new Date(Date.now() + 15 * 60e3).toISOString().replace(/\.\d{3}Z$/, "Z"); // 15 minutos, como no Mercado Pago
+      const vence = new Date(Date.now() + 7 * 60e3).toISOString().replace(/\.\d{3}Z$/, "Z"); // 7 minutos, como no Mercado Pago
       const base = {
         reference_id: id,
         customer: { name: "Cliente Carta com Proposito", email: emailMP, tax_id: cpf },
@@ -65,13 +65,15 @@ export default async (req, context) => {
         description: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO,
         payer: { email: emailMP },
         items: [{ title: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO, unit_price: valor, quantity: 1, description: "Carta on-line com QR code" }],
-        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT15M" }] },
+        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT7M" }] }, // 7 minutos (desde 28/11; 27/11 a 28/11, 15; antes 30)
       };
       // O antifraude do Mercado Pago às vezes recusa o Pix (status "failed", sem QR code).
       // Tentativas: normal; sem o nome do produto; e com o e-mail genérico da loja (como no "Não tenho e-mail").
       const qrDe = o => ((((o || {}).transactions || {}).payments || [])[0] || {}).payment_method || {};
       const tentar = async (corpo, idem) => { try { return await mp("/v1/orders", { metodo: "POST", idem, corpo }); } catch (e) { console.error("pix", idem, e.message); return null; } };
-      let o = await tentar(pedidoMP, id);
+      let o = await tentar(pedidoMP, id), minutos = 7;
+      // se o Mercado Pago não aceitar 7 minutos, volta para 15 (que já funcionava)
+      if (!o) { pedidoMP.transactions.payments[0].expiration_time = "PT15M"; minutos = 15; o = await tentar(pedidoMP, id + "m"); }
       if (!qrDe(o).qr_code) { delete pedidoMP.items; delete pedidoMP.description; o = await tentar(pedidoMP, id + "b") || o; }
       const generico = "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";
       if (!qrDe(o).qr_code && emailMP !== generico) { o = await tentar({ ...pedidoMP, payer: { email: generico } }, id + "c") || o; }
@@ -86,7 +88,7 @@ export default async (req, context) => {
       // aviso de WhatsApp para o dono (verPendentesZap). O lembrete por e-mail (netlify/desligado/lembrete.mjs) continua desligado.
       if (whats) await pendentes().setJSON("p/" + id, { criado: reg.criado }).catch(e => console.error("pendentes", e.message));
       const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
-      return resposta({ id, chave, pix: { qr: pm.qr_code_base64, copia: pm.qr_code } });
+      return resposta({ id, chave, pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos } });
     }
     const pref = await mp("/checkout/preferences", {
       metodo: "POST", idem: id,
