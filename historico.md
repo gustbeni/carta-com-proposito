@@ -214,3 +214,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/11, 10h20: 1ª tela ("Para quem é a sua carta?") sem a barra de cima com "Carta com Propósito" (body.no-inicio), para o resto subir; o "Site oficial · cartacomproposito.com.br" continua no topo. Nas outras telas a barra continua. Publicado 29/11 ~10h21.
 - 29/11, 10h21: tela inicial: "Já presenteou? Entrar no Meu acesso" centralizado. Publicado 29/11 ~10h21.
 - 29/11, 10h40: site mais leve: letras do Google só nas espessuras usadas (Playfair 8→6, Dancing 2→1, sem Cormorant; o selo SVG passou para Playfair) e sem segurar a primeira tela (media=print + onload); /img/* guardado no celular 7 dias (netlify.toml); apagadas fundo.jpg e linho.jpg (sem uso). Publicado 29/11 ~10h38.
+- 29/11, 11h20: Cabine de fotos de 1,99 para 2,99 (comum.mjs EXTRAS e carta_tpl EXTRAS + FAQ). Padrão + cabine = 25,98; + cabine + para sempre = 29,97. Guardado sem publicar.
