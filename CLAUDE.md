@@ -48,9 +48,9 @@ Cartas no Netlify Blobs, store `cartas`, chave `c/<id>`. Fotos no Cloudinary (`k
 
 ## Caminho da compra
 
-Criador passo a passo (sem "Passo X de Y" no topo) → oferta Premium → adicionais (Padrão) → carta pronta → tela de pagamento (`checkoutView`: miniatura com fotos passando em moldura de ouro, "Vai tudo nela", 3 selos, "Finalizar minha carta") → janela **"Finalizar presente"** (`emailSheet`: e-mail, caixinha "Não tenho e-mail", aviso, Pix/cartão, "Seguir para pagamento · R$ X", frase do buquê) → se sem e-mail, janela do **WhatsApp** (`zapSheet`) → na Padrão sem `vit`, `vitSheet` → `pay(true)` → Pix (tela que reabre se o Instagram fechar) ou cartão → **Meu acesso** com a carta paga (link, WhatsApp, QR code, abrir, editar).
+Criador passo a passo (sem "Passo X de Y" no topo) → oferta Premium → adicionais (Padrão) → carta pronta → tela de pagamento (`checkoutView`: miniatura com fotos passando em moldura de ouro, "Vai tudo nela", 3 selos, "Finalizar minha carta") → janela **"Finalizar presente"** (`emailSheet`, simples desde 29/11: "Pague e volte para esta página: a carta para <nome> abre aqui na hora, depois da aprovação do pagamento", Pix/cartão, botão "Pagar com Pix · R$ X" e "Pagamento seguro pelo Mercado Pago"; **sem e-mail**: todo pedido vai como `semEmail`. A versão antiga com e-mail, "Não tenho e-mail", aviso e frase do buquê está no git antes de 29/11) → na Padrão sem `vit`, `vitSheet` → `pay(true)` → Pix (tela que reabre se o Instagram fechar) ou cartão → **Meu acesso** com a carta paga (link, WhatsApp, QR code, abrir, editar).
 
-- E-mail vazio no "Seguir" = segue como sem e-mail (`S.emailPulado`). Sem e-mail: `reg.semEmail`, e-mail genérico `cliente.<id>@cartacomproposito.com.br` no Mercado Pago.
+- Desde 29/11 a janela não pede e-mail (teste para converter mais; comparar "abriu-finalizar" → "pix-gerado" com 22–28% dos dias 27 e 28/11). Sem e-mail: `reg.semEmail`, e-mail genérico `cliente.<id>@cartacomproposito.com.br` no Mercado Pago.
 - WhatsApp (só Pix): `reg.whats`; 4 min sem pagar → ntfy "Pix não pago ⏳" com botão "Mandar WhatsApp" (`/api/zap`).
 - Pix recusado pelo antifraude: 3 tentativas, depois `pixRecusadoSheet`. Cartão recusado: `cartaoRecusadoSheet`.
 - Plano B PagBank (só Pix, pede CPF): pronto e **desligado** (liga com `PAGAMENTO=pagbank` + `PAGBANK_TOKEN`).

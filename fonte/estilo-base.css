@@ -1764,3 +1764,13 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .bt-previa .bt-placa small{font-size:12px}
 .sh-voltar{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px -6px;padding:6px 12px 6px 6px;border:1px solid rgba(236,193,107,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#F7D995;font:600 14px/1 var(--f-sans,'DM Sans',sans-serif)}
 .sh-voltar svg{width:18px;height:18px}
+
+/* 29/11 (rascunho): janela "Finalizar presente" simples */
+.sh-fin .fz-t{margin:6px 0 4px}
+.sh-fin .fz-sub{margin:8px 0 14px;opacity:.85;line-height:1.4}
+.sh-fin .fz-pay{margin-top:0}
+.sh-fin .fz-fim{margin:14px 0 0}
+.sh-fin .fz-email{margin-top:18px}
+.sh-fin .fz-opc{opacity:.6;font-weight:400}
+.sh-fin .fz-seguro{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 2px;font-size:13px;color:#8FD9B6}
+.sh-fin .fz-seguro svg{width:14px;height:14px}
