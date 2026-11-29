@@ -2090,7 +2090,7 @@ const VIEWS = {
       <div class="stack">${RECIPIENTS.map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
       <div class="ex-links"><button class="link ex-link ex-premium" id="exPremium"><span class="emo" aria-hidden="true">👁️</span> Ver prévia carta Premium</button>
       <button class="link ex-link" id="exBtn"><span class="emo" aria-hidden="true">👁️</span> Ver prévia carta Padrão</button></div>
-      <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Entrar no Meu acesso</a></p>`;
+      <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Entrar no Meu acesso</a></p>${ajudaLinha('Dúvidas?', 'Oi! Tenho uma dúvida sobre a Carta com Propósito.')}`;
   },
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
@@ -2437,6 +2437,7 @@ function checkoutView() {
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
     <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de enviar</div><div><b>📱</b><strong>Abre em</strong>qualquer celular</div></div>
     ${seloSite('Site oficial')}
+    ${ajudaLinha('Dúvidas?')}
     <div class="form"><div class="field" id="cpfField"${cfg.reserva ? '' : ' hidden'}><label for="fCpf">Seu CPF</label><input class="input" id="fCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${esc(mascaraCpf(cpfDigitado))}"><p class="hint">O PagBank pede o CPF para gerar o Pix. Ele não fica guardado na carta.</p><p class="err" id="cpfErr" hidden>Confira o CPF: são 11 números.</p></div></div>
     <p class="legal">Versículos: Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles, CC BY 4.0, via eBible.org. <a href="/privacidade.html">Privacidade e reembolso</a> · <a href="https://www.instagram.com/carta.comproposito" target="_blank" rel="noopener">Instagram @carta.comproposito</a></p>`;
 }
@@ -2558,6 +2559,7 @@ function acessoView() {
   if (temLista && itens.length) h += `<div class="ace-lista">${itens.map(c => cartaAcessoHTML(c, novo && c.id === novo.id)).join('')}</div>`;
   /* 25/11: "Criar outra carta" era um link miúdo no rodapé e clientes não achavam; agora é um quadro com botão logo depois das cartas */
   if (temLista && itens.length) h += `<div class="ace-outra"><span class="ace-outra-ic" aria-hidden="true">💌</span><p class="ace-outra-t">Tem mais alguém especial?</p><p class="ace-outra-s">Faça uma carta para sua mãe, filha, amiga ou para quem você ama.</p><button class="btn btn-primary w" id="aceNova">Fazer outra carta</button></div>`;
+  h += ajudaLinha('Precisa de ajuda com a carta?', 'Oi! Já paguei minha carta e preciso de ajuda.');
   h += `<p class="done-foot ace-pe">${novo ? `Para voltar depois: <b>${esc(siteBase().replace(/^https?:\/\//, ''))}/meuacesso</b>` : ''}${temLista && itens.length ? '' : `${novo ? '<br>' : ''}<button class="link" id="aceNova">Criar outra carta</button>`}</p>`;
   return h;
 }
@@ -2837,6 +2839,10 @@ async function pay(daJanela) {
 }
 const PIX_MS = 7 * 60e3; /* 7 minutos (desde 28/11; 27/11 a 28/11, 15; de 14/11 a 27/11, 30; antes 2 horas). O servidor manda pix.min se usar outro prazo */
 /* quem toca em pagar sem e-mail: em vez de só rolar a tela até o campo (muita gente desistia ali), abre uma janela pedindo o e-mail e já gera o Pix */
+/* 29/11: linha pequena de ajuda (Instagram e WhatsApp do dono); cliques contam no funil como ajuda-insta / ajuda-zap */
+const ZAP_AJUDA = '5567991188014';
+const ajudaLinha = (txt, msg = 'Oi! Estou finalizando minha carta e preciso de ajuda.') => `<p class="ajuda-linha">${txt} Chame no <a href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener" data-ajuda="insta">Instagram</a> ou no <a href="https://wa.me/${ZAP_AJUDA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ajuda="zap">WhatsApp</a></p>`;
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ajuda]'); if (a) etapa('ajuda-' + a.dataset.ajuda); });
 function emailSheet() {
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
@@ -2850,7 +2856,8 @@ function emailSheet() {
     </div>
     <div class="fz-fim"><div class="ir-wrap${prem ? ' prem' : ''}"><button class="btn btn-primary w sh-ir${prem ? ' sh-prem' : ''}" id="shIr"></button></div>${linkPadrao()}</div>
     <p class="fz-seguro">${ICON.lock}Pagamento seguro pelo Mercado Pago</p>
-    <p class="fz-frase"><span class="fz-flor" aria-hidden="true">🌹</span><span class="fz-ftxt"><span>Flores murcham, chocolate acaba.</span><b>A sua carta ${S.plano === 'premium' || extrasValidos(S.plano, S.extras).includes('vit') ? 'fica' : 'pode ficar'} para sempre.</b></span><span class="fz-flor fz-flor2" aria-hidden="true">🌷</span></p>`);
+    <p class="fz-frase"><span class="fz-flor" aria-hidden="true">🌹</span><span class="fz-ftxt"><span>Flores murcham, chocolate acaba.</span><b>A sua carta ${S.plano === 'premium' || extrasValidos(S.plano, S.extras).includes('vit') ? 'fica' : 'pode ficar'} para sempre.</b></span><span class="fz-flor fz-flor2" aria-hidden="true">🌷</span></p>
+    ${ajudaLinha('Dúvidas?')}`);
   card.classList.add('sh-fin');
   const ir = card.querySelector('#shIr');
   const atualizar = () => {
@@ -2970,7 +2977,7 @@ function openPix(pix, ate) {
     <button class="btn btn-ghost w" id="copyPix">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por <b id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
-    <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}`, () => clearInterval(timer));
+    <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
   /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
   const end = ate || Date.now() + PIX_MS;
