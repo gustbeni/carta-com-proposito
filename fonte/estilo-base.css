@@ -1774,3 +1774,15 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .sh-fin .fz-opc{opacity:.6;font-weight:400}
 .sh-fin .fz-seguro{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 2px;font-size:13px;color:#8FD9B6}
 .sh-fin .fz-seguro svg{width:14px;height:14px}
+.sh-fin .fz-frase{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 4px;text-align:center}
+.sh-fin .fz-ftxt{display:inline-block;font-family:"Lora",Georgia,serif;font-style:italic;font-size:clamp(14px,4.3vw,18px);line-height:1.4;font-weight:500;background:linear-gradient(90deg,#E3AE4A,#FFF1C4,#F2C665,#FFF1C4,#E3AE4A);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F7D995;animation:occBalanca 3.6s ease-in-out infinite,fzBrilho 4s linear infinite;filter:drop-shadow(0 0 6px rgba(240,190,90,.35))}
+.sh-fin .fz-ftxt>span,.sh-fin .fz-ftxt b{display:block;white-space:nowrap}
+.sh-fin .fz-ftxt b{font-weight:700}
+.sh-fin .fz-flor{display:inline-block;flex:none;font-size:24px;line-height:1;animation:fzFlor 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.sh-fin .fz-flor2{animation-delay:-1.2s}
+@keyframes fzBrilho{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+@keyframes fzFlor{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.15)}}
+/* luz da Premium mais fraca nesta janela (29/11) */
+.sh-fin .ir-wrap.prem::before{inset:-12px -8px;opacity:.35;animation:raiosGira 7s linear infinite}
+.sh-fin .ir-wrap.prem::after{box-shadow:0 0 14px 3px rgba(255,200,90,.35);animation:none}
+@media (prefers-reduced-motion:reduce){.sh-fin .fz-ftxt,.sh-fin .fz-flor{animation:none}}
