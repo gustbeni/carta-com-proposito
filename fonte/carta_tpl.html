@@ -3118,6 +3118,7 @@ function render(dir) {
   if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
   if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) setTimeout(preSubirFotos, 600);
   document.body.classList.toggle('na-acesso', naAcesso());
+  document.body.classList.toggle('no-inicio', !naAcesso() && S.view === 'step' && S.step === 0); /* 29/11: na 1ª tela some o "Carta com Propósito" do topo, para o resto subir */
   if (naAcesso()) { scr.innerHTML = acessoView(); bindAcesso(scr); }
   else if (S.view === 'step') { if (!passoValido(S.step)) S.step = passosValidos().filter(i => i < S.step).pop() || 0; const id = STEPS[S.step].id; scr.innerHTML = VIEWS[id](); BIND[id](scr); }
   else if (S.view === 'ready') { scr.innerHTML = readyView(); bindReady(scr); }

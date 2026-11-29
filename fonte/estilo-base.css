@@ -1795,3 +1795,4 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .ajuda-linha{margin:12px 0 2px;text-align:center;font-size:12.5px;line-height:1.4;opacity:.8}
 .ajuda-linha a{color:#F2D28A;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .ja-comprou + .ajuda-linha{text-align:center;margin-top:10px}
+body.no-inicio .top-in{display:none}
