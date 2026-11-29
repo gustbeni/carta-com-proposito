@@ -3802,7 +3802,7 @@ function savePhoto(i) {
 }
 const toName = () => (S.to || '').trim() || copyFor(S.recipient || 'amor', OCC[S.occasion]).toFallback;
 /* 26/11: ordem e cores das ocasiões só na tela de escolha (a ordem de OCCASIONS fica igual, porque o [0] é o padrão das cartas antigas) */
-const OCC_ORDEM = { amor: ['te_amo', 'saudade', 'desculpas', 'pedido_namoro'] };
+const OCC_ORDEM = { amor: ['te_amo', 'desculpas', 'saudade', 'pedido_namoro'] }; /* 28/11: desculpas ao lado do te amo */
 const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
 const OCC_EMO = { te_amo: ['❤️', 'pulsa'], desculpas: ['😭', 'chora'] }; /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
