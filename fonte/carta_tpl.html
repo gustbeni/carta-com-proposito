@@ -55,6 +55,18 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+/* proteção contra cópia (28/11): fora do endereço oficial, avisa o nosso servidor (e.gif?s=clone) e leva a pessoa para o site verdadeiro */
+(function () {
+  var h = location.hostname || '', p = location.protocol;
+  if (p === 'file:' || !h || /^(localhost|127\.|192\.168\.|10\.)/.test(h)) return;
+  var of = atob('Y2FydGFjb21wcm9wb3NpdG8uY29tLmJy'), nl = atob('Y2FydGEtY29tLXByb3Bvc2l0by5uZXRsaWZ5LmFwcA==');
+  if (h === of || h === 'www.' + of || h === nl || h.slice(-(nl.length + 2)) === '--' + nl) return;
+  var dest = 'https://' + of + '/';
+  try { new Image().src = dest + 'e.gif?s=clone&h=' + encodeURIComponent(h).slice(0, 120) + '&u=' + encodeURIComponent(location.pathname).slice(0, 120); } catch (e) {}
+  try { document.documentElement.innerHTML = '<head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2A0A22;color:#FBEFD9;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px;box-sizing:border-box"><div><p style="font-size:20px;font-weight:700;margin:0 0 12px">Este não é o site oficial</p><p style="margin:0 0 22px;opacity:.85">A Carta com Propósito verdadeira fica em<br><b>' + of + '</b></p><a href="' + dest + '" style="display:inline-block;background:#E3AE4A;color:#3A0B2B;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none">Ir para o site oficial</a></div></body>'; } catch (e) {}
+  setTimeout(function () { location.replace(dest); }, 3500);
+  throw new Error('copia');
+})();
 /* sem zoom (18/11): o iPhone ignora user-scalable=no, então barra o gesto de pinça aqui; o toque duplo é barrado pelo touch-action:manipulation do CSS */
 ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 /* ===== Utilitários ===== */

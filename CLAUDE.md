@@ -18,6 +18,9 @@ Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 22,99**
 
 ## Domínio
 
+**Contra clones (28/11):** no começo do script, fora de `cartacomproposito.com.br`, `www.`, `carta-com-proposito.netlify.app` e prévias `*--carta-com-proposito.netlify.app` (e `file:`/localhost), a página manda `https://cartacomproposito.com.br/e.gif?s=clone&h=<endereço>` (ver no funil: `s=clone`), mostra "Este não é o site oficial" e leva ao site verdadeiro em 3,5 s.
+
+
 Site em **https://cartacomproposito.com.br** desde 22/11 (Registro.br, no CPF do dono; DNS no Registro.br: **A** `75.2.60.5` e **CNAME** `www` → `carta-com-proposito.netlify.app`; renovar em 22/11/2027). O endereço antigo `carta-com-proposito.netlify.app` **redireciona** (301, `netlify.toml`) para o domínio novo, mantendo o caminho e o `?fbclid` (anúncios, links e QR codes antigos funcionam); só `/api/*` continua respondendo no antigo, por causa dos avisos do Mercado Pago dos pedidos antigos. O servidor usa `process.env.URL` (domínio primário). O `Referer` da busca do YouTube continua com o endereço antigo de propósito (a chave pode estar presa a ele).
 
 ## Arquivos
@@ -27,7 +30,7 @@ Site em **https://cartacomproposito.com.br** desde 22/11 (Registro.br, no CPF do
 | `fonte/carta_tpl.html` | **Fonte principal** (HTML + JS do criador e da carta; textos `VERSES`, `OCCASIONS`, `MESSAGES`, `PRAYERS`, `REASONS`). Edite aqui. |
 | `fonte/estilo-base.css` | CSS (entra em `{{CSS}}`) |
 | `fonte/dados.json` | Textos das cartas antigas (formato sem `x`) |
-| `fonte/montar.py` | Gera `public/index.html` (`python3 fonte/montar.py`). Tem o viewport (sem zoom). **Não edite o `public/index.html` à mão.** |
+| `fonte/montar.py` | Gera `public/index.html` (`python3 fonte/montar.py`). Tem o viewport (sem zoom). Desde 28/11 sai **compactado** (JS e CSS pelo esbuild, contra cópia; sem esbuild sai normal com aviso): leia e edite só a `fonte/`. **Não edite o `public/index.html` à mão.** |
 | `netlify/lib/comum.mjs` | Preços, pacotes (`planoDe`, `valorDo`, `expirou`, `diasDe`, `limparCarta`), Mercado Pago, `confirmarPagamento`, Meta CAPI, `mandarEmail`, `avisarDono` (ntfy), `verPendentesZap`, Spotify→YouTube |
 | `netlify/lib/correio.mjs` | E-mail com link e QR code (Gmail/nodemailer) |
 | `netlify/functions/` | `pagar` (cria carta e Pix de 7 min `PT7M`, desde 28/11, com volta para `PT15M` se o Mercado Pago recusar; antes 15 e 30; ou cartão Checkout Pro), `status`, `aviso`, `carta`, `atualizar` (editar até 7 dias), `musica`, `buscar`, `config`, `acesso` (/meuacesso), `email`, `zap`, `ping`, `aviso-pagbank`, `renovar` (Padrão vencida: "Tornar ela para sempre", Pix de 9,97 com referência `<id>.renova`; pago, ganha `vit`) |

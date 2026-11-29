@@ -17,5 +17,23 @@ h = t.replace("{{CSS}}", css).replace("{{DADOS}}", d)
 i = h.index("</style>") + len("</style>")
 doc = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
        '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">' + h[:i] + "</head><body>" + h[i:] + "</body></html>")
+# Código embaralhado (28/11): o JavaScript e o CSS saem compactados pelo esbuild, para dificultar quem copia o site.
+# Para ler ou mudar o código, use sempre os arquivos desta pasta (fonte/). Sem esbuild, sai sem compactar (com aviso).
+import re, shutil, subprocess
+def achar_esbuild():
+    for c in (os.environ.get("ESBUILD"), shutil.which("esbuild"), "/opt/npm-tools/node_modules/esbuild/bin/esbuild",
+              os.path.join(raiz, "node_modules", "esbuild", "bin", "esbuild")):
+        if c and os.path.exists(c): return c
+esb = achar_esbuild()
+def compactar(codigo, tipo):
+    r = subprocess.run([esb, "--minify", "--loader=" + tipo, "--charset=utf8", "--legal-comments=none", "--log-level=error"],
+                       input=codigo.encode("utf-8"), capture_output=True)
+    if r.returncode != 0: raise SystemExit("esbuild falhou: " + r.stderr.decode("utf-8", "replace"))
+    return r.stdout.decode("utf-8").strip()
+if esb:
+    doc = re.sub(r"(<script>)(.*?)(</script>)", lambda x: x.group(1) + compactar(x.group(2), "js").replace("</script", "<\\/script") + x.group(3), doc, flags=re.S)
+    doc = re.sub(r"(<style>)(.*?)(</style>)", lambda x: x.group(1) + compactar(x.group(2), "css") + x.group(3), doc, flags=re.S)
+else:
+    print("AVISO: esbuild não encontrado; o site saiu sem compactar")
 open(os.path.join(raiz, "public", "index.html"), "w", encoding="utf-8").write(doc)
 print("public/index.html montado:", len(doc), "caracteres")
