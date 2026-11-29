@@ -48,3 +48,9 @@
   for = "/e.gif"
   [headers.values]
     Cache-Control = "no-store"
+
+# 29/11: imagens e ícones ficam guardados no celular por 7 dias (quem volta do banco não baixa de novo)
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
