@@ -2435,8 +2435,8 @@ function checkoutView() {
       ${fotosIdx.length ? `<div class="ck-show ck-prem"><i class="ck-luz" aria-hidden="true"></i>${fotosIdx.map((i, k) => `<figure class="ck-pol${k === 0 ? ' on' : ''}"><img src="${L.photos[i]}" alt="">${(L.captions[i] || '').trim() ? `<figcaption>${esc(L.captions[i])}</figcaption>` : ''}</figure>`).join('')}</div>` : `<span class="seal ck-seal" style="--s:64px"><span>${sealInner(L)}</span></span>`}
       <span class="ck-pronta"><i></i>Pronta para enviar</span></div>
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-    <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de pagar</div><div><b>🛡️</b><strong>7 dias</strong>de garantia</div></div>
-    ${seloSite('Compra segura')}
+    <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de enviar</div><div><b>📱</b><strong>Abre em</strong>qualquer celular</div></div>
+    ${seloSite('Site oficial')}
     <div class="form"><div class="field" id="cpfField"${cfg.reserva ? '' : ' hidden'}><label for="fCpf">Seu CPF</label><input class="input" id="fCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${esc(mascaraCpf(cpfDigitado))}"><p class="hint">O PagBank pede o CPF para gerar o Pix. Ele não fica guardado na carta.</p><p class="err" id="cpfErr" hidden>Confira o CPF: são 11 números.</p></div></div>
     <p class="legal">Versículos: Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles, CC BY 4.0, via eBible.org. <a href="/privacidade.html">Privacidade e reembolso</a> · <a href="https://www.instagram.com/carta.comproposito" target="_blank" rel="noopener">Instagram @carta.comproposito</a></p>`;
 }
@@ -3124,7 +3124,7 @@ function render(dir) {
 }
 function updateChrome() {
   const vs = passosValidos(), n = vs.length;
-  $('#stepcount').textContent = naAcesso() ? 'Meu acesso' : S.view === 'step' ? '' : ({ ready: editavel() ? 'Editando a carta' : 'Prévia pronta', checkout: 'Pagamento', done: 'Carta selada' })[S.view];
+  $('#stepcount').textContent = naAcesso() ? 'Meu acesso' : S.view === 'step' ? '' : ({ ready: editavel() ? 'Editando a carta' : 'Prévia pronta', checkout: 'Carta pronta', done: 'Carta selada' })[S.view];
   $('#progress').style.setProperty('--p', `${S.view === 'step' ? (vs.indexOf(S.step) + 1) / n * 100 : 100}%`);
   refreshBar();
 }
