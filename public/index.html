@@ -1753,7 +1753,12 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .tile.occ-amarelo .occ-txt{color:#FFE266}
 .tile.occ-vermelho .occ-txt{color:#FF6F6F}
 .tile[aria-pressed="true"] .occ-txt{color:#3A0B2B;-webkit-text-fill-color:#3A0B2B;background:none}
-@media (prefers-reduced-motion:reduce){.tile .occ-txt{animation:none}}
+.tile .occ-emo{display:inline-block;margin-left:3px;font-size:1.15em;line-height:1;-webkit-text-fill-color:initial;vertical-align:-1px}
+.tile .occ-emo.pulsa{animation:occPulsa .9s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes occPulsa{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px rgba(255,40,60,.35));opacity:1}14%{transform:scale(1.32);filter:drop-shadow(0 0 10px rgba(255,40,60,.95))}28%{transform:scale(1);opacity:.75}42%{transform:scale(1.25);filter:drop-shadow(0 0 8px rgba(255,40,60,.85));opacity:1}60%{transform:scale(1)}}
+.tile .occ-emo.chora{animation:occChora 1.1s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes occChora{0%,100%{transform:translateY(0) rotate(0) scale(1)}12%{transform:translateY(-2px) rotate(-8deg) scale(1.12)}24%{transform:translateY(1px) rotate(7deg) scale(.96)}36%{transform:translateY(-2px) rotate(-7deg) scale(1.1)}48%{transform:translateY(0) rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.tile .occ-txt,.tile .occ-emo{animation:none}}
 .msg-page .btn{flex:0 0 auto;width:auto;min-width:220px;padding-left:28px;padding-right:28px}
 .msg-page .renova-hint{margin-top:-4px;font-size:13px;opacity:.8}
 .msg-page #renovaBtn{gap:8px}
@@ -3798,7 +3803,8 @@ function savePhoto(i) {
 const toName = () => (S.to || '').trim() || copyFor(S.recipient || 'amor', OCC[S.occasion]).toFallback;
 /* 26/11: ordem e cores das ocasiões só na tela de escolha (a ordem de OCCASIONS fica igual, porque o [0] é o padrão das cartas antigas) */
 const OCC_ORDEM = { amor: ['te_amo', 'saudade', 'desculpas', 'pedido_namoro'] };
-const OCC_COR = { te_amo: 'ouro', saudade: 'azul', desculpas: 'amarelo', pedido_namoro: 'vermelho' };
+const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
+const OCC_EMO = { te_amo: ['❤️', 'pulsa'], desculpas: ['😭', 'chora'] }; /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
 const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado'];
 const occsNaTela = r => { const ord = OCC_ORDEM[r] || [], L = OCCASIONS[r].filter(o => !OCC_FORA.includes(o.id) || o.id === S.occasion); return [...ord.map(id => L.find(o => o.id === id)).filter(Boolean), ...L.filter(o => !ord.includes(o.id))]; };
@@ -3840,7 +3846,7 @@ const VIEWS = {
   },
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
-      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt" style="animation-delay:${-(i * 0.45).toFixed(2)}s">${o.label}</span></button>`).join('')}</div>`;
+      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>`;
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());

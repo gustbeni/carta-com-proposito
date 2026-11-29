@@ -2037,7 +2037,8 @@ function savePhoto(i) {
 const toName = () => (S.to || '').trim() || copyFor(S.recipient || 'amor', OCC[S.occasion]).toFallback;
 /* 26/11: ordem e cores das ocasiões só na tela de escolha (a ordem de OCCASIONS fica igual, porque o [0] é o padrão das cartas antigas) */
 const OCC_ORDEM = { amor: ['te_amo', 'saudade', 'desculpas', 'pedido_namoro'] };
-const OCC_COR = { te_amo: 'ouro', saudade: 'azul', desculpas: 'amarelo', pedido_namoro: 'vermelho' };
+const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
+const OCC_EMO = { te_amo: ['❤️', 'pulsa'], desculpas: ['😭', 'chora'] }; /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
 const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado'];
 const occsNaTela = r => { const ord = OCC_ORDEM[r] || [], L = OCCASIONS[r].filter(o => !OCC_FORA.includes(o.id) || o.id === S.occasion); return [...ord.map(id => L.find(o => o.id === id)).filter(Boolean), ...L.filter(o => !ord.includes(o.id))]; };
@@ -2079,7 +2080,7 @@ const VIEWS = {
   },
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
-      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt" style="animation-delay:${-(i * 0.45).toFixed(2)}s">${o.label}</span></button>`).join('')}</div>`;
+      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>`;
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());

@@ -1738,7 +1738,12 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .tile.occ-amarelo .occ-txt{color:#FFE266}
 .tile.occ-vermelho .occ-txt{color:#FF6F6F}
 .tile[aria-pressed="true"] .occ-txt{color:#3A0B2B;-webkit-text-fill-color:#3A0B2B;background:none}
-@media (prefers-reduced-motion:reduce){.tile .occ-txt{animation:none}}
+.tile .occ-emo{display:inline-block;margin-left:3px;font-size:1.15em;line-height:1;-webkit-text-fill-color:initial;vertical-align:-1px}
+.tile .occ-emo.pulsa{animation:occPulsa .9s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes occPulsa{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px rgba(255,40,60,.35));opacity:1}14%{transform:scale(1.32);filter:drop-shadow(0 0 10px rgba(255,40,60,.95))}28%{transform:scale(1);opacity:.75}42%{transform:scale(1.25);filter:drop-shadow(0 0 8px rgba(255,40,60,.85));opacity:1}60%{transform:scale(1)}}
+.tile .occ-emo.chora{animation:occChora 1.1s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes occChora{0%,100%{transform:translateY(0) rotate(0) scale(1)}12%{transform:translateY(-2px) rotate(-8deg) scale(1.12)}24%{transform:translateY(1px) rotate(7deg) scale(.96)}36%{transform:translateY(-2px) rotate(-7deg) scale(1.1)}48%{transform:translateY(0) rotate(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.tile .occ-txt,.tile .occ-emo{animation:none}}
 .msg-page .btn{flex:0 0 auto;width:auto;min-width:220px;padding-left:28px;padding-right:28px}
 .msg-page .renova-hint{margin-top:-4px;font-size:13px;opacity:.8}
 .msg-page #renovaBtn{gap:8px}
