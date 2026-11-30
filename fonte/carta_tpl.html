@@ -2874,7 +2874,389 @@ function emailSheet() {
     </div>
     <div class="fz-fim"><div class="ir-wrap${prem ? ' prem' : ''}"><button class="btn btn-primary w sh-ir${prem ? ' sh-prem' : ''}" id="shIr"></button></div>${linkPadrao()}</div>
     <p class="fz-seguro">${ICON.lock}Pagamento seguro pelo Mercado Pago</p>
-    <p class="fz-frase"><span class="fz-flor" aria-hidden="true">🌹</span><span class="fz-ftxt"><b style="white-space:normal">Um presente pra ser eternizado na memória ❤️💌</b></span><p class="sub">Abrindo a sua carta…</p></div>`;
+    <p class="fz-frase"><span class="fz-flor" aria-hidden="true">🌹</span><span class="fz-ftxt"><b style="white-space:normal">Um presente pra ser eternizado na memória ❤️💌</b></span><span class="fz-flor fz-flor2" aria-hidden="true">🌷</span></p>
+    ${ajudaLinha('Dúvidas?')}`);
+  card.classList.add('sh-fin');
+  const ir = card.querySelector('#shIr');
+  const atualizar = () => {
+    const pix = S.pay !== 'card';
+    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : pix ? 'Pagar com Pix' : 'Pagar com cartão'} · ${valor}`;
+    card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
+  };
+  atualizar();
+  card.querySelectorAll('[data-shpay]').forEach(b => b.addEventListener('click', () => { S.pay = b.dataset.shpay; save(); atualizar(); refreshBar(); }));
+  /* 29/11 (rascunho): sem e-mail nesta janela; a carta abre aqui e fica no Meu acesso deste aparelho */
+  const seguir = () => {
+    S.email = ''; S.semEmail = true; S.emailPulado = false; S.zap = ''; save(); closeSheet();
+    seguirPagamento();
+    return true;
+  };
+  ir.addEventListener('click', seguir);
+  ligarPadrao(card, seguir);
+}
+/* 23/11: na Premium, embaixo do "Seguir para pagamento", a opção de pagar a Padrão; quem escolhe já vê a oferta da "Carta para sempre" */
+const linkPadrao = () => S.plano === 'premium' && !editavel() ? `<button type="button" class="btn w sh-ir sh-padrao" id="shPadrao">Escolher pagar a Padrão · ${brl(PRICE)}</button>` : '';
+function ligarPadrao(card, seguir) {
+  const b = card.querySelector('#shPadrao'); if (!b) return;
+  b.addEventListener('click', () => {
+    const antes = { plano: S.plano, extras: S.extras };
+    S.plano = 'padrao'; S.extras = [];
+    if (seguir() !== true) { S.plano = antes.plano; S.extras = antes.extras; return; } /* faltou conferir o e-mail/WhatsApp: continua Premium */
+    save(); etapa('trocou-padrao'); track('escolheu_padrao'); render(); refreshBar();
+  });
+}
+/* depois do e-mail (ou do WhatsApp): Padrão sem a vitalícia ganha a janelinha da "Carta para sempre" (18/11); senão, paga */
+function seguirPagamento() {
+  const ofereceVit = S.plano !== 'premium' && !extrasValidos(S.plano, S.extras).includes('vit');
+  setTimeout(() => ofereceVit ? vitSheet() : pay(true), 250);
+}
+/* 19/11: janela do WhatsApp para quem não tem e-mail: número opcional para o suporte, "Não quero colocar o WhatsApp" e o mesmo botão de pagar */
+function zapSheet() {
+  etapa('abriu-zap');
+  const valor = brl(precoTotal(S.plano, S.extras));
+  const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
+    <h2 class="h2 zp-t">Seu WhatsApp</h2>
+    <p class="zp-sub">Coloque seu WhatsApp para o suporte auxiliar em caso de erro.</p>
+    <div class="form" style="margin-top:14px"><div class="field"><input aria-label="Seu WhatsApp" class="input" id="zpZap" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="16" value="${esc(mascaraZap(S.zap || ''))}"><p class="err" id="zpErr" hidden>Confira o número: coloque o DDD e o número.</p></div>
+    <label class="check sem-email-row" style="margin-top:-4px"><input type="checkbox" id="zpNao"><span class="check-box" aria-hidden="true">${ICON.check}</span><span>Não quero colocar o WhatsApp</span></label></div>
+    <p class="sh-aviso"><span>Sua carta será gerada <b>aqui no site</b> quando efetuar o pagamento. <b>Pague e volte para cá.</b></span></p>
+    <p class="group-label" style="margin-top:18px">Forma de pagamento</p>
+    <div class="pay">
+      <button class="payopt" data-shpay="pix" aria-pressed="${S.pay !== 'card'}"><span class="radio"></span><span><b>Pix</b><small>Aprovado na hora</small></span><span class="badge">Mais rápido</span></button>
+      <button class="payopt" data-shpay="card" aria-pressed="${S.pay === 'card'}"${cfg.reserva ? ' hidden' : ''}><span class="radio"></span><span><b>Cartão de crédito</b>${BANDEIRAS}<small>De qualquer banco: Nubank, Itaú, Bradesco, Santander, BB, Caixa e outros</small><small class="mp-seguro">${ICON.lock}Ambiente seguro Mercado Pago</small></span>${ICON.card}</button>
+    </div>
+    <div class="sh-fim"><div class="ir-wrap${S.plano === 'premium' && !editavel() ? ' prem' : ''}"><button class="btn btn-primary w sh-ir${S.plano === 'premium' && !editavel() ? ' sh-prem' : ''}" id="zpIr"></button></div>${linkPadrao()}<p class="sh-buque">Mais barato que um buquê de flores, e não murcha com o tempo</p></div>`);
+  card.classList.add('sh-fin');
+  const fz = card.querySelector('#zpZap'), er = card.querySelector('#zpErr'), nao = card.querySelector('#zpNao'), ir = card.querySelector('#zpIr');
+  const atualizar = () => {
+    const pix = S.pay !== 'card';
+    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : pix ? 'Seguir para pagamento' : 'Pagar com cartão'} · ${valor}`;
+    card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
+  };
+  atualizar();
+  card.querySelectorAll('[data-shpay]').forEach(b => b.addEventListener('click', () => { S.pay = b.dataset.shpay; save(); atualizar(); refreshBar(); }));
+  fz.addEventListener('input', () => { fz.value = mascaraZap(fz.value); S.zap = fz.value.replace(/\D/g, ''); er.hidden = true; fz.classList.remove('bad'); if (S.zap) nao.checked = false; fz.disabled = false; save(); });
+  nao.addEventListener('change', () => { fz.disabled = nao.checked; if (nao.checked) { er.hidden = true; fz.classList.remove('bad'); } });
+  const seguir = () => {
+    const d = (S.zap || '').replace(/\D/g, '');
+    if (!nao.checked && d && (d.length < 10 || d.length > 11)) { er.hidden = false; fz.classList.add('bad'); fz.focus(); return; }
+    if (nao.checked || !d) { S.zap = ''; etapa('zap-nao'); } else etapa('zap-sim');
+    S.semEmail = true; S.emailPulado = false; save(); closeSheet(); seguirPagamento();
+    return true;
+  };
+  ir.addEventListener('click', seguir);
+  ligarPadrao(card, seguir);
+}
+/* janelinha da "Carta para sempre": aparece para a Padrão depois de "Seguir para pagamento"; a pessoa escolhe e já segue para o pagamento */
+/* 30/11 13h: durante a relâmpago, da carta pronta vai direto para "Finalizar presente" (a tela de pagamento fica por baixo) */
+function pagamentoRapido() { if (PROMO_HOJE && Date.now() < PROMO.ate) setTimeout(() => { if (S.view === 'checkout' && $('#sheet').hidden) pay(); }, 350); }
+function semFotosSheet() {
+  const L = resolveLetter(S), prem = S.plano === 'premium';
+  etapa('aviso-sem-fotos');
+  const card = openSheet(`<div class="vit-sh sf-sh"><p class="eyebrow">Antes de finalizar</p>
+    <span class="vit-ico" aria-hidden="true">📸</span>
+    <h2 class="h2">Sua carta está <em>sem fotos</em></h2>
+    <p class="vit-txt">${prem ? 'Na <b>Premium</b>, as fotos aparecem no <b>álbum de ouro</b>, no <b>mini filme</b> e na <b>cabine de fotos</b>. Sem elas, essas partes ficam vazias.' : 'As fotos ficam penduradas no <b>varal de ouro</b> e aparecem na <b>câmera</b> no final.'} É a parte que mais emociona ${esc(L.to || 'quem recebe')}.</p>
+    <button class="btn btn-primary w" id="sfSim">📸 Colocar fotos agora</button>
+    <button class="btn btn-ghost w" id="sfNao">Seguir sem fotos</button></div>`);
+  card.querySelector('#sfSim').addEventListener('click', () => { etapa('sem-fotos-colocar'); closeSheet(); setTimeout(() => { S.view = 'step'; go(idxPasso('fotos')); }, 200); });
+  card.querySelector('#sfNao').addEventListener('click', () => { etapa('sem-fotos-seguir'); S.semFotosOk = true; closeSheet(); setTimeout(() => pay(false), 250); });
+}
+function vitSheet() {
+  const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit');
+  const sem = precoTotal(S.plano, S.extras), com = precoTotal(S.plano, (S.extras || []).concat('vit'));
+  etapa('oferta-vit');
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Antes de pagar</p>
+    <span class="vit-ico" aria-hidden="true">${ICON.heart}</span>
+    <h2 class="h2">Quer que a carta dure <em>para sempre</em>?</h2>
+    <p class="vit-txt">Na versão Padrão, a carta fica no ar por <b>15&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
+    <p class="vit-preco">+ ${brl(vit.preco)}</p>
+    ${S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium já é para sempre</b> e sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
+    <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
+    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 15 dias · ${brl(sem)}</button></div>`);
+  card.querySelector('#vitSim').addEventListener('click', () => {
+    S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'vit'); save(); etapa('vit-sim'); track('adicional_vit');
+    closeSheet(); render(); refreshBar(); setTimeout(() => pay(true), 250); /* 27/11: sem oferecer a Premium aqui (premiumDepoisVit ficou guardada, sem uso) */
+  });
+  card.querySelector('#vitNao').addEventListener('click', () => { etapa('vit-nao'); closeSheet(); setTimeout(() => pay(true), 250); });
+}
+
+/* 27/11: quem escolhe a Carta para sempre vê, antes de pagar, quanto falta para a Premium */
+function premiumDepoisVit(com) {
+  const prem = PRICE_PREMIUM, dif = Math.round((prem - com) * 100) / 100, temEx = (S.extras || []).some(x => x !== 'vit');
+  etapa('oferta-premium-vit');
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Antes de pagar</p>
+    <span class="vit-ico" aria-hidden="true">${ICON.sparkle}</span>
+    <h2 class="h2">Compensa mais a <em>Premium</em></h2>
+    <div class="bump-comp pv-comp">
+      <div class="bc-lin"><span>Padrão para sempre${temEx ? ' com adicionais' : ''}</span>${dif <= 0 ? `<s>${brl(com)}</s>` : `<b>${brl(com)}</b>`}</div>
+      <div class="bc-lin prem"><span>Premium com tudo</span><b>${brl(prem)}</b></div>
+      <p class="bc-eco">${dif > 0 ? `Só ${brl(dif)} a mais` : `Você economiza ${brl(-dif)}`}</p>
+      <p class="bc-s">A Premium também é para sempre, e ainda vem com a abertura de cinema, o álbum de ouro, a cabine de fotos, o mini filme e 6 fotos.</p>
+    </div>
+    <button class="btn btn-primary w vit-sim" id="pvSim">${ICON.sparkle}Quero a Premium · ${brl(prem)}</button>
+    <button class="btn btn-ghost w vit-nao" id="pvNao">Seguir com a Padrão · ${brl(com)}</button></div>`);
+  card.querySelector('#pvSim').addEventListener('click', () => {
+    S.plano = 'premium'; S.extras = []; save(); etapa('vit-virou-premium'); track('escolheu_premium');
+    closeSheet(); toast('Agora é Premium ✨ Coloque as fotos a mais'); go(idxPasso('extras'), 'fwd'); /* a Premium tem álbum, cabine e mini filme: abre a tela das fotos a mais */
+  });
+  card.querySelector('#pvNao').addEventListener('click', () => { etapa('vit-ficou-padrao'); closeSheet(); setTimeout(() => pay(true), 250); });
+}
+
+function openPix(pix, ate) {
+  const qr = String(pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(pix.copia || '');
+  openSheet(`<p class="eyebrow">Pix · ${brl(precoTotal(S.plano, S.extras))}</p><h2 class="h2">Pague com Pix para liberar a carta</h2>
+    <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
+    <button class="btn btn-ghost w" id="copyPix">${ICON.copy}Copiar código Pix</button>
+    <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
+    <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por <b id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
+    <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
+  $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
+  /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
+  const end = ate || Date.now() + PIX_MS;
+  const timer = setInterval(() => {
+    const left = Math.max(0, end - Date.now()), t = $('#pixTimer'); if (!t) return clearInterval(timer);
+    t.textContent = left >= 36e5 ? `${Math.floor(left / 36e5)}:${pad(Math.floor(left / 6e4) % 60)}:${pad(Math.floor(left / 1e3) % 60)}` : `${Math.floor(left / 6e4)}:${pad(Math.floor(left / 1e3) % 60)}`;
+    if (!left) { clearInterval(timer); const w = t.closest('.waiting'); if (w) w.innerHTML = 'Este Pix expirou. Feche e toque em pagar de novo para gerar outro.'; }
+  }, 1000);
+}
+/* o Mercado Pago recusou o cartão (antifraude, limite etc.): oferece o Pix, que é aprovado na hora */
+/* o Mercado Pago (antifraude) não gerou o Pix: avisa e oferece tentar de novo ou pagar com cartão */
+function pixRecusadoSheet() {
+  track('pix_recusado');
+  const valor = brl(precoTotal(S.plano, S.extras));
+  openSheet(`<p class="eyebrow">Pix</p><h2 class="h2">Não conseguimos gerar o seu Pix</h2>
+    <p class="sub">O Mercado Pago não liberou o Pix desta vez. Isso acontece por segurança e nada foi cobrado. Confira se o seu e-mail está certinho e tente de novo${cfg.reserva ? '' : ', ou pague com <b>cartão</b>'}.</p>
+    <button class="btn btn-primary w" id="pixDeNovo" style="margin-top:20px">${ICON.lock}Tentar de novo com Pix</button>
+    ${cfg.reserva ? '' : `<button class="btn btn-ghost w" id="pixCartao" style="margin-top:10px">Pagar ${valor} com cartão</button>`}`);
+  const ir = metodo => { closeSheet(); S.pay = metodo; save(); if (S.view !== 'checkout') { S.view = 'checkout'; render('fwd'); } setTimeout(() => pay(true), 250); };
+  const bp = $('#pixDeNovo'), bc = $('#pixCartao');
+  if (bp) bp.addEventListener('click', () => { closeSheet(); if (S.view !== 'checkout') { S.view = 'checkout'; render('fwd'); } setTimeout(() => emailSheet(), 300); });
+  if (bc) bc.addEventListener('click', () => ir('card'));
+}
+function cartaoRecusadoSheet() {
+  clearTimeout(esperando); esperando = null; track('cartao_recusado');
+  const valor = brl(precoTotal(S.plano, S.extras));
+  openSheet(`<p class="eyebrow">Cartão de crédito</p><h2 class="h2">Seu cartão não foi aprovado</h2>
+    <p class="sub">O Mercado Pago recusou por segurança. Isso é comum na <b>primeira compra</b> com o cartão em um site novo ou em um celular diferente do que você costuma usar. <b>Nada foi cobrado.</b></p>
+    <p class="sub" style="margin-top:10px">Pague pelo <b>Pix</b>, que é aprovado na hora, ou tente de novo <b>à vista</b>.</p>
+    <button class="btn btn-primary w" id="recusaPix" style="margin-top:20px">${ICON.lock}Pagar ${valor} com Pix</button>
+    <button class="btn btn-ghost w" id="recusaCartao" style="margin-top:10px">Tentar de novo com cartão</button>`);
+  const ir = metodo => { closeSheet(); S.pay = metodo; save(); if (S.view !== 'checkout') { S.view = 'checkout'; render('fwd'); } setTimeout(() => pay(true), 250); };
+  const bp = $('#recusaPix'), bc = $('#recusaCartao');
+  if (bp) bp.addEventListener('click', () => { track('recusa_pix'); ir('pix'); });
+  if (bc) bc.addEventListener('click', () => ir('card'));
+}
+/* pergunta ao servidor se o pagamento caiu (o webhook /api/aviso também confirma do lado do servidor) */
+async function esperarPagamento(n) {
+  clearTimeout(esperando); esperando = null;
+  if (!pedido || pedido.pago) return;
+  try {
+    const j = await api('/status?id=' + encodeURIComponent(pedido.id)); if (j.pago) return approve(j);
+    if (j.recusado && pedido.metodo !== 'pix' && !pedido.recusaVista) { pedido.recusaVista = true; store.set(PED, pedido); return cartaoRecusadoSheet(); }
+  } catch (e) {}
+  /* 10 minutos de 4 em 4 segundos, depois de 8 em 8 até completar o prazo do Pix */
+  if (n < 150 + (PIX_MS - 600e3) / 8000) esperando = setTimeout(() => esperarPagamento(n + 1), n < 150 ? 4000 : 8000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pedido && !pedido.pago) esperarPagamento(0); });
+function approve(j = {}) {
+  clearTimeout(esperando); closeSheet();
+  pedido.pago = true; if (j.email === 'enviado') pedido.emailOk = true;
+  if (!pedido.pagoEm) pedido.pagoEm = Date.now();
+  if (!pedido.compraOk && !pedido.semEmail && isEmail(S.email)) identificarPixel(S.email, pedido.id);
+  if (!pedido.compraOk) { track('Purchase', { currency: 'BRL', value: pedido.valor || precoDe(pedido.plano) }, { eventID: 'compra_' + pedido.id }); pedido.compraOk = true; }
+  store.set(PED, pedido);
+  S.code = pedido.id; S.view = 'done'; save();
+  if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
+  irAcesso(pedido.id, true);
+  toast('Pagamento confirmado!');
+}
+/* depois de pago, quem comprou pode mudar a carta por 7 dias (o servidor confere o prazo) */
+async function salvarMudancas() {
+  if (ocupado || !editavel()) return;
+  ocupado = true; const nx = $('#nextBtn'); nx.disabled = true; nx.textContent = 'Salvando…';
+  try {
+    const fotos = await subirFotos(t => { nx.textContent = t; });
+    await api('/atualizar', { id: pedido.id, chave: pedido.chave, carta: cartaParaServidor(fotos) });
+    S.view = 'done'; save(); irAcesso(); toast('Mudanças salvas. O mesmo link já abre a carta nova.');
+  } catch (e) { toast(erroTexto(e, true)); }
+  ocupado = false; refreshBar();
+}
+function resetDraft() {
+  clearTimeout(esperando); pedido = null; store.raw(PED, null);
+  Object.assign(S, JSON.parse(JSON.stringify(BLANK)), { photos: Array(NFOTOS).fill(null), themeTouched: false });
+  [...Array(NFOTOS).keys()].forEach(i => { store.raw(PKEY(i), null); fotosDB.guardar(i, null).catch(() => {}); });
+  save(); go(0, 'back');
+}
+
+/* ----- Exemplo e prévias ----- */
+function openExample(plano) {
+  etapa('exemplo-' + (plano === 'premium' ? 'premium' : 'padrao'));
+  const L = resolveLetter({ ...EXAMPLE, photos: fotosExemplo(plano), plano });
+  track('ViewContent', { content_name: plano === 'premium' ? 'Exemplo de carta Premium' : 'Exemplo de carta' });
+  openViewer(L, { mode: 'example', onCreate: () => { if (S.step === 0 && S.view === 'step') { const b = $('.opt'); if (b) b.focus(); } } });
+}
+function openPreview(withBuy) {
+  etapa('previa-da-propria-carta');
+  const L = resolveLetter(S);
+  openViewer(L, { mode: 'preview', buy: withBuy, buyLabel: editavel() ? 'Salvar as mudanças' : '',
+    onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } if (S.view !== 'checkout') { S.view = 'checkout'; save(); render('fwd'); pagamentoRapido(); } },
+    onEdit: () => { if (S.view === 'ready') openEditSheet(); } });
+}
+
+/* ----- Navegação ----- */
+function go(i, dir) { S.view = 'step'; S.step = Math.max(0, Math.min(STEPS.length - 1, i)); save(); render(dir || 'fwd'); }
+/* "Editar alguma coisa": a pessoa muda uma etapa e volta direto para a carta pronta */
+function verCartaFinal() { ui.editando = false; Music.stop(); S.view = 'ready'; save(); render('fwd'); track('ViewContent', { content_name: 'Prévia da carta' }); openPreview(true); }
+const voltarParaPronta = () => { ui.editando = false; S.view = 'ready'; save(); render('fwd'); };
+function next() {
+  if (S.view === 'step') {
+    const st = STEPS[S.step];
+    if (!st.ok()) return;
+    track('passo_' + st.id);
+    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
+    if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
+    if (st.id === 'adicionais') { ui.editando = false; return verCartaFinal(); }
+    if (ui.editando) return voltarParaPronta();
+    const prox = passosValidos().find(i => i > S.step);
+    if (prox != null) return go(prox, 'fwd');
+    return verCartaFinal();
+  }
+  if (S.view === 'ready') { if (editavel()) return salvarMudancas(); S.view = 'checkout'; save(); render('fwd'); pagamentoRapido(); return; }
+  if (S.view === 'checkout') pay();
+}
+function back() {
+  if (S.view === 'step') { const ant = passosValidos().filter(i => i < S.step).pop(); if (ant != null) go(ant, 'back'); return; }
+  if (S.view === 'ready') return go(ultimoPasso(), 'back');
+  if (S.view === 'checkout') { S.view = 'ready'; save(); render('back'); }
+}
+function rerender(keepFocus) {
+  const y = window.scrollY;
+  render(null);
+  window.scrollTo(0, y);
+  if (keepFocus) { const f = $('#fReason'); if (f) f.focus({ preventScroll: true }); }
+}
+function changed() { save(); refreshBar(); schedulePreview(); }
+
+/* funil: conta quantas pessoas chegam a cada etapa (uma vez por etapa a cada visita).
+   É só um pedido a /e.gif?s=<etapa>; os números aparecem nos registros do Netlify. Sem dados de ninguém. */
+const etapasVistas = new Set();
+function etapa(nome) {
+  if (!nome || etapasVistas.has(nome) || rotaCarta) return;
+  etapasVistas.add(nome);
+  try { const i = new Image(); i.src = '/e.gif?s=' + encodeURIComponent(nome); } catch (e) {}
+}
+function render(dir) {
+  const scr = $('#screen');
+  if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
+  if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) setTimeout(preSubirFotos, 600);
+  document.body.classList.toggle('na-acesso', naAcesso());
+  document.body.classList.toggle('no-inicio', !naAcesso() && S.view === 'step' && S.step === 0); /* 29/11: na 1ª tela some o "Carta com Propósito" do topo, para o resto subir */
+  if (naAcesso()) { scr.innerHTML = acessoView(); bindAcesso(scr); }
+  else if (S.view === 'step') { if (!passoValido(S.step)) S.step = passosValidos().filter(i => i < S.step).pop() || 0; const id = STEPS[S.step].id; scr.innerHTML = VIEWS[id](); BIND[id](scr); }
+  else if (S.view === 'ready') { scr.innerHTML = readyView(); bindReady(scr); }
+  else if (S.view === 'checkout') { scr.innerHTML = checkoutView(); bindCheckout(scr); }
+  if (dir) {
+    scr.classList.remove('enter', 'enter-back'); void scr.offsetWidth; scr.classList.add(dir === 'back' ? 'enter-back' : 'enter');
+    window.scrollTo(0, 0);
+    const h = scr.querySelector('.h1'); if (h && document.activeElement && document.activeElement !== document.body) h.focus({ preventScroll: true });
+  }
+  updateChrome();
+  renderMini(!!dir);
+}
+function updateChrome() {
+  const vs = passosValidos(), n = vs.length;
+  $('#stepcount').textContent = naAcesso() ? 'Meu acesso' : S.view === 'step' ? '' : ({ ready: editavel() ? 'Editando a carta' : 'Prévia pronta', checkout: 'Carta pronta', done: 'Carta selada' })[S.view];
+  $('#progress').style.setProperty('--p', `${S.view === 'step' ? (vs.indexOf(S.step) + 1) / n * 100 : 100}%`);
+  refreshBar();
+}
+/* na etapa de adicionais, com todos marcados, aparece em destaque o botão para trocar pela Premium */
+function querPremiumDosAdicionais() { S.plano = 'premium'; save(); track('escolheu_premium'); toast('Agora é Premium ✨'); go(idxPasso('extras'), 'fwd'); }
+function refreshBar() {
+  const bar = $('#bar'), nx = $('#nextBtn'), note = $('#barNote'), eye = $('#eyeBtn'), bp = $('#barPrem');
+  const todos = S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'adicionais' && (ex => precoTotal('padrao', ex) >= PRICE_PREMIUM - 0.01)(extrasValidos(S.plano, S.extras)); /* só quando a soma já chegou no preço da Premium (27/11: marcar a cabine não oferece mais a Premium) */
+  document.body.classList.toggle('bar-junto', S.view === 'step' && !!STEPS[S.step] && STEPS[S.step].id === 'adicionais'); /* nos adicionais, os botões ficam logo abaixo do texto */
+  const somaEx = precoTotal('padrao', extrasValidos(S.plano, S.extras));
+  if (bp) { bp.hidden = !todos; bp.innerHTML = `${ICON.sparkle}<span class="bp-t">QUERO A VERSÃO PREMIUM<small>${somaEx > PRICE_PREMIUM ? `de <s>${brl(somaEx)}</s> por ${brl(PRICE_PREMIUM)} · com tudo` : `${brl(PRICE_PREMIUM)} · vitalícia, com tudo`}</small></span>`; note.hidden = todos; bar.classList.toggle('com-prem', todos); }
+  const hide = naAcesso() || (S.view === 'step' && S.step === 0);
+  bar.hidden = hide; document.body.classList.toggle('nobar', hide);
+  if (hide) return;
+  eye.hidden = S.view === 'checkout';
+  if (S.view === 'step') {
+    const st = STEPS[S.step], last = S.step === ultimoPasso();
+    nx.disabled = !st.ok();
+    nx.innerHTML = st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
+    note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
+  } else if (S.view === 'ready') {
+    nx.disabled = ocupado;
+    if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
+    else { nx.innerHTML = `Quero enviar · ${brl(precoTotal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
+  } else if (S.view === 'checkout') {
+    nx.disabled = ocupado; nx.innerHTML = `${ICON.lock}Finalizar minha carta`;
+    note.textContent = ''; /* sem a frase embaixo do botão (pedido do dono, 16/11) */
+  }
+}
+
+/* ----- Prévia ao vivo (desktop) ----- */
+let miniTimer = null, miniCleanup = null, miniSec = null;
+function schedulePreview() { clearTimeout(miniTimer); miniTimer = setTimeout(() => renderMini(false), 220); }
+function renderMini(stepChanged) {
+  if (!desk.matches) return;
+  const m = $('#mini'), top = m.scrollTop;
+  if (miniCleanup) miniCleanup();
+  const L = resolveLetter(S);
+  m.innerHTML = letterHTML(L, 'mini');
+  const lt = m.firstElementChild; lt.style.setProperty('--cover-h', m.clientHeight + 'px');
+  miniCleanup = bindLetter(m, L, 'mini');
+  bindCover(m, 'mini', { onOpen() { const t = m.querySelector('#s-open'); if (t) m.scrollTo({ top: t.offsetTop - 10, behavior: 'smooth' }); } });
+  const sec = S.view === 'step' ? STEPS[S.step].sec : 's-cover';
+  if (stepChanged && sec !== miniSec) {
+    miniSec = sec;
+    const el = m.querySelector('#' + sec);
+    m.scrollTop = top;
+    requestAnimationFrame(() => m.scrollTo({ top: el && sec !== 's-cover' ? Math.max(0, el.offsetTop - 30) : 0, behavior: 'smooth' }));
+  } else m.scrollTop = top;
+}
+
+/* ----- Arquivo de foto ----- */
+function processImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1440 / Math.max(img.naturalWidth, img.naturalHeight)); /* menor = o iPhone não recarrega a página ao escolher várias fotos */
+      const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .86));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+function abrirGaleria(i) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(inp);
+  let feito = false;
+  const pegar = () => { if (feito) return; const f = inp.files && inp.files[0]; if (!f) return; feito = true; escolherFoto(f, i); setTimeout(() => inp.remove(), 1000); };
+  inp.addEventListener('change', pegar); inp.addEventListener('input', pegar);
+  setTimeout(() => { if (!feito) inp.remove(); }, 10 * 60 * 1000);
+  inp.click();
+}
+$('#fileIn').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) escolherFoto(f, +e.target.dataset.i); });
+async function escolherFoto(f, i) {
+  if (!f) return;
+  if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { toast('Escolha uma imagem (JPG ou PNG).'); return; }
+  const slot = $(`[data-add="${i}"]`); if (slot) slot.classList.add('busy');
+  try { S.photos[i] = await processImage(f); savePhoto(i); save(); rerender(); }
+  catch (err) { if (slot) slot.classList.remove('busy'); toast('Não conseguimos abrir essa foto. Tente outra.'); }
+}
+
+/* ----- Quem recebe: /c/<id> ----- */
+async function abrirCartaRecebida(id) {
+  $('#app').hidden = true; document.title = 'Uma carta para você';
+  const v = $('#viewer'); v.hidden = false;
+  v.innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><p class="sub">Abrindo a sua carta…</p></div>`;
   let j = null;
   for (let t = 0; t < 3 && !j; t++) {
     try { const r = await fetch(API + '/carta?id=' + encodeURIComponent(id), { cache: 'no-store' }); const x = await r.json().catch(() => ({})); if (r.ok) j = x; else if (r.status === 404) break; } catch (e) {}
