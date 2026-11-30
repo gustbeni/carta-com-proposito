@@ -2859,6 +2859,7 @@ function emailSheet() {
   const valor = brl(precoTotal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
+    ${promoRelogio(false)}
     <p class="fz-sub">Pague e <b>volte para esta página</b>: a carta para <b>${esc(S.to || 'quem você ama')}</b> abre aqui na hora, depois da aprovação do pagamento.</p>
     <div class="pay fz-pay">
       <button class="payopt" data-shpay="pix" aria-pressed="${S.pay !== 'card'}"><span class="radio"></span><span><b>Pix</b><small>Aprovado na hora</small></span><span class="badge">Mais rápido</span></button>
@@ -2940,6 +2941,8 @@ function zapSheet() {
   ligarPadrao(card, seguir);
 }
 /* janelinha da "Carta para sempre": aparece para a Padrão depois de "Seguir para pagamento"; a pessoa escolhe e já segue para o pagamento */
+/* 30/11 13h: durante a relâmpago, da carta pronta vai direto para "Finalizar presente" (a tela de pagamento fica por baixo) */
+function pagamentoRapido() { if (PROMO_HOJE && Date.now() < PROMO.ate) setTimeout(() => { if (S.view === 'checkout' && $('#sheet').hidden) pay(); }, 350); }
 function semFotosSheet() {
   const L = resolveLetter(S), prem = S.plano === 'premium';
   etapa('aviso-sem-fotos');
@@ -3090,7 +3093,7 @@ function openPreview(withBuy) {
   etapa('previa-da-propria-carta');
   const L = resolveLetter(S);
   openViewer(L, { mode: 'preview', buy: withBuy, buyLabel: editavel() ? 'Salvar as mudanças' : '',
-    onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } if (S.view !== 'checkout') { S.view = 'checkout'; save(); render('fwd'); } },
+    onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } if (S.view !== 'checkout') { S.view = 'checkout'; save(); render('fwd'); pagamentoRapido(); } },
     onEdit: () => { if (S.view === 'ready') openEditSheet(); } });
 }
 
@@ -3112,7 +3115,7 @@ function next() {
     if (prox != null) return go(prox, 'fwd');
     return verCartaFinal();
   }
-  if (S.view === 'ready') { if (editavel()) return salvarMudancas(); S.view = 'checkout'; save(); render('fwd'); return; }
+  if (S.view === 'ready') { if (editavel()) return salvarMudancas(); S.view = 'checkout'; save(); render('fwd'); pagamentoRapido(); return; }
   if (S.view === 'checkout') pay();
 }
 function back() {
