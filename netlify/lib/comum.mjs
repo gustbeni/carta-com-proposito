@@ -6,7 +6,10 @@ import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 export const PRECO = Number(process.env.PRECO || "22.99"); // valor cobrado de verdade (carta Padrão)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
-export const PROMO_PREMIUM = { por: 25.99, ate: Date.parse("2026-11-30T07:00:00Z") }; // 29/11 23h49: esticada até as 3h de 30/11 (MS) // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
+export const PROMO_PREMIUM = { por: 15.99, ate: Date.parse("2026-11-30T17:00:00Z") }; // 30/11 11h: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99
+export const PROMO_PADRAO = { por: 12.99, ate: PROMO_PREMIUM.ate };
+export const precoPadrao = () => Date.now() < PROMO_PADRAO.ate ? PROMO_PADRAO.por : PRECO;
+// // 29/11 23h49: esticada até as 3h de 30/11 (MS) // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
 export const precoPremium = () => Date.now() < PROMO_PREMIUM.ate ? PROMO_PREMIUM.por : PRECO_PREMIUM;
 export const DIAS_PADRAO = 15; // a carta Padrão fica no ar por 15 dias depois do pagamento (pedidos desde 26/11; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
 export const diasDe = reg => (reg && reg.diasPadrao) || 90; // pedido sem diasPadrao é de antes de 10/11: 3 meses, como foi vendido
@@ -21,7 +24,7 @@ export const extrasDe = (lista, plano) => {
   return v.includes("cine") ? v.filter(k => k !== "fotos") : v;
 };
 export const valorDo = (plano, extras = []) => planoDe(plano) === "premium" ? precoPremium()
-  : Math.round((PRECO + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
+  : Math.round((precoPadrao() + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
 export const temRecurso = (reg, k) => !!reg && (reg.plano === "premium" || (Array.isArray(reg.extras) && reg.extras.includes(k)));
 // a carta como vai para o site: o servidor marca o que o pedido liberou (pl = Premium, ex = adicionais)
