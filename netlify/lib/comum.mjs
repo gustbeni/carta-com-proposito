@@ -6,7 +6,7 @@ import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 export const PRECO = Number(process.env.PRECO || "22.99"); // valor cobrado de verdade (carta Padrão)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
-export const PROMO_PREMIUM = { por: 15.99, ate: Date.parse("2026-11-30T17:00:00Z") }; // 30/11 11h: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99
+export const PROMO_PREMIUM = { por: 15.99, ate: Date.parse("2026-11-30T20:00:00Z") }; // 30/11 11h: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99
 export const PROMO_PADRAO = { por: 12.99, ate: PROMO_PREMIUM.ate };
 export const precoPadrao = () => Date.now() < PROMO_PADRAO.ate ? PROMO_PADRAO.por : PRECO;
 // // 29/11 23h49: esticada até as 3h de 30/11 (MS) // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
