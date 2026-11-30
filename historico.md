@@ -216,3 +216,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/11, 10h40: site mais leve: letras do Google só nas espessuras usadas (Playfair 8→6, Dancing 2→1, sem Cormorant; o selo SVG passou para Playfair) e sem segurar a primeira tela (media=print + onload); /img/* guardado no celular 7 dias (netlify.toml); apagadas fundo.jpg e linho.jpg (sem uso). Publicado 29/11 ~10h38.
 - 29/11, 11h18: cabine voltou para 1,99 (a mudança para 2,99 foi desfeita antes de publicar).
 - 29/11, 22h31: Premium 27,99 → **25,99 até a meia-noite** (PROMO e PROMO_PREMIUM), com faixa e cronômetro (`promoRelogio`) na oferta da Premium, nos adicionais, no pagamento e na janela "para sempre" da Padrão (botão "Mudar para a Premium", funil `promo-relogio`). Volta sozinha a 29,99 à meia-noite. Publicado 29/11 ~22h33.
+- 29/11, 22h55: faixa da promoção ganhou "♾️ A Premium já é para sempre: o link nunca expira". Publicado 29/11 ~22h56.
