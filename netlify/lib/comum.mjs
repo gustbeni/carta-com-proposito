@@ -6,7 +6,7 @@ import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 export const PRECO = Number(process.env.PRECO || "22.99"); // valor cobrado de verdade (carta Padrão)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
-export const PROMO_PREMIUM = { por: 25.99, ate: Date.parse("2026-11-30T04:00:00Z") }; // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
+export const PROMO_PREMIUM = { por: 25.99, ate: Date.parse("2026-11-30T07:00:00Z") }; // 29/11 23h49: esticada até as 3h de 30/11 (MS) // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
 export const precoPremium = () => Date.now() < PROMO_PREMIUM.ate ? PROMO_PREMIUM.por : PRECO_PREMIUM;
 export const DIAS_PADRAO = 15; // a carta Padrão fica no ar por 15 dias depois do pagamento (pedidos desde 26/11; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
 export const diasDe = reg => (reg && reg.diasPadrao) || 90; // pedido sem diasPadrao é de antes de 10/11: 3 meses, como foi vendido
