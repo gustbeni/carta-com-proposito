@@ -226,3 +226,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/11, 11h20: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99 (`PROMO_PREMIUM`/`PROMO_PADRAO` em comum.mjs; `PRICE`/`PROMO` no template). Volta sozinha a 22,99 e 29,99 às 13h. Publicado 30/11 ~11h20.
 - 30/11, 12h35: relâmpago (Padrão 12,99 / Premium 15,99) esticada de 13h para as **16h** (MS) a pedido do dono; publicada às 12h57 para entrar no ar ~12h59.
 - 30/11, 13h15: durante a relâmpago (até 16h), carta pronta vai direto para "Finalizar presente" (`pagamentoRapido`), e a janela mostra a faixa (+1.000 seguidores, preços e cronômetro). Publicado 30/11 ~13h15.
+- 30/11, 16h45: promoções com hora marcada (`PROMOS` no site e no comum.mjs). Agendada: **sexta 04/12, Semana da Gratidão**, Padrão 17,99 / Premium 22,99, das 8h às 15h e das 17h às 19h (MS), com faixa, cronômetro e ida direta ao "Finalizar presente". Guardado, falta publicar antes de sexta.

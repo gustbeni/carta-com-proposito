@@ -6,11 +6,15 @@ import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 export const PRECO = Number(process.env.PRECO || "22.99"); // valor cobrado de verdade (carta Padrão)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
-export const PROMO_PREMIUM = { por: 15.99, ate: Date.parse("2026-11-30T20:00:00Z") }; // 30/11 11h: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99
-export const PROMO_PADRAO = { por: 12.99, ate: PROMO_PREMIUM.ate };
-export const precoPadrao = () => Date.now() < PROMO_PADRAO.ate ? PROMO_PADRAO.por : PRECO;
-// // 29/11 23h49: esticada até as 3h de 30/11 (MS) // 29/11 22h30: 25,99 até a meia-noite (MS), com cronômetro no site; antes 27,99 desde 26/11
-export const precoPremium = () => Date.now() < PROMO_PREMIUM.ate ? PROMO_PREMIUM.por : PRECO_PREMIUM;
+// Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
+// Histórico: 26/11 Premium 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h.
+export const PROMOS = [ // 04/12 (sexta): Semana da Gratidão, 8h–15h e 17h–19h
+  { de: Date.parse("2026-12-04T12:00:00Z"), ate: Date.parse("2026-12-04T19:00:00Z"), padrao: 17.99, premium: 22.99 },
+  { de: Date.parse("2026-12-04T21:00:00Z"), ate: Date.parse("2026-12-04T23:00:00Z"), padrao: 17.99, premium: 22.99 },
+];
+const promoAgora = () => PROMOS.find(p => Date.now() >= p.de && Date.now() < p.ate);
+export const precoPadrao = () => (promoAgora() || {}).padrao || PRECO;
+export const precoPremium = () => (promoAgora() || {}).premium || PRECO_PREMIUM;
 export const DIAS_PADRAO = 15; // a carta Padrão fica no ar por 15 dias depois do pagamento (pedidos desde 26/11; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
 export const diasDe = reg => (reg && reg.diasPadrao) || 90; // pedido sem diasPadrao é de antes de 10/11: 3 meses, como foi vendido
 export const planoDe = p => p === "premium" ? "premium" : "padrao";
