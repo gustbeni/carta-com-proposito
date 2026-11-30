@@ -90,17 +90,23 @@ export default async (req, context) => {
       const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
       return resposta({ id, chave, pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos } });
     }
-    const pref = await mp("/checkout/preferences", {
-      metodo: "POST", idem: id,
-      corpo: {
+    // 30/11: o Pix escolhido dentro da página do cartão (Checkout Pro) valia 24 h; agora vence em 7 min, como o Pix do site.
+    // Se o Mercado Pago não aceitar 7 min, tenta 30 min e, por último, sem prazo (como antes).
+    const vence = m => new Date(Date.now() + m * 60e3).toISOString().replace("Z", "+00:00");
+    const corpoPref = m => ({
         items: [{ id: plano === "premium" ? "carta-premium" : "carta", title: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO, quantity: 1, unit_price: PRECO, currency_id: "BRL" }],
         payer: { email: emailMP }, external_reference: id,
         payment_methods: { excluded_payment_types: [{ id: "ticket" }], installments: 1, default_installments: 1 }, // sem boleto (demora dias); cartão só à vista, 1x (27/11: parcelado era muito recusado)
         back_urls: { success: site + "/?pedido=" + id, pending: site + "/?pedido=" + id, failure: site + "/?pedido=" + id },
         auto_return: "approved", statement_descriptor: "CARTA PROPOSITO",
         notification_url: site.startsWith("https://") ? site + "/api/aviso" : undefined,
-      },
+        ...(m ? { date_of_expiration: vence(m) } : {}),
     });
+    let pref;
+    for (const m of [7, 30, 0]) {
+      try { pref = await mp("/checkout/preferences", { metodo: "POST", idem: id + (m ? "p" + m : ""), corpo: corpoPref(m) }); break; }
+      catch (e) { console.error("cartao prazo", m, e.message); if (!m) throw e; }
+    }
     return resposta({ id, chave, link: pref.init_point });
   } catch (e) {
     console.error(e);
