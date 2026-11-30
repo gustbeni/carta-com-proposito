@@ -2814,6 +2814,8 @@ function erroTexto(e, salvar) {
 }
 async function pay(daJanela) {
   /* o e-mail, o "Não tenho e-mail" e o WhatsApp ficam só na janela Finalizar presente (11/11) */
+  /* 30/11: carta sem nenhuma foto → aviso antes de pagar (cliente das 5h56 pagou a Premium sem fotos) */
+  if (!daJanela && !S.photos.some(Boolean) && !S.semFotosOk) return semFotosSheet();
   if (!daJanela) { etapa('abriu-finalizar'); return emailSheet(); }
   etapa('tocou-pagar-' + (S.pay === 'card' ? 'cartao' : 'pix'));
   if (!S.semEmail && !isEmail(S.email)) { etapa('faltou-email'); return emailSheet(); }
@@ -2938,6 +2940,18 @@ function zapSheet() {
   ligarPadrao(card, seguir);
 }
 /* janelinha da "Carta para sempre": aparece para a Padrão depois de "Seguir para pagamento"; a pessoa escolhe e já segue para o pagamento */
+function semFotosSheet() {
+  const L = resolveLetter(S), prem = S.plano === 'premium';
+  etapa('aviso-sem-fotos');
+  const card = openSheet(`<div class="vit-sh sf-sh"><p class="eyebrow">Antes de finalizar</p>
+    <span class="vit-ico" aria-hidden="true">📸</span>
+    <h2 class="h2">Sua carta está <em>sem fotos</em></h2>
+    <p class="vit-txt">${prem ? 'Na <b>Premium</b>, as fotos aparecem no <b>álbum de ouro</b>, no <b>mini filme</b> e na <b>cabine de fotos</b>. Sem elas, essas partes ficam vazias.' : 'As fotos ficam penduradas no <b>varal de ouro</b> e aparecem na <b>câmera</b> no final.'} É a parte que mais emociona ${esc(L.to || 'quem recebe')}.</p>
+    <button class="btn btn-primary w" id="sfSim">📸 Colocar fotos agora</button>
+    <button class="btn btn-ghost w" id="sfNao">Seguir sem fotos</button></div>`);
+  card.querySelector('#sfSim').addEventListener('click', () => { etapa('sem-fotos-colocar'); closeSheet(); setTimeout(() => { S.view = 'step'; go(idxPasso('fotos')); }, 200); });
+  card.querySelector('#sfNao').addEventListener('click', () => { etapa('sem-fotos-seguir'); S.semFotosOk = true; closeSheet(); setTimeout(() => pay(false), 250); });
+}
 function vitSheet() {
   const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit');
   const sem = precoTotal(S.plano, S.extras), com = precoTotal(S.plano, (S.extras || []).concat('vit'));
