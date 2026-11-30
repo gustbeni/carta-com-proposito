@@ -197,7 +197,7 @@ const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o te
 /* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
 const promoResta = () => { const t = Math.max(0, Math.floor((PROMO.ate - Date.now()) / 1000)); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
 const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel"><p class="pr-l1">🔥 Só ${PROMO_FIM}: Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-vit">♾️ A Premium <b>já é para sempre</b>: o link nunca expira</p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
-setInterval(() => { const els = document.querySelectorAll('.promo-rel'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
+setInterval(() => { const els = document.querySelectorAll('.promo-rel, .vit-prem'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
 const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
@@ -2947,8 +2947,9 @@ function vitSheet() {
     <h2 class="h2">Quer que a carta dure <em>para sempre</em>?</h2>
     <p class="vit-txt">Na versão Padrão, a carta fica no ar por <b>15&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
     <p class="vit-preco">+ ${brl(vit.preco)}</p>
+    ${S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium já é para sempre</b> e sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
     <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
-    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 15 dias · ${brl(sem)}</button>${S.plano === 'padrao' ? promoRelogio(true) : ''}</div>`);
+    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 15 dias · ${brl(sem)}</button></div>`);
   card.querySelector('#vitSim').addEventListener('click', () => {
     S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'vit'); save(); etapa('vit-sim'); track('adicional_vit');
     closeSheet(); render(); refreshBar(); setTimeout(() => pay(true), 250); /* 27/11: sem oferecer a Premium aqui (premiumDepoisVit ficou guardada, sem uso) */

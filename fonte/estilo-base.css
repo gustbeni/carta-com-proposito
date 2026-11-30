@@ -1811,3 +1811,12 @@ body.no-inicio .top-in{display:none}
 @media (prefers-reduced-motion:reduce){.promo-rel .pr-t{animation:none}}
 .promo-rel .pr-vit{margin:6px 0 0;font:500 13.5px/1.35 var(--f-sans,'DM Sans',sans-serif)}
 .promo-rel .pr-vit b{color:#F7D995}
+/* 29/11: na janela "para sempre", a Premium (que já é para sempre) aparece antes dos botões quando está mais barata */
+.vit-prem{margin:14px 0 16px;padding:14px;border-radius:16px;border:1px solid rgba(236,193,107,.65);background:linear-gradient(135deg,rgba(236,193,107,.24),rgba(236,193,107,.07));text-align:center}
+.vit-prem .vp-t{margin:0;font:600 15px/1.35 var(--f-sans,'DM Sans',sans-serif)}
+.vit-prem .vp-t b{color:#F7D995}
+.vit-prem .vp-s{margin:6px 0 0;font:400 13px/1.35 var(--f-sans,'DM Sans',sans-serif);opacity:.85}
+.vit-prem .vp-c{margin:8px 0 0;font:500 12px/1.2 var(--f-sans,'DM Sans',sans-serif);letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.vit-prem .pr-t{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.35);color:#F7D995;font:700 15px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.06em}
+.vit-prem .vp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#F7D995,#C9983E);color:#3A101E;font:700 15px/1.2 var(--f-sans,'DM Sans',sans-serif);cursor:pointer}
+.vit-prem .vp-btn svg{width:16px;height:16px}
