@@ -186,7 +186,8 @@ const DOMINIO = 'cartacomproposito.com.br';
 const BANDEIRAS = '<span class="bandeiras" aria-label="Visa, Mastercard, Elo, Amex e Hipercard"><i class="b-visa">VISA</i><i class="b-master">Mastercard</i><i class="b-elo">elo</i><i class="b-amex">AMEX</i><i class="b-hiper">Hipercard</i></span>';
 const seloSite = (t) => `<p class="site-oficial">${ICON.lock}<span>${t} · <b>${DOMINIO}</b></span></p>`;
 /* Promoções com hora marcada (horário de MS = UTC-4). O valor cobrado segue PROMOS em netlify/lib/comum.mjs (mesmas janelas). */
-const PROMOS = [ /* 04/12 (sexta): Semana da Gratidão, 8h–15h e 17h–19h */
+const PROMOS = [ /* 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h */
+  { de: '2026-12-04T04:30:00Z', ate: '2026-12-04T08:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
   { de: '2026-12-04T12:00:00Z', ate: '2026-12-04T19:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
   { de: '2026-12-04T21:00:00Z', ate: '2026-12-04T23:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
 ];
