@@ -225,3 +225,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/11, 08h15: Pix escolhido dentro da página do cartão (Checkout Pro) vence em 7 min (`date_of_expiration`; volta para 30 min e sem prazo se o Mercado Pago recusar). Antes valia 24 h. Publicado 30/11 ~08h16.
 - 30/11, 11h20: PROMOÇÃO RELÂMPAGO até as 13h (MS): Padrão 12,99 e Premium 15,99 (`PROMO_PREMIUM`/`PROMO_PADRAO` em comum.mjs; `PRICE`/`PROMO` no template). Volta sozinha a 22,99 e 29,99 às 13h. Publicado 30/11 ~11h20.
 - 30/11, 12h35: relâmpago (Padrão 12,99 / Premium 15,99) esticada de 13h para as **16h** (MS) a pedido do dono; publicada às 12h57 para entrar no ar ~12h59.
+- 30/11, 13h15: durante a relâmpago (até 16h), carta pronta vai direto para "Finalizar presente" (`pagamentoRapido`), e a janela mostra a faixa (+1.000 seguidores, preços e cronômetro). Publicado 30/11 ~13h15.
