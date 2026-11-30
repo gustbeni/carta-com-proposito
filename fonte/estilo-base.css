@@ -1797,3 +1797,15 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .ja-comprou + .ajuda-linha{text-align:center;margin-top:10px}
 body.no-inicio .top-in{display:none}
 .ja-comprou{text-align:center}
+/* 29/11: faixa da promoção com cronômetro (promoRelogio) */
+.promo-rel{margin:12px 0 14px;padding:12px 14px;border-radius:16px;border:1px solid rgba(236,193,107,.6);background:linear-gradient(135deg,rgba(236,193,107,.22),rgba(236,193,107,.06));text-align:center;color:var(--ink,#fff)}
+.promo-rel .pr-l1{margin:0;font:600 14.5px/1.35 var(--f-sans,'DM Sans',sans-serif)}
+.promo-rel .pr-l1 s{opacity:.65}
+.promo-rel .pr-l1 b{color:#F7D995;font-size:16px}
+.promo-rel .pr-l2{margin:6px 0 0;font:500 12.5px/1.2 var(--f-sans,'DM Sans',sans-serif);letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.promo-rel .pr-t{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.35);color:#F7D995;font:700 16px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.06em;animation:prPulsa 1s ease-in-out infinite}
+@keyframes prPulsa{50%{box-shadow:0 0 0 3px rgba(247,217,149,.18)}}
+.promo-rel .pr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;padding:11px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#F7D995,#C9983E);color:#3A101E;font:700 14px/1.2 var(--f-sans,'DM Sans',sans-serif);cursor:pointer}
+.promo-rel .pr-btn svg{width:16px;height:16px}
+.vit-sh .promo-rel{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.promo-rel .pr-t{animation:none}}

@@ -188,11 +188,16 @@ const seloSite = (t) => `<p class="site-oficial">${ICON.lock}<span>${t} · <b>${
 const PRICE = 22.99;       // só o texto mostrado; o valor cobrado de verdade é PRECO em netlify/lib/comum.mjs
 const PRICE_OLD = 34.90;
 /* Promoção de verdade, só em 26/11 (horário de MS): Premium de 29,99 por 27,99. Acaba sozinha à meia-noite (aqui e no servidor, PROMO_PREMIUM em comum.mjs). */
-const PROMO = { de: 29.99, por: 27.99, ate: Date.parse('2026-11-30T04:00:00Z') }; /* 26/11 23h: o dono esticou o 27,99 até domingo 29/11 (meia-noite de MS) */
+const PROMO = { de: 29.99, por: 25.99, ate: Date.parse('2026-11-30T04:00:00Z') }; /* 29/11 22h30: o dono baixou para 25,99 até a meia-noite, com cronômetro (promoRelogio) */ /* 26/11 23h: o dono esticou o 27,99 até domingo 29/11 (meia-noite de MS) */
 const PROMO_HOJE = Date.now() < PROMO.ate;
 /* 29/11: no último dia (menos de 24 h para acabar) o aviso vira "até meia-noite" */
 const PROMO_FIM = PROMO.ate - Date.now() < 24 * 3600e3 ? 'até meia-noite' : 'até domingo', PROMO_FIM_M = PROMO_FIM[0].toUpperCase() + PROMO_FIM.slice(1); /* mostra o preço riscado e "Valor promocional até domingo" enquanto vale */
 const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
+/* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
+const promoResta = () => { const t = Math.max(0, Math.floor((PROMO.ate - Date.now()) / 1000)); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel"><p class="pr-l1">🔥 Só até meia-noite: Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
+setInterval(() => { const els = document.querySelectorAll('.promo-rel'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
 const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
@@ -2129,7 +2134,7 @@ const VIEWS = {
   },
   premium() {
     const item = (t, d) => `<li>${ICON.check}<span><b>${t}</b><small>${d}</small></span></li>`;
-    return `<p class="eyebrow">Versão Premium ✨</p>
+    return `${promoRelogio(false)}<p class="eyebrow">Versão Premium ✨</p>
       <h1 class="h1" tabindex="-1">Você não quer ver a sua carta na versão <em>Premium</em>?</h1>
       <p class="sub">Tudo o que já tem na sua carta, e mais:</p>
       <ul class="prem-lista">
@@ -2146,7 +2151,7 @@ const VIEWS = {
     return `<p class="eyebrow">Adicionais ✨</p>
       <h1 class="h1" tabindex="-1">Deixe a sua carta ainda mais <em>especial</em></h1>
       <p class="sub">Marque o que quiser colocar na sua carta Padrão. É opcional: se não quiser nada, é só continuar.</p>
-      ${bumpsHTML()}`;
+      ${promoRelogio(true)}${bumpsHTML()}`;
   },
   extras() {
     const prem = S.plano === 'premium', f = temRec(S, 'fotos'), fm = temRec(S, 'filme'), cb = temRec(S, 'cabine'), nf = prem ? 3 : polIdx(S).length - 3;
@@ -2437,6 +2442,7 @@ function checkoutView() {
       <span class="ck-pronta"><i></i>Pronta para enviar</span></div>
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
     <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de enviar</div><div><b>📱</b><strong>Abre em</strong>qualquer celular</div></div>
+    ${prem ? promoRelogio(false) : promoRelogio(true)}
     ${seloSite('Site oficial')}
     ${ajudaLinha('Dúvidas?')}
     <div class="form"><div class="field" id="cpfField"${cfg.reserva ? '' : ' hidden'}><label for="fCpf">Seu CPF</label><input class="input" id="fCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${esc(mascaraCpf(cpfDigitado))}"><p class="hint">O PagBank pede o CPF para gerar o Pix. Ele não fica guardado na carta.</p><p class="err" id="cpfErr" hidden>Confira o CPF: são 11 números.</p></div></div>
@@ -2941,7 +2947,7 @@ function vitSheet() {
     <p class="vit-txt">Na versão Padrão, a carta fica no ar por <b>15&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
     <p class="vit-preco">+ ${brl(vit.preco)}</p>
     <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
-    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 15 dias · ${brl(sem)}</button></div>`);
+    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 15 dias · ${brl(sem)}</button>${S.plano === 'padrao' ? promoRelogio(true) : ''}</div>`);
   card.querySelector('#vitSim').addEventListener('click', () => {
     S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'vit'); save(); etapa('vit-sim'); track('adicional_vit');
     closeSheet(); render(); refreshBar(); setTimeout(() => pay(true), 250); /* 27/11: sem oferecer a Premium aqui (premiumDepoisVit ficou guardada, sem uso) */
