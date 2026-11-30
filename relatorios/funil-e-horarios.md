@@ -51,3 +51,25 @@ Observações: manhã forte, tarde fraca (13h22 → 16h36 sem vendas), noite boa
 **Vendas acumuladas por hora:** até 8h: 3 · até 10h: 4 · até 12h: 7 · até 14h: 8 · até 16h: 13 · até 18h: 15 · até 20h: 17 · até 22h: 19 · até 24h: 23.
 
 Observações: manhã mais fraca que 27/11 (menos gente entrando), tarde bem mais forte (13h20–16h: 5 vendas); noite boa até ~23h, quando o orçamento acabou.
+
+## 29/11 (dom)
+
+**Funil do dia inteiro** (os 6 primeiros minutos do dia já tinham saído do Netlify): entraram 643 · ocasião 363 (56%) · carta pronta 242 (38%) · tela de pagamento 229 (36%) · abriram "Finalizar presente" 184 (29%) · Pix gerados 40 (6,2%) · foram para o cartão 13 · **vendas 35 (5,4%)**. Janela "Finalizar presente" sem e-mail desde a manhã; Premium 25,99 com cronômetro desde 22h32 (2 toques em "Mudar para a Premium").
+
+**Funil acumulado ao longo do dia:**
+
+| Até | Entraram | Finalizar | Pix | Vendas |
+|---|---|---|---|---|
+| 17h00 | 382 | 103 | 15 | 15 |
+| 18h23 | 435 | 115 | 18 | 17 |
+| 20h16 | 517 | 153 | 31 | 27 |
+| 20h47 | 532 | 159 | 33 | 29 |
+| 21h19 | 550 | 163 | 35 | 30 |
+| 22h25 | 599 | 171 | 37 | 32 |
+| 23h00 | 611 | 175 | 37 | 32 |
+| 23h30 | 633 | 178 | 37 | 32 |
+| 24h00 | 643 | 184 | 40 | 35 |
+
+**Vendas por horário depois das 17h** (hora aproximada; valor): 17h29 27,99 · 18h09 26,98 · 18h32 27,99 · 19h32 26,98 · 19h32 26,98 · 19h43 22,99 · 19h43 26,98 · 19h50 27,99 · 19h52 26,98 · 19h58 26,98 · 20h02 26,98 · 20h02 24,98 · 20h27 22,99 · 20h47 26,98 · 21h11 22,99 · 22h23 27,99 · 22h24 26,98 · 23h36 22,99 · 23h41 25,99 · 23h51 26,98. (15 vendas até as 17h.)
+
+Observações: tarde fraca (só 1 venda entre 15h20 e 17h29), noite muito forte (20 vendas das 17h às 24h, 10 só entre 19h30 e 20h30). PRO MAX pausada às 20h47 com R$ 81,94 e 0 vendas; a CARTA 2 passou 13% do orçamento. Entrada caiu de ~40 por meia hora para ~10 depois das 21h (orçamento gasto). Clientes rastreados: 23h36 (Padrão, recusou "para sempre" 2 vezes, desistiu do cartão e pagou no Pix) e 23h51 (pagou Padrão + para sempre 26,98, mais que a Premium a 25,99, sem ver a faixa embaixo dos botões → quadro da Premium foi para cima dos botões).
