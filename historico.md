@@ -217,3 +217,5 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/11, 11h18: cabine voltou para 1,99 (a mudança para 2,99 foi desfeita antes de publicar).
 - 29/11, 22h31: Premium 27,99 → **25,99 até a meia-noite** (PROMO e PROMO_PREMIUM), com faixa e cronômetro (`promoRelogio`) na oferta da Premium, nos adicionais, no pagamento e na janela "para sempre" da Padrão (botão "Mudar para a Premium", funil `promo-relogio`). Volta sozinha a 29,99 à meia-noite. Publicado 29/11 ~22h33.
 - 29/11, 22h55: faixa da promoção ganhou "♾️ A Premium já é para sempre: o link nunca expira". Publicado 29/11 ~22h56.
+- 29/11, 23h57: promoção da Premium 25,99 esticada até as **3h de 30/11** (PROMO e PROMO_PREMIUM `ate` 07:00Z; textos "Só até as 3h" pela hora do `PROMO.ate`). Publicado 29/11 ~23h59.
+- 29/11, 23h58: janela "para sempre" (Padrão) mostra antes dos botões o quadro "A Premium já é para sempre e sai por R$ 25,99, menos que R$ 26,98" com cronômetro e botão (só quando a Premium está mais barata que Padrão + para sempre). Motivo: cliente das 23h51 pagou 26,98 sem ver a faixa, que ficava embaixo. Publicado 30/11 ~00h00.

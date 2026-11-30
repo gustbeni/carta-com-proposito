@@ -1,6 +1,6 @@
 # Carta com Propósito
 
-Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 22,99** (era 21,99 até 26/11) e **Premium R$ 29,99** (promoção real a 27,99 de 26/11 e 25,99 com cronômetro de 29/11 22h30 até a meia-noite; volta sozinha a 29,99 via `PROMO`/`PROMO_PREMIUM`), com Pix ou cartão (Mercado Pago). Quem compra monta a carta no site; quem recebe abre por `/c/<id>` ou QR code.
+Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 22,99** (era 21,99 até 26/11) e **Premium R$ 29,99** (promoção real a 27,99 de 26/11 e 25,99 com cronômetro de 29/11 22h30 até as 3h de 30/11; volta sozinha a 29,99 via `PROMO`/`PROMO_PREMIUM`), com Pix ou cartão (Mercado Pago). Quem compra monta a carta no site; quem recebe abre por `/c/<id>` ou QR code.
 
 - Site: https://cartacomproposito.com.br (antigo: carta-com-proposito.netlify.app) · Repo: github.com/gustbeni/carta-com-proposito (deploy automático no Netlify a cada push na `main`; siteId `ad41fbad-e2d7-48fe-8d45-b13d3d141d31`).
 - O dono (Gustavo Benites) fala português do Brasil e não é programador: responda sempre em português simples.
