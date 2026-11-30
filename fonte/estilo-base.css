@@ -1820,3 +1820,4 @@ body.no-inicio .top-in{display:none}
 .vit-prem .pr-t{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:8px;background:rgba(0,0,0,.35);color:#F7D995;font:700 15px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.06em}
 .vit-prem .vp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#F7D995,#C9983E);color:#3A101E;font:700 15px/1.2 var(--f-sans,'DM Sans',sans-serif);cursor:pointer}
 .vit-prem .vp-btn svg{width:16px;height:16px}
+.promo-rel .pr-fest{margin:0 0 6px;font:600 13.5px/1.3 var(--f-sans,"DM Sans",sans-serif);color:#F7D995}
