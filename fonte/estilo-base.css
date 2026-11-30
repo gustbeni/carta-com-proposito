@@ -1809,3 +1809,5 @@ body.no-inicio .top-in{display:none}
 .promo-rel .pr-btn svg{width:16px;height:16px}
 .vit-sh .promo-rel{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.promo-rel .pr-t{animation:none}}
+.promo-rel .pr-vit{margin:6px 0 0;font:500 13.5px/1.35 var(--f-sans,'DM Sans',sans-serif)}
+.promo-rel .pr-vit b{color:#F7D995}
