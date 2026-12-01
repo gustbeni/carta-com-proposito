@@ -20,12 +20,14 @@
   <header class="top">
     <div class="top-in">
       <button class="brand" id="brandBtn" aria-label="Carta com Propósito: voltar ao início">
+        <svg class="gorro" viewBox="0 0 40 30" aria-hidden="true"><path d="M5 23 C8 10 18 3 30 6 C34 7 36 11 35 15 C31 11 26 11 22 14 C18 17 16 20 15 23 Z" fill="#C8223A"/><path d="M8 18 C14 13 22 12 28 9" stroke="#E9475C" stroke-width="2" fill="none" opacity=".6"/><rect x="2" y="21" width="17" height="6" rx="3" fill="#FBF3EA"/><circle cx="35.5" cy="15.5" r="3.6" fill="#FBF3EA"/></svg>
         <span class="seal brand-seal"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M7.6 10h8.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
         <span>Carta com Propósito</span>
       </button>
       <span class="stepcount" id="stepcount"></span>
     </div>
     <div class="progress" id="progress"><i></i></div>
+    <div class="luzes" aria-hidden="true"></div>
   </header>
 
   <div class="layout">
@@ -3361,5 +3363,7 @@ function iniciarCriador() {
 /* confere os Pix pendentes (aviso de WhatsApp para o dono), no máximo a cada 5 minutos por aparelho */
 try { const t = +(localStorage.getItem('cp2:ping') || 0); if (Date.now() - t > 5 * 60e3) { localStorage.setItem('cp2:ping', String(Date.now())); setTimeout(() => fetch('/api/ping', { keepalive: true }).catch(() => {}), 3000); } } catch (e) {}
 const rotaCarta = location.pathname.match(/\/c\/([A-Za-z0-9_-]{8,40})\/?$/);
+/* Natal: neve caindo de leve no site de quem compra (não na carta) */
+if (!rotaCarta) { try { const nv = document.createElement('div'); nv.className = 'neve'; nv.setAttribute('aria-hidden', 'true'); let h = ''; for (let i = 0; i < 26; i++) { const sz = (5 + Math.random() * 7).toFixed(1); h += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz}px;height:${sz}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s,${(3 + Math.random() * 3).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s,-${(Math.random() * 3).toFixed(1)}s;opacity:${(.35 + Math.random() * .45).toFixed(2)}"></i>`; } nv.innerHTML = h; document.body.appendChild(nv); } catch (e) {} }
 if (rotaCarta) abrirCartaRecebida(rotaCarta[1]); else iniciarCriador();
 </script>

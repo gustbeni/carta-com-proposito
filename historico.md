@@ -233,3 +233,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 30/11 23h57: Esquenta de Natal 01/12 0h–7h MS (8h Brasília): Padrão 15,99, Premium 21,99 (guardada).
 30/11 fechamento: ≈ 38 vendas, R$ 760,00 líquido no Mercado Pago, anúncio R$ 646,22 com imposto, lucro ≈ R$ 113,78, ROAS 1,18. Três promoções no dia (menor ticket); PRO MAX R$ 7,35/venda, CARTA 2 R$ 18,85. 01/12 0h: Esquenta de Natal publicada (Padrão 15,99, Premium 21,99 até 7h MS / 8h Brasília), faixa animada, sem a frase "A Premium já é para sempre".
 01/12 00h08: Esquenta de Natal estendida até 12h MS (13h Brasília) (guardada).
+01/12 9h: site de quem compra com neve caindo, luzinhas piscando no topo e gorro de Papai Noel no selo (guardado; a carta de quem recebe não muda).
