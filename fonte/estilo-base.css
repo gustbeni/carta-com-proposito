@@ -1834,7 +1834,8 @@ body.no-inicio .top-in{display:none}
 
 /* ===== Natal (site de quem compra) ===== */
 .brand{position:relative}
-.brand .gorro{position:absolute;left:-13px;top:-13px;width:42px;height:32px;transform-origin:30% 90%;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));animation:gorroBalanca 2.8s ease-in-out infinite;overflow:visible}
+.brand .brand-seal{display:none}
+.brand .gorro{position:relative;flex:none;margin:-6px -2px -2px 0;width:42px;height:32px;transform-origin:30% 90%;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));animation:gorroBalanca 2.8s ease-in-out infinite;overflow:visible}
 .brand .gorro .pompom{transform-origin:37px 16.5px;animation:pompomBrilha 1.4s ease-in-out infinite}
 .brand .gorro .brilho{animation:gorroFaisca 2.8s ease-in-out infinite;transform-origin:center}
 @keyframes gorroBalanca{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-8deg) translateY(-1px)}}
