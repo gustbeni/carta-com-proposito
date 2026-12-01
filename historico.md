@@ -237,3 +237,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 01/12 9h: publicado o Natal no site: pisca-pisca igual ao das polaroides da carta de Natal no topo e em cima dos botões de baixo, gorro no selo; neve tirada.
 01/12 11h14: publicado gorro maior e gordo com efeito, no lugar do selo do logo.
 01/12 11h43: Esquenta de Natal estendida até 14h MS (15h Brasília).
+01/12 13h: música do YouTube/Spotify montada parada ao abrir a carta; o toque no selo dá o play com som na hora; se o celular segurar, qualquer próximo toque liga o som (guardado).

@@ -641,9 +641,11 @@ const Som = {
   yt: null, sp: null, box: null, aviso: null, tocando: false, subs: new Set(),
   preparar(ml) { const inf = infoMusica(ml); if (!inf) return; if (inf.tipo === 'y') carregarScript('https://www.youtube.com/iframe_api', 'YT', () => {}); else carregarScript('https://open.spotify.com/embed/iframe-api/v1', 'SP', () => {}); },
   /* chamado no toque do selo, para o navegador deixar tocar com som */
-  criar(ml, box, aviso) {
+  /* adiantado: o player é montado parado ao abrir a página; no toque do selo, liberar() dá o play com som dentro do próprio toque (assim o celular deixa tocar sem pedir outro toque) */
+  quer: false, pronto: false,
+  criar(ml, box, aviso, adiantado) {
     this.parar(true); const inf = infoMusica(ml); if (!inf || !box) return;
-    this.box = box; this.aviso = aviso;
+    this.box = box; this.aviso = aviso; this.quer = !adiantado; this.pronto = false;
     if (aviso) aviso.onclick = () => { this.tocar(true); aviso.hidden = true; };
     const alvo = document.createElement('div'); box.innerHTML = ''; box.appendChild(alvo);
     if (inf.tipo === 'y') {
@@ -651,9 +653,9 @@ const Som = {
       carregarScript('https://www.youtube.com/iframe_api', 'YT', () => {
         try {
           this.yt = new YT.Player(alvo, { videoId: inf.id, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
-            playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
+            playerVars: { autoplay: adiantado ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
             events: {
-              onReady: e => { try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (err) {} setTimeout(() => this.conferir(), 1600); },
+              onReady: e => { this.pronto = true; if (!this.quer) return; try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (err) {} setTimeout(() => this.conferir(), 1600); },
               onStateChange: e => { this.mudou(e.data === 1); if (e.data === 1 && this.yt && !this.yt.isMuted() && this.aviso) this.aviso.hidden = true; }
             } });
           const ifr = box.querySelector('iframe'); if (ifr) ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
@@ -665,7 +667,7 @@ const Som = {
         try {
           api.createController(alvo, { uri: 'spotify:' + inf.id.replace('/', ':'), width: '100%', height: 152 }, c => {
             this.sp = c;
-            c.addListener('ready', () => { try { c.play(); } catch (e) {} setTimeout(() => this.conferir(), 1800); });
+            c.addListener('ready', () => { this.pronto = true; if (!this.quer) return; try { c.play(); } catch (e) {} setTimeout(() => this.conferir(), 1800); });
             c.addListener('playback_update', e => { this.mudou(!!(e && e.data && !e.data.isPaused)); if (this.tocando && this.aviso) this.aviso.hidden = true; });
           });
         } catch (err) { this.falhou(); }
@@ -677,6 +679,13 @@ const Som = {
     if (this.tocando && !(this.yt && this.yt.isMuted && this.yt.isMuted())) return;
     if (this.yt) { try { this.yt.mute(); this.yt.playVideo(); } catch (e) {} }
     if (this.aviso) this.aviso.hidden = false;
+  },
+  liberar() {
+    this.quer = true;
+    if (this.pronto) { this.tocar(true); setTimeout(() => this.conferir(), 1600); }
+    /* se o celular ainda segurar o som, o próximo toque em qualquer lugar da carta já liga (sem precisar achar o botão) */
+    const pega = () => { if (!this.yt && !this.sp) return; const mudo = this.yt && this.yt.isMuted && this.yt.isMuted(); if (!this.tocando || mudo) { this.tocar(true); if (this.aviso) this.aviso.hidden = true; } if (this.tocando && !mudo) document.removeEventListener('pointerup', pega, true); };
+    document.addEventListener('pointerup', pega, true);
   },
   tocar(comSom) { try { if (this.yt) { if (comSom) { this.yt.unMute(); this.yt.setVolume(100); } this.yt.playVideo(); } else if (this.sp) { this.sp.resume ? this.sp.resume() : this.sp.play(); } } catch (e) {} },
   pausar() { try { if (this.yt) this.yt.pauseVideo(); else if (this.sp) this.sp.pause(); } catch (e) {} },
@@ -1984,15 +1993,21 @@ function openViewer(L, opt = {}) {
   function iniciarMusica() {
     if (musicaIniciada) return; musicaIniciada = true;
     if (L.ml) {
-      const alvo = v.querySelector('.mplayer .mp-alvo'); let box = null;
-      if (alvo) { box = document.createElement('div'); alvo.appendChild(box); alvo.closest('.mplayer').classList.add('ligado'); }
-      else { const dock = document.createElement('div'); dock.className = 'mdock'; dock.setAttribute('aria-hidden', 'true'); box = document.createElement('div'); dock.appendChild(box); v.appendChild(dock); }
-      const av = document.createElement('button'); av.className = 'l-btn ghost som-btn som-flut'; av.hidden = true; av.innerHTML = `${ICON.music}Toque para ouvir com som`; v.appendChild(av);
-      Som.criar(L.ml, box, av);
+      const alvo = v.querySelector('.mplayer .mp-alvo'); if (alvo) alvo.closest('.mplayer').classList.add('ligado');
+      Som.liberar();
     } else if (L.music === 'instrumental') Music.start();
     if (mBtn) mBtn.hidden = false;
   }
   if (L.ml) Som.preparar(L.ml);
+  /* monta o player da música já ao abrir a página (parado), para o toque do selo dar o play com som na hora */
+  let somBox = null, somAviso = null;
+  if (L.ml) {
+    const alvo = v.querySelector('.mplayer .mp-alvo');
+    if (alvo) { somBox = document.createElement('div'); alvo.appendChild(somBox); }
+    else { const dock = document.createElement('div'); dock.className = 'mdock'; dock.setAttribute('aria-hidden', 'true'); somBox = document.createElement('div'); dock.appendChild(somBox); v.appendChild(dock); }
+    somAviso = document.createElement('button'); somAviso.className = 'l-btn ghost som-btn som-flut'; somAviso.hidden = true; somAviso.innerHTML = `${ICON.music}Toque para ouvir com som`; v.appendChild(somAviso);
+    Som.criar(L.ml, somBox, somAviso, true);
+  }
   if (mBtn) {
     musicOff = player.onChange(on => mBtn.setAttribute('aria-pressed', on ? 'true' : 'false'));
     mBtn.addEventListener('click', () => player.toggle());
