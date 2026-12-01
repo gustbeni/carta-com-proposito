@@ -241,3 +241,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 01/12 13h17: Esquenta de Natal em etapas: 13h55 publica até 17h; 16h55 até 18h; 17h55 até 21h (MS); etapa 1 publicada às 13h19.
 01/12 16h55: etapa 2 publicada, Esquenta de Natal até 18h MS.
 01/12 17h16: carta Padrão passa a ficar no ar 7 dias (antes 15); pedidos antigos seguem com o prazo que compraram (guardado).
+01/12 17h55: etapa 3 publicada, Esquenta de Natal até 21h MS.
