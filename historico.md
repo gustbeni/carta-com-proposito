@@ -229,3 +229,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/11, 16h45: promoções com hora marcada (`PROMOS` no site e no comum.mjs). Agendada: **sexta 04/12, Semana da Gratidão**, Padrão 17,99 / Premium 22,99, das 0h30 às 4h, das 8h às 15h e das 17h às 19h (MS), com faixa, cronômetro e ida direta ao "Finalizar presente". Guardado, falta publicar antes de sexta.
 - 30/11, 17h16: publicada a frase "Um presente pra ser eternizado na memória ❤️💌" na janela Finalizar (e junto, a Semana da Gratidão agendada para sexta 04/12, que liga sozinha).
 - 30/11, 18h10: Premium 27,99 até a meia-noite (janela em PROMOS, sem desconto na Padrão e sem ida direta ao Finalizar). Publicado 30/11 ~18h10.
+30/11 22h: promoção relâmpago até a meia-noite, Padrão 14,99 e Premium 17,99 (guardada).

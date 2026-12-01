@@ -187,7 +187,8 @@ const BANDEIRAS = '<span class="bandeiras" aria-label="Visa, Mastercard, Elo, Am
 const seloSite = (t) => `<p class="site-oficial">${ICON.lock}<span>${t} · <b>${DOMINIO}</b></span></p>`;
 /* Promoções com hora marcada (horário de MS = UTC-4). O valor cobrado segue PROMOS em netlify/lib/comum.mjs (mesmas janelas). */
 const PROMOS = [
-  { de: '2026-11-30T22:00:00Z', ate: '2026-12-01T04:00:00Z', padrao: 22.99, premium: 27.99, motivo: '', rapido: false }, /* 30/11 18h: só a Premium a 27,99 até a meia-noite */
+  { de: '2026-11-30T22:00:00Z', ate: '2026-12-01T02:00:00Z', padrao: 22.99, premium: 27.99, motivo: '', rapido: false }, /* 30/11 18h–22h: só a Premium a 27,99 */
+  { de: '2026-12-01T02:00:00Z', ate: '2026-12-01T04:00:00Z', padrao: 14.99, premium: 17.99, motivo: '⚡ <b>Promoção relâmpago</b> só até a meia-noite' }, /* 30/11 22h–24h: relâmpago */
   /* 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h */
   { de: '2026-12-04T04:30:00Z', ate: '2026-12-04T08:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
   { de: '2026-12-04T12:00:00Z', ate: '2026-12-04T19:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },

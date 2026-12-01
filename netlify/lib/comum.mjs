@@ -9,7 +9,8 @@ export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // ca
 // Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
 // Histórico: 26/11 Premium 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h.
 export const PROMOS = [
-  { de: Date.parse("2026-11-30T22:00:00Z"), ate: Date.parse("2026-12-01T04:00:00Z"), padrao: 22.99, premium: 27.99 }, // 30/11 18h: Premium 27,99 até a meia-noite
+  { de: Date.parse("2026-11-30T22:00:00Z"), ate: Date.parse("2026-12-01T02:00:00Z"), padrao: 22.99, premium: 27.99 }, // 30/11 18h–22h: Premium 27,99
+  { de: Date.parse("2026-12-01T02:00:00Z"), ate: Date.parse("2026-12-01T04:00:00Z"), padrao: 14.99, premium: 17.99 }, // 30/11 22h–24h: relâmpago
   // 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h
   { de: Date.parse("2026-12-04T04:30:00Z"), ate: Date.parse("2026-12-04T08:00:00Z"), padrao: 17.99, premium: 22.99 },
   { de: Date.parse("2026-12-04T12:00:00Z"), ate: Date.parse("2026-12-04T19:00:00Z"), padrao: 17.99, premium: 22.99 },
