@@ -11,7 +11,7 @@ export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // ca
 export const PROMOS = [
   { de: Date.parse("2026-11-30T22:00:00Z"), ate: Date.parse("2026-12-01T02:00:00Z"), padrao: 22.99, premium: 27.99 }, // 30/11 18h–22h: Premium 27,99
   { de: Date.parse("2026-12-01T02:00:00Z"), ate: Date.parse("2026-12-01T04:00:00Z"), padrao: 14.99, premium: 17.99 }, // 30/11 22h–24h: relâmpago
-  { de: Date.parse("2026-12-01T04:00:00Z"), ate: Date.parse("2026-12-01T18:00:00Z"), padrao: 15.99, premium: 21.99 }, // 01/12 0h–7h MS: Esquenta de Natal
+  { de: Date.parse("2026-12-01T04:00:00Z"), ate: Date.parse("2026-12-01T23:00:00Z"), padrao: 15.99, premium: 21.99 }, // 01/12 0h–7h MS: Esquenta de Natal
   // 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h
   { de: Date.parse("2026-12-04T04:30:00Z"), ate: Date.parse("2026-12-04T08:00:00Z"), padrao: 17.99, premium: 22.99 },
   { de: Date.parse("2026-12-04T12:00:00Z"), ate: Date.parse("2026-12-04T19:00:00Z"), padrao: 17.99, premium: 22.99 },
