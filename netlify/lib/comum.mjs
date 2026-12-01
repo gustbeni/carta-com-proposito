@@ -42,7 +42,7 @@ export function cartaEntregue(reg, carta = reg.carta) {
   const ex = extrasDe(reg.extras, reg.plano);
   return ex.length ? { ...carta, ex } : carta;
 }
-// a carta Padrão (só pedidos com plano, feitos depois que os pacotes existiram) expira em 15 dias (30 nos pedidos de 10/11 a 26/11; 90 nos de antes) depois do pagamento,
+// a carta Padrão (só pedidos com plano, feitos depois que os pacotes existiram) expira em 7 dias desde 01/12 (15 de 26/11 a 01/12; 30 nos pedidos de 10/11 a 26/11; 90 nos de antes) depois do pagamento,
 // a não ser que tenha comprado o adicional "carta vitalícia"
 export function expirou(reg) {
   if (!reg || reg.plano !== "padrao" || temRecurso(reg, "vit")) return false;
