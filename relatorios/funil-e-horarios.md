@@ -73,3 +73,11 @@ Observações: manhã mais fraca que 27/11 (menos gente entrando), tarde bem mai
 **Vendas por horário depois das 17h** (hora aproximada; valor): 17h29 27,99 · 18h09 26,98 · 18h32 27,99 · 19h32 26,98 · 19h32 26,98 · 19h43 22,99 · 19h43 26,98 · 19h50 27,99 · 19h52 26,98 · 19h58 26,98 · 20h02 26,98 · 20h02 24,98 · 20h27 22,99 · 20h47 26,98 · 21h11 22,99 · 22h23 27,99 · 22h24 26,98 · 23h36 22,99 · 23h41 25,99 · 23h51 26,98. (15 vendas até as 17h.)
 
 Observações: tarde fraca (só 1 venda entre 15h20 e 17h29), noite muito forte (20 vendas das 17h às 24h, 10 só entre 19h30 e 20h30). PRO MAX pausada às 20h47 com R$ 81,94 e 0 vendas; a CARTA 2 passou 13% do orçamento. Entrada caiu de ~40 por meia hora para ~10 depois das 21h (orçamento gasto). Clientes rastreados: 23h36 (Padrão, recusou "para sempre" 2 vezes, desistiu do cartão e pagou no Pix) e 23h51 (pagou Padrão + para sempre 26,98, mais que a Premium a 25,99, sem ver a faixa embaixo dos botões → quadro da Premium foi para cima dos botões).
+
+## 30/11 (seg)
+
+**Resumo:** ≈ 38 vendas, R$ 760 líquido. Promoção relâmpago 11h03–16h (12,99 / 15,99): 14 vendas, R$ 207,84. Premium 27,99 18h–22h. Relâmpago 22h04–24h (14,99 / 17,99): 8 vendas (14,99 · 17,99 · 17,99 · 18,98 · 17,99 · 17,99 · 14,99 · 18,98).
+
+**Funil por trecho da noite:** 21h08–22h00: entraram 57 · Finalizar 13 · Pix 3 · vendas 2. 22h04–22h33: entraram 27 · carta pronta 15 · Finalizar 9 · Pix 3 · vendas 3. 22h33–23h05: entraram 18 · Finalizar 9 · Pix 2 · vendas 2. 23h25–23h47: entraram 9 · Finalizar 4 · Pix 2.
+
+Observações: com a relâmpago, quase todo Pix gerado foi pago e a Premium virou maioria (diferença de só R$ 3). Finalizar → Pix seguiu fraco (≈ 1 em 3–4). CARTA 2 mais cara que no dia 29; PRO MAX barata.
