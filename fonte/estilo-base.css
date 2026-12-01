@@ -1835,9 +1835,11 @@ body.no-inicio .top-in{display:none}
 /* ===== Natal (site de quem compra) ===== */
 .brand{position:relative}
 .brand .gorro{position:absolute;left:-7px;top:-12px;width:27px;height:20px;transform:rotate(-18deg);z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.top .luzes{position:absolute;left:0;right:0;bottom:-13px;height:26px;pointer-events:none;overflow:hidden;animation:fioBalanca 3.6s ease-in-out infinite}
-.top .luzes .fio{position:absolute;left:0;top:1px;overflow:visible}
-.top .luzes .luz{animation:corrida 1.2s steps(1) infinite}
+.luzes{position:absolute;left:0;right:0;bottom:-13px;height:26px;pointer-events:none;overflow:hidden;animation:fioBalanca 3.6s ease-in-out infinite}
+.luzes .fio{position:absolute;left:0;top:1px;overflow:visible}
+.luzes .luz{animation:corrida 1.2s steps(1) infinite}
+/* pisca-pisca também em cima dos botões de baixo */
+.bar .luzes-bar{bottom:auto;top:-8px}
 @keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
 @keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
-@media (prefers-reduced-motion:reduce){.top .luzes,.top .luzes .luz{animation:none}}
+@media (prefers-reduced-motion:reduce){.top .luzes,.luzes .luz{animation:none}}

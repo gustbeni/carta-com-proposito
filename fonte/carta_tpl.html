@@ -34,6 +34,7 @@
     <main class="builder">
       <div class="screen" id="screen"></div>
       <nav class="bar" id="bar" aria-label="Avançar ou voltar">
+        <div class="luzes luzes-bar" aria-hidden="true"></div>
         <div class="bar-in">
           <button class="circle" id="backBtn" aria-label="Voltar"></button>
           <button class="btn btn-primary" id="nextBtn">Continuar</button>
@@ -3364,6 +3365,6 @@ function iniciarCriador() {
 try { const t = +(localStorage.getItem('cp2:ping') || 0); if (Date.now() - t > 5 * 60e3) { localStorage.setItem('cp2:ping', String(Date.now())); setTimeout(() => fetch('/api/ping', { keepalive: true }).catch(() => {}), 3000); } } catch (e) {}
 const rotaCarta = location.pathname.match(/\/c\/([A-Za-z0-9_-]{8,40})\/?$/);
 /* Natal: pisca-pisca no topo, igual ao das polaroides da carta de Natal (fio ondulado verde e ouro, lâmpadas redondas com brilho, correndo) */
-try { const lz = document.querySelector('.top .luzes'); if (lz) { const cs = ['#FFD54F', '#FF2E4D', '#FFFFFF', '#3DFF7A', '#3AB8FF', '#FF8A1F'], passo = 17, n = 120, W = n * passo, pts = []; for (let k = 0; k <= n; k++) pts.push([k * passo, 11 + Math.sin(k * 1.6) * 7]); const fio = 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'); let t = `<svg class="fio" width="${W}" height="24" viewBox="0 0 ${W} 24"><path d="${fio}" fill="none" stroke="#1E5A2E" stroke-width="1.6" opacity=".9"/><path d="${fio}" fill="none" stroke="#FFD54F" stroke-width=".6" opacity=".6"/>`; pts.forEach((q, k) => { if (k % 2) return; const c = cs[(k / 2) % cs.length]; t += `<circle class="luz" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" fill="${c}" style="filter:drop-shadow(0 0 4px ${c}) drop-shadow(0 0 8px ${c});animation-delay:-${((k / 2) % 6 * .2).toFixed(1)}s"/>`; }); lz.innerHTML = t + '</svg>'; } } catch (e) {}
+try { document.querySelectorAll('.luzes').forEach(lz => { const cs = ['#FFD54F', '#FF2E4D', '#FFFFFF', '#3DFF7A', '#3AB8FF', '#FF8A1F'], passo = 17, n = 120, W = n * passo, pts = []; for (let k = 0; k <= n; k++) pts.push([k * passo, 11 + Math.sin(k * 1.6) * 7]); const fio = 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'); let t = `<svg class="fio" width="${W}" height="24" viewBox="0 0 ${W} 24"><path d="${fio}" fill="none" stroke="#1E5A2E" stroke-width="1.6" opacity=".9"/><path d="${fio}" fill="none" stroke="#FFD54F" stroke-width=".6" opacity=".6"/>`; pts.forEach((q, k) => { if (k % 2) return; const c = cs[(k / 2) % cs.length]; t += `<circle class="luz" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" fill="${c}" style="filter:drop-shadow(0 0 4px ${c}) drop-shadow(0 0 8px ${c});animation-delay:-${((k / 2) % 6 * .2).toFixed(1)}s"/>`; }); lz.innerHTML = t + '</svg>'; }); } catch (e) {}
 if (rotaCarta) abrirCartaRecebida(rotaCarta[1]); else iniciarCriador();
 </script>
