@@ -20,7 +20,7 @@ export const PROMOS = [
 const promoAgora = () => PROMOS.find(p => Date.now() >= p.de && Date.now() < p.ate);
 export const precoPadrao = () => (promoAgora() || {}).padrao || PRECO;
 export const precoPremium = () => (promoAgora() || {}).premium || PRECO_PREMIUM;
-export const DIAS_PADRAO = 15; // a carta Padrão fica no ar por 15 dias depois do pagamento (pedidos desde 26/11; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
+export const DIAS_PADRAO = 7; // a carta Padrão fica no ar por 7 dias depois do pagamento (pedidos desde 01/12; de 26/11 a 01/12 guardam 15; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
 export const diasDe = reg => (reg && reg.diasPadrao) || 90; // pedido sem diasPadrao é de antes de 10/11: 3 meses, como foi vendido
 export const planoDe = p => p === "premium" ? "premium" : "padrao";
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
