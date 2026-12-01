@@ -235,3 +235,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 01/12 00h08: Esquenta de Natal estendida até 12h MS (13h Brasília) (guardada).
 01/12 9h: site de quem compra com neve caindo, luzinhas piscando no topo e gorro de Papai Noel no selo (guardado; a carta de quem recebe não muda).
 01/12 9h: publicado o Natal no site: pisca-pisca igual ao das polaroides da carta de Natal no topo e em cima dos botões de baixo, gorro no selo; neve tirada.
+01/12 11h14: publicado gorro maior e gordo com efeito, no lugar do selo do logo.
