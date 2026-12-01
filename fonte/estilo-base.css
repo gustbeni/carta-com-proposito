@@ -1835,12 +1835,9 @@ body.no-inicio .top-in{display:none}
 /* ===== Natal (site de quem compra) ===== */
 .brand{position:relative}
 .brand .gorro{position:absolute;left:-7px;top:-12px;width:27px;height:20px;transform:rotate(-18deg);z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.top .luzes{position:absolute;left:0;right:0;bottom:-15px;height:24px;pointer-events:none;overflow:hidden;animation:fioBalanca 4s ease-in-out infinite;transform-origin:50% 0}
-.top .luzes .fio{position:absolute;left:0;top:0}
-.top .luzes .fio path{fill:none;stroke:#3d6b43;stroke-width:1.4}
-.top .luzes i{position:absolute;top:8px;width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 45% 45%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 3px var(--c);opacity:.35;transform-origin:50% -2px;animation:luzCorre 2.4s linear infinite,luzBalanca 2.2s ease-in-out infinite alternate}
-.top .luzes i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3b4a3c}
-@keyframes luzCorre{0%,100%{opacity:.4;box-shadow:0 0 2px var(--c)}10%,35%{opacity:1;box-shadow:0 0 9px 3px var(--c)}}
-@keyframes luzBalanca{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-@keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
-@media (prefers-reduced-motion:reduce){.top .luzes,.top .luzes i{animation:none;opacity:1}}
+.top .luzes{position:absolute;left:0;right:0;bottom:-13px;height:26px;pointer-events:none;overflow:hidden;animation:fioBalanca 3.6s ease-in-out infinite}
+.top .luzes .fio{position:absolute;left:0;top:1px;overflow:visible}
+.top .luzes .luz{animation:corrida 1.2s steps(1) infinite}
+@keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
+@keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.top .luzes,.top .luzes .luz{animation:none}}
