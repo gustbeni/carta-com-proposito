@@ -1821,3 +1821,13 @@ body.no-inicio .top-in{display:none}
 .vit-prem .vp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;padding:12px 14px;border:0;border-radius:12px;background:linear-gradient(135deg,#F7D995,#C9983E);color:#3A101E;font:700 15px/1.2 var(--f-sans,'DM Sans',sans-serif);cursor:pointer}
 .vit-prem .vp-btn svg{width:16px;height:16px}
 .promo-rel .pr-fest{margin:0 0 6px;font:600 13.5px/1.3 var(--f-sans,"DM Sans",sans-serif);color:#F7D995}
+
+/* Esquenta de Natal: título animado */
+.promo-rel .nt-t{font:700 19px/1.2 "Playfair Display",serif;background:linear-gradient(90deg,#ff5a5a,#ffd27a,#4fd17b,#ffd27a,#ff5a5a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ntBrilho 3s linear infinite}
+.promo-rel .nt-e{display:inline-block;font-size:20px;animation:ntPula 1.4s ease-in-out infinite}
+.promo-rel .nt-e2{animation-delay:.7s}
+.promo-rel .nt-neve{display:block;font-size:13px;letter-spacing:4px;margin-top:3px;animation:ntPisca 2s ease-in-out infinite}
+@keyframes ntBrilho{to{background-position:250% 0}}
+@keyframes ntPula{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-8deg)}60%{transform:translateY(0) rotate(8deg)}}
+@keyframes ntPisca{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.promo-rel .nt-t,.promo-rel .nt-e,.promo-rel .nt-neve{animation:none}}
