@@ -248,3 +248,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 02/12 01h10: tirado o pisca-pisca de baixo (em cima dos botões); fica só o de cima. Publicado.
 - 02/12 10h15: tirada a faixa da promoção da tela de adicionais e da tela de pagamento (fica na oferta Premium e no Finalizar presente).
 - 02/12 10h16: publicado (faixa da promoção fora dos adicionais e do pagamento).
+- 02/12 11h15: Esquenta de Natal programado também para 02/12 16h até 21h30 (Padrão 17,99, Premium 21,99). Publicado.
