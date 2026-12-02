@@ -247,3 +247,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 01/12 fechamento: ≈ 40 vendas, R$ 766,78 líquido, anúncio R$ 460,41 (com imposto), lucro ≈ R$ 306, ROAS 1,67. Melhor lucro desde 29/11.
 - 02/12 01h10: tirado o pisca-pisca de baixo (em cima dos botões); fica só o de cima. Publicado.
 - 02/12 10h15: tirada a faixa da promoção da tela de adicionais e da tela de pagamento (fica na oferta Premium e no Finalizar presente).
+- 02/12 10h16: publicado (faixa da promoção fora dos adicionais e do pagamento).
