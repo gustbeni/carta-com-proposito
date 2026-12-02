@@ -1846,7 +1846,6 @@ body.no-inicio .top-in{display:none}
 .luzes .fio{position:absolute;left:0;top:1px;overflow:visible}
 .luzes .luz{animation:corrida 1.2s steps(1) infinite}
 /* pisca-pisca também em cima dos botões de baixo */
-.bar .luzes-bar{bottom:auto;top:-8px}
 @keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
 @keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.top .luzes,.luzes .luz{animation:none}}
