@@ -81,3 +81,13 @@ Observações: tarde fraca (só 1 venda entre 15h20 e 17h29), noite muito forte 
 **Funil por trecho da noite:** 21h08–22h00: entraram 57 · Finalizar 13 · Pix 3 · vendas 2. 22h04–22h33: entraram 27 · carta pronta 15 · Finalizar 9 · Pix 3 · vendas 3. 22h33–23h05: entraram 18 · Finalizar 9 · Pix 2 · vendas 2. 23h25–23h47: entraram 9 · Finalizar 4 · Pix 2.
 
 Observações: com a relâmpago, quase todo Pix gerado foi pago e a Premium virou maioria (diferença de só R$ 3). Finalizar → Pix seguiu fraco (≈ 1 em 3–4). CARTA 2 mais cara que no dia 29; PRO MAX barata.
+
+## 01/12 (ter)
+
+**Resumo:** ≈ 40 vendas, R$ 766,78 líquido, anúncio R$ 460,41 com imposto, lucro ≈ R$ 306, ROAS 1,67. Esquenta de Natal 0h–22h30 (15,99 / 21,99), prorrogado aos poucos (8h → 12h → 14h → 17h → 18h → 21h → 22h30).
+
+**Funil do dia (0h–23h55):** entraram 624 · ocasião 371 · fotos 336 · oferta Premium 309 · carta pronta 268 · tela de pagamento 253 · Finalizar 205 · Pix 58 · vendas ≈ 40.
+
+**Noite por hora:** 18h–19h: entraram 36 · Finalizar 8. 19h–20h: 41 · Finalizar 8 · Pix 4. 20h–21h: 36 · Finalizar 13 · Pix 4. 21h–21h50: 35 · Finalizar 10 · Pix 4. 22h–22h45: 34 · Finalizar 14 · Pix 1 (nenhum Pix de 21h53 a 22h40). 22h30–23h06 (preço cheio): entraram 17 · Finalizar 16 · Pix 4 · 3 vendas.
+
+Observações: melhor dia em conversão (até 12h, 19 vendas contra 7–10 nos dias anteriores). Finalizar → Pix segue o ponto fraco (≈ 1 em 3,5). CARTA 2 barata (R$ 10,45); PRO MAX 2 vendas. Depois que a promoção acabou, muita gente chegou ao pagamento no preço cheio e desistiu, mas saíram 3 vendas.
