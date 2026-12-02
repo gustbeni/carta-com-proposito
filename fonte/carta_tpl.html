@@ -2181,7 +2181,7 @@ const VIEWS = {
     return `<p class="eyebrow">Adicionais ✨</p>
       <h1 class="h1" tabindex="-1">Deixe a sua carta ainda mais <em>especial</em></h1>
       <p class="sub">Marque o que quiser colocar na sua carta Padrão. É opcional: se não quiser nada, é só continuar.</p>
-      ${promoRelogio(true)}${bumpsHTML()}`;
+      ${bumpsHTML()}`;
   },
   extras() {
     const prem = S.plano === 'premium', f = temRec(S, 'fotos'), fm = temRec(S, 'filme'), cb = temRec(S, 'cabine'), nf = prem ? 3 : polIdx(S).length - 3;
@@ -2472,7 +2472,6 @@ function checkoutView() {
       <span class="ck-pronta"><i></i>Pronta para enviar</span></div>
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
     <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de enviar</div><div><b>📱</b><strong>Abre em</strong>qualquer celular</div></div>
-    ${prem ? promoRelogio(false) : promoRelogio(true)}
     ${seloSite('Site oficial')}
     ${ajudaLinha('Dúvidas?')}
     <div class="form"><div class="field" id="cpfField"${cfg.reserva ? '' : ' hidden'}><label for="fCpf">Seu CPF</label><input class="input" id="fCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${esc(mascaraCpf(cpfDigitado))}"><p class="hint">O PagBank pede o CPF para gerar o Pix. Ele não fica guardado na carta.</p><p class="err" id="cpfErr" hidden>Confira o CPF: são 11 números.</p></div></div>

@@ -356,7 +356,7 @@ Agradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu la
       <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button></div>`},adicionais(){return`<p class="eyebrow">Adicionais ✨</p>
       <h1 class="h1" tabindex="-1">Deixe a sua carta ainda mais <em>especial</em></h1>
       <p class="sub">Marque o que quiser colocar na sua carta Padrão. É opcional: se não quiser nada, é só continuar.</p>
-      ${promoRelogio(!0)}${bumpsHTML()}`},extras(){const e=S.plano==="premium",a=temRec(S,"fotos"),o=temRec(S,"filme"),t=temRec(S,"cabine"),s=e?3:polIdx(S).length-3,r=[a&&`mais ${s} polaroides`,o&&"as fotos do mini filme",t&&"as 4 fotos da cabine"].filter(Boolean),c=r.length>1?`Coloque ${r.slice(0,-1).join(", ")} e ${r[r.length-1]}.`:a?`Coloque mais ${s} polaroides. Elas aparecem junto com as outras, na parte das fotos.`:o?"Escolha as fotos do mini filme do casal.":"Escolha mais 4 fotos para a cabine de fotos.";return`<p class="eyebrow">${e?"Versão Premium ✨":"Adicionais ✨"}</p><h1 class="h1" tabindex="-1">Mais fotos de <em>vocês</em></h1>
+      ${bumpsHTML()}`},extras(){const e=S.plano==="premium",a=temRec(S,"fotos"),o=temRec(S,"filme"),t=temRec(S,"cabine"),s=e?3:polIdx(S).length-3,r=[a&&`mais ${s} polaroides`,o&&"as fotos do mini filme",t&&"as 4 fotos da cabine"].filter(Boolean),c=r.length>1?`Coloque ${r.slice(0,-1).join(", ")} e ${r[r.length-1]}.`:a?`Coloque mais ${s} polaroides. Elas aparecem junto com as outras, na parte das fotos.`:o?"Escolha as fotos do mini filme do casal.":"Escolha mais 4 fotos para a cabine de fotos.";return`<p class="eyebrow">${e?"Versão Premium ✨":"Adicionais ✨"}</p><h1 class="h1" tabindex="-1">Mais fotos de <em>vocês</em></h1>
       <p class="sub">${c}</p>
       ${a?`<p class="group-label">Mais ${s} polaroides</p><p class="hint">${e?"Elas entram no álbum de ouro junto com as outras.":"Elas ficam penduradas junto com as outras."}</p>
       <div class="photos">${(e?[4,5,6]:polIdx(S).slice(3)).map(photoSlot).join("")}</div>`:""}
@@ -421,7 +421,6 @@ Agradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu la
       <span class="ck-pronta"><i></i>Pronta para enviar</span></div>
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${r.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
     <div class="ck-selos"><div><b>⚡</b><strong>Chega na hora</strong>link e QR code</div><div><b>✍️</b><strong>Edite por 7 dias</strong>depois de enviar</div><div><b>📱</b><strong>Abre em</strong>qualquer celular</div></div>
-    ${promoRelogio(!o)}
     ${seloSite("Site oficial")}
     ${ajudaLinha("Dúvidas?")}
     <div class="form"><div class="field" id="cpfField"${cfg.reserva?"":" hidden"}><label for="fCpf">Seu CPF</label><input class="input" id="fCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" value="${esc(mascaraCpf(cpfDigitado))}"><p class="hint">O PagBank pede o CPF para gerar o Pix. Ele não fica guardado na carta.</p><p class="err" id="cpfErr" hidden>Confira o CPF: são 11 números.</p></div></div>
