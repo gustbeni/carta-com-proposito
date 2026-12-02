@@ -243,3 +243,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 01/12 17h16: carta Padrão passa a ficar no ar 7 dias (antes 15); pedidos antigos seguem com o prazo que compraram (guardado).
 01/12 17h55: etapa 3 publicada, Esquenta de Natal até 21h MS.
 - 01/12 20h: Esquenta de Natal prorrogado até 22h30 (MS), publicado.
+- 01/12 22h35: Esquenta de Natal programado para 02/12 0h30 até meio-dia (Padrão 17,99, Premium 21,99) e faixa de Natal mais chamativa (borda de bastão doce, brilho e neve). Publicado.

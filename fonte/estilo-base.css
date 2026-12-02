@@ -1850,3 +1850,24 @@ body.no-inicio .top-in{display:none}
 @keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
 @keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.top .luzes,.luzes .luz{animation:none}}
+
+/* 01/12: faixa do Natal mais chamativa (bastão doce na borda, brilho passando, neve dentro) */
+.promo-rel.natal{position:relative;overflow:hidden;padding:16px 14px 14px;border:3px solid transparent;border-radius:18px;background:linear-gradient(150deg,#9b1c2e,#5c0d1b 52%,#0e4d2c) padding-box,repeating-linear-gradient(45deg,#e8303f 0 9px,#fff 9px 18px,#2fa45a 18px 27px,#fff 27px 36px) border-box;background-size:auto,51px 51px;animation:ntBorda 1.6s linear infinite,ntGlow 2.2s ease-in-out infinite;box-shadow:0 0 0 1px rgba(255,215,130,.35),0 8px 26px rgba(232,48,63,.35)}
+.promo-rel.natal::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.28),transparent);transform:skewX(-18deg);animation:ntVarre 3.2s ease-in-out infinite;pointer-events:none}
+.promo-rel.natal>*{position:relative;z-index:1}
+.promo-rel.natal .pr-fest{margin:0 0 8px}
+.promo-rel.natal .nt-t{font-size:25px;letter-spacing:.01em;background-image:linear-gradient(90deg,#fff6dc,#ffd27a,#fff,#ffd27a,#fff6dc);text-shadow:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.promo-rel.natal .nt-e{font-size:26px}
+.promo-rel.natal .nt-neve{font-size:15px}
+.promo-rel.natal .pr-l1{font-size:15px;color:#fff}
+.promo-rel.natal .pr-l1 b{color:#ffe08a;font-size:19px;text-shadow:0 0 10px rgba(255,210,120,.6)}
+.promo-rel.natal .pr-t{background:#fff;color:#b3122a;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.promo-rel.natal .pr-btn{background:linear-gradient(135deg,#ffe9a8,#e2b04a);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.promo-rel .nt-sn{position:absolute;inset:0;z-index:0;pointer-events:none;font-style:normal}
+.promo-rel .nt-sn b{position:absolute;top:-14px;color:rgba(255,255,255,.75);font-size:11px;font-weight:400;animation:ntCai 5s linear infinite}
+.promo-rel .nt-sn b:nth-child(1){left:6%}.promo-rel .nt-sn b:nth-child(2){left:22%;animation-delay:1.6s;font-size:9px}.promo-rel .nt-sn b:nth-child(3){left:41%;animation-delay:3.1s}.promo-rel .nt-sn b:nth-child(4){left:60%;animation-delay:.8s;font-size:13px}.promo-rel .nt-sn b:nth-child(5){left:78%;animation-delay:2.4s;font-size:9px}.promo-rel .nt-sn b:nth-child(6){left:92%;animation-delay:4s}
+@keyframes ntBorda{to{background-position:0 0,51px 0}}
+@keyframes ntGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,215,130,.35),0 8px 26px rgba(232,48,63,.3)}50%{box-shadow:0 0 0 1px rgba(255,215,130,.6),0 8px 34px rgba(255,200,90,.55)}}
+@keyframes ntVarre{0%{left:-60%}60%,100%{left:130%}}
+@keyframes ntCai{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(190px) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.promo-rel.natal,.promo-rel.natal::after,.promo-rel .nt-sn b{animation:none}.promo-rel .nt-sn{display:none}}
