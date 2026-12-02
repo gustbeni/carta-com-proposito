@@ -205,7 +205,7 @@ const PRICE_OLD = 34.90;
 const PROMO = { de: 29.99, por: PROMO_AGORA ? PROMO_AGORA.premium : 29.99, ate: PROMO_AGORA ? Date.parse(PROMO_AGORA.ate) : 0 }; /* histórico: 26/11 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h (+1.000 seguidores) */
 const PROMO_HOJE = Date.now() < PROMO.ate;
 /* 29/11: no último dia (menos de 24 h para acabar) o aviso vira "até meia-noite" */
-const PROMO_HORA = (h => h === 0 ? 'meia-noite' : h === 12 ? 'meio-dia' : `as ${h}h${h < 12 ? ' da manhã' : ''}`)(new Date(PROMO.ate).getHours()); /* hora de quem vê (MS 0h = Brasília 1h) */
+const PROMO_HORA = ((h, m) => m ? `as ${h}h${String(m).padStart(2, '0')}${h < 12 ? ' da manhã' : ''}` : h === 0 ? 'meia-noite' : h === 12 ? 'meio-dia' : `as ${h}h${h < 12 ? ' da manhã' : ''}`)(new Date(PROMO.ate).getHours(), new Date(PROMO.ate).getMinutes()); /* hora de quem vê (MS 0h = Brasília 1h) */
 const PROMO_FIM = PROMO.ate - Date.now() < 24 * 3600e3 ? 'até ' + PROMO_HORA : 'até domingo', PROMO_FIM_M = PROMO_FIM[0].toUpperCase() + PROMO_FIM.slice(1); /* mostra o preço riscado e "Valor promocional até domingo" enquanto vale */
 const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
 /* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
