@@ -75,7 +75,7 @@
 /* sem zoom (18/11): o iPhone ignora user-scalable=no, então barra o gesto de pinça aqui; o toque duplo é barrado pelo touch-action:manipulation do CSS */
 ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 /* ===== Utilitários ===== */
-try { const n = navigator; if ((n.deviceMemory && n.deviceMemory <= 3) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4)) document.documentElement.classList.add('leve'); } catch (e) {}
+try { const n = navigator; /* o iPhone esconde a memória e informa poucos núcleos de propósito: lá não se usa o modo leve */ if ((n.deviceMemory && n.deviceMemory <= 3) || (/Android/i.test(n.userAgent) && n.hardwareConcurrency && n.hardwareConcurrency <= 4)) document.documentElement.classList.add('leve'); } catch (e) {}
 /* 03/12: a biblioteca do QR code carrega sem travar o site (async); quem precisa dela espera aqui (no máximo 5 s) */
 const qrPronto = () => new Promise(r => { if (window.QRCode) return r(); const s = document.getElementById('qrjs'); if (!s) return r(); s.addEventListener('load', () => r(), { once: true }); s.addEventListener('error', () => r(), { once: true }); setTimeout(r, 5000); });
 const $ = (s, r = document) => r.querySelector(s);

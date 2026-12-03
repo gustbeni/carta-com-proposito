@@ -1926,3 +1926,17 @@ body.no-inicio .top-in{display:none}
 @keyframes asPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 @media (max-width:370px){.aviso-som{font-size:12px;padding:6px 11px}}
 @media (prefers-reduced-motion:reduce){.aviso-som .as-ic{animation:none}}
+
+/* 03/12: polaroides das fotos e envelopes das cores balançando de leve no montador (param ao escrever a legenda) */
+.photos .ph{animation:phBalanca 5.4s ease-in-out infinite;transform-origin:50% 0}
+.photos .ph:nth-child(2n){animation-duration:6.2s;animation-delay:-1.8s}
+.photos .ph:nth-child(3n){animation-duration:5.8s;animation-delay:-3.1s}
+.photos .ph:nth-child(4n){animation-delay:-4.2s}
+.photos .ph:focus-within,.photos .ph:active{animation-play-state:paused}
+@keyframes phBalanca{0%,100%{rotate:0deg;translate:0 0}30%{rotate:1.6deg;translate:0 -2px}70%{rotate:-1.4deg;translate:0 1px}}
+.theme .sw .env{animation:envFlutua 4.6s ease-in-out infinite}
+.theme:nth-child(2) .sw .env{animation-delay:-1.5s}
+.theme:nth-child(3) .sw .env{animation-delay:-3s}
+@keyframes envFlutua{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -6px;rotate:2deg}}
+.leve .photos .ph,.leve .theme .sw .env{animation:none}
+@media (prefers-reduced-motion:reduce){.photos .ph,.theme .sw .env{animation:none}}

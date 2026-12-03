@@ -268,3 +268,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 03/12 12h50: som ASMR ao abrir a tela do Pix (sopro + duas notinhas) e no pagamento aprovado (harpa subindo, sininhos e brilho). Publicado junto com o Álbum de ouro de volta (1,99).
 - 03/12 12h55: entrada gloriosa do nome de quem recebe (uma luz escreve o nome, aura dourada, raios girando, faíscas) com som (coro suave, notinhas subindo e sino). Publicado 03/12 12h48.
 - 03/12 13h05: aviso na 1ª tela: '🔊 Para melhor experiência, tire o seu celular do silencioso'. Guardado, falta publicar.
+- 03/12 13h10: polaroides das fotos e envelopes das cores balançando de leve no montador (param ao escrever a legenda). Corrigido o modo leve: só em Android fraco (o iPhone informa poucos núcleos de propósito e estava caindo no modo leve desde 12h35, sem pisca-pisca e neve). Guardado, falta publicar.
