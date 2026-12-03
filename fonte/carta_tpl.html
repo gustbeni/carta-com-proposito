@@ -719,8 +719,8 @@ const Sfx = (() => {
   return {
     pronto,
     abertura: () => { try { return pronto() ? abertura() : () => {}; } catch (e) { return () => {}; } },
-    /* toque macio de botão (madeira bem leve) */
-    toque: fim(() => { const t = agora(); tom(t, r(1050, 1250), .08, .002, .045); ruido(t, .028, 2600, 1.4, .06); }),
+    /* toque de botão: "ding-ding" bem macio, duas notinhas suaves subindo (escolhido pelo dono em 03/12) */
+    toque: fim(() => { const t = agora(); tom(t, 1318.5, .03, .012, .26); tom(t + .075, 1760, .025, .012, .32); }),
     /* roleta: os tiques acompanham a desaceleração do disco (mesma curva do CSS: 4,6 s, cubic-bezier(.12,.6,.08,1)) */
     roleta: fim((de, para, atraso) => {
       const t0 = agora() + atraso, dur = 4.6, P = [.12, .6, .08, 1];
