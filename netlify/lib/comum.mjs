@@ -15,6 +15,7 @@ export const PROMOS = [
   { de: Date.parse("2026-12-02T04:30:00Z"), ate: Date.parse("2026-12-02T16:00:00Z"), padrao: 17.99, premium: 21.99 }, // 02/12 0h30 até meio-dia MS: Esquenta de Natal
   { de: Date.parse("2026-12-02T18:45:00Z"), ate: Date.parse("2026-12-03T01:40:00Z"), padrao: 19.99, premium: 24.99 }, // 02/12 14h45 até 21h40 MS: Esquenta de Natal
   { de: Date.parse("2026-12-03T04:30:00Z"), ate: Date.parse("2026-12-03T16:00:00Z"), padrao: 19.99, premium: 24.99 }, // 03/12 0h30 até meio-dia MS: Esquenta de Natal
+  { de: Date.parse("2026-12-03T18:30:00Z"), ate: Date.parse("2026-12-03T23:00:00Z"), padrao: 19.99, premium: 24.99 }, // 03/12 14h30 até 19h MS
   // 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h
   { de: Date.parse("2026-12-04T04:30:00Z"), ate: Date.parse("2026-12-04T08:00:00Z"), padrao: 17.99, premium: 22.99 },
   { de: Date.parse("2026-12-04T12:00:00Z"), ate: Date.parse("2026-12-04T19:00:00Z"), padrao: 17.99, premium: 22.99 },
