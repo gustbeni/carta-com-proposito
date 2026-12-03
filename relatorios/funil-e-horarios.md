@@ -91,3 +91,13 @@ Observações: com a relâmpago, quase todo Pix gerado foi pago e a Premium viro
 **Noite por hora:** 18h–19h: entraram 36 · Finalizar 8. 19h–20h: 41 · Finalizar 8 · Pix 4. 20h–21h: 36 · Finalizar 13 · Pix 4. 21h–21h50: 35 · Finalizar 10 · Pix 4. 22h–22h45: 34 · Finalizar 14 · Pix 1 (nenhum Pix de 21h53 a 22h40). 22h30–23h06 (preço cheio): entraram 17 · Finalizar 16 · Pix 4 · 3 vendas.
 
 Observações: melhor dia em conversão (até 12h, 19 vendas contra 7–10 nos dias anteriores). Finalizar → Pix segue o ponto fraco (≈ 1 em 3,5). CARTA 2 barata (R$ 10,45); PRO MAX 2 vendas. Depois que a promoção acabou, muita gente chegou ao pagamento no preço cheio e desistiu, mas saíram 3 vendas.
+
+## 02/12 (qua)
+
+**Resumo:** ≈ 34 vendas, R$ 821,64 líquido, anúncio R$ 754,06 com imposto (Meta R$ 662,44), lucro ≈ R$ 68, ROAS 1,09. Dia mais caro de anúncio (CARTA 2 a R$ 21,88 por compra). Promoções: 0h30–12h (17,99 / 21,99) e 14h45–21h40 (19,99 / 24,99).
+
+**Funil do dia (0h–23h55):** entraram 856 · ocasião 464 · fotos 452 · oferta Premium 366 · carta pronta 323 · tela de pagamento 303 · Finalizar 247 · Pix 49 · vendas ≈ 34.
+
+**Vendas por período:** até 8h 7 · 8h–12h 8 · 12h–17h 6 · 17h–22h 13.
+
+Observações: meio-dia e começo da tarde fracos; noite forte (17h30 às 21h). Depois das 21h40, preço cheio: ≈ 48 pessoas por hora começando e quase nenhum Pix (22h18–22h48: 9 abriram Finalizar, 1 Pix). Finalizar → Pix segue o ponto fraco.
