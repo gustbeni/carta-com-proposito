@@ -257,3 +257,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 03/12 0h25: Meta: só o criativo CARTA 2 no ar (PRO MAX parado), orçamento da CARTA 2 em R$ 587.
 - 03/12 8h: prazo do Pix (site e Pix do cartão) mudado de 7 para 5 minutos (se o Mercado Pago recusar 5, tenta 7, depois 15). Publicado.
 - 03/12 8h45: Pix voltou para 7 minutos. Com 5 minutos o Mercado Pago cancelava o Pix segundos depois de criar ('recebimento vencido'; 1 Pix perdido às 8h32). Publicado.
+- 03/12 11h50: sons ASMR no site (toque macio em todo botão, roleta com tique-tique que desacelera + guizos e sino de Natal, pote com tampa/vidro/papel, selo de cera, papel do pergaminho, pena escrevendo, brilho no Amém; tudo gerado no celular, sem arquivo) e roleta de Natal até 25/12 (vermelho, verde e ouro, estrela, pinheiro, floco, sino, luzes coloridas, neve e azevinho no ponteiro). Guardado, falta publicar.

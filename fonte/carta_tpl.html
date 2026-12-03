@@ -612,6 +612,117 @@ const Music = (() => {
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Music.stop(); });
 
+/* ===== Sons ASMR (03/12): cliques, roleta, pote, papel, selo e pena. Tudo gerado aqui (Web Audio), sem arquivo.
+   Ficam baixinhos, por cima da música. O celular só deixa tocar depois do 1º toque da pessoa. ===== */
+const NATAL = Date.now() < Date.parse('2026-12-26T03:00:00Z'); /* roleta de Natal até 25/12 */
+const Sfx = (() => {
+  let ac = null, out = null, nb = null, ultPena = 0;
+  function pronto() {
+    try {
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+        ac = new AC(); out = ac.createGain(); out.gain.value = 2;
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
+        out.connect(comp).connect(ac.destination);
+        nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+        const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ac.state === 'suspended') ac.resume();
+      return ac.state !== 'closed';
+    } catch (e) { return false; }
+  }
+  const agora = () => ac.currentTime + .01;
+  /* ruído filtrado com envelope: papel, estalo, sopro */
+  function ruido(t, dur, f, q, pico, tipo = 'bandpass', ataque = .002, f2) {
+    const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.setValueAtTime(f, t); fl.Q.value = q;
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(fl).connect(g).connect(out); s.start(t, Math.random() * .8); s.stop(t + dur + .02);
+  }
+  /* tom com envelope: madeira, vidro, sino */
+  function tom(t, f, pico, ataque, decai, tipo = 'sine', fFim) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(f, t); if (fFim) o.frequency.exponentialRampToValueAtTime(fFim, t + ataque + decai);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + ataque + decai);
+    o.connect(g).connect(out); o.start(t); o.stop(t + ataque + decai + .03);
+  }
+  const r = (a, b) => a + Math.random() * (b - a);
+  /* clique da lingueta da roleta */
+  function tique(t, forca) {
+    ruido(t, .022, r(2800, 3600), 2.5, .24 * forca);
+    tom(t, r(1650, 1900), .06 * forca, .001, .028);
+    tom(t, 380, .1 * forca, .002, .05, 'triangle', 300);
+  }
+  /* guizos de Natal: vários sininhos pequenos e rápidos */
+  function guizos(t, n = 9, vol = 1) {
+    for (let i = 0; i < n; i++) {
+      const ti = t + i * r(.025, .055), f = r(4200, 6800);
+      tom(ti, f, .012 * vol, .001, r(.08, .16)); tom(ti, f * 1.47, .006 * vol, .001, .07);
+    }
+  }
+  /* sino (parcial inarmônica, como sino de verdade) */
+  function sino(t, f, vol = 1) {
+    [[1, .035], [2.76, .013], [5.4, .006], [.5, .014]].forEach(([m, p]) => tom(t, f * m, p * vol, .003, m < 1 ? 2.2 : 1.6 / m + .3));
+  }
+  /* papel amassando/desdobrando: muitos estalinhos de ruído */
+  function papel(t, dur, vol = 1) {
+    const n = Math.round(dur * 46);
+    for (let i = 0; i < n; i++) ruido(t + r(0, dur), r(.012, .04), r(2400, 7000), r(.8, 2.2), r(.03, .12) * vol, 'bandpass', .002);
+  }
+  const fim = f => (...a) => { if (!pronto()) return; try { f(...a); } catch (e) {} };
+  return {
+    pronto,
+    /* toque macio de botão (madeira bem leve) */
+    toque: fim(() => { const t = agora(); tom(t, r(1050, 1250), .08, .002, .045); ruido(t, .028, 2600, 1.4, .06); }),
+    /* roleta: os tiques acompanham a desaceleração do disco (mesma curva do CSS: 4,6 s, cubic-bezier(.12,.6,.08,1)) */
+    roleta: fim((de, para, atraso) => {
+      const t0 = agora() + atraso, dur = 4.6, P = [.12, .6, .08, 1];
+      const bz = (s, a, b) => 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s;
+      const tempo = y => { let lo = 0, hi = 1; for (let k = 0; k < 28; k++) { const m = (lo + hi) / 2; if (bz(m, P[1], P[3]) < y) lo = m; else hi = m; } return bz(lo, P[0], P[2]) * dur; };
+      if (NATAL) guizos(t0 - .05, 7, .8);
+      ruido(t0, 1.6, 500, .7, .035, 'bandpass', .15, 1400);
+      let ant = -1;
+      for (let a = Math.ceil((de - 15) / 30) * 30 + 15; a <= para; a += 30) {
+        const tt = tempo((a - de) / (para - de)); if (tt - ant < .022) continue;
+        const gap = ant < 0 ? .2 : tt - ant; ant = tt;
+        tique(t0 + tt, .45 + .55 * Math.min(1, Math.sqrt(gap / .14)));
+      }
+    }),
+    /* a roleta parou: um sino de Natal (ou um brilho dourado) */
+    parou: fim(() => { const t = agora(); if (NATAL) { sino(t, 1318.5, 1); sino(t + .14, 1975.5, .6); guizos(t + .05, 10, .9); } else { sino(t, 1568, .8); } }),
+    /* pote: a tampa abre (pop), o vidro tilinta e o bilhete sai farfalhando */
+    pote: fim(() => {
+      const t = agora();
+      tom(t, 210, .09, .003, .09, 'sine', 95); ruido(t, .05, 900, 1, .05);
+      [2130, 3190, 4710].forEach((f, i) => tom(t + .05 + i * .012, f * r(.99, 1.01), .022 - i * .005, .002, .5));
+      papel(t + .22, .55, .9);
+    }),
+    /* bilhete abrindo ou fechando: papel curtinho */
+    papel: fim((dur = .35, vol = .8) => papel(agora(), dur, vol)),
+    /* selo de cera rompendo: estalo + papel do envelope */
+    selo: fim(() => {
+      const t = agora();
+      ruido(t, .05, 1800, .8, .16); tom(t, 190, .1, .002, .12, 'sine', 70);
+      for (let i = 0; i < 4; i++) ruido(t + .03 + i * r(.015, .03), .012, r(3000, 6000), 2, .05);
+      papel(t + .25, .7, .8);
+    }),
+    /* pena no pergaminho: arranhadinho, no máximo um a cada 80 ms */
+    pena: fim(() => {
+      const t = agora(); if (t - ultPena < .08) return; ultPena = t;
+      ruido(t, r(.05, .11), r(4200, 6400), r(1.5, 3), r(.05, .09), 'bandpass', .012);
+    }),
+    /* "Amém" e momentos de festa: brilho de sinos */
+    brilho: fim(() => { const t = agora(); [1568, 1975.5, 2637].forEach((f, i) => sino(t + i * .09, f, .45)); })
+  };
+})();
+/* todo clique em botão faz um toque macio (menos os que já têm som próprio) */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button, a, .btn, [role="button"], label, summary, input[type="checkbox"], input[type="radio"]');
+  if (!b || b.disabled || b.closest('.wheel-hub, .wheel-btn, .jar, .env-seal, .amen, [data-sem-som]')) return;
+  Sfx.toque();
+}, true);
+
 /* ===== Música de vocês: YouTube ou Spotify. Na carta salva vira "y:ID" ou "s:track/ID";
    o servidor troca Spotify por YouTube (netlify/functions/carta.mjs), que toca completo. ===== */
 function lerMusica(url) {
@@ -1205,6 +1316,9 @@ function jarSVG(n) {
 
 /* ===== Roleta da Palavra, fina e elegante, com Jesus girando ===== */
 const WHEEL_ICONS = ['M0 6C-9 0-11-6-6-9-3-11 0-9 0-6 0-9 3-11 6-9 11-6 9 0 0 6Z', 'M-1.6-10h3.2v6.6h6.6v3.2H1.6V10h-3.2V-.2H-8.2v-3.2h6.6Z', 'M0-10C1.4-2.8 2.8-1.4 10 0 2.8 1.4 1.4 2.8 0 10-1.4 2.8-2.8 1.4-10 0-2.8-1.4-1.4-2.8 0-10Z'];
+/* Natal: coração, estrela de Belém, cruz, pinheiro, floco de neve e sino */
+const WHEEL_ICONS_NATAL = [WHEEL_ICONS[0], 'M0-10 2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z', WHEEL_ICONS[1], 'M0-10 6-2H3L8 5H2V9H-2V5H-8L-3-2H-6Z', 'M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M-2.6-7.6 0-5 2.6-7.6M-2.6 7.6 0 5 2.6 7.6', 'M-8 5C-6 4-6 1-6-3-6-7-3-9 0-9 3-9 6-7 6-3 6 1 6 4 8 5ZM-2.4 7A2.4 2.4 0 0 0 2.4 7M0-9V-11'];
+const NATAL_LUZES = ['#FF3B4E', '#FFD54F', '#3DDC84', '#FFFFFF'];
 const WHEEL_SUB = { amor: 'Toque em girar e receba uma palavra de Deus sobre o amor.', amigo: 'Toque em girar e receba uma palavra de Deus para a sua vida.', pais: 'Toque em girar e receba uma bênção da Palavra.', filhos: 'Toque em girar e receba uma bênção da Palavra para a sua vida.' };
 function jesusSVG(u) {
   return `<svg viewBox="0 0 140 232" aria-hidden="true"><defs>
@@ -1241,18 +1355,22 @@ function wheelHTML() {
   const u = ++svgUid, P = Math.PI / 180, N = 12, pt = (a, r) => `${(r * Math.sin(a * P)).toFixed(2)} ${(-r * Math.cos(a * P)).toFixed(2)}`;
   let seg = '', pearls = '';
   for (let k = 0; k < N; k++) {
-    const a0 = k * 30 - 15, gold = k % 2 === 1;
-    seg += `<path d="M0 0L${pt(a0, 100)}A100 100 0 0 1 ${pt(a0 + 30, 100)}Z" fill="url(#wg${u}${gold ? 'b' : 'a'})" stroke="#F3D58A" stroke-width=".6"/><g transform="rotate(${k * 30}) translate(0 -70) scale(.62)"><path d="${WHEEL_ICONS[k % 3]}" fill="none" stroke="${gold ? '#7A1E46' : '#F6DB92'}" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+    const a0 = k * 30 - 15, gold = k % 2 === 1, cor = gold ? 'b' : NATAL && k % 4 === 2 ? 'c' : 'a';
+    const icone = NATAL ? WHEEL_ICONS_NATAL[k % 6] : WHEEL_ICONS[k % 3], traco = gold ? (NATAL ? '#9A1028' : '#7A1E46') : '#F6DB92';
+    seg += `<path d="M0 0L${pt(a0, 100)}A100 100 0 0 1 ${pt(a0 + 30, 100)}Z" fill="url(#wg${u}${cor})" stroke="#F3D58A" stroke-width=".6"/><g transform="rotate(${k * 30}) translate(0 -70) scale(.62)"><path d="${icone}" fill="none" stroke="${traco}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>`;
   }
-  for (let k = 0; k < 24; k++) pearls += `<circle class="bulb${k % 2 ? ' odd' : ''}" cx="${(106.5 * Math.sin(k * 15 * P)).toFixed(1)}" cy="${(-106.5 * Math.cos(k * 15 * P)).toFixed(1)}" r="1.9" fill="#FFF6D2"/>`;
-  return `<div class="wheel-stage"><div class="jesus">${jesusSVG(u)}</div>
+  for (let k = 0; k < 24; k++) pearls += `<circle class="bulb${k % 2 ? ' odd' : ''}" cx="${(106.5 * Math.sin(k * 15 * P)).toFixed(1)}" cy="${(-106.5 * Math.cos(k * 15 * P)).toFixed(1)}" r="${NATAL ? 2.3 : 1.9}" fill="${NATAL ? NATAL_LUZES[k % 4] : '#FFF6D2'}"/>`;
+  const neve = NATAL ? `<div class="wheel-neve" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 5.7 + 2) % 100}%;--d:${(-(i * .71) % 6).toFixed(2)}s;--du:${(5 + (i * 1.7) % 4).toFixed(1)}s;--s:${11 + (i * 5) % 9}px">❄</i>`).join('')}</div>` : '';
+  const azevinho = NATAL ? `<svg class="wheel-holly" viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#1E7A4C" stroke="#0F4A2C"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#23864F" stroke="#0F4A2C"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg>` : '';
+  return `<div class="wheel-stage${NATAL ? ' natal' : ''}">${neve}<div class="jesus">${jesusSVG(u)}</div>
     <div class="wheel-wrap"><div class="wheel-glow"></div>
       <svg class="wheel-disc" viewBox="-112 -112 224 224" aria-hidden="true"><defs>
-        <radialGradient id="wg${u}a" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#9E2D5B"/><stop offset="1" stop-color="#4A0D2E"/></radialGradient>
-        <radialGradient id="wg${u}b" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#FFF4D2"/><stop offset=".75" stop-color="#ECC774"/><stop offset="1" stop-color="#C08B34"/></radialGradient></defs>
+        <radialGradient id="wg${u}a" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="${NATAL ? '#D42A45' : '#9E2D5B'}"/><stop offset="1" stop-color="${NATAL ? '#650A1B' : '#4A0D2E'}"/></radialGradient>
+        <radialGradient id="wg${u}b" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#FFF4D2"/><stop offset=".75" stop-color="#ECC774"/><stop offset="1" stop-color="#C08B34"/></radialGradient>
+        <radialGradient id="wg${u}c" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#2E9A62"/><stop offset="1" stop-color="#0B3D24"/></radialGradient></defs>
         ${seg}<circle r="34" fill="none" stroke="#F3D58A" stroke-width=".8" opacity=".8"/></svg>
       <svg class="wheel-rim" viewBox="-112 -112 224 224" aria-hidden="true"><circle r="100.6" fill="none" stroke="#F3D58A" stroke-width="1.8"/><circle r="103.6" fill="none" stroke="#B4822C" stroke-width=".8"/><circle r="109.5" fill="none" stroke="#F3D58A" stroke-width=".6" opacity=".7"/>${pearls}</svg>
-      <svg class="wheel-pin" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35 4.6 13A7.6 7.6 0 1 1 19.4 13Z" fill="#F3D58A" stroke="#8A5A18" stroke-width="1"/><circle cx="12" cy="11.6" r="3.4" fill="#B0244E" stroke="#FFE7A3" stroke-width="1"/></svg>
+      <svg class="wheel-pin" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35 4.6 13A7.6 7.6 0 1 1 19.4 13Z" fill="#F3D58A" stroke="#8A5A18" stroke-width="1"/><circle cx="12" cy="11.6" r="3.4" fill="#B0244E" stroke="#FFE7A3" stroke-width="1"/></svg>${azevinho}
       <button class="wheel-hub" aria-label="Girar a roleta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 4h2.4v5.6h5v2.4h-5V20h-2.4v-8h-5V9.6h5z" fill="currentColor"/></svg></button>
     </div></div>`;
 }
@@ -1659,7 +1777,7 @@ function noteOverlay(host, from, text, n, total, paper, onClose) {
   o.querySelector('p').textContent = text;
   host.appendChild(o); void o.offsetWidth; o.classList.add('on');
   let closed = false;
-  const close = () => { if (closed) return; closed = true; o.classList.add('out'); setTimeout(() => o.remove(), 480); onClose(); };
+  const close = () => { if (closed) return; closed = true; Sfx.papel(.3, .6); o.classList.add('out'); setTimeout(() => o.remove(), 480); onClose(); };
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('.note-ok')) close(); });
   setTimeout(() => { const b = o.querySelector('.note-ok'); if (b) b.focus({ preventScroll: true }); }, 600);
 }
@@ -1670,7 +1788,7 @@ function bindCover(root, mode, hooks = {}) {
   seal.addEventListener('click', () => {
     if (env.dataset.state !== 'closed') return;
     const full = mode === 'full', cv = root.querySelector('.cv');
-    env.dataset.state = 'opening'; seal.classList.add('break');
+    env.dataset.state = 'opening'; seal.classList.add('break'); Sfx.selo();
     if (cv) { cv.classList.add('opening'); glory(cv, env, mode); }
     try { if (navigator.vibrate) navigator.vibrate([18, 60, 30]); } catch (e) {}
     if (hooks.onSeal) hooks.onSeal();
@@ -1801,6 +1919,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     const passo = () => {
       if (fim) return;
       i = Math.min(txt.length, i + 2); ink.textContent = txt.slice(0, i); ink.appendChild(quill);
+      if (!hooks.rapido && txt[i - 1] !== ' ') Sfx.pena();
       if (++n % 6 === 0) seguir();
       if (hooks.rapido) { i = Math.min(txt.length, i + 4); ink.textContent = txt.slice(0, i); ink.appendChild(quill); }
       if (i < txt.length) later(passo, /[.,!?;:]/.test(txt[i - 1]) ? (hooks.rapido ? 60 : 170) : (hooks.rapido ? 22 : 36)); else later(acabar, hooks.rapido ? 300 : 700);
@@ -1811,8 +1930,8 @@ function bindLetter(root, L, mode, hooks = {}) {
     /* nas prévias de exemplo o pergaminho já chega aberto e a pena escreve bem mais rápido */
     if (hooks.rapido) { sc.classList.add('aberto'); later(passo, 500); return; }
     /* o selo se rompe, a fita cai e o pergaminho desenrola; depois a pena começa */
-    later(() => { sc.classList.add('rompe'); sparkBurst(sc); try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {} }, 1600);
-    later(() => { sc.classList.remove('fechado'); sc.classList.add('aberto'); }, 2300);
+    later(() => { sc.classList.add('rompe'); sparkBurst(sc); Sfx.selo(); try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {} }, 1600);
+    later(() => { sc.classList.remove('fechado'); sc.classList.add('aberto'); Sfx.papel(.9, .7); }, 2300);
     later(() => irPara(sc, -50), 2500);
     later(passo, 4100);
   }
@@ -1856,7 +1975,7 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (busy) return; busy = true;
       if (k >= n) { k = 0; order = shuffle(order); notes.forEach(x => x.classList.remove('out')); }
       const i = order[k++], num = k; read = Math.max(read, k);
-      jar.classList.remove('shake', 'tap'); void jar.offsetWidth; jar.classList.add('shake', 'tap');
+      jar.classList.remove('shake', 'tap'); void jar.offsetWidth; jar.classList.add('shake', 'tap'); Sfx.pote();
       const keep = notes.length - Math.ceil(k * notes.length / n); notes.forEach((x, j) => x.classList.toggle('out', j >= keep));
       try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
       if (full && hooks.host) {
@@ -1882,7 +2001,8 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (busy) return; busy = true; btn.disabled = hub.disabled = true; res.classList.remove('on');
       let idx; do { idx = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && idx === last); last = idx;
       const target = (360 - Math.floor(Math.random() * 12) * 30) % 360 + (Math.random() * 20 - 10);
-      rot += 360 * 6 + ((target - rot % 360) + 360) % 360;
+      const de = rot; rot += 360 * 6 + ((target - rot % 360) + 360) % 360;
+      if (!reduced()) Sfx.roleta(de, rot, .28);
       stage.classList.remove('spinning'); void stage.offsetWidth; stage.classList.add('spinning');
       later(() => { disc.style.transform = `rotate(${rot}deg)`; wheel.classList.add('spinning'); }, reduced() ? 0 : 280);
       try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
@@ -1892,7 +2012,7 @@ function bindLetter(root, L, mode, hooks = {}) {
         p.classList.remove('lit'); p.innerHTML = charsHTML(v.t); res.querySelector('cite').textContent = v.ref;
         res.hidden = false; void res.offsetWidth; res.classList.add('on'); mostrar(res, 150);
         btn.innerHTML = `${ICON.sparkle}Girar de novo`;
-        sparkBurst(wheel);
+        sparkBurst(wheel); Sfx.parou();
         try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) {}
         const total = Math.min(4200, verseRaw(v.t).length * 34) + 1100;
         later(() => { p.classList.add('lit'); done(s); }, reduced() ? 0 : total);
@@ -1935,7 +2055,7 @@ function bindLetter(root, L, mode, hooks = {}) {
   const amen = root.querySelector('.amen');
   if (amen) amen.addEventListener('click', () => {
     if (amen.classList.contains('on')) return;
-    amen.classList.add('on'); amen.setAttribute('aria-pressed', 'true'); amen.textContent = 'Amém ✓';
+    amen.classList.add('on'); amen.setAttribute('aria-pressed', 'true'); amen.textContent = 'Amém ✓'; Sfx.brilho();
     const note = root.querySelector('.amen-note'); if (note) note.hidden = false;
     sparkBurst(amen.closest('.pray')); done(amen.closest('.lsec'), 2000);
   });
