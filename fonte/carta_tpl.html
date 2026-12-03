@@ -11,6 +11,8 @@
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1595171231774957&ev=PageView&noscript=1"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.cloudinary.com" crossorigin>
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
 <!-- 29/11: letras só nas espessuras usadas e sem segurar a tela (carregam em paralelo; até chegarem, aparece uma letra parecida) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Alex+Brush&family=Dancing+Script:wght@500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Alex+Brush&family=Dancing+Script:wght@500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"></noscript>
 <style>
@@ -56,7 +58,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fileIn" accept="image/*" hidden>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script id="qrjs" async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* proteção contra cópia (28/11): fora do endereço oficial, avisa o nosso servidor (e.gif?s=clone) e leva a pessoa para o site verdadeiro */
 (function () {
@@ -73,6 +75,9 @@
 /* sem zoom (18/11): o iPhone ignora user-scalable=no, então barra o gesto de pinça aqui; o toque duplo é barrado pelo touch-action:manipulation do CSS */
 ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 /* ===== Utilitários ===== */
+try { const n = navigator; if ((n.deviceMemory && n.deviceMemory <= 3) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4)) document.documentElement.classList.add('leve'); } catch (e) {}
+/* 03/12: a biblioteca do QR code carrega sem travar o site (async); quem precisa dela espera aqui (no máximo 5 s) */
+const qrPronto = () => new Promise(r => { if (window.QRCode) return r(); const s = document.getElementById('qrjs'); if (!s) return r(); s.addEventListener('load', () => r(), { once: true }); s.addEventListener('error', () => r(), { once: true }); setTimeout(r, 5000); });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -802,6 +807,13 @@ const Sfx = (() => {
       ruido(t, .5, 900, .9, .06, 'bandpass', .18, 3200); papel(t + .05, .35, .45);
       tom(t + .48, 150, .045, .004, .08, 'sine', 110); ruido(t + .48, .05, 600, 1, .03);
       if (capa) [1975.5, 2637, 3136].forEach((f, i) => tom(t + .2 + i * .1, f, .014, .003, 1.2));
+    }),
+    /* versículos escolhidos surgindo da fumaça dourada: um sopro suave, notinhas de harpa subindo e um brilho quando o ouro passa nas letras */
+    versiculos: fim(() => {
+      const t = agora();
+      ruido(t, 1.8, 700, .8, .03, 'bandpass', .7, 2800);
+      [587.3, 740, 880, 1174.7].forEach((f, i) => { tom(t + .3 + i * .16, f, .018, .004, 1.4); tom(t + .3 + i * .16, f * 2, .004, .003, .5); });
+      tom(t + 2.15, 3136, .008, .01, .9); tom(t + 2.25, 4186, .005, .01, .7);
     }),
     /* "Amém" e momentos de festa: brilho de sinos */
     brilho: fim(() => { const t = agora(); [1568, 1975.5, 2637].forEach((f, i) => sino(t + i * .09, f, .45)); })
@@ -1932,6 +1944,7 @@ function bindLetter(root, L, mode, hooks = {}) {
   function show(s) {
     s.classList.remove('wait', 'pre'); void s.offsetWidth; s.classList.add('in');
     if (s.classList.contains('cine-photos')) { slides(s); return; }
+    if (s.id === 's-verses' && !reduced()) Sfx.versiculos();
     if (s.id === 's-photos' && !reduced()) s.querySelectorAll('.pol').forEach((p, i) => later(() => Sfx.polaroide(), 420 + Math.min(i, 2) * 450 + Math.max(0, i - 2) * 90));
     if (s.id === 's-numbers') { later(() => countUp(s), reduced() ? 0 : 800); later(() => sparkBurst(s.querySelector('.heart-count')), 3100); } /* a contagem espera a parte aparecer */
     if (s.id === 's-message') escrever(s);
@@ -2859,8 +2872,8 @@ function bindAcesso(el) {
     const c = itens.find(x => x.id === card.dataset.id); if (!c) return;
     const url = cartaUrl(c.id), on = (sel, fn) => { const b = card.querySelector(sel); if (b) b.addEventListener('click', fn); };
     const qr = card.querySelector('[data-qr]');
-    const qc = qr && qrCoracao(url, 400); if (qc) { qr.classList.add('cor'); qr.appendChild(qc); }
-    else if (qr && window.QRCode) { try { new QRCode(qr, { text: url, width: 200, height: 200, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
+    const pintarQR = () => { if (!qr || qr.firstChild) return true; const qc = qrCoracao(url, 400); if (qc) { qr.classList.add('cor'); qr.appendChild(qc); return true; } if (window.QRCode) { try { new QRCode(qr, { text: url, width: 200, height: 200, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} return true; } return false; };
+    if (!pintarQR()) qrPronto().then(pintarQR);
     on('[data-copiar]', () => copyText(url, 'Link copiado'));
     on('[data-cartao]', () => mostrarCartao(c.L, url));
     on('[data-abrir]', () => openViewer(c.L, { mode: 'recipient', onMake: criarOutra }));
@@ -2874,6 +2887,7 @@ function bindAcesso(el) {
   if (!cfg.email) carregarConfig().then(() => { if (cfg.email && naAcesso() && el.querySelector('.ace-card')) render(null); });
 }
 async function mostrarCartao(L, url) {
+  await qrPronto();
   let qrCanvas = null;
   qrCanvas = qrCoracao(url, 1440);
   if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
@@ -3035,6 +3049,19 @@ function subirUma(i) {
   p.catch(() => {}).finally(() => { if (subindo[i] && subindo[i].p === p) delete subindo[i]; });
   return p;
 }
+/* 03/12: a foto escolhida já sobe em segundo plano (1,5 s depois, uma de cada vez), para no Pix estar tudo pronto */
+let filaFotos = Promise.resolve();
+function adiantarFoto(i) {
+  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+  setTimeout(() => { filaFotos = filaFotos.then(() => S.photos[i] && !fotoPronta(i) ? subirUma(i).catch(() => {}) : null); }, 1500);
+}
+/* 03/12: acorda o servidor do pagamento e a configuração antes do toque em pagar (a 1ª chamada do dia demora mais) */
+let aquecidoEm = 0;
+function aquecerPagamento() {
+  if (Date.now() - aquecidoEm < 4 * 60e3) return; aquecidoEm = Date.now();
+  carregarConfig().catch(() => {});
+  try { fetch(API + '/pagar', { cache: 'no-store' }).catch(() => {}); } catch (e) {}
+}
 let preSubindo = false;
 async function preSubirFotos() {
   if (preSubindo) return; preSubindo = true;
@@ -3108,6 +3135,7 @@ const ZAP_AJUDA = '5567991188014';
 const ajudaLinha = (txt, msg = 'Oi! Estou finalizando minha carta e preciso de ajuda.') => `<p class="ajuda-linha">${txt} Chame no <a href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener" data-ajuda="insta">Instagram</a> ou no <a href="https://wa.me/${ZAP_AJUDA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ajuda="zap">WhatsApp</a></p>`;
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ajuda]'); if (a) etapa('ajuda-' + a.dataset.ajuda); });
 function emailSheet() {
+  aquecerPagamento(); preSubirFotos();
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
   const valor = brl(precoTotal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
@@ -3396,7 +3424,7 @@ function etapa(nome) {
 function render(dir) {
   const scr = $('#screen');
   if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
-  if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) setTimeout(preSubirFotos, 600);
+  if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) { setTimeout(preSubirFotos, 600); setTimeout(aquecerPagamento, 900); }
   document.body.classList.toggle('na-acesso', naAcesso());
   document.body.classList.toggle('no-inicio', !naAcesso() && S.view === 'step' && S.step === 0); /* 29/11: na 1ª tela some o "Carta com Propósito" do topo, para o resto subir */
   if (naAcesso()) { scr.innerHTML = acessoView(); bindAcesso(scr); }
@@ -3470,11 +3498,11 @@ function processImage(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => {
-      const k = Math.min(1, 1440 / Math.max(img.naturalWidth, img.naturalHeight)); /* menor = o iPhone não recarrega a página ao escolher várias fotos */
+      const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight)); /* menor = o iPhone não recarrega a página ao escolher várias fotos */
       const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .86));
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82));
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
     img.src = url;
@@ -3495,7 +3523,7 @@ async function escolherFoto(f, i) {
   if (!f) return;
   if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { toast('Escolha uma imagem (JPG ou PNG).'); return; }
   const slot = $(`[data-add="${i}"]`); if (slot) slot.classList.add('busy');
-  try { S.photos[i] = await processImage(f); savePhoto(i); save(); rerender(); }
+  try { S.photos[i] = await processImage(f); savePhoto(i); save(); rerender(); adiantarFoto(i); }
   catch (err) { if (slot) slot.classList.remove('busy'); toast('Não conseguimos abrir essa foto. Tente outra.'); }
 }
 

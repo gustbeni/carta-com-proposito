@@ -7,6 +7,7 @@ export default async (req, context) => {
   // aproveita a chamada para ver se algum Pix ficou 1 hora sem pagar (aviso de WhatsApp para o dono)
   const verZap = verPendentesZap().catch(e => console.error("zap", e.message));
   if (context && context.waitUntil) context.waitUntil(verZap);
+  if (req.method === "GET") return resposta({ ok: true }); // 03/12: "aquecer" a função antes do toque em pagar (a tela de pagamento chama)
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   let b; try { b = await req.json(); } catch { return resposta({ erro: "dados" }, 400); }
   const plano = planoDe(b.plano), extras = extrasDe(b.extras, plano), PRECO = valorDo(plano, extras);

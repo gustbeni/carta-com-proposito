@@ -1846,7 +1846,7 @@ body.no-inicio .top-in{display:none}
 .luzes .fio{position:absolute;left:0;top:1px;overflow:visible}
 .luzes .luz{animation:corrida 1.2s steps(1) infinite}
 /* pisca-pisca também em cima dos botões de baixo */
-@keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
+@keyframes corrida{0%{opacity:1}50%{opacity:.18}} /* 03/12: sem filter (pesava no celular fraco) */
 @keyframes fioBalanca{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.top .luzes,.luzes .luz{animation:none}}
 
@@ -1894,3 +1894,8 @@ body.no-inicio .top-in{display:none}
 .wheel-neve i{position:absolute;top:-20px;left:var(--x);font-style:normal;font-size:var(--s);color:#fff;opacity:.95;text-shadow:0 0 6px rgba(255,255,255,.7);animation:wnCai var(--du) linear var(--d) infinite}
 @keyframes wnCai{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(10px,50%) rotate(120deg)}100%{transform:translate(-6px,min(118vw,470px)) rotate(240deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.wheel-neve{display:none}}
+
+/* 03/12: celular fraco (pouca memória ou poucos núcleos): menos efeitos rodando sem parar enquanto a pessoa monta a carta */
+.leve .luzes,.leve .luzes .luz{animation:none}
+.leve .wheel-neve,.leve .co-dust{display:none}
+.leve .wheel-rim .lz,.leve .wheel-stage.natal .wheel-rim .bulb{animation-duration:2.4s}
