@@ -36,7 +36,7 @@ export default async (req, context) => {
     if (reserva) {
       const nome = plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO;
       const centavos = Math.round(PRECO * 100);
-      const vence = new Date(Date.now() + 5 * 60e3).toISOString().replace(/\.\d{3}Z$/, "Z"); // 5 minutos (desde 03/12)
+      const vence = new Date(Date.now() + 7 * 60e3).toISOString().replace(/\.\d{3}Z$/, "Z"); // 7 minutos
       const base = {
         reference_id: id,
         customer: { name: "Cliente Carta com Proposito", email: emailMP, tax_id: cpf },
@@ -65,15 +65,14 @@ export default async (req, context) => {
         description: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO,
         payer: { email: emailMP },
         items: [{ title: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO, unit_price: valor, quantity: 1, description: "Carta on-line com QR code" }],
-        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT5M" }] }, // 5 minutos (desde 03/12; 28/11 a 03/12, 7; 27/11 a 28/11, 15; antes 30)
+        transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT7M" }] }, // 7 minutos (03/12: PT5M fazia o Mercado Pago cancelar o Pix na hora, "recebimento vencido";  28/11 a 03/12, 7; 27/11 a 28/11, 15; antes 30)
       };
       // O antifraude do Mercado Pago às vezes recusa o Pix (status "failed", sem QR code).
       // Tentativas: normal; sem o nome do produto; e com o e-mail genérico da loja (como no "Não tenho e-mail").
       const qrDe = o => ((((o || {}).transactions || {}).payments || [])[0] || {}).payment_method || {};
       const tentar = async (corpo, idem) => { try { return await mp("/v1/orders", { metodo: "POST", idem, corpo }); } catch (e) { console.error("pix", idem, e.message); return null; } };
-      let o = await tentar(pedidoMP, id), minutos = 5;
-      // se o Mercado Pago não aceitar 5 minutos, tenta 7 e por último 15 (que já funcionava)
-      if (!o) { pedidoMP.transactions.payments[0].expiration_time = "PT7M"; minutos = 7; o = await tentar(pedidoMP, id + "m7"); }
+      let o = await tentar(pedidoMP, id), minutos = 7;
+      // se o Mercado Pago não aceitar 7 minutos, volta para 15 (que já funcionava)
       if (!o) { pedidoMP.transactions.payments[0].expiration_time = "PT15M"; minutos = 15; o = await tentar(pedidoMP, id + "m"); }
       if (!qrDe(o).qr_code) { delete pedidoMP.items; delete pedidoMP.description; o = await tentar(pedidoMP, id + "b") || o; }
       const generico = "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";
@@ -104,7 +103,7 @@ export default async (req, context) => {
         ...(m ? { date_of_expiration: vence(m) } : {}),
     });
     let pref;
-    for (const m of [5, 7, 30, 0]) {
+    for (const m of [7, 30, 0]) {
       try { pref = await mp("/checkout/preferences", { metodo: "POST", idem: id + (m ? "p" + m : ""), corpo: corpoPref(m) }); break; }
       catch (e) { console.error("cartao prazo", m, e.message); if (!m) throw e; }
     }
