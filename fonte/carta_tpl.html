@@ -2877,7 +2877,7 @@ async function pay(daJanela) {
   } catch (e) { etapa('erro-pagar'); closeSheet(); if (e.dados && e.dados.erro === 'pix_recusado') pixRecusadoSheet(); else if (e.tipo === 'upload') { ocupado = false; refreshBar(); setTimeout(internetFracaSheet, 250); return; } else toast(erroTexto(e)); }
   ocupado = false; refreshBar();
 }
-const PIX_MS = 7 * 60e3; /* 7 minutos (desde 28/11; 27/11 a 28/11, 15; de 14/11 a 27/11, 30; antes 2 horas). O servidor manda pix.min se usar outro prazo */
+const PIX_MS = 4 * 60e3; /* 4 minutos (desde 03/12; 28/11 a 03/12, 7; 27/11 a 28/11, 15; de 14/11 a 27/11, 30; antes 2 horas). O servidor manda pix.min se usar outro prazo */
 /* quem toca em pagar sem e-mail: em vez de só rolar a tela até o campo (muita gente desistia ali), abre uma janela pedindo o e-mail e já gera o Pix */
 /* 29/11: linha pequena de ajuda (Instagram e WhatsApp do dono); cliques contam no funil como ajuda-insta / ajuda-zap */
 const ZAP_AJUDA = '5567991188014';
@@ -3035,7 +3035,7 @@ function openPix(pix, ate) {
     <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por <b id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
     <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
-  /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
+  /* o Pix vale por 4 minutos (PT4M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
   const end = ate || Date.now() + PIX_MS;
   const timer = setInterval(() => {
     const left = Math.max(0, end - Date.now()), t = $('#pixTimer'); if (!t) return clearInterval(timer);
@@ -3317,9 +3317,9 @@ async function renovarCarta(id) {
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPixR">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta abre aqui na hora, e fica no ar para sempre.</li></ol>
-    <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por ${j.pix.min || 7} minutos</div>`);
+    <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por ${j.pix.min || 4} minutos</div>`);
   $('#copyPixR').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
-  const fim = Date.now() + ((j.pix.min || 7) + 1) * 60e3;
+  const fim = Date.now() + ((j.pix.min || 4) + 1) * 60e3;
   const ver = async () => {
     if (!$('#copyPixR') || Date.now() > fim) return;
     try { const r = await fetch(API + '/renovar?id=' + encodeURIComponent(id), { cache: 'no-store' }); const x = await r.json().catch(() => ({})); if (x.pago) { pingE('renovar-pago'); closeSheet && closeSheet(); return abrirCartaRecebida(id); } } catch (e) {}
