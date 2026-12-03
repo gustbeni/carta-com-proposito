@@ -267,3 +267,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 03/12 12h45: Álbum de ouro de volta à venda como adicional da Padrão por R$ 1,99 (com o botão 'Ver prévia do álbum'). Publicado 03/12 12h50.
 - 03/12 12h50: som ASMR ao abrir a tela do Pix (sopro + duas notinhas) e no pagamento aprovado (harpa subindo, sininhos e brilho). Publicado junto com o Álbum de ouro de volta (1,99).
 - 03/12 12h55: entrada gloriosa do nome de quem recebe (uma luz escreve o nome, aura dourada, raios girando, faíscas) com som (coro suave, notinhas subindo e sino). Publicado 03/12 12h48.
+- 03/12 13h05: aviso na 1ª tela: '🔊 Para melhor experiência, tire o seu celular do silencioso'. Guardado, falta publicar.
