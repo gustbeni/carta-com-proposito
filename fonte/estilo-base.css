@@ -1921,8 +1921,8 @@ body.no-inicio .top-in{display:none}
 .leve .lt[data-mode="full"] .lsec.l-open.in .lt-raios{animation:ltRaiosIn 2.4s ease-out 1.5s both}
 
 /* 03/12: aviso do som na 1ª tela (os sons da carta não tocam com o iPhone no silencioso) */
-.aviso-som{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;max-width:100%;margin:-12px auto 22px;padding:7px 14px;border-radius:999px;border:1px solid rgba(236,193,107,.4);background:rgba(236,193,107,.09);font:500 13.5px/1.3 var(--f-ui);color:var(--ink-2,#EBCFA3);text-align:left;text-wrap:balance}
-.aviso-som .as-ic{font-size:15px;animation:asPulsa 2.2s ease-in-out infinite}
+.aviso-som{display:block;width:fit-content;max-width:100%;margin:-12px auto 22px;padding:7px 14px;border-radius:999px;border:1px solid rgba(236,193,107,.4);background:rgba(236,193,107,.09);font:500 13.5px/1.3 var(--f-ui);color:var(--ink-2,#EBCFA3);text-align:center;text-wrap:balance}
+.aviso-som .as-ic{display:inline-block;margin-right:6px;font-size:15px;animation:asPulsa 2.2s ease-in-out infinite}
 @keyframes asPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 @media (max-width:370px){.aviso-som{font-size:12px;padding:6px 11px}}
 @media (prefers-reduced-motion:reduce){.aviso-som .as-ic{animation:none}}
