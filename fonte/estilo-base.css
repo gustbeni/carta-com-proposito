@@ -1899,3 +1899,23 @@ body.no-inicio .top-in{display:none}
 .leve .luzes,.leve .luzes .luz{animation:none}
 .leve .wheel-neve,.leve .co-dust{display:none}
 .leve .wheel-rim .lz,.leve .wheel-stage.natal .wheel-rim .bulb{animation-duration:2.4s}
+
+/* 03/12: o nome de quem recebe aparece de forma gloriosa: uma luz escreve o nome da esquerda para a direita,
+   uma aura dourada acende atrás e raios de luz surgem e giram devagar (só na carta aberta) */
+.l-to-wrap{position:relative;isolation:isolate}
+.lt-raios,.lt-aura,.lt-luz{position:absolute;pointer-events:none;opacity:0}
+.lt-raios{left:50%;top:50%;width:min(150%,520px);aspect-ratio:1;translate:-50% -50%;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,140,.24) 0 5deg,rgba(255,215,140,0) 5deg 16deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 100%);mask:radial-gradient(closest-side,#000 25%,transparent 100%)}
+.lt-aura{left:50%;top:50%;width:120%;height:170%;translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,200,110,.42),rgba(255,200,110,0))}
+.lt-luz{top:8%;bottom:8%;left:0;width:20%;z-index:2;background:radial-gradient(closest-side,rgba(255,250,225,.95),rgba(255,220,150,.45) 42%,rgba(255,200,110,0));mix-blend-mode:screen}
+.lt[data-mode="full"] .lsec.l-open .l-to{opacity:0}
+.lt[data-mode="full"] .lsec.l-open.in .l-to{animation:toRevela 2.3s cubic-bezier(.3,.6,.3,1) .35s both,goldShine 7s linear 2.7s infinite}
+.lt[data-mode="full"] .lsec.l-open.in .lt-luz{animation:ltLuz 2.3s cubic-bezier(.3,.6,.3,1) .35s both}
+.lt[data-mode="full"] .lsec.l-open.in .lt-aura{animation:ltAura 3s ease-out .3s both}
+.lt[data-mode="full"] .lsec.l-open.in .lt-raios{animation:ltRaiosIn 2.4s ease-out 1.5s both,ltGira 50s linear 1.5s infinite}
+@keyframes toRevela{0%{opacity:1;clip-path:inset(-30% 100% -30% 0);transform:scale(1.07)}100%{opacity:1;clip-path:inset(-30% -12% -30% 0);transform:none}}
+@keyframes ltLuz{0%{opacity:0;left:-6%}10%{opacity:1}85%{opacity:1}100%{opacity:0;left:94%}}
+@keyframes ltAura{0%{opacity:0;scale:.6}40%{opacity:1}100%{opacity:.6;scale:1}}
+@keyframes ltRaiosIn{0%{opacity:0;scale:.5}100%{opacity:.65;scale:1}}
+@keyframes ltGira{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.lt[data-mode="full"] .lsec.l-open .l-to{opacity:1;animation:none}.lt-raios,.lt-aura,.lt-luz{display:none}}
+.leve .lt[data-mode="full"] .lsec.l-open.in .lt-raios{animation:ltRaiosIn 2.4s ease-out 1.5s both}
