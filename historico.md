@@ -250,3 +250,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 02/12 10h16: publicado (faixa da promoção fora dos adicionais e do pagamento).
 - 02/12 11h15: Esquenta de Natal programado também para 02/12 16h até 21h30 (Padrão 17,99, Premium 21,99). Publicado.
 - 02/12 14h50: promoção mudada para 19,99 / 24,99, já valendo (14h45) até 21h MS (antes era 17,99/21,99 das 16h às 21h30). Publicado.
+- 02/12 20h40: aviso 'Pague e volte para esta página' em destaque (caixa dourada com dedo animado) e promoção 19,99/24,99 prorrogada até 21h40 MS. Publicado.

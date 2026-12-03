@@ -1870,3 +1870,11 @@ body.no-inicio .top-in{display:none}
 @keyframes ntVarre{0%{left:-60%}60%,100%{left:130%}}
 @keyframes ntCai{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(190px) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.promo-rel.natal,.promo-rel.natal::after,.promo-rel .nt-sn b{animation:none}.promo-rel .nt-sn{display:none}}
+
+/* 02/12: aviso "Pague e volte para esta página" em destaque */
+.sh-fin .fz-sub.fz-aviso{display:flex;gap:10px;align-items:flex-start;margin:10px 0 16px;padding:13px 14px;opacity:1;border-radius:14px;border:1.5px solid rgba(247,217,149,.75);background:linear-gradient(135deg,rgba(247,217,149,.24),rgba(247,217,149,.08));color:#fff;font:500 16.5px/1.4 var(--f-sans,'DM Sans',sans-serif);box-shadow:0 0 0 0 rgba(247,217,149,.45);animation:fzAviso 2.4s ease-in-out infinite}
+.sh-fin .fz-aviso b{color:#F7D995;font-weight:700}
+.sh-fin .fz-aviso .fz-ai{flex:none;font-size:22px;line-height:1.2;animation:fzDedo 1.2s ease-in-out infinite}
+@keyframes fzAviso{0%,100%{box-shadow:0 0 0 0 rgba(247,217,149,.4)}50%{box-shadow:0 0 0 6px rgba(247,217,149,0)}}
+@keyframes fzDedo{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.sh-fin .fz-sub.fz-aviso,.sh-fin .fz-aviso .fz-ai{animation:none}}
