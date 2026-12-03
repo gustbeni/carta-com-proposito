@@ -285,7 +285,7 @@ async function avisarZap(id, reg, topico) {
   const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
   const link = site + "/api/zap?id=" + encodeURIComponent(id) + "&k=" + encodeURIComponent(reg.zapTok || "");
   const hm = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
-  const hora = hm(reg.criado || Date.now()), vale = hm((reg.criado || Date.now()) + 4 * 60e3);
+  const hora = hm(reg.criado || Date.now()), vale = hm((reg.criado || Date.now()) + 5 * 60e3);
   const q = new URLSearchParams({ title: "Pix não pago ⏳", tags: "hourglass", click: link });
   await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
     method: "POST",
