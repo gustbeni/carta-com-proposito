@@ -621,9 +621,8 @@ const Sfx = (() => {
     try {
       if (!ac) {
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-        ac = new AC(); out = ac.createGain(); out.gain.value = 2;
-        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
-        out.connect(comp).connect(ac.destination);
+        ac = new AC(); out = ac.createGain(); out.gain.value = 2.4;
+        out.connect(ac.destination); /* sem compressor: o ganho automático dele estourava os cliques */
         nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
         const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
@@ -635,16 +634,16 @@ const Sfx = (() => {
   /* ruído filtrado com envelope: papel, estalo, sopro */
   function ruido(t, dur, f, q, pico, tipo = 'bandpass', ataque = .002, f2, dest) {
     const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.setValueAtTime(f, t); fl.Q.value = q;
+    s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.value = f; fl.frequency.setValueAtTime(f, t); fl.Q.value = q;
     if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     s.connect(fl).connect(g).connect(dest || out); s.start(t, Math.random() * .8); s.stop(t + dur + .02);
   }
   /* tom com envelope: madeira, vidro, sino */
   function tom(t, f, pico, ataque, decai, tipo = 'sine', fFim, dest) {
     const o = ac.createOscillator(), g = ac.createGain();
     o.type = tipo; o.frequency.setValueAtTime(f, t); if (fFim) o.frequency.exponentialRampToValueAtTime(fFim, t + ataque + decai);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + ataque + decai);
+    g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + ataque + decai);
     o.connect(g).connect(dest || out); o.start(t); o.stop(t + ataque + decai + .03);
   }
   const r = (a, b) => a + Math.random() * (b - a);
@@ -690,7 +689,7 @@ const Sfx = (() => {
       det.forEach(d => {
         const os = ac.createOscillator(), g = ac.createGain(); os.type = tipo; os.frequency.value = f; os.detune.value = d;
         if (vib) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = 5.3; lg.gain.value = vib; l.connect(lg).connect(os.detune); l.start(t); l.stop(t + dur + rel + .1); }
-        g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(pico, t + at); g.gain.setValueAtTime(pico, t + dur); g.gain.exponentialRampToValueAtTime(.0001, t + dur + rel);
+        g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(pico, t + at); g.gain.setValueAtTime(pico, t + dur); g.gain.exponentialRampToValueAtTime(.0001, t + dur + rel);
         os.connect(g).connect(fl); os.start(t); os.stop(t + dur + rel + .05);
       });
     };
@@ -699,7 +698,7 @@ const Sfx = (() => {
     const violino = (t, n, dur, pico = .02) => voz(T + t, H(n), dur, { pico: pico * 2, at: .22, rel: .7, lp: 3200, det: [0, 6], vib: 14 });
     const timp = (t, v) => { tom(T + t, 73.4, .24 * v, .004, 1.2, 'sine', 60, bus); ruido(T + t, .18, 200, 1, .1 * v, 'lowpass', .003, undefined, bus); };
     const rufo = (a, b, v0, v1) => { for (let t = a; t < b; t += .055) { const v = v0 + (v1 - v0) * (t - a) / (b - a); tom(T + t, r(70, 76), .08 * v, .003, .22, 'sine', 62, bus); } };
-    const prato = (t, dur, sobe) => sobe ? ruido(T + t, dur, 6500, .5, .045, 'highpass', dur * .96, undefined, bus) : ruido(T + t, 2.8, 5200, .6, .07, 'highpass', .004, undefined, bus);
+    const prato = (t, dur, sobe) => sobe ? ruido(T + t, dur, 7500, .6, .045, 'bandpass', dur * .96, undefined, bus) : ruido(T + t, 2.8, 6500, .6, .07, 'bandpass', .004, undefined, bus);
     const harpa = (t, ns, passo) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .045, .003, 1.3, 'triangle', undefined, bus); tom(T + t + i * passo, H(n) * 2, .012, .002, .6, 'sine', undefined, bus); });
     const celesta = (t, ns, passo) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .028, .002, 1.5, 'sine', undefined, bus); tom(T + t + i * passo, H(n) * 4, .005, .002, .4, 'sine', undefined, bus); });
     /* 0 s: o escuro, o rufar cresce */
@@ -758,6 +757,48 @@ const Sfx = (() => {
     pena: fim(() => {
       const t = agora(); if (t - ultPena < .08) return; ultPena = t;
       ruido(t, r(.05, .11), r(4200, 6400), r(1.5, 3), r(.05, .09), 'bandpass', .012);
+    }),
+    /* polaroide chegando no varal: papel firme encostando e o prendedor de madeira fechando */
+    polaroide: fim(() => {
+      const t = agora();
+      ruido(t, .09, 1400, .8, .05, 'bandpass', .02, 2600); papel(t, .14, .5);
+      tom(t + .1, r(1500, 1700), .05, .001, .04); tom(t + .1, r(700, 780), .06, .002, .06, 'triangle', 560);
+    }),
+    /* câmera antiga: o flash carrega (agudo subindo), o obturador clica e o motor solta a foto */
+    camera: fim(() => {
+      const t = agora();
+      tom(t, 2200, .006, .25, .25, 'sine', 6200);
+      ruido(t + .5, .02, 2600, 2, .06); tom(t + .5, 620, .04, .001, .04, 'triangle'); ruido(t + .57, .025, 1900, 2, .05); ruido(t + .5, .12, 9000, .7, .02, 'bandpass', .002);
+      const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 95; lp.type = 'lowpass'; lp.frequency.value = 520;
+      g.gain.value = .0001; g.gain.setValueAtTime(.0001, t + .85); g.gain.linearRampToValueAtTime(.03, t + .95); g.gain.setValueAtTime(.03, t + 1.55); g.gain.linearRampToValueAtTime(.0001, t + 1.7);
+      o.connect(lp).connect(g).connect(out); o.start(t + .85); o.stop(t + 1.75);
+      papel(t + .9, .75, .45);
+      [1568, 2093, 2637].forEach((f, i) => tom(t + 1.75 + i * .12, f, .018, .003, 1.1));
+    }),
+    /* cabine de fotos: cada momento tem seu som */
+    cabine: fim((fase, k = 0) => {
+      const t = agora();
+      if (fase === 'conta') { tom(t, k === 2 ? 1318.5 : 987.8, .045, .004, .22); tom(t, (k === 2 ? 1318.5 : 987.8) * 2, .008, .003, .1); }
+      else if (fase === 'escurece') ruido(t, 1.6, 900, .7, .025, 'bandpass', .5, 260);
+      else if (fase === 'surge') { ruido(t, 1.3, 7500, .6, .03, 'bandpass', 1.1); [74, 78, 81, 86, 90].forEach((n, i) => tom(t + .4 + i * .14, 440 * Math.pow(2, (n - 69) / 12), .02, .003, 1.2)); }
+      else if (fase === 'luz') { tom(t, 1200, .03, .001, .03); tom(t, 110, .012, .3, .9, 'triangle'); }
+      else if (fase === 'flash') { tom(t - .22, 2600, .005, .2, .05, 'sine', 5200); ruido(t, .018, 2800, 2.2, .06); tom(t, 650, .035, .001, .035, 'triangle'); ruido(t + .055, .022, 2000, 2, .045); ruido(t, .09, 8500, .7, .018, 'bandpass', .002); }
+      else if (fase === 'cortina') { ruido(t, .7, 700, .9, .05, 'bandpass', .2, 3200); papel(t + .1, .45, .35); }
+      else if (fase === 'tira') {
+        const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.value = 120; lp.type = 'lowpass'; lp.frequency.value = 600;
+        g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.022, t + .06); g.gain.setValueAtTime(.022, t + .5); g.gain.linearRampToValueAtTime(.0001, t + .62);
+        o.connect(lp).connect(g).connect(out); o.start(t); o.stop(t + .65); papel(t + .05, .5, .35);
+      }
+      else if (fase === 'revela') [0, .5, 1, 1.5, 2].forEach((d, i) => tom(t + d, [1568, 1760, 1975.5, 2349.3, 2637][i], .016, .003, .9));
+    }),
+    /* álbum de ouro: a página vira (papel grosso deslizando e assentando); a capa tem um brilho */
+    pagina: fim(capa => {
+      const t = agora();
+      ruido(t, .5, 900, .9, .06, 'bandpass', .18, 3200); papel(t + .05, .35, .45);
+      tom(t + .48, 150, .045, .004, .08, 'sine', 110); ruido(t + .48, .05, 600, 1, .03);
+      if (capa) [1975.5, 2637, 3136].forEach((f, i) => tom(t + .2 + i * .1, f, .014, .003, 1.2));
     }),
     /* "Amém" e momentos de festa: brilho de sinos */
     brilho: fim(() => { const t = agora(); [1568, 1975.5, 2637].forEach((f, i) => sino(t + i * .09, f, .45)); })
@@ -1406,18 +1447,18 @@ function wheelHTML() {
     const icone = NATAL ? WHEEL_ICONS_NATAL[k % 6] : WHEEL_ICONS[k % 3], traco = gold ? (NATAL ? '#9A1028' : '#7A1E46') : '#F6DB92';
     seg += `<path d="M0 0L${pt(a0, 100)}A100 100 0 0 1 ${pt(a0 + 30, 100)}Z" fill="url(#wg${u}${cor})" stroke="#F3D58A" stroke-width=".6"/><g transform="rotate(${k * 30}) translate(0 -70) scale(.62)"><path d="${icone}" fill="none" stroke="${traco}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>`;
   }
-  const nb = NATAL ? 36 : 24;
+  const nb = NATAL ? 0 : 24;
   for (let k = 0; k < nb; k++) pearls += `<circle class="bulb${k % 2 ? ' odd' : ''}" style="--i:${k}" cx="${(106.5 * Math.sin(k * 360 / nb * P)).toFixed(1)}" cy="${(-106.5 * Math.cos(k * 360 / nb * P)).toFixed(1)}" r="${NATAL ? 2.1 : 1.9}" fill="${NATAL ? NATAL_LUZES[k % 3] : '#FFF6D2'}"/>`;
   /* Natal: cordão de pisca-pisca em volta da roleta, acendendo em sequência */
   let pisca = '';
   if (NATAL) {
-    const nl = 32, np = nl * 12; let fio = '';
-    for (let k = 0; k <= np; k++) { const a = k * 360 / np, rr = 113.2 + 1.3 * Math.cos(k * nl * 2 * Math.PI / np); fio += `${k ? 'L' : 'M'}${pt(a, rr)}`; }
+    const nl = 40, np = nl * 12; let fio = '';
+    for (let k = 0; k <= np; k++) { const a = k * 360 / np, rr = 104.6 + .7 * Math.cos(k * nl * 2 * Math.PI / np); fio += `${k ? 'L' : 'M'}${pt(a, rr)}`; }
     for (let k = 0; k < nl; k++) {
-      const a = k * 360 / nl, c = NATAL_LUZES[k % 3], [x, y] = pt(a, 114.3).split(' ');
-      pisca += `<g class="lz" style="--i:${k}" transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><circle cy="-3" r="5" fill="${c}" opacity=".3"/><rect x="-1.2" y="-.6" width="2.4" height="2.2" rx=".5" fill="#8A6A2A"/><ellipse cy="-3.2" rx="1.9" ry="2.8" fill="${c}"/><ellipse cx="-.6" cy="-4" rx=".6" ry="1" fill="#fff" opacity=".75"/></g>`;
+      const a = k * 360 / nl, c = NATAL_LUZES[k % 3], [x, y] = pt(a, 105.2).split(' ');
+      pisca += `<g class="lz" style="--i:${k}" transform="translate(${x} ${y}) rotate(${a.toFixed(1)})"><circle cy="-2.8" r="4.6" fill="${c}" opacity=".35"/><rect x="-1" y="-.6" width="2" height="1.7" rx=".4" fill="#8A6A2A"/><ellipse cy="-2.9" rx="1.8" ry="2.6" fill="${c}"/><ellipse cx="-.55" cy="-3.6" rx=".5" ry=".85" fill="#fff" opacity=".8"/></g>`;
     }
-    pisca = `<svg class="wheel-pisca" viewBox="-122 -122 244 244" aria-hidden="true"><path d="${fio}Z" fill="none" stroke="#7A5C22" stroke-width=".8"/>${pisca}</svg>`;
+    pisca = `<path d="${fio}Z" fill="none" stroke="#7A5C22" stroke-width=".6"/>${pisca}`;
   }
   const neve = NATAL ? `<div class="wheel-neve" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--x:${(i * 5.7 + 2) % 100}%;--d:${(-(i * .71) % 6).toFixed(2)}s;--du:${(5 + (i * 1.7) % 4).toFixed(1)}s;--s:${11 + (i * 5) % 9}px">❄</i>`).join('')}</div>` : '';
   const azevinho = NATAL ? `<svg class="wheel-holly" viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#E9BC5C" stroke="#8A5A18"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#F3D58A" stroke="#8A5A18"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg>` : '';
@@ -1428,8 +1469,8 @@ function wheelHTML() {
         <radialGradient id="wg${u}b" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#FFF4D2"/><stop offset=".75" stop-color="#ECC774"/><stop offset="1" stop-color="#C08B34"/></radialGradient>
         <radialGradient id="wg${u}c" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#2E9A62"/><stop offset="1" stop-color="#0B3D24"/></radialGradient></defs>
         ${seg}<circle r="34" fill="none" stroke="#F3D58A" stroke-width=".8" opacity=".8"/></svg>
-      <svg class="wheel-rim" viewBox="-112 -112 224 224" aria-hidden="true"><circle r="100.6" fill="none" stroke="#F3D58A" stroke-width="1.8"/><circle r="103.6" fill="none" stroke="#B4822C" stroke-width=".8"/><circle r="109.5" fill="none" stroke="#F3D58A" stroke-width=".6" opacity=".7"/>${pearls}</svg>
-      <svg class="wheel-pin" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35 4.6 13A7.6 7.6 0 1 1 19.4 13Z" fill="#F3D58A" stroke="#8A5A18" stroke-width="1"/><circle cx="12" cy="11.6" r="3.4" fill="#B0244E" stroke="#FFE7A3" stroke-width="1"/></svg>${azevinho}${pisca}
+      <svg class="wheel-rim" viewBox="-112 -112 224 224" aria-hidden="true"><circle r="100.6" fill="none" stroke="#F3D58A" stroke-width="1.8"/><circle r="103.6" fill="none" stroke="#B4822C" stroke-width=".8"/><circle r="109.5" fill="none" stroke="#F3D58A" stroke-width=".6" opacity=".7"/>${pearls}${pisca}</svg>
+      <svg class="wheel-pin" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35 4.6 13A7.6 7.6 0 1 1 19.4 13Z" fill="#F3D58A" stroke="#8A5A18" stroke-width="1"/><circle cx="12" cy="11.6" r="3.4" fill="#B0244E" stroke="#FFE7A3" stroke-width="1"/></svg>${azevinho}
       <button class="wheel-hub" aria-label="Girar a roleta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.8 4h2.4v5.6h5v2.4h-5V20h-2.4v-8h-5V9.6h5z" fill="currentColor"/></svg></button>
     </div></div>`;
 }
@@ -1550,27 +1591,27 @@ function rodarCabine(bt, onFim, timers = [], opt = {}) {
   const rapido = reduced(), at = (f, ms) => timers.push(setTimeout(f, rapido ? 0 : ms));
   const fl = bt.querySelector('.bt-flash'), cab = bt.querySelector('.bt-cab'), num = bt.querySelector('.bt-conta b');
   /* 1. contagem 3-2-1 */
-  if (!rapido) ['3', '2', '1'].forEach((t, k) => at(() => { num.textContent = t; num.classList.remove('on'); void num.offsetWidth; num.classList.add('on'); }, 250 + k * 700));
+  if (!rapido) ['3', '2', '1'].forEach((t, k) => at(() => { Sfx.cabine('conta', k); num.textContent = t; num.classList.remove('on'); void num.offsetWidth; num.classList.add('on'); }, 250 + k * 700));
   /* 2. tudo escurece devagar */
-  at(() => bt.classList.add('bt-noite-on'), 2300);
+  at(() => { bt.classList.add('bt-noite-on'); Sfx.cabine('escurece'); }, 2300);
   /* 3. a cabine surge do escuro, com o facho de luz, e a luz rosa acende atrás da cortina */
-  at(() => { bt.classList.add('bt-surge'); if (opt.onSurge) opt.onSurge(); }, 4400);
-  at(() => bt.classList.add('bt-luz'), 5300);
+  at(() => { bt.classList.add('bt-surge'); Sfx.cabine('surge'); if (opt.onSurge) opt.onSurge(); }, 4400);
+  at(() => { bt.classList.add('bt-luz'); Sfx.cabine('luz'); }, 5300);
   /* 4. quatro flashes */
   [6000, 6650, 7300, 7950].forEach((ms, k) => at(() => {
-    bt.style.setProperty('--pose', k);
+    bt.style.setProperty('--pose', k); Sfx.cabine('flash');
     fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
     cab.classList.add('bloom'); setTimeout(() => cab.classList.remove('bloom'), 260);
     if (opt.flash) opt.flash();
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
   }, ms));
   /* 5. a cortina abre no fundo de ouro, as tiras descem e as fotos se revelam */
-  at(() => { bt.classList.remove('bt-luz'); bt.classList.add('bt-abre'); }, 8600);
-  at(() => { bt.classList.add('bt-a'); if (opt.onTiras) opt.onTiras(); }, 9200);
-  at(() => bt.classList.add('bt-b'), 9800);
-  at(() => bt.classList.add('bt-rev'), 10100);
+  at(() => { bt.classList.remove('bt-luz'); bt.classList.add('bt-abre'); Sfx.cabine('cortina'); }, 8600);
+  at(() => { bt.classList.add('bt-a'); Sfx.cabine('tira'); if (opt.onTiras) opt.onTiras(); }, 9200);
+  at(() => { bt.classList.add('bt-b'); Sfx.cabine('tira'); }, 9800);
+  at(() => { bt.classList.add('bt-rev'); Sfx.cabine('revela'); }, 10100);
   /* 6. raios de ouro, faíscas e a luz volta */
-  at(() => { bt.classList.add('bt-final'); sparkBurst(bt.querySelector('.bt-janela')); bt.classList.remove('bt-noite-on'); }, 12800);
+  at(() => { bt.classList.add('bt-final'); Sfx.brilho(); sparkBurst(bt.querySelector('.bt-janela')); bt.classList.remove('bt-noite-on'); }, 12800);
   at(() => { if (onFim) onFim(); }, 13800);
 }
 function previaCabine() {
@@ -1672,7 +1713,7 @@ function rodarAlbum(box, onFim, timers = []) {
     clearTimeout(t);
     if (fim || !box.isConnected) return;
     if (k >= pgs.length - 1) { fim = true; onFim(); return; }
-    const p = pgs[k]; p.style.zIndex = 60; p.classList.add('virando', 'virou');
+    const p = pgs[k]; p.style.zIndex = 60; p.classList.add('virando', 'virou'); Sfx.pagina(k === 0);
     setTimeout(() => { p.classList.remove('virando'); p.classList.add('some'); }, 1850);
     pgs[k + 1].classList.add('atual'); faiscas();
     if (k === 0) { const fl = box.querySelector('.ab-flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); }
@@ -1888,6 +1929,7 @@ function bindLetter(root, L, mode, hooks = {}) {
   function show(s) {
     s.classList.remove('wait', 'pre'); void s.offsetWidth; s.classList.add('in');
     if (s.classList.contains('cine-photos')) { slides(s); return; }
+    if (s.id === 's-photos' && !reduced()) s.querySelectorAll('.pol').forEach((p, i) => later(() => Sfx.polaroide(), 420 + Math.min(i, 2) * 450 + Math.max(0, i - 2) * 90));
     if (s.id === 's-numbers') { later(() => countUp(s), reduced() ? 0 : 800); later(() => sparkBurst(s.querySelector('.heart-count')), 3100); } /* a contagem espera a parte aparecer */
     if (s.id === 's-message') escrever(s);
     else if (s.dataset.step === 'next') later(() => { const b = nextBtn(s); if (b) b.hidden = false; }, reduced() ? 0 : delayFor(s));
@@ -2086,7 +2128,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     const camera = cam.querySelector('.camera');
     camera.addEventListener('click', () => {
       if (cam.classList.contains('shot')) return;
-      cam.classList.add('shot');
+      cam.classList.add('shot'); Sfx.camera();
       try { if (navigator.vibrate) navigator.vibrate([10, 30, 60]); } catch (e) {}
       if (full && hooks.host && !reduced()) { const f = document.createElement('div'); f.className = 'screen-flash'; hooks.host.appendChild(f); setTimeout(() => f.remove(), 900); }
       later(() => mostrar(cam.querySelector('.cam-pol'), 140), reduced() ? 0 : 1400);

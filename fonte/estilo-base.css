@@ -716,7 +716,7 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 
 /* Roleta da Palavra: fina e elegante, com Jesus ao lado girando */
 .wheel-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;width:min(88cqw,380px);margin:24px auto 0}
-.jesus{position:relative;z-index:2;flex:none;width:34%;margin:0 -10% -1% 0}
+.jesus{position:relative;z-index:2;flex:none;width:40.8%;margin:0 -13% -1% 0}
 .jesus svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
 .jz-body{transform-box:view-box;transform-origin:62px 226px;animation:jzBob 4.2s ease-in-out infinite}
 @keyframes jzBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(-.8deg)}}
@@ -1882,14 +1882,13 @@ body.no-inicio .top-in{display:none}
 /* Roleta de Natal (até 25/12): luzes coloridas piscando, neve caindo e azevinho no ponteiro */
 .wheel-stage.natal .wheel-glow{background:radial-gradient(closest-side,rgba(255,70,90,.26),rgba(255,200,110,.14) 65%,rgba(255,200,110,0))}
 .wheel-stage.natal .wheel-rim .bulb{animation:luzCorre 1.8s linear infinite;animation-delay:calc(var(--i) * -.05s)}
-.wheel-pisca{position:absolute;left:-4.46%;top:-4.46%;width:108.93%;height:108.93%;pointer-events:none;z-index:1;overflow:visible}
-.wheel-pisca .lz{animation:luzPisca 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.15s)}
-.wheel-pisca .lz:nth-child(3n+2){animation-duration:1.1s}
-.wheel-wrap.spinning .wheel-pisca .lz{animation-duration:.35s}
+.wheel-rim .lz{animation:luzPisca 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.15s)}
+.wheel-rim .lz:nth-child(3n+2){animation-duration:1.1s}
+.wheel-wrap.spinning .wheel-rim .lz{animation-duration:.35s}
 .wheel-wrap.spinning .wheel-rim .bulb{animation-duration:.6s}
 @keyframes luzPisca{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes luzCorre{0%,100%{opacity:1}40%{opacity:.15}}
-@media (prefers-reduced-motion:reduce){.wheel-pisca .lz,.wheel-stage.natal .wheel-rim .bulb{animation:none}}
+@media (prefers-reduced-motion:reduce){.wheel-rim .lz,.wheel-stage.natal .wheel-rim .bulb{animation:none}}
 .wheel-holly{position:absolute;left:50%;top:-6.5%;z-index:4;width:19%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .wheel-neve{position:absolute;inset:-14% -4% 0;overflow:hidden;pointer-events:none;z-index:1;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 .wheel-neve i{position:absolute;top:-20px;left:var(--x);font-style:normal;font-size:var(--s);color:#fff;opacity:.95;text-shadow:0 0 6px rgba(255,255,255,.7);animation:wnCai var(--du) linear var(--d) infinite}
