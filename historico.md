@@ -254,3 +254,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 02/12 22h: Esquenta de Natal pronto para 03/12 0h30 até meio-dia (Padrão 19,99, Premium 24,99). Guardado, falta publicar.
 - 02/12 22h05: publicado (promoção 03/12 0h30–12h, 19,99/24,99).
 - 02/12 23h55: fechamento do dia: ≈ 34 vendas, R$ 821,64 líquido, anúncio R$ 754,06 com imposto, lucro ≈ R$ 68, ROAS 1,09.
+- 03/12 0h25: Meta: só o criativo CARTA 2 no ar (PRO MAX parado), orçamento da CARTA 2 em R$ 587.
