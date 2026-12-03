@@ -721,11 +721,8 @@ const Sfx = (() => {
     abertura: () => { try { return pronto() ? abertura() : () => {}; } catch (e) { return () => {}; } },
     /* toque de botão: "ding-ding" bem macio, duas notinhas suaves subindo (escolhido pelo dono em 03/12) */
     toque: fim(() => {
-      /* romântico: caixinha de música, Dó e Mi (terça doce), com um eco leve de sala */
-      const t = agora(), d = ac.createGain(); d.gain.value = 1; d.connect(out);
-      const e = ac.createGain(); e.gain.value = .35; d.connect(e).connect(salaDeConcerto());
-      [[1046.5, 0], [1318.5, .11]].forEach(([f, x]) => { tom(t + x, f, .028, .01, .5, 'sine', undefined, d); tom(t + x, f * 2, .006, .008, .25, 'sine', undefined, d); tom(t + x, f, .008, .01, .35, 'triangle', undefined, d); });
-      setTimeout(() => { try { d.disconnect(); } catch (err) {} }, 2500);
+      /* "tecla macia" (escolhida pelo dono em 03/12): um tic seco e baixinho, com um toque grave bem leve */
+      const t = agora(); ruido(t, .015, 5200, 2.5, .065); tom(t, 180, .042, .002, .04, 'sine', 120);
     }),
     /* roleta: os tiques acompanham a desaceleração do disco (mesma curva do CSS: 4,6 s, cubic-bezier(.12,.6,.08,1)) */
     roleta: fim((de, para, atraso) => {
