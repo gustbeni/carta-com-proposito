@@ -827,6 +827,21 @@ const Sfx = (() => {
         bate(t + .19, v); bate(t + .42, v * .7);
       }
     }),
+    /* tela do Pix abrindo: um sopro suave e duas notinhas calmas ("está pronto") */
+    pix: fim(() => {
+      const t = agora();
+      ruido(t, .6, 900, .8, .02, 'bandpass', .25, 2600);
+      tom(t + .18, 880, .022, .01, .6); tom(t + .18, 1760, .004, .006, .25);
+      tom(t + .36, 1318.5, .02, .01, .8); tom(t + .36, 2637, .004, .006, .3);
+    }),
+    /* pagamento aprovado e a carta abrindo: harpa subindo, sininhos e um brilho no fim */
+    aprovado: fim(() => {
+      const t = agora();
+      [587.3, 740, 880, 1174.7, 1480, 1760].forEach((f, i) => { tom(t + i * .09, f, .022, .004, 1.3, 'triangle'); tom(t + i * .09, f * 2, .005, .003, .5); });
+      [[1, .03], [2.76, .011], [5.4, .005]].forEach(([m, p]) => tom(t + .6, 1174.7 * m, p, .003, 1.8 / m + .3));
+      [3136, 3951, 4699].forEach((f, i) => tom(t + .75 + i * .11, f, .007, .004, .7));
+      ruido(t + .55, 1.2, 7000, .6, .012, 'bandpass', .3);
+    }),
     /* "Amém" e momentos de festa: brilho de sinos */
     brilho: fim(() => { const t = agora(); [1568, 1975.5, 2637].forEach((f, i) => sino(t + i * .09, f, .45)); })
   };
@@ -3299,6 +3314,7 @@ function openPix(pix, ate) {
     <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por <b id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
     <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
+  Sfx.pix();
   /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
   const end = ate || Date.now() + PIX_MS;
   const timer = setInterval(() => {
@@ -3347,7 +3363,7 @@ async function esperarPagamento(n) {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && pedido && !pedido.pago) esperarPagamento(0); });
 function approve(j = {}) {
-  clearTimeout(esperando); closeSheet();
+  clearTimeout(esperando); closeSheet(); if (!pedido.pago) Sfx.aprovado();
   pedido.pago = true; if (j.email === 'enviado') pedido.emailOk = true;
   if (!pedido.pagoEm) pedido.pagoEm = Date.now();
   if (!pedido.compraOk && !pedido.semEmail && isEmail(S.email)) identificarPixel(S.email, pedido.id);
