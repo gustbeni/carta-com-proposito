@@ -2028,3 +2028,10 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .ph .cap{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){.ph::before,figure.ph::after{animation:none;display:none}}
 .leve .ph::before,.leve figure.ph::after{display:none}
+/* 04/12: aviso do silencioso sem a caixinha; o texto pisca em ouro, com uma luz passando nas letras */
+.aviso-som{border:0;background:none;padding:2px 6px;border-radius:0;overflow:visible}
+.aviso-som::after{content:none;display:none}
+.aviso-som .as-txt{font-weight:600;background:linear-gradient(100deg,#C8922E 0%,#F7DC8A 30%,#FFF8E1 45%,#F7DC8A 60%,#C8922E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:asOuro 3.2s ease-in-out infinite,asPisca 1.6s ease-in-out infinite}
+@keyframes asOuro{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+@keyframes asPisca{0%,100%{filter:drop-shadow(0 0 2px rgba(255,200,90,.25))}50%{filter:drop-shadow(0 0 9px rgba(255,210,110,.85))}}
+@media (prefers-reduced-motion:reduce){.aviso-som .as-txt{animation:none}}

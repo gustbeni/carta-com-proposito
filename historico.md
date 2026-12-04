@@ -292,3 +292,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 15h05: polaroides do montador com moldura de ouro. Guardado sem publicar.
 - 04/12 15h08: moldura de ouro das polaroides mais elegante (champanhe suave com filete fino). Guardado sem publicar.
 - 04/12 15h12: polaroides do montador com luz de ouro correndo pela borda e brilho atravessando as fotos escolhidas. Guardado sem publicar.
+- 04/12 15h10: aviso do silencioso sem a caixinha; texto em ouro piscando com luz passando. Guardado sem publicar.
