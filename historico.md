@@ -297,3 +297,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 15h10: 1ª tela tenta tocar o coração já ao abrir (sem esperar toque); onde o navegador bloqueia som sem toque, começa no 1º toque. Guardado sem publicar.
 - 04/12 15h12: o site tenta liberar o som ao abrir em qualquer tela (coração da 1ª tela e da data e todos os efeitos); onde o navegador bloqueia, libera no 1º toque. Guardado sem publicar.
 - 04/12 15h10: publicado (som tenta tocar já ao abrir, em qualquer tela).
+- 04/12 16h30: selo "Site oficial · cartacomproposito.com.br" da 1ª tela foi para o rodapé (embaixo do "Dúvidas?"). Guardado sem publicar.

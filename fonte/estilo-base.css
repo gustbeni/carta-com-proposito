@@ -2035,3 +2035,6 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 @keyframes asOuro{0%{background-position:100% 0}55%,100%{background-position:0 0}}
 @keyframes asPisca{0%,100%{filter:drop-shadow(0 0 2px rgba(255,200,90,.25))}50%{filter:drop-shadow(0 0 9px rgba(255,210,110,.85))}}
 @media (prefers-reduced-motion:reduce){.aviso-som .as-txt{animation:none}}
+/* 04/12: selo "Site oficial" no rodapé da 1ª tela (antes no topo) */
+.aviso-som{margin-top:6px}
+.site-oficial.rodape{margin:26px auto 4px;font-size:13.5px;opacity:.85}
