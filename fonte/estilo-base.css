@@ -1996,3 +1996,7 @@ body.no-inicio .top .luzes{display:none}
 @keyframes anjoAur{0%,100%{opacity:.6}50%{opacity:1}}
 @media (max-width:380px){.rc-ave{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.rc-ave .rc-ave-c,.rc-ave .rc-asa,.rc-ave .rc-aur{animation:none}}
+/* 04/12: ocasiões sem o balanço de um lado para o outro (texto e 😭 parados; a lágrima continua escorrendo) */
+.tile .occ-txt{animation:none}
+.tile.occ-ouro .occ-txt{animation:goldShine 7s linear infinite}
+.tile .occ-emo.chora{animation:none}

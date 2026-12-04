@@ -287,3 +287,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 14h50: Meu acesso, texto de ajuda: "Chame a gente no Instagram @carta.comproposito caso precise de qualquer suporte com o presente. Se precisar, enviaremos novamente o link da sua carta pronta 💌❤️". Guardado sem publicar.
 - 04/12 14h49: publicado (relógio de coração com anjinhos e som no passo da data; texto de suporte no Meu acesso).
 - 04/12 14h58: relógio de coração com anjinhos maior (205 px, anjinhos 58 px). Guardado sem publicar.
+- 04/12 15h00: ocasiões sem o balanço de um lado para o outro (texto parado; 😭 parado com a lágrima escorrendo; ❤️ continua pulsando). Guardado sem publicar.
