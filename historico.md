@@ -283,3 +283,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 14h50: passo da data com o relógio de coração da carta (dias no meio, ponteiro girando, coraçõezinhos subindo, segundos contando) batendo junto com o som do coração (começa no 1º toque). Guardado sem publicar.
 - 04/12 14h45: relógio de coração da data menor e mais fino (traço fino, número em itálico, menos coraçõezinhos). Guardado sem publicar.
 - 04/12 14h50: dois passarinhos de cuco dourados ao lado do relógio de coração (pulam e batem as asas, um de cada vez). Guardado sem publicar.
+- 04/12 14h50: anjinhos dourados no lugar dos passarinhos ao lado do relógio de coração (flutuam, batem as asas, auréola brilhando). Guardado sem publicar.

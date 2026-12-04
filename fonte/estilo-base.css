@@ -1981,15 +1981,18 @@ body.no-inicio .top .luzes{display:none}
 .rel-cor .fh{bottom:22%}
 .rc-tick{margin:10px 0 0;padding:0;border:0;background:none;font:italic 400 13px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.rel-cor .hc-heart,.rel-cor .hc-dial,.rel-cor .hc-hand,.rel-cor .fh{animation:none}}
-/* 04/12: passarinhos de cuco ao lado do relógio de coração */
-.rc-linha{display:flex;align-items:flex-end;justify-content:center;gap:6px}
-.rc-ave{width:44px;height:40px;flex:none;margin-bottom:22px;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
-.rc-ave.dir{transform:scaleX(-1)}
-.rc-ave .rc-ave-c{transform-box:view-box;transform-origin:20px 37px;animation:cuco 6s ease-in-out infinite}
-.rc-ave.dir .rc-ave-c{animation-delay:-3s}
-.rc-ave .rc-asa{transform-box:fill-box;transform-origin:20% 50%;animation:cucoAsa 6s ease-in-out infinite}
-.rc-ave.dir .rc-asa{animation-delay:-3s}
-@keyframes cuco{0%,62%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(0,-1px) rotate(-2deg)}68%{transform:translate(3px,-9px) rotate(-8deg)}74%{transform:translate(4px,0) rotate(4deg)}79%{transform:translate(4px,-4px) rotate(-3deg)}85%{transform:translate(2px,0) rotate(0)}92%{transform:translate(0,0) rotate(0)}}
-@keyframes cucoAsa{0%,64%,88%,100%{transform:rotate(0)}67%,73%,79%{transform:rotate(-38deg)}70%,76%,82%{transform:rotate(8deg)}}
-@media (max-width:360px){.rc-ave{width:36px;height:33px}}
-@media (prefers-reduced-motion:reduce){.rc-ave .rc-ave-c,.rc-ave .rc-asa{animation:none}}
+/* 04/12: anjinhos ao lado do relógio de coração (antes passarinhos de cuco) */
+.rc-linha{display:flex;align-items:center;justify-content:center;gap:4px}
+.rc-ave{width:46px;height:46px;flex:none;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,220,140,.35))}
+.rc-ave .rc-ave-c{animation:anjoFlutua 3.4s ease-in-out infinite}
+.rc-ave.dir .rc-ave-c{animation-delay:-1.7s}
+@keyframes anjoFlutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.rc-ave .rc-asa{transform-box:fill-box;animation:anjoAsa .7s ease-in-out infinite}
+.rc-ave .rc-asa.e{transform-origin:100% 70%}
+.rc-ave .rc-asa.d{transform-origin:0 70%;animation-name:anjoAsaD}
+@keyframes anjoAsa{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes anjoAsaD{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.rc-ave .rc-aur{animation:anjoAur 2.4s ease-in-out infinite}
+@keyframes anjoAur{0%,100%{opacity:.6}50%{opacity:1}}
+@media (max-width:360px){.rc-ave{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.rc-ave .rc-ave-c,.rc-ave .rc-asa,.rc-ave .rc-aur{animation:none}}
