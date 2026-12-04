@@ -289,3 +289,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 14h58: relógio de coração com anjinhos maior (205 px, anjinhos 58 px). Guardado sem publicar.
 - 04/12 15h00: ocasiões sem o balanço de um lado para o outro (texto parado; 😭 parado com a lágrima escorrendo; ❤️ continua pulsando). Guardado sem publicar.
 - 04/12 15h05: fotos a mais (Premium/adicionais com 2+ partes): aviso "👇 Desça a tela: tem N partes para colocar fotos (...)" e botão flutuante "Desça para ver mais ↓" que leva à próxima parte e some no fim da página. Guardado sem publicar.
+- 04/12 15h05: polaroides do montador com moldura de ouro. Guardado sem publicar.
