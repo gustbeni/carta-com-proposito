@@ -1970,20 +1970,20 @@ body.no-inicio .top .luzes{display:none}
 
 /* 04/12: relógio de coração no passo da data, batendo no ritmo do som (1,6 s: tum-tum) */
 .rel-cor{display:flex;flex-direction:column;align-items:center;margin-top:0}
-.rel-cor .heart-count{width:min(42vw,158px);margin-top:14px}
+.rel-cor .heart-count{width:min(52vw,205px);margin-top:16px}
 .rel-cor .hc-dial{opacity:.7}
 .rel-cor .hc-hand{filter:drop-shadow(0 0 2px rgba(255,150,180,.5))}
 .rel-cor .hc-heart{animation:rcBate 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,170,120,.3))}
 @keyframes rcBate{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.08)}19%{transform:scale(1.01)}26%{transform:scale(1.05)}}
 .rel-cor .hc-num span{display:flex;flex-direction:column;align-items:center;line-height:1}
-.rel-cor .rc-n{font:italic 500 32px/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums;filter:drop-shadow(0 0 12px rgba(255,190,90,.45))}
-.rel-cor .hc-num small{margin-top:3px;font:500 8.5px/1.2 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+.rel-cor .rc-n{font:italic 500 40px/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums;filter:drop-shadow(0 0 12px rgba(255,190,90,.45))}
+.rel-cor .hc-num small{margin-top:4px;font:500 10px/1.2 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
 .rel-cor .fh{bottom:22%}
-.rc-tick{margin:10px 0 0;padding:0;border:0;background:none;font:italic 400 13px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rc-tick{margin:12px 0 0;padding:0;border:0;background:none;font:italic 400 13px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.rel-cor .hc-heart,.rel-cor .hc-dial,.rel-cor .hc-hand,.rel-cor .fh{animation:none}}
 /* 04/12: anjinhos ao lado do relógio de coração (antes passarinhos de cuco) */
 .rc-linha{display:flex;align-items:center;justify-content:center;gap:4px}
-.rc-ave{width:46px;height:46px;flex:none;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,220,140,.35))}
+.rc-ave{width:58px;height:58px;flex:none;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,220,140,.35))}
 .rc-ave .rc-ave-c{animation:anjoFlutua 3.4s ease-in-out infinite}
 .rc-ave.dir .rc-ave-c{animation-delay:-1.7s}
 @keyframes anjoFlutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
@@ -1994,5 +1994,5 @@ body.no-inicio .top .luzes{display:none}
 @keyframes anjoAsaD{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
 .rc-ave .rc-aur{animation:anjoAur 2.4s ease-in-out infinite}
 @keyframes anjoAur{0%,100%{opacity:.6}50%{opacity:1}}
-@media (max-width:360px){.rc-ave{width:38px;height:38px}}
+@media (max-width:380px){.rc-ave{width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.rc-ave .rc-ave-c,.rc-ave .rc-asa,.rc-ave .rc-aur{animation:none}}
