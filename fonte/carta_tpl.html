@@ -3499,6 +3499,11 @@ function coracaoInicio(reinicia) {
 }
 ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!(naTelaInicial() || naTelaData()) || Sfx.rodando() || (e.target.closest && e.target.closest('[data-rec], #exBtn, #exPremium, #meuAcessoLink'))) return; Sfx.pronto(); setTimeout(coracaoInicio, 120); }, { capture: true, passive: true }));
 document.addEventListener('visibilitychange', () => coracaoInicio());
+/* 04/12: tenta tocar o coração já ao abrir. Alguns navegadores deixam (o do Instagram às vezes deixa); os que bloqueiam som sem toque
+   (Safari e Chrome do celular) começam no primeiro toque na tela, como antes. */
+let tentouSomAoAbrir = 0;
+const tentaSomAoAbrir = () => { if (tentouSomAoAbrir++ > 6 || Sfx.rodando() || !naTelaInicial()) return; Sfx.pronto(); setTimeout(() => { if (Sfx.rodando()) coracaoInicio(); else setTimeout(tentaSomAoAbrir, 700); }, 200); };
+setTimeout(tentaSomAoAbrir, 400);
 setInterval(coracaoInicio, 700); /* prévia aberta por cima ou outra tela: para; voltou: bate de novo */
 function go(i, dir) { S.view = 'step'; S.step = Math.max(0, Math.min(STEPS.length - 1, i)); save(); render(dir || 'fwd'); }
 /* "Editar alguma coisa": a pessoa muda uma etapa e volta direto para a carta pronta */

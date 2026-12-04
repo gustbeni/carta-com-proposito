@@ -294,3 +294,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 15h12: polaroides do montador com luz de ouro correndo pela borda e brilho atravessando as fotos escolhidas. Guardado sem publicar.
 - 04/12 15h10: aviso do silencioso sem a caixinha; texto em ouro piscando com luz passando. Guardado sem publicar.
 - 04/12 15h05: publicado (relógio e anjinhos maiores, ocasiões sem balançar, aviso para descer na Premium, polaroides com moldura de ouro e luz passando, aviso do silencioso em ouro).
+- 04/12 15h10: 1ª tela tenta tocar o coração já ao abrir (sem esperar toque); onde o navegador bloqueia som sem toque, começa no 1º toque. Guardado sem publicar.
