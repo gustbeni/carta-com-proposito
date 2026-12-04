@@ -2486,6 +2486,7 @@ const VIEWS = {
     const sub = partes.length > 1 ? `Coloque ${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}.` : f ? `Coloque mais ${nf} polaroides. Elas aparecem junto com as outras, na parte das fotos.` : fm ? 'Escolha as fotos do mini filme do casal.' : 'Escolha mais 4 fotos para a cabine de fotos.';
     return `<p class="eyebrow">${prem ? 'Versão Premium ✨' : 'Adicionais ✨'}</p><h1 class="h1" tabindex="-1">Mais fotos de <em>vocês</em></h1>
       <p class="sub">${sub}</p>
+      ${partes.length > 1 ? `<p class="desca-aviso"><span class="da-seta" aria-hidden="true">👇</span><span>Desça a tela: tem <b>${partes.length} partes</b> para colocar fotos (${[f && 'polaroides', fm && 'mini filme', cb && 'cabine de fotos'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}).</span></p>` : ''}
       ${f ? `<p class="group-label">Mais ${nf} polaroides</p><p class="hint">${prem ? 'Elas entram no álbum de ouro junto com as outras.' : 'Elas ficam penduradas junto com as outras.'}</p>
       <div class="photos">${(prem ? [4, 5, 6] : polIdx(S).slice(3)).map(photoSlot).join('')}</div>` : ''}
       ${fm && prem ? `<p class="group-label">Mini filme do casal</p><p class="hint">Até 7 fotos que viram um filminho com transições, frases românticas, música e uma tela final especial. Se deixar vazio, o filme usa as fotos da carta.</p>
@@ -2684,7 +2685,17 @@ const BIND = {
     $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); });
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
-  extras(el) { BIND.fotos(el); },
+  extras(el) {
+    BIND.fotos(el);
+    /* 04/12: botãozinho "Desça para ver mais" em cima da barra, até a pessoa chegar no fim da página */
+    if (el.querySelectorAll('.photos').length < 2) return;
+    const pill = document.createElement('button'); pill.className = 'desca-pill'; pill.type = 'button'; pill.setAttribute('data-sem-som', '');
+    pill.innerHTML = 'Desça para ver mais <span aria-hidden="true">↓</span>';
+    pill.addEventListener('click', () => { const g = [...el.querySelectorAll('.group-label')]; const alvo = g.find(x => x.getBoundingClientRect().top > innerHeight * .45) || g[g.length - 1]; if (alvo) window.scrollTo({ top: scrollY + alvo.getBoundingClientRect().top - 90, behavior: 'smooth' }); });
+    document.body.appendChild(pill);
+    const ver = () => { if (!pill.isConnected) { removeEventListener('scroll', ver); return; } const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 160; pill.classList.toggle('some', fim); };
+    addEventListener('scroll', ver, { passive: true }); setTimeout(ver, 50);
+  },
   final(el) {
     el.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.th; S.themeTouched = true; el.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', x === b)); changed(); }));
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { S.music = b.dataset.m; if (S.music !== 'instrumental') Music.stop(); save(); rerender(); if (S.music === 'link') setTimeout(() => { const l = $('#fLink'); if (l) l.focus(); }, 60); }));
@@ -3565,6 +3576,7 @@ function etapa(nome) {
   try { const i = new Image(); i.src = '/e.gif?s=' + encodeURIComponent(nome); } catch (e) {}
 }
 function render(dir) {
+  document.querySelectorAll('.desca-pill').forEach(e => e.remove());
   const scr = $('#screen');
   if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
   if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) { setTimeout(preSubirFotos, 600); setTimeout(aquecerPagamento, 900); }

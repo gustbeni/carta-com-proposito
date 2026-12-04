@@ -2000,3 +2000,13 @@ body.no-inicio .top .luzes{display:none}
 .tile .occ-txt{animation:none}
 .tile.occ-ouro .occ-txt{animation:goldShine 7s linear infinite}
 .tile .occ-emo.chora{animation:none}
+/* 04/12: fotos a mais (Premium): aviso para descer a tela */
+.desca-aviso{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:11px 14px;border-radius:14px;border:1px solid rgba(236,193,107,.45);background:rgba(236,193,107,.1);font:500 14.5px/1.35 var(--f-ui);color:var(--ink)}
+.desca-aviso b{color:var(--acc,#ECC16B)}
+.desca-aviso .da-seta{font-size:20px;flex:none;animation:daPula 1.2s ease-in-out infinite}
+@keyframes daPula{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.desca-pill{position:fixed;left:50%;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:31;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:rgba(40,9,32,.92);border:1px solid rgba(236,193,107,.6);color:#F7DC8A;font:600 14px/1 var(--f-ui);box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:opacity .3s,transform .3s;animation:daPill 1.6s ease-in-out infinite}
+.desca-pill span{display:inline-block;animation:daPula 1.2s ease-in-out infinite}
+.desca-pill.some{opacity:0;pointer-events:none;transform:translate(-50%,10px)}
+@keyframes daPill{0%,100%{box-shadow:0 10px 24px -10px rgba(0,0,0,.8),0 0 0 0 rgba(236,193,107,.35)}50%{box-shadow:0 10px 24px -10px rgba(0,0,0,.8),0 0 0 7px rgba(236,193,107,0)}}
+@media (prefers-reduced-motion:reduce){.desca-pill,.desca-pill span,.desca-aviso .da-seta{animation:none}}
