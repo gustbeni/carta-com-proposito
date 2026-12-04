@@ -276,3 +276,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 14h20: passo dos motivos com o pote balançando à direita das sugestões; cada motivo (tocado ou escrito) voa num bilhetinho para dentro do pote, a tampa pula e faz som. Guardado sem publicar.
 - 04/12 14h18: pote dos motivos fixo no lugar (não desce mais junto com a tela). Guardado sem publicar.
 - 04/12 14h20: pote dos motivos 20% maior. Guardado sem publicar.
+- 04/12 14h22: pote dos motivos virou o passo logo depois da data (ordem: quem, nomes, ocasião, fotos, data, motivos, versículos, mensagem, oração, cor e música; funil: p06-motivos, p07-versiculos, p08-mensagem). Guardado sem publicar.
