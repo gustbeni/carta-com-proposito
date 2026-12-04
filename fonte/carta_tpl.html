@@ -324,6 +324,8 @@ const RECIPIENTS = [
 const REC = Object.fromEntries(RECIPIENTS.map(r => [r.id, r]));
 /* 26/11: emoji no fim de cada opção do primeiro passo (as descrições saíram da tela) */
 const QUEM_EMO = { amor: '❤️' };
+/* 04/12: "Mãe ou pai" saiu da 1ª tela (pedido do dono); continua valendo nas cartas que já usam */
+const QUEM_FORA = ['pais'];
 
 const OCCASIONS = {
   amor: [
@@ -721,8 +723,30 @@ const Sfx = (() => {
     return () => { try { const n = ac.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(0, n + .5); setTimeout(() => bus.disconnect(), 900); } catch (e) {} };
   }
   const fim = f => (...a) => { if (!pronto()) return; try { f(...a); } catch (e) {} };
+  /* uma batida grave e abafada do coração (dest: para onde vai o som) */
+  function bate(t, v, dest) {
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(dest || out);
+    tom(t, 105, .16 * v, .006, .13, 'sine', 62, lp); tom(t, 210, .03 * v, .004, .07, 'sine', 120, lp); ruido(t, .05, 260, .9, .05 * v, 'bandpass', .004, undefined, lp);
+  }
+  /* 04/12: coração batendo sem parar na 1ª tela, no ritmo do ❤️ do "Meu amor" (0,9 s: tum-tum em 14% e 42%) */
+  let cLoop = null, cBus = null;
+  function coracaoPara() {
+    clearInterval(cLoop); cLoop = null;
+    if (cBus) { const b = cBus, n = ac.currentTime; cBus = null; try { b.gain.cancelScheduledValues(n); b.gain.setValueAtTime(b.gain.value, n); b.gain.linearRampToValueAtTime(0, n + .25); setTimeout(() => b.disconnect(), 500); } catch (e) {} }
+  }
+  function coracaoLoop() {
+    if (cLoop || !ac || ac.state !== 'running') return null;
+    cBus = ac.createGain(); cBus.gain.value = 1; cBus.connect(out);
+    const t0 = ac.currentTime + .08, bus = cBus; let k = 0;
+    const agenda = () => { if (bus !== cBus) return; while (t0 + k * .9 < ac.currentTime + 1.5) { const t = t0 + k * .9; bate(t + .126, .75, bus); bate(t + .378, .5, bus); k++; } };
+    agenda(); cLoop = setInterval(agenda, 400);
+    return (t0 - ac.currentTime) * 1000;
+  }
   return {
     pronto,
+    rodando: () => !!ac && ac.state === 'running',
+    coracaoLoop: () => { try { return coracaoLoop(); } catch (e) { return null; } },
+    coracaoPara: () => { try { if (ac) coracaoPara(); } catch (e) {} },
     abertura: () => { try { return pronto() ? abertura() : () => {}; } catch (e) { return () => {}; } },
     /* toque de botão: "ding-ding" bem macio, duas notinhas suaves subindo (escolhido pelo dono em 03/12) */
     toque: fim(() => {
@@ -818,10 +842,6 @@ const Sfx = (() => {
     /* coração batendo (tum-tum) no mesmo ritmo do coração da tela (1,6 s): grave e abafado, audível até no alto-falante do celular */
     coracao: fim((voltas = 5) => {
       const t0 = agora();
-      const bate = (t, v) => {
-        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(out);
-        tom(t, 105, .16 * v, .006, .13, 'sine', 62, lp); tom(t, 210, .03 * v, .004, .07, 'sine', 120, lp); ruido(t, .05, 260, .9, .05 * v, 'bandpass', .004, undefined, lp);
-      };
       for (let k = 0; k < voltas; k++) {
         const t = t0 + k * 1.6, v = k < voltas - 2 ? 1 : k === voltas - 2 ? .7 : .45;
         bate(t + .19, v); bate(t + .42, v * .7);
@@ -2341,7 +2361,7 @@ function loadDraft() {
   const s = Object.assign(JSON.parse(JSON.stringify(BLANK)), store.get(KEY) || {});
   s.photos = [...Array(NFOTOS).keys()].map(i => store.read(PKEY(i)));
   while (s.captions.length < 7) s.captions.push('');
-  if (!s.recipient || !OCC[s.occasion]) { if (s.view !== 'step' || s.step > 1) { s.view = 'step'; s.step = s.recipient ? 1 : 0; } }
+  if (!s.recipient || !OCC[s.occasion]) { const io = 2; /* posição da ocasião em STEPS (04/12: depois dos nomes) */ if (s.view !== 'step' || s.step > io) { s.view = 'step'; s.step = s.recipient ? io : 0; } }
   if (s.view === 'done' && !s.code) s.view = 'ready';
   return s;
 }
@@ -2371,12 +2391,13 @@ const curOcc = () => OCC[S.occasion] || OCCASIONS[S.recipient || 'amor'][0];
 const curTheme = () => S.theme || (REC[S.recipient] || REC.amor).theme;
 
 /* ----- Passos ----- */
+/* 04/12: nomes antes da ocasião e fotos antes da data (pedido do dono) */
 const STEPS = [
   { id: 'quem', label: 'Para quem', sec: 's-cover', ok: () => !!S.recipient, summary: () => S.recipient ? REC[S.recipient].label : '' },
-  { id: 'ocasiao', label: 'Ocasião', sec: 's-cover', ok: () => !!OCC[S.occasion], summary: () => OCC[S.occasion] ? OCC[S.occasion].label : '' },
   { id: 'nomes', label: 'Nomes', sec: 's-cover', ok: () => !!(S.to.trim() && S.from.trim()), summary: () => `${S.to} e ${S.from}` },
-  { id: 'data', label: 'Data especial', sec: 's-numbers', optional: true, empty: () => !S.date, ok: () => !S.date || validDate(S.date), summary: () => S.date ? longDate(parseISO(S.date)) : 'Sem data' },
+  { id: 'ocasiao', label: 'Ocasião', sec: 's-cover', ok: () => !!OCC[S.occasion], summary: () => OCC[S.occasion] ? OCC[S.occasion].label : '' },
   { id: 'fotos', label: 'Fotos', sec: 's-photos', optional: true, empty: () => !S.photos.some(Boolean), ok: () => true, summary: () => { const n = S.photos.filter(Boolean).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos'; } },
+  { id: 'data', label: 'Data especial', sec: 's-numbers', optional: true, empty: () => !S.date, ok: () => !S.date || validDate(S.date), summary: () => S.date ? longDate(parseISO(S.date)) : 'Sem data' },
   { id: 'versiculos', label: 'Versículos', sec: 's-verses', ok: () => S.verses.length > 0, summary: () => S.verses.map(id => VERSES[id][0]).join(' · ') },
   { id: 'mensagem', label: 'Mensagem', sec: 's-message', optional: true, empty: () => !S.message.trim(), ok: () => true, summary: () => S.message.trim() ? S.message.trim().slice(0, 60) + '…' : 'Mensagem pronta' },
   { id: 'motivos', label: 'Pote dos motivos', sec: 's-jar', optional: true, empty: () => !S.reasons.length, ok: () => true, summary: () => S.reasons.length ? `${S.reasons.length} motivos` : '5 motivos prontos' },
@@ -2398,7 +2419,7 @@ const VIEWS = {
   quem() {
     return `${seloSite('Site oficial').replace('site-oficial', 'site-oficial topo')}<p class="aviso-som"><span class="as-ic" aria-hidden="true">🔊</span>Para melhor experiência, tire o seu celular do silencioso</p><div class="hero-env">${envHTML({ to: 'você', initial: '' }, { static: true })}<span class="hero-raio" aria-hidden="true"></span></div>
       <h1 class="h1" tabindex="-1">Para quem é a sua <em>carta</em>?</h1>
-      <div class="stack">${RECIPIENTS.map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
+      <div class="stack">${RECIPIENTS.filter(r => !QUEM_FORA.includes(r.id) || r.id === S.recipient).map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
       <div class="ex-links"><button class="link ex-link ex-premium" id="exPremium"><span class="emo" aria-hidden="true">👁️</span> Ver prévia carta Premium</button>
       <button class="link ex-link" id="exBtn"><span class="emo" aria-hidden="true">👁️</span> Ver prévia carta Padrão</button></div>
       <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Entrar no Meu acesso</a></p>${ajudaLinha('Dúvidas?', 'Oi! Tenho uma dúvida sobre a Carta com Propósito.')}`;
@@ -2564,7 +2585,7 @@ const BIND = {
       const o = OCC[b.dataset.occ];
       if (S.occasion !== o.id) { S.occasion = o.id; S.verses = o.verses.slice(0, 2); S.message = ''; ui.moreVerses = false; }
       el.querySelectorAll('[data-occ]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      save(); setTimeout(() => go(2), 240);
+      save(); setTimeout(() => go(idxPasso('ocasiao') + 1), 240);
     }));
   },
   nomes(el) {
@@ -2856,11 +2877,11 @@ function acessoView() {
       <p class="sub">Agora é só entregar.</p>
       <div id="mailArea" class="ace-mail"></div></div>`
     : `<div class="done-head"><p class="eyebrow">Meu acesso</p><h1 class="h1" tabindex="-1">Suas <em>cartas</em></h1>
-      <p class="sub">${temLista ? 'Copie o link, baixe o QR code ou mude a carta.' : 'Digite o e-mail que você usou no pagamento para ver as cartas que comprou.'}</p></div>`;
+      <p class="sub">${temLista ? 'Copie o link, baixe o QR code ou mude a carta.' : 'Digite o seu e-mail para ver as suas cartas.'}</p></div>`;
   if (!temLista) {
-    h += `<form class="ace-form" id="aceForm" novalidate><div class="field"><label for="aceEmail">E-mail da compra</label><input class="input" id="aceEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="${esc(acesso.email)}"><p class="err" id="aceErr" hidden>Confira o e-mail: falta algo como @gmail.com.</p></div>
+    h += `<form class="ace-form" id="aceForm" novalidate><div class="field"><label for="aceEmail">Seu e-mail</label><input class="input" id="aceEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="${esc(acesso.email)}"><p class="err" id="aceErr" hidden>Confira o e-mail: falta algo como @gmail.com.</p></div>
       <button class="btn btn-primary w" type="submit">Ver minhas cartas</button></form>
-      <div class="ace-ajuda"><b>Pagou sem e-mail e a carta sumiu?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> com o comprovante do Pix, e enviamos o link da sua carta.<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
+      <div class="ace-ajuda"><b>Fez a carta sem e-mail e ela sumiu?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> com o print do Pix, e enviamos o link da sua carta.<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
   } else if (!soLocal && !novo) {
     h += `<p class="ace-quem">Cartas de <b>${esc(acesso.email)}</b> · <button class="link" id="aceTrocar">Trocar e-mail</button></p>`;
   }
@@ -3350,7 +3371,7 @@ function cartaoRecusadoSheet() {
   clearTimeout(esperando); esperando = null; track('cartao_recusado');
   const valor = brl(precoTotal(S.plano, S.extras));
   openSheet(`<p class="eyebrow">Cartão de crédito</p><h2 class="h2">Seu cartão não foi aprovado</h2>
-    <p class="sub">O Mercado Pago recusou por segurança. Isso é comum na <b>primeira compra</b> com o cartão em um site novo ou em um celular diferente do que você costuma usar. <b>Nada foi cobrado.</b></p>
+    <p class="sub">O Mercado Pago recusou por segurança. Isso é comum na <b>primeira vez</b> que o cartão é usado em um site novo ou em um celular diferente do que você costuma usar. <b>Nada foi cobrado.</b></p>
     <p class="sub" style="margin-top:10px">Pague pelo <b>Pix</b>, que é aprovado na hora, ou tente de novo <b>à vista</b>.</p>
     <button class="btn btn-primary w" id="recusaPix" style="margin-top:20px">${ICON.lock}Pagar ${valor} com Pix</button>
     <button class="btn btn-ghost w" id="recusaCartao" style="margin-top:10px">Tentar de novo com cartão</button>`);
@@ -3417,6 +3438,19 @@ function openPreview(withBuy) {
 }
 
 /* ----- Navegação ----- */
+/* 04/12: som do coração na 1ª tela. O navegador só deixa tocar som depois do primeiro toque na tela,
+   então o coração começa a bater no primeiro toque (ou já, se o som já foi liberado) e para ao sair da tela. */
+const naTelaInicial = () => document.body.classList.contains('no-inicio') && !document.hidden && $('#viewer').hidden;
+function coracaoInicio() {
+  if (!naTelaInicial() || reduced()) { Sfx.coracaoPara(); return; }
+  if (Sfx.rodando()) {
+    const atraso = Sfx.coracaoLoop(); if (atraso == null) return;
+    setTimeout(() => { const e = $('.quem-emo.pulsa'); if (e) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; } }, atraso);
+  }
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!naTelaInicial() || Sfx.rodando() || (e.target.closest && e.target.closest('[data-rec], #exBtn, #exPremium, #meuAcessoLink'))) return; Sfx.pronto(); setTimeout(coracaoInicio, 120); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => coracaoInicio());
+setInterval(coracaoInicio, 700); /* prévia aberta por cima ou outra tela: para; voltou: bate de novo */
 function go(i, dir) { S.view = 'step'; S.step = Math.max(0, Math.min(STEPS.length - 1, i)); save(); render(dir || 'fwd'); }
 /* "Editar alguma coisa": a pessoa muda uma etapa e volta direto para a carta pronta */
 function verCartaFinal() { ui.editando = false; Music.stop(); S.view = 'ready'; save(); render('fwd'); track('ViewContent', { content_name: 'Prévia da carta' }); openPreview(true); }
@@ -3463,7 +3497,7 @@ function render(dir) {
   if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
   if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) { setTimeout(preSubirFotos, 600); setTimeout(aquecerPagamento, 900); }
   document.body.classList.toggle('na-acesso', naAcesso());
-  document.body.classList.toggle('no-inicio', !naAcesso() && S.view === 'step' && S.step === 0); /* 29/11: na 1ª tela some o "Carta com Propósito" do topo, para o resto subir */
+  document.body.classList.toggle('no-inicio', !naAcesso() && S.view === 'step' && S.step === 0); coracaoInicio(); /* 29/11: na 1ª tela some o "Carta com Propósito" do topo, para o resto subir */
   if (naAcesso()) { scr.innerHTML = acessoView(); bindAcesso(scr); }
   else if (S.view === 'step') { if (!passoValido(S.step)) S.step = passosValidos().filter(i => i < S.step).pop() || 0; const id = STEPS[S.step].id; scr.innerHTML = VIEWS[id](); BIND[id](scr); }
   else if (S.view === 'ready') { scr.innerHTML = readyView(); bindReady(scr); }
