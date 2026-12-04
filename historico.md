@@ -278,3 +278,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 14h20: pote dos motivos 20% maior. Guardado sem publicar.
 - 04/12 14h22: pote dos motivos virou o passo logo depois da data (ordem: quem, nomes, ocasião, fotos, data, motivos, versículos, mensagem, oração, cor e música; funil: p06-motivos, p07-versiculos, p08-mensagem). Guardado sem publicar.
 - 04/12 14h21: pote dos motivos logo depois das fotos (ordem: quem, nomes, ocasião, fotos, motivos, data, versículos, mensagem, oração, cor e música; funil: p05-motivos, p06-data). Guardado sem publicar.
+- 04/12 14h22: publicado (pote dos motivos com bilhetes voando, 20% maior, fixo, depois das fotos).
