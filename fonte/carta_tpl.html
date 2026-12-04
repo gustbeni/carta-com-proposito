@@ -2508,7 +2508,7 @@ const VIEWS = {
       <p class="sub">Cada motivo vira um bilhetinho no pote. Na carta, ${esc(toName())} tira um de cada vez.</p>
       <div class="add-row"><input class="input" id="fReason" maxlength="70" autocomplete="off" enterkeyhint="done" placeholder="Escreva um motivo"><button class="btn btn-dark" id="addReason">Adicionar</button></div>
       <div class="notes" id="notes">${S.reasons.map((x, i) => `<span class="note"><span>${esc(x)}</span><button data-rmr="${i}" aria-label="Remover motivo">${ICON.x}</button></span>`).join('')}</div>
-      ${sugs.length && S.reasons.length < 12 ? `<p class="group-label">Toque para adicionar</p><div class="sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>` : ''}
+      ${sugs.length && S.reasons.length < 12 ? `<p class="group-label">Toque para adicionar</p><div class="mot-area"><div class="sugs mot-sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>${potePasso()}</div>` : `<div class="mot-area so">${potePasso()}</div>`}
       <p class="hint">${S.reasons.length ? `${S.reasons.length} de 12 bilhetes no pote.` : 'Se pular, colocamos 5 motivos lindos no pote.'}</p>`;
   },
   oracao() {
@@ -2635,10 +2635,16 @@ const BIND = {
   },
   motivos(el) {
     const inp = $('#fReason', el);
-    const add = txt => { const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= 12) { toast('O pote já está cheio: são até 12 bilhetes.'); return; } if (!S.reasons.includes(t)) S.reasons.push(t); save(); rerender(true); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); };
-    $('#addReason', el).addEventListener('click', () => add(inp.value));
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(inp.value); } });
-    el.querySelectorAll('[data-sug]').forEach(b => b.addEventListener('click', () => add(b.dataset.sug)));
+    const add = (txt, de) => {
+      const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= 12) { toast('O pote já está cheio: são até 12 bilhetes.'); return; }
+      if (S.reasons.includes(t)) return;
+      if (de === inp) inp.value = '';
+      /* 04/12: o bilhete voa até o pote e só depois entra na lista */
+      voaProPote(de, t, () => { if (!S.reasons.includes(t) && S.reasons.length < 12) S.reasons.push(t); save(); rerender(de === inp); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); poteRecebe(); });
+    };
+    $('#addReason', el).addEventListener('click', () => add(inp.value, inp));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(inp.value, inp); } });
+    el.querySelectorAll('[data-sug]').forEach(b => b.addEventListener('click', () => add(b.dataset.sug, b)));
     el.querySelectorAll('[data-rmr]').forEach(b => b.addEventListener('click', () => { S.reasons.splice(+b.dataset.rmr, 1); save(); rerender(); }));
   },
   oracao(el) {
@@ -3475,6 +3481,40 @@ function back() {
   if (S.view === 'step') { const ant = passosValidos().filter(i => i < S.step).pop(); if (ant != null) go(ant, 'back'); return; }
   if (S.view === 'ready') return go(ultimoPasso(), 'back');
   if (S.view === 'checkout') { S.view = 'ready'; save(); render('back'); }
+}
+/* 04/12: pote dos motivos no passo dos motivos (balançando), e os bilhetes voando para dentro dele */
+function potePasso() {
+  const n = S.reasons.length;
+  return `<div class="mot-pote" id="motPote" aria-hidden="true"><div class="jar">${jarSVG(Math.max(n, 5))}</div><span class="mot-n">${n ? `${n} no pote` : 'Pote dos motivos'}</span></div>`;
+}
+let voando = false;
+function voaProPote(de, txt, pronto) {
+  const pote = $('#motPote .jar');
+  if (!de || !pote || reduced() || voando) { pronto(); return; }
+  voando = true;
+  const a = de.getBoundingClientRect(), b = pote.getBoundingClientRect();
+  const cor = ['#FFD6E0', '#FFE7AE', '#E6D8FC', '#D2F2E5', '#FFD8CD', '#D9EBFC'][S.reasons.length % 6];
+  const v = document.createElement('div'); v.className = 'voa-bilhete'; v.textContent = txt; v.style.background = cor;
+  document.body.appendChild(v);
+  const w = v.offsetWidth, h = v.offsetHeight;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2;
+  const x1 = b.left + b.width * .5 - w / 2, y1 = b.top + b.height * .2 - h / 2;
+  const xm = (x0 + x1) / 2, ym = Math.min(y0, y1) - 70;
+  if (de.classList && de.classList.contains('sug')) de.style.visibility = 'hidden';
+  Sfx.papel(.3, .5);
+  const an = v.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(1) rotate(0)`, opacity: 1 },
+    { transform: `translate(${xm}px,${ym}px) scale(.75) rotate(-12deg)`, opacity: 1, offset: .5 },
+    { transform: `translate(${x1}px,${y1}px) scale(.22) rotate(14deg)`, opacity: .9, offset: .88 },
+    { transform: `translate(${x1}px,${y1 + 22}px) scale(.12) rotate(20deg)`, opacity: 0 }
+  ], { duration: 760, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
+  let feito = false; const fim = () => { if (feito) return; feito = true; v.remove(); voando = false; pronto(); };
+  an.onfinish = fim; setTimeout(fim, 1100);
+}
+function poteRecebe() {
+  const j = $('#motPote .jar'); if (!j) return;
+  j.classList.remove('tap', 'recebe'); void j.offsetWidth; j.classList.add('tap', 'recebe');
+  Sfx.pote(); setTimeout(() => j.classList.remove('tap', 'recebe'), 800);
 }
 function rerender(keepFocus) {
   const y = window.scrollY;

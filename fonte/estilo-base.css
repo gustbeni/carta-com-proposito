@@ -1954,3 +1954,16 @@ body.no-inicio .top .luzes{display:none}
 .tile .occ-emo.chora::after{content:"";position:absolute;left:24%;top:52%;width:5px;height:7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 35% 35%,#fff,#9fd4ff 45%,#4aa3f0);box-shadow:0 0 4px rgba(120,190,255,.8);opacity:0;animation:occLagrima 2.4s ease-in infinite}
 @keyframes occLagrima{0%,15%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:1;transform:translateY(0) scale(1)}70%{opacity:1;transform:translateY(14px) scale(1)}85%,100%{opacity:0;transform:translateY(20px) scale(.8)}}
 @media (prefers-reduced-motion:reduce){.tile .occ-emo.chora,.tile .occ-emo.chora::after{animation:none}}
+
+/* 04/12: pote dos motivos no passo dos motivos, à direita das sugestões, balançando; os bilhetes voam para dentro */
+.mot-area{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:start}
+.mot-area.so{display:block;margin-top:14px}
+.mot-pote{position:sticky;top:90px;text-align:center;margin-top:-6px}
+.mot-area.so .mot-pote{position:static;margin:6px auto 0;width:150px}
+.mot-pote .jar{width:100%;border-radius:20px}
+.mot-pote .jar.recebe svg{animation:jarRecebe .7s var(--ease)}
+@keyframes jarRecebe{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(4px) scale(1.06,.94)}65%{transform:translateY(-3px) scale(.98,1.03)}}
+.mot-n{display:block;margin-top:-2px;font:600 10.5px/1.25 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--acc,#ECC16B)}
+.mot-sugs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mot-sugs .sug{max-width:100%}
+.voa-bilhete{position:fixed;left:0;top:0;z-index:90;max-width:220px;padding:8px 12px;border-radius:7px;font:italic 500 15px/1.25 var(--f-display);color:#3B1A26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 18px -10px rgba(0,0,0,.7);pointer-events:none;will-change:transform}
