@@ -2555,12 +2555,22 @@ function relogioCoracao() {
   let ticks = '';
   for (let k = 0; k < 60; k++) ticks += `<path d="M100 ${k % 5 ? 8 : 5}V${k % 5 ? 13 : 17}" transform="rotate(${k * 6} 100 100)" stroke="#E9BC5C" stroke-width="${k % 5 ? .8 : 2}" opacity="${k % 5 ? .55 : .95}"/>`;
   const hearts = Array.from({ length: 4 }, (_, i) => `<i class="fh" style="--x:${22 + i * 17}%;--d:${(i * 1.2).toFixed(1)}s;--s:${6 + (i % 2) * 3}px"></i>`).join('');
-  return `<div class="rel-cor" aria-hidden="true"><div class="heart-count">
+  /* 04/12: dois passarinhos de cuco dourados, um de cada lado, que pulam e batem as asas, um de cada vez */
+  const ave = lado => `<svg class="rc-ave ${lado}" viewBox="0 0 44 40"><defs><linearGradient id="rcav${lado}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".55" stop-color="#E9BC5C"/><stop offset="1" stop-color="#A9761F"/></linearGradient></defs>
+    <path d="M4 37h36" stroke="#C9943B" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="rc-ave-c"><path d="M17 33v4M22 33v4" stroke="#C9943B" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M9 24 1 19l3 9Z" fill="url(#rcav${lado})" stroke="#8A5A18" stroke-width=".5"/>
+      <ellipse cx="19" cy="25" rx="11" ry="8.5" fill="url(#rcav${lado})" stroke="#8A5A18" stroke-width=".6"/>
+      <circle cx="29" cy="15" r="6.5" fill="url(#rcav${lado})" stroke="#8A5A18" stroke-width=".6"/>
+      <path d="M35 14l6 2-6 2Z" fill="#E0763A"/>
+      <circle cx="31" cy="13.5" r="1.2" fill="#3B1A26"/><circle cx="30.3" cy="17.3" r="1.7" fill="#FF8FB1" opacity=".7"/>
+      <path class="rc-asa" d="M12 23c4-6 11-6 14 0-4 5-10 5-14 0Z" fill="#D9A649" stroke="#8A5A18" stroke-width=".5"/></g></svg>`;
+  return `<div class="rel-cor" aria-hidden="true"><div class="rc-linha">${ave('esq')}<div class="heart-count">
       <svg class="hc-dial" viewBox="0 0 200 200"><circle cx="100" cy="100" r="97" fill="none" stroke="#E9BC5C" stroke-width=".8" opacity=".6"/>${ticks}</svg>
       <svg class="hc-hand" viewBox="0 0 200 200"><path d="M100 100V22" stroke="#F6DB92" stroke-width="1.4" stroke-linecap="round"/><path d="M100 26C96 22 95 18 97.5 16.5 99 15.6 100 16.6 100 18 100 16.6 101 15.6 102.5 16.5 105 18 104 22 100 26Z" fill="#FF8FB1"/><circle cx="100" cy="100" r="3" fill="#F6DB92"/></svg>
       <svg class="hc-heart" viewBox="-20 -18 40 36"><path d="${HEART_PATH}" transform="translate(0 2) scale(1.55)" fill="rgba(176,36,78,.18)" stroke="#F3D58A" stroke-width=".35"/></svg>
       <div class="hc-num">${ok ? `<span><b class="rc-n gold-t">${fmt(st.days)}</b><small>dias</small></span>` : '<span><b class="rc-n gold-t">♥</b><small>escolha a data</small></span>'}</div>
-      ${hearts}</div>
+      ${hearts}</div>${ave('dir')}</div>
     ${ok ? `<p class="rc-tick">e contando · <span data-rc-tick="${esc(S.date)}">${clockSince(S.date)}</span></p>` : ''}</div>`;
 }
 setInterval(() => { const t = document.querySelector('[data-rc-tick]'); if (t) t.textContent = clockSince(t.dataset.rcTick); }, 1000);
