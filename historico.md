@@ -270,3 +270,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 03/12 13h05: aviso na 1ª tela: '🔊 Para melhor experiência, tire o seu celular do silencioso'. Publicado 03/12 13h12.
 - 03/12 13h10: polaroides das fotos e envelopes das cores balançando de leve no montador (param ao escrever a legenda). Corrigido o modo leve: só em Android fraco (o iPhone informa poucos núcleos de propósito e estava caindo no modo leve desde 12h35, sem pisca-pisca e neve). Publicado 03/12 13h12.
 - 03/12 13h12: Esquenta de Natal programado para hoje 14h30 até 19h MS (Padrão 19,99 / Premium 24,99). Publicado junto com: aviso do silencioso, polaroides e envelopes balançando, correção do modo leve no iPhone.
+- 04/12 14h10: tirada a janela de promoção das 17h–19h de 04/12. Última promoção acaba às 15h de 04/12; depois, preço cheio (22,99/29,99) e sem promoções agendadas (pedido do dono). Publicado.
