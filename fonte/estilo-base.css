@@ -1958,7 +1958,7 @@ body.no-inicio .top .luzes{display:none}
 /* 04/12: pote dos motivos no passo dos motivos, à direita das sugestões, balançando; os bilhetes voam para dentro */
 .mot-area{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:start}
 .mot-area.so{display:block;margin-top:14px}
-.mot-pote{position:sticky;top:90px;text-align:center;margin-top:-6px}
+.mot-pote{text-align:center;margin-top:-6px}
 .mot-area.so .mot-pote{position:static;margin:6px auto 0;width:150px}
 .mot-pote .jar{width:100%;border-radius:20px}
 .mot-pote .jar.recebe svg{animation:jarRecebe .7s var(--ease)}
