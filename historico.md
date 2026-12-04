@@ -298,3 +298,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 04/12 15h12: o site tenta liberar o som ao abrir em qualquer tela (coração da 1ª tela e da data e todos os efeitos); onde o navegador bloqueia, libera no 1º toque. Guardado sem publicar.
 - 04/12 15h10: publicado (som tenta tocar já ao abrir, em qualquer tela).
 - 04/12 16h30: selo "Site oficial · cartacomproposito.com.br" da 1ª tela foi para o rodapé (embaixo do "Dúvidas?"). Guardado sem publicar.
+- 04/12 19h50: Meta conectada aqui. Criadas e publicadas 2 campanhas copiando a VENDA CARTA 2 (vendas, Pixel compra, Brasil 18+, Advantage+): "VENDA CARTA 2 - Cópia (criativo novo)" com o vídeo da saudade e "VENDA CARTA 2 - Cópia 2 (criativo novo)" com o vídeo da notificação; R$ 57/dia cada, começando 00h de 05/12. Melhoramentos automáticos da Meta desligados. CARTA 2 (R$ 707) e PRO MAX (R$ 107) seguem iguais.
