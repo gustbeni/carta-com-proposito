@@ -2391,14 +2391,14 @@ const curOcc = () => OCC[S.occasion] || OCCASIONS[S.recipient || 'amor'][0];
 const curTheme = () => S.theme || (REC[S.recipient] || REC.amor).theme;
 
 /* ----- Passos ----- */
-/* 04/12: nomes antes da ocasião, fotos antes da data e o pote dos motivos logo depois da data (pedido do dono) */
+/* 04/12: nomes antes da ocasião, fotos antes da data e o pote dos motivos logo depois das fotos (pedido do dono) */
 const STEPS = [
   { id: 'quem', label: 'Para quem', sec: 's-cover', ok: () => !!S.recipient, summary: () => S.recipient ? REC[S.recipient].label : '' },
   { id: 'nomes', label: 'Nomes', sec: 's-cover', ok: () => !!(S.to.trim() && S.from.trim()), summary: () => `${S.to} e ${S.from}` },
   { id: 'ocasiao', label: 'Ocasião', sec: 's-cover', ok: () => !!OCC[S.occasion], summary: () => OCC[S.occasion] ? OCC[S.occasion].label : '' },
   { id: 'fotos', label: 'Fotos', sec: 's-photos', optional: true, empty: () => !S.photos.some(Boolean), ok: () => true, summary: () => { const n = S.photos.filter(Boolean).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos'; } },
-  { id: 'data', label: 'Data especial', sec: 's-numbers', optional: true, empty: () => !S.date, ok: () => !S.date || validDate(S.date), summary: () => S.date ? longDate(parseISO(S.date)) : 'Sem data' },
   { id: 'motivos', label: 'Pote dos motivos', sec: 's-jar', optional: true, empty: () => !S.reasons.length, ok: () => true, summary: () => S.reasons.length ? `${S.reasons.length} motivos` : '5 motivos prontos' },
+  { id: 'data', label: 'Data especial', sec: 's-numbers', optional: true, empty: () => !S.date, ok: () => !S.date || validDate(S.date), summary: () => S.date ? longDate(parseISO(S.date)) : 'Sem data' },
   { id: 'versiculos', label: 'Versículos', sec: 's-verses', ok: () => S.verses.length > 0, summary: () => S.verses.map(id => VERSES[id][0]).join(' · ') },
   { id: 'mensagem', label: 'Mensagem', sec: 's-message', optional: true, empty: () => !S.message.trim(), ok: () => true, summary: () => S.message.trim() ? S.message.trim().slice(0, 60) + '…' : 'Mensagem pronta' },
   { id: 'oracao', label: 'Oração', sec: 's-prayer', ok: () => S.prayer !== 3 || !!S.prayerCustom.trim(), summary: () => S.prayer === -1 ? 'Sem oração' : S.prayer === 3 ? 'Oração própria' : `Oração ${S.prayer + 1}` },
