@@ -101,3 +101,9 @@ Observações: melhor dia em conversão (até 12h, 19 vendas contra 7–10 nos d
 **Vendas por período:** até 8h 7 · 8h–12h 8 · 12h–17h 6 · 17h–22h 13.
 
 Observações: meio-dia e começo da tarde fracos; noite forte (17h30 às 21h). Depois das 21h40, preço cheio: ≈ 48 pessoas por hora começando e quase nenhum Pix (22h18–22h48: 9 abriram Finalizar, 1 Pix). Finalizar → Pix segue o ponto fraco.
+
+## 03/12 (qui)
+
+**Resumo:** 37 vendas (pela Meta), R$ 945,00 líquido, anúncio R$ 667,91 com imposto (Meta R$ 586,76), lucro ≈ R$ 277, ROAS 1,41. VENDA CARTA 2 a R$ 15,50 por compra (sem imposto); PRO MAX R$ 13,21 sem venda. Promoções: 0h30–12h e 14h30–19h (19,99 / 24,99); preço cheio no resto.
+
+Observações: o funil por hora de 03/12 não foi anotado a tempo (o Netlify guarda só 24 h). Até 19h20 eram ≈ 27 vendas; a noite em preço cheio rendeu ≈ 10.
