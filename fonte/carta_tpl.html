@@ -2915,7 +2915,7 @@ function acessoView() {
   if (!temLista) {
     h += `<form class="ace-form" id="aceForm" novalidate><div class="field"><label for="aceEmail">Seu e-mail</label><input class="input" id="aceEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="${esc(acesso.email)}"><p class="err" id="aceErr" hidden>Confira o e-mail: falta algo como @gmail.com.</p></div>
       <button class="btn btn-primary w" type="submit">Ver minhas cartas</button></form>
-      <div class="ace-ajuda"><b>Fez a carta sem e-mail e ela sumiu?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> com o print do Pix, e enviamos o link da sua carta.<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
+      <div class="ace-ajuda"><b>Fez a carta sem e-mail e ela sumiu?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> caso precise de qualquer suporte com o presente. Se precisar, enviaremos novamente o link da sua carta pronta 💌❤️<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
   } else if (!soLocal && !novo) {
     h += `<p class="ace-quem">Cartas de <b>${esc(acesso.email)}</b> · <button class="link" id="aceTrocar">Trocar e-mail</button></p>`;
   }
