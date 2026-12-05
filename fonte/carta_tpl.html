@@ -810,6 +810,19 @@ const Sfx = (() => {
       tom(t, H(83), .03, .004, .9, 'triangle', undefined, rv); tom(t + .16, H(76), .032, .004, 1.3, 'triangle', undefined, rv);
       tom(t + .16, H(64), .014, .01, 1.2, 'sine', undefined, rv); bate(t + .2, .55);
     }),
+    /* 05/12: abertura da carta (toque no selo do envelope), aconchegante e amorosa no lugar do estalo + papel:
+       o selo solta macio, um acorde quentinho cresce, a harpa sobe, duas batidas de coração e um brilho no fim */
+    envelope: fim(() => {
+      const t = agora(), H = m => 440 * Math.pow(2, (m - 69) / 12), rv = ecoSuave();
+      tom(t, 150, .07, .004, .16, 'sine', 90); ruido(t, .04, 1100, .9, .035, 'lowpass', .003);
+      ruido(t + .06, .9, 700, .7, .012, 'bandpass', .35, 2400, rv);
+      [50, 57, 62, 66, 69, 74].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = i < 2 ? 'triangle' : 'sine'; o.frequency.value = H(m); o.detune.value = r(-5, 5);
+        const tt = t + .12, pk = .014 - i * .0012; g.gain.value = .0001; g.gain.setValueAtTime(.0001, tt); g.gain.linearRampToValueAtTime(pk, tt + .7); g.gain.setValueAtTime(pk, tt + 1.4); g.gain.exponentialRampToValueAtTime(.0001, tt + 3.6);
+        o.connect(g).connect(rv); o.start(tt); o.stop(tt + 3.7); });
+      [74, 78, 81, 86, 90, 93].forEach((m, i) => { const ti = t + .3 + i * .11; tom(ti, H(m), .026, .004, 1.4, 'triangle', undefined, rv); tom(ti, H(m) * 2, .006, .003, .5, 'sine', undefined, rv); });
+      bate(t + 1.15, .5); bate(t + 1.4, .35);
+      sino(t + 1.75, 2349.3, .35); tom(t + 1.85, 2960, .006, .004, .9, 'sine', undefined, rv);
+    }),
     /* bilhete abrindo ou fechando: papel curtinho */
     papel: fim((dur = .35, vol = .8) => papel(agora(), dur, vol)),
     /* selo de cera rompendo: estalo + papel do envelope */
@@ -1922,7 +1935,7 @@ function letterHTML(L, mode, opt = {}) {
     ${full ? '' : '<div class="slip" hidden aria-live="polite"><p></p><span class="slip-n"></span></div>'}
     ${full ? '<p class="gate-note">Leia todos os bilhetes para continuar a carta</p>' : ''}${SKIP}</div>`);
   h += sec('s-verses', 'l-verses', 'next', `<p class="l-label">Versículos que escolhi para você</p>${L.verses.map(verseHTML).join(FLOURISH)}`);
-  h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.message, full, rapido)}`);
+  h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.message, full, false)}`);
   if (L.stats || mini) h += sec('s-numbers', `l-numbers${L.stats ? '' : ' ph-mode'}`, 'next', numbersHTML(L, C, !L.stats));
   const cab = L.cabine ? fotosCabine(L) : [];
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
@@ -1992,7 +2005,7 @@ function bindCover(root, mode, hooks = {}) {
   seal.addEventListener('click', () => {
     if (env.dataset.state !== 'closed') return;
     const full = mode === 'full', cv = root.querySelector('.cv');
-    env.dataset.state = 'opening'; seal.classList.add('break'); Sfx.selo();
+    env.dataset.state = 'opening'; seal.classList.add('break'); Sfx.envelope();
     if (cv) { cv.classList.add('opening'); glory(cv, env, mode); }
     try { if (navigator.vibrate) navigator.vibrate([18, 60, 30]); } catch (e) {}
     if (hooks.onSeal) hooks.onSeal();
@@ -2126,16 +2139,14 @@ function bindLetter(root, L, mode, hooks = {}) {
     const passo = () => {
       if (fim) return;
       i = Math.min(txt.length, i + 2); ink.textContent = txt.slice(0, i); ink.appendChild(quill);
-      if (!hooks.rapido && txt[i - 1] !== ' ') Sfx.pena();
+      if (txt[i - 1] !== ' ') Sfx.pena(); /* 05/12: som da pena também nas prévias */
       if (++n % 6 === 0) seguir();
-      if (hooks.rapido) { i = Math.min(txt.length, i + 4); ink.textContent = txt.slice(0, i); ink.appendChild(quill); }
-      if (i < txt.length) later(passo, /[.,!?;:]/.test(txt[i - 1]) ? (hooks.rapido ? 60 : 170) : (hooks.rapido ? 22 : 36)); else later(acabar, hooks.rapido ? 300 : 700);
+      if (i < txt.length) later(passo, /[.,!?;:]/.test(txt[i - 1]) ? 170 : 36); else later(acabar, 700); /* 05/12: prévias na mesma velocidade da carta de verdade */
     };
     s.querySelector('.parch').addEventListener('click', acabar);
     const sc = s.querySelector('.scroll');
     if (reduced()) { sc.classList.remove('fechado'); sc.classList.add('aberto', 'rompe'); return acabar(); }
-    /* nas prévias de exemplo o pergaminho já chega aberto e a pena escreve bem mais rápido */
-    if (hooks.rapido) { sc.classList.add('aberto'); later(passo, 500); return; }
+    /* 05/12: nas prévias também, o selo rompe, o papel desenrola e a pena escreve (igual à carta de verdade) */
     /* o selo se rompe, a fita cai e o pergaminho desenrola; depois a pena começa */
     later(() => { sc.classList.add('rompe'); sparkBurst(sc); Sfx.selo(); try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) {} }, 1600);
     later(() => { sc.classList.remove('fechado'); sc.classList.add('aberto'); Sfx.papel(.9, .7); }, 2300);
