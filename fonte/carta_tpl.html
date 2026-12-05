@@ -3429,19 +3429,22 @@ function premiumDepoisVit(com) {
 function openPix(pix, ate) {
   const qr = String(pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(pix.copia || '');
   openSheet(`<p class="eyebrow">Pix · ${brl(precoTotal(S.plano, S.extras))}</p><h2 class="h2">Pague com Pix para liberar a carta</h2>
+    <div class="pix-expira" id="pixExp"><div class="pe-topo"><span class="pe-rel">⏳</span><span class="pe-txt">Este QR code <b>expira em</b></span><b class="pe-tempo" id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
+      <div class="pe-barra"><i id="pixBarra"></i></div><p class="pe-info">Pague antes do tempo acabar. Depois disso, o código para de funcionar e é preciso gerar outro.</p></div>
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPix">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
-    <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por <b id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
+    <div class="waiting"><span class="spin"></span>Aguardando pagamento…</div>
     <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
   Sfx.pix();
   /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
-  const end = ate || Date.now() + PIX_MS;
+  const end = ate || Date.now() + PIX_MS, total = Math.max(PIX_MS, end - Date.now());
   const timer = setInterval(() => {
     const left = Math.max(0, end - Date.now()), t = $('#pixTimer'); if (!t) return clearInterval(timer);
+    const bar = $('#pixBarra'), ex = $('#pixExp'); if (bar) bar.style.width = (left / total * 100).toFixed(2) + '%'; if (ex) ex.classList.toggle('pe-fim', left < 6e4);
     t.textContent = left >= 36e5 ? `${Math.floor(left / 36e5)}:${pad(Math.floor(left / 6e4) % 60)}:${pad(Math.floor(left / 1e3) % 60)}` : `${Math.floor(left / 6e4)}:${pad(Math.floor(left / 1e3) % 60)}`;
-    if (!left) { clearInterval(timer); const w = t.closest('.waiting'); if (w) w.innerHTML = 'Este Pix expirou. Feche e toque em pagar de novo para gerar outro.'; }
+    if (!left) { clearInterval(timer); if (ex) { ex.classList.add('pe-acabou'); ex.innerHTML = '<p class="pe-info"><b>Este QR code expirou.</b> Feche e toque em pagar de novo para gerar outro.</p>'; } const w = $('.waiting'); if (w) w.innerHTML = 'Este Pix expirou. Feche e toque em pagar de novo para gerar outro.'; }
   }, 1000);
 }
 /* o Mercado Pago recusou o cartão (antifraude, limite etc.): oferece o Pix, que é aprovado na hora */

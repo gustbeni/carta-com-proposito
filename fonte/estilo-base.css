@@ -2038,3 +2038,19 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 /* 04/12: selo "Site oficial" no rodapé da 1ª tela (antes no topo) */
 .aviso-som{margin-top:6px}
 .site-oficial.rodape{margin:26px auto 4px;font-size:13.5px;opacity:.85}
+
+/* 05/12: aviso bem visível de quando o QR code do Pix expira (contagem grande + barra que diminui) */
+.pix-expira{margin:16px 0 4px;padding:14px 16px 12px;border-radius:16px;border:1px solid rgba(232,196,120,.55);background:linear-gradient(180deg,rgba(232,196,120,.16),rgba(232,196,120,.06));box-shadow:0 0 22px rgba(232,196,120,.12)}
+.pe-topo{display:flex;align-items:center;gap:10px}
+.pe-rel{font-size:22px;line-height:1;animation:peGira 2s ease-in-out infinite}
+.pe-txt{flex:1;font-size:15px;color:var(--ink)}
+.pe-tempo{font:600 30px/1 'Playfair Display',serif;font-variant-numeric:tabular-nums;color:#f3d08a;letter-spacing:.5px}
+.pe-barra{height:6px;margin:12px 0 10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.pe-barra i{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#c99a45,#f3d08a);transition:width 1s linear}
+.pe-info{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.pix-expira.pe-fim{border-color:rgba(255,120,110,.7);background:linear-gradient(180deg,rgba(255,110,100,.18),rgba(255,110,100,.06));animation:pePulsa 1s ease-in-out infinite}
+.pix-expira.pe-fim .pe-tempo{color:#ff9b8f}
+.pix-expira.pe-fim .pe-barra i{background:linear-gradient(90deg,#e0574b,#ff9b8f)}
+.pix-expira.pe-acabou{border-color:rgba(255,120,110,.7);background:rgba(255,110,100,.12)}
+@keyframes peGira{0%,70%{transform:rotate(0)}85%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+@keyframes pePulsa{50%{box-shadow:0 0 26px rgba(255,110,100,.35)}}
