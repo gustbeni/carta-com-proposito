@@ -3034,22 +3034,36 @@ function bindAcesso(el) {
   });
   if (!cfg.email) carregarConfig().then(() => { if (cfg.email && naAcesso() && el.querySelector('.ace-card')) render(null); });
 }
+/* 05/12: se o QR code (cdnjs) não carregou, tenta outro endereço antes de montar o cartão (senão o cartão saía sem QR) */
+function qrGarantir() {
+  if (window.QRCode) return Promise.resolve();
+  return new Promise(r => { const s = document.createElement('script'); s.src = 'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'; s.onload = s.onerror = () => r(); document.head.appendChild(s); setTimeout(r, 6000); });
+}
 async function mostrarCartao(L, url) {
-  await qrPronto();
+  /* 05/12: abre na hora com "preparando", para a pessoa não achar que o botão não funcionou */
+  etapa('cartao-abriu'); openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Preparando o seu cartão…</h2><div class="card-prep"><span class="spin"></span></div>`);
+  await qrPronto(); await qrGarantir();
   let qrCanvas = null;
   qrCanvas = qrCoracao(url, 1440);
   if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
+  if (!qrCanvas) { closeSheet(); toast('Não conseguimos gerar o QR code agora. Confira a internet e tente de novo.'); return; }
   const png = await Art.card(L, qrCanvas);
   const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
-  openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Pronto para entregar</h2><p class="sub">No celular, toque e segure a imagem para salvar. No computador, clique com o botão direito.</p><img class="card-img" src="${png}" alt="Cartão com QR code da carta para ${esc(L.to)}">${framed ? '' : `<button class="btn btn-primary w" style="margin-top:20px" id="baixarCartao">${ICON.download}Salvar imagem</button><p class="hint" id="baixarDica" style="text-align:center;margin-top:10px" hidden></p>`}`);
+  openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Pronto para entregar</h2><p class="sub">Toque em <b>Salvar imagem</b>. Se não salvar, toque e segure a imagem e escolha "Salvar na Fotos".</p><img class="card-img" src="${png}" alt="Cartão com QR code da carta para ${esc(L.to)}">${framed ? '' : `<button class="btn btn-primary w" style="margin-top:20px" id="baixarCartao">${ICON.download}Salvar imagem</button><p class="hint" id="baixarDica" style="text-align:center;margin-top:10px" hidden></p>`}`);
   const bt = $('#baixarCartao'); if (!bt) return;
   const nome = `carta-para-${L.to.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'voce'}.png`;
   let blob = null; try { blob = await (await fetch(png)).blob(); } catch (e) {} // pronto antes do toque: o iPhone só abre o menu se for direto no toque
-  bt.addEventListener('click', () => baixarImagem(blob, nome, $('#baixarDica')));
+  /* 05/12: guarda uma cópia do cartão com endereço de verdade (Cloudinary). Dentro do Instagram/WhatsApp
+     o download é bloqueado e o "tocar e segurar" falha em imagem gerada na hora; com o endereço de verdade
+     a imagem abre sozinha e dá para salvar (ou abrir no Safari/Chrome). */
+  let urlReal = '';
+  if (blob) (async () => { try { const fd = new FormData(); fd.append('file', blob, nome); fd.append('upload_preset', CLOUD.preset); fd.append('folder', 'cartoes');
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD.nome)}/image/upload`, { method: 'POST', body: fd }); if (r.ok) { urlReal = (await r.json()).secure_url || ''; const im = $('.card-img'); if (urlReal && im) im.src = urlReal; } } catch (e) {} })();
+  bt.addEventListener('click', () => { etapa('cartao-salvar'); baixarImagem(blob, nome, $('#baixarDica'), () => urlReal); });
 }
 /* salvar a imagem do cartão: no iPhone (e dentro do Instagram) o "download" comum não funciona,
    então usa o menu de compartilhar do celular ("Salvar imagem"); se não der, baixa ou abre a imagem */
-async function baixarImagem(blob, nome, dica) {
+async function baixarImagem(blob, nome, dica, urlReal) {
   const aviso = t => { if (dica) { dica.hidden = false; dica.textContent = t; } };
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const appInterno = /Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp/i.test(navigator.userAgent);
@@ -3063,6 +3077,8 @@ async function baixarImagem(blob, nome, dica) {
     const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
     aviso('A imagem foi baixada. Procure na pasta de downloads.'); return;
   }
+  const real = urlReal && urlReal();
+  if (real) { etapa('cartao-abriu-imagem'); window.open(real, '_blank') || (location.href = real); aviso('A imagem abriu em tela cheia: toque e segure nela e escolha "Salvar na Fotos". Se não aparecer, toque em ⋯ e "Abrir no navegador".'); return; }
   aviso(appInterno ? 'Aqui dentro do Instagram o download é bloqueado. Toque e segure a imagem acima e escolha "Salvar na Fotos". Ou abra o site no Safari (menu ⋯ › Abrir no navegador).' : 'Toque e segure a imagem acima e escolha "Salvar na Fotos".');
   const img = document.querySelector('.card-img'); if (img) img.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }

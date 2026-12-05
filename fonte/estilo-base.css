@@ -2054,3 +2054,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .pix-expira.pe-acabou{border-color:rgba(255,120,110,.7);background:rgba(255,110,100,.12)}
 @keyframes peGira{0%,70%{transform:rotate(0)}85%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
 @keyframes pePulsa{50%{box-shadow:0 0 26px rgba(255,110,100,.35)}}
+
+/* 05/12: cartão do QR abre na hora com "preparando" */
+.card-prep{display:flex;justify-content:center;padding:40px 0 30px}
+.card-prep .spin{width:34px;height:34px}
