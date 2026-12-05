@@ -1956,10 +1956,10 @@ body.no-inicio .top .luzes{display:none}
 @media (prefers-reduced-motion:reduce){.tile .occ-emo.chora,.tile .occ-emo.chora::after{animation:none}}
 
 /* 04/12: pote dos motivos no passo dos motivos, à direita das sugestões, balançando; os bilhetes voam para dentro */
-.mot-area{display:grid;grid-template-columns:minmax(0,1fr) 134px;gap:10px;align-items:start}
+.mot-area{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;align-items:start}
 .mot-area.so{display:block;margin-top:14px}
 .mot-pote{text-align:center;margin-top:-6px}
-.mot-area.so .mot-pote{position:static;margin:6px auto 0;width:150px}
+.mot-area.so .mot-pote{position:static;margin:6px auto 0;width:190px}
 .mot-pote .jar{width:100%;border-radius:20px}
 .mot-pote .jar.recebe svg{animation:jarRecebe .7s var(--ease)}
 @keyframes jarRecebe{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(4px) scale(1.06,.94)}65%{transform:translateY(-3px) scale(.98,1.03)}}
@@ -1979,7 +1979,7 @@ body.no-inicio .top .luzes{display:none}
 .rel-cor .rc-n{font:italic 500 40px/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums;filter:drop-shadow(0 0 12px rgba(255,190,90,.45))}
 .rel-cor .hc-num small{margin-top:4px;font:500 10px/1.2 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
 .rel-cor .fh{bottom:22%}
-.rc-tick{margin:12px 0 0;padding:0;border:0;background:none;font:italic 400 13px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rc-tick{margin:12px 0 0;padding:0;border:0;background:none;font:italic 400 19.5px/1.2 var(--f-display);letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.rel-cor .hc-heart,.rel-cor .hc-dial,.rel-cor .hc-hand,.rel-cor .fh{animation:none}}
 /* 04/12: anjinhos ao lado do relógio de coração (antes passarinhos de cuco) */
 .rc-linha{display:flex;align-items:center;justify-content:center;gap:4px}

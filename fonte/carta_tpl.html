@@ -687,6 +687,16 @@ const Sfx = (() => {
     cv.buffer = b; const w = ac.createGain(); w.gain.value = .6; cv.connect(w).connect(out);
     return (sala = cv);
   }
+  /* eco curto e macio (sala pequena) para os sons do pote */
+  let eco = null;
+  function ecoSuave() {
+    if (eco) return eco;
+    const cv = ac.createConvolver(), len = Math.floor(ac.sampleRate * 1.4), b = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    cv.buffer = b; const w = ac.createGain(); w.gain.value = .35; cv.connect(w).connect(out);
+    const seco = ac.createGain(); seco.gain.value = 1; seco.connect(out); seco.connect(cv);
+    return (eco = seco);
+  }
   /* Abertura de cinema (Premium): rufar de tímpanos, cordas crescendo, harpa, metais e um acorde final glorioso
      no clarão (5,4 s). Ré maior: D → G → A → D, com uma melodia de violino por cima. Devolve a função que para. */
   function abertura() {
@@ -777,6 +787,28 @@ const Sfx = (() => {
       tom(t, 210, .09, .003, .09, 'sine', 95); ruido(t, .05, 900, 1, .05);
       [2130, 3190, 4710].forEach((f, i) => tom(t + .05 + i * .012, f * r(.99, 1.01), .022 - i * .005, .002, .5));
       papel(t + .22, .55, .9);
+    }),
+    /* 05/12: pote da carta (quem recebe), som mais elegante e amoroso no lugar do ASMR.
+       Toque no pote: tilintar de vidro bem suave e uma harpa subindo, como caixinha de música. */
+    poteAmor: fim(n => {
+      const t = agora(), H = m => 440 * Math.pow(2, (m - 69) / 12), rv = ecoSuave();
+      const ac0 = [[76, 80, 83, 88], [73, 76, 81, 85], [78, 81, 85, 90], [71, 76, 80, 83]][(n || 0) % 4];
+      tom(t, 2637, .012, .002, .35, 'sine', undefined, rv); tom(t + .015, 3520, .007, .002, .25, 'sine', undefined, rv);
+      ac0.forEach((m, i) => { const ti = t + .06 + i * .075; tom(ti, H(m), .034, .004, 1.3, 'triangle', undefined, rv); tom(ti, H(m) * 2, .008, .003, .5, 'sine', undefined, rv); });
+    }),
+    /* o bilhete aparece: um acorde quentinho que cresce devagar e um brilho no alto */
+    bilheteAbre: fim(() => {
+      const t = agora(), H = m => 440 * Math.pow(2, (m - 69) / 12), rv = ecoSuave();
+      [52, 59, 64, 68, 71].forEach((m, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = H(m); o.detune.value = r(-4, 4);
+        g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.016 - i * .002, t + .35); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
+        o.connect(g).connect(rv); o.start(t); o.stop(t + 1.9); });
+      [88, 92, 95].forEach((m, i) => tom(t + .25 + i * .09, H(m), .012, .003, .9, 'sine', undefined, rv));
+    }),
+    /* "Guardar no coração": duas notinhas descendo, como um suspiro, e uma batida macia do coração */
+    bilheteGuarda: fim(() => {
+      const t = agora(), H = m => 440 * Math.pow(2, (m - 69) / 12), rv = ecoSuave();
+      tom(t, H(83), .03, .004, .9, 'triangle', undefined, rv); tom(t + .16, H(76), .032, .004, 1.3, 'triangle', undefined, rv);
+      tom(t + .16, H(64), .014, .01, 1.2, 'sine', undefined, rv); bate(t + .2, .55);
     }),
     /* bilhete abrindo ou fechando: papel curtinho */
     papel: fim((dur = .35, vol = .8) => papel(agora(), dur, vol)),
@@ -1947,9 +1979,9 @@ function noteOverlay(host, from, text, n, total, paper, onClose) {
   o.style.setProperty('--fy', `${(fb.top + fb.height * .25 - hb.top - hb.height / 2).toFixed(0)}px`);
   o.innerHTML = `<div class="note-card" role="dialog" aria-live="polite" style="--c:${paper}"><i class="tape a"></i><i class="tape b"></i><div class="note-in"><p></p><span class="note-n">Bilhete ${n} de ${total}</span><button class="note-ok">${ICON.heartFill}Guardar no coração</button></div></div>`;
   o.querySelector('p').textContent = text;
-  host.appendChild(o); void o.offsetWidth; o.classList.add('on');
+  host.appendChild(o); void o.offsetWidth; o.classList.add('on'); Sfx.bilheteAbre();
   let closed = false;
-  const close = () => { if (closed) return; closed = true; Sfx.papel(.3, .6); o.classList.add('out'); setTimeout(() => o.remove(), 480); onClose(); };
+  const close = () => { if (closed) return; closed = true; Sfx.bilheteGuarda(); o.classList.add('out'); setTimeout(() => o.remove(), 480); onClose(); };
   o.addEventListener('click', e => { if (e.target === o || e.target.closest('.note-ok')) close(); });
   setTimeout(() => { const b = o.querySelector('.note-ok'); if (b) b.focus({ preventScroll: true }); }, 600);
 }
@@ -2150,7 +2182,7 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (busy) return; busy = true;
       if (k >= n) { k = 0; order = shuffle(order); notes.forEach(x => x.classList.remove('out')); }
       const i = order[k++], num = k; read = Math.max(read, k);
-      jar.classList.remove('shake', 'tap'); void jar.offsetWidth; jar.classList.add('shake', 'tap'); Sfx.pote();
+      jar.classList.remove('shake', 'tap'); void jar.offsetWidth; jar.classList.add('shake', 'tap'); Sfx.poteAmor(num);
       const keep = notes.length - Math.ceil(k * notes.length / n); notes.forEach((x, j) => x.classList.toggle('out', j >= keep));
       try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
       if (full && hooks.host) {
@@ -2160,7 +2192,7 @@ function bindLetter(root, L, mode, hooks = {}) {
       setTimeout(() => {
         slip.hidden = false; slip.style.setProperty('--c', NOTE_PAPER[i % 8]);
         slip.querySelector('p').textContent = L.reasons[i]; slip.querySelector('.slip-n').textContent = `Bilhete ${num} de ${n}`;
-        slip.classList.remove('in'); void slip.offsetWidth; slip.classList.add('in');
+        slip.classList.remove('in'); void slip.offsetWidth; slip.classList.add('in'); Sfx.bilheteAbre();
         busy = false; marcar();
       }, reduced() ? 20 : 500);
     });
