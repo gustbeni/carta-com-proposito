@@ -107,3 +107,10 @@ Observações: meio-dia e começo da tarde fracos; noite forte (17h30 às 21h). 
 **Resumo:** 37 vendas (pela Meta), R$ 945,00 líquido, anúncio R$ 667,91 com imposto (Meta R$ 586,76), lucro ≈ R$ 277, ROAS 1,41. VENDA CARTA 2 a R$ 15,50 por compra (sem imposto); PRO MAX R$ 13,21 sem venda. Promoções: 0h30–12h e 14h30–19h (19,99 / 24,99); preço cheio no resto.
 
 Observações: o funil por hora de 03/12 não foi anotado a tempo (o Netlify guarda só 24 h). Até 19h20 eram ≈ 27 vendas; a noite em preço cheio rendeu ≈ 10.
+
+## 04/12 (sex)
+
+**Resumo (até 22h16):** 35 compras (Meta), R$ 974,75 líquido no Mercado Pago, anúncio R$ 783,79 com imposto (Meta R$ 688,56), lucro ≈ R$ 191, ROAS 1,24. CARTA 2 a R$ 22,34 por compra e PRO MAX a R$ 9,02 (sem imposto).
+
+Funil do dia até 18h40: entraram 689, começaram ≈ 307, carta pronta 188, tela de pagamento 153, finalizar 128, Pix gerados 35 (+4 cartão). Promoção até 15h (finalizar → Pix ≈ 27%); preço cheio depois (≈ 35% das 15h às 18h40). Noite forte até 20h (75 entradas/h); depois das 21h caiu com o orçamento da CARTA 2 no fim (R$ 625 de 707 às 22h).
+Ordem nova dos passos desde 14h22: quem, nomes, ocasião, fotos, motivos, data (eventos p02-nomes … p06-data).
