@@ -19,6 +19,8 @@ export const PROMOS = [
   // 04/12 (sexta): Semana da Gratidão, 0h30–4h e 8h–15h. Depois disso, sem promoções (pedido do dono, 04/12).
   { de: Date.parse("2026-12-04T04:30:00Z"), ate: Date.parse("2026-12-04T08:00:00Z"), padrao: 17.99, premium: 22.99 },
   { de: Date.parse("2026-12-04T12:00:00Z"), ate: Date.parse("2026-12-04T19:00:00Z"), padrao: 17.99, premium: 22.99 },
+  // 04/12 22h30: oferta relâmpago até a meia-noite (pedido do dono)
+  { de: Date.parse("2026-12-05T02:25:00Z"), ate: Date.parse("2026-12-05T04:00:00Z"), padrao: 19.99, premium: 24.99 },
 ];
 const promoAgora = () => PROMOS.find(p => Date.now() >= p.de && Date.now() < p.ate);
 export const precoPadrao = () => (promoAgora() || {}).padrao || PRECO;

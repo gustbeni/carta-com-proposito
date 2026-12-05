@@ -204,6 +204,8 @@ const PROMOS = [
   /* 04/12 (sexta): Semana da Gratidão, 0h30–4h, 8h–15h e 17h–19h */
   { de: '2026-12-04T04:30:00Z', ate: '2026-12-04T08:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
   { de: '2026-12-04T12:00:00Z', ate: '2026-12-04T19:00:00Z', padrao: 17.99, premium: 22.99, motivo: '🙏 <b>Semana da Gratidão</b>: obrigado por cada carta enviada' },
+  /* 04/12 22h30: oferta relâmpago pedida pelo dono, até a meia-noite */
+  { de: '2026-12-05T02:25:00Z', ate: '2026-12-05T04:00:00Z', padrao: 19.99, premium: 24.99, motivo: '⚡ <b>Oferta relâmpago</b>: só até a meia-noite' },
 ];
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
 const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 22.99; // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
