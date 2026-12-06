@@ -318,3 +318,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 16h05: **publicado** (mensagem em áudio só depois de pagar, janela de oferta, Pix separado /api/voz; correções do Meu acesso sem e-mail e dos 7 dias). Função voz respondendo no Netlify.
 - 06/12 16h10: tirado o "+ R$ 4,99" dos botões Só a voz / Os dois no passo Mensagem (o preço fica no botão "Colocar a voz · R$ 4,99"). Guardado sem publicar.
 - 06/12 16h15: no passo Mensagem da carta paga, depois de gravar a voz o botão de baixo vira "Finalizar a carta com voz" e já salva e abre o Pix de R$ 4,99 (sem passar pela carta pronta). Guardado sem publicar.
+- 06/12 16h12: **publicado** (botões da voz sem valor; "Finalizar a carta com voz" abre direto o Pix de R$ 4,99).
