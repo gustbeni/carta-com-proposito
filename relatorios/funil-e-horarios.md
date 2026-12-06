@@ -114,3 +114,8 @@ Observações: o funil por hora de 03/12 não foi anotado a tempo (o Netlify gua
 
 Funil do dia até 18h40: entraram 689, começaram ≈ 307, carta pronta 188, tela de pagamento 153, finalizar 128, Pix gerados 35 (+4 cartão). Promoção até 15h (finalizar → Pix ≈ 27%); preço cheio depois (≈ 35% das 15h às 18h40). Noite forte até 20h (75 entradas/h); depois das 21h caiu com o orçamento da CARTA 2 no fim (R$ 625 de 707 às 22h).
 Ordem nova dos passos desde 14h22: quem, nomes, ocasião, fotos, motivos, data (eventos p02-nomes … p06-data).
+
+## 05/12 (sáb)
+
+**Resumo (até 23h50):** 46 compras pela Meta (≈ 54 pelos registros do site), R$ 1.299,33 líquido no Mercado Pago, anúncio R$ 1.069,79 com imposto (Meta R$ 939,81), lucro ≈ R$ 229,54, ROAS 1,21. CARTA 2 a R$ 20,16 por compra (R$ 38 à tarde, caiu muito à noite), VIDEO NOTIFICACAO a R$ 15,79 (melhor criativo novo), VIDEO SAUDADE pausado (1 compra a R$ 63), PRO MAX pausada às 15h43. Preço cheio o dia todo.
+Vendas por período (registros do site): 0h–11h ≈ 15 (forte de 7h a 11h); 11h–17h ≈ 13; 17h–19h fraco (1–2, muita gente na tela de pagamento sem pagar); 19h–20h17 5; 20h17–21h56 9; 21h56–23h28 9. CARTA 2 bateu o orçamento ~22h30 e o movimento caiu.
