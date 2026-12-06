@@ -312,3 +312,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 05/12 ~20h: dono pausou a campanha do VIDEO SAUDADE (VENDA CARTA 2 - Cópia), que estava com 1 compra para ~R$ 58 gastos. Rodando: CARTA 2 (R$ 707) e VIDEO NOTIFICACAO (R$ 107).
 - 05/12 (fechamento às 23h50): 46 compras pela Meta (≈ 54 pelo site), R$ 1.299,33 líquido no Mercado Pago, anúncio R$ 1.069,79 com imposto (Meta R$ 939,81), lucro ≈ R$ 229,54, ROAS 1,21. Melhor dia em vendas. CARTA 2 R$ 20,16/compra; VIDEO NOTIFICACAO R$ 15,79. Saldo da Meta: R$ 227,36 restantes.
 - 06/12 ~8h40: dono reativou a campanha do VIDEO SAUDADE (VENDA CARTA 2 - Cópia) para um teste de R$ 35. Madrugada/manhã até 8h39: 28 Pix pagos; Meta CARTA 2 R$ 11,86 e VIDEO NOTIFICACAO R$ 8,60 por compra.
+- 06/12 11h45: campanha nova "VENDA CARTA 2 - Cópia 3 (criativo novo)" (cópia da CARTA 2, R$ 57/dia, compra no pixel), anúncio VIDEO PRESENTE (gancho editado + roleta do site), no ar.
