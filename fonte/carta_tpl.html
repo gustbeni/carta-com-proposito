@@ -251,6 +251,7 @@ const precoTotal = (plano, ex) => plano === 'premium' ? PRICE_PREMIUM : Math.rou
 const AUDIO_PRECO = 4.99, AUDIO_MAX = 60;
 const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code ? AUDIO_PRECO : 0)) * 100) / 100;
 const extrasPedido = () => extrasValidos(S.plano, S.extras).concat(S.au && !editavel() ? ['audio'] : []);
+const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
 const vozUrl = u => u.replace(/\.[a-z0-9]+$/i, '.mp3'); /* o Cloudinary entrega em mp3, que toca em todo celular */
@@ -1547,7 +1548,7 @@ const Gravador = {
     this.partes = [];
     this.rec.ondataavailable = ev => { if (ev.data && ev.data.size) this.partes.push(ev.data); };
     this.rec.onstop = () => this.terminou();
-    this.rec.start(500); this.t0 = Date.now(); this.estado = 'gravando'; etapa('audio-gravando'); this.pintar();
+    this.rec.start(500); this.t0 = Date.now(); this.estado = 'gravando'; etapa('audio-gravando'); this.pintar(); refreshBar();
     this.timer = setInterval(() => {
       const seg = (Date.now() - this.t0) / 1000, te = document.getElementById('vrTempo'), li = document.getElementById('vrLim');
       if (te) te.textContent = mmss(seg); if (li) li.style.width = Math.min(100, seg / AUDIO_MAX * 100) + '%';
@@ -1567,7 +1568,7 @@ const Gravador = {
     const seg = (Date.now() - this.t0) / 1000;
     const blob = new Blob(this.partes, { type: (this.rec && this.rec.mimeType) || 'audio/webm' }); this.partes = [];
     if (seg < 1.5 || blob.size < 2000) { this.estado = 'parado'; this.erro = 'O áudio ficou curtinho demais. Toque e grave de novo.'; return this.pintar(); }
-    this.estado = 'salvando'; this.pintar();
+    this.estado = 'salvando'; this.pintar(); refreshBar();
     const ext = /mp4|m4a|aac/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
     let url = '';
     for (let tent = 0; tent < 3 && !url; tent++) {
@@ -1579,7 +1580,7 @@ const Gravador = {
       if (!url) await new Promise(r => setTimeout(r, 1200));
     }
     this.estado = 'parado';
-    if (!audioOk(url)) { this.erro = 'Não conseguimos salvar o áudio (internet fraca?). Toque e grave de novo.'; etapa('audio-erro-upload'); return this.pintar(); }
+    if (!audioOk(url)) { this.erro = 'Não conseguimos salvar o áudio (internet fraca?). Toque e grave de novo.'; etapa('audio-erro-upload'); this.pintar(); return refreshBar(); }
     try { if (this.localUrl) URL.revokeObjectURL(this.localUrl); this.localUrl = URL.createObjectURL(blob); } catch (e) { this.localUrl = ''; }
     S.au = url; save(); etapa('audio-gravou'); track('adicional_audio');
     this.pintar(); refreshBar();
@@ -3780,6 +3781,7 @@ function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
     if (!st.ok()) return;
+    if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 4,99 */
     track('passo_' + st.id);
     if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
     if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
@@ -3886,7 +3888,8 @@ function refreshBar() {
   eye.hidden = S.view === 'checkout';
   if (S.view === 'step') {
     const st = STEPS[S.step], last = S.step === ultimoPasso();
-    nx.disabled = !st.ok();
+    nx.disabled = !st.ok() || ocupado;
+    if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; return; }
     nx.innerHTML = st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
     note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
