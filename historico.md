@@ -321,3 +321,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 16h12: **publicado** (botões da voz sem valor; "Finalizar a carta com voz" abre direto o Pix de R$ 4,99).
 - 06/12 16h20: **corrigido e publicado (urgente)**: o Pix da voz dava "Não conseguimos gerar o Pix" porque o Mercado Pago não aceita ponto na referência ("<id>.voz"). Agora é "<id>_voz". O mesmo erro existia no "Tornar ela para sempre" ("<id>.renova", provavelmente nunca funcionou desde 26/11): agora "<id>_renova".
 - 06/12 16h30: no gravador da voz (carta paga), botão "Ver como fica na carta": abre só o pergaminho com o selo "Ouça a voz de…" para quem gravou ouvir como a pessoa vai receber. Guardado sem publicar.
+- 06/12 16h35: **publicado** (prévia do pergaminho com a voz).
