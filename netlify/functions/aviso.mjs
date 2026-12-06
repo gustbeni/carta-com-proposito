@@ -12,13 +12,13 @@ export default async (req) => {
     if (/^ORD[A-Z0-9]+$/i.test(pid)) id = (await mp("/v1/orders/" + pid)).external_reference;
     else if (/^\d+$/.test(pid)) id = (await mp("/v1/payments/" + pid)).external_reference;
     else return resposta({ ok: true });
-    if (typeof id === "string" && id.endsWith(".renova")) { // "Tornar ela para sempre" de uma carta Padrão que passou do prazo
-      const base = id.slice(0, -7);
-      if (idValido(base)) { const reg = await loja().get("c/" + base, { type: "json" }); if (reg) await confirmarRenovacao(base, reg); }
-    } else if (typeof id === "string" && id.endsWith(".voz")) { // mensagem em áudio comprada depois de pagar a carta (06/12)
-      const base = id.slice(0, -4);
-      if (idValido(base)) { const reg = await loja().get("c/" + base, { type: "json" }); if (reg) await confirmarVoz(base, reg); }
-    } else if (idValido(id)) { const reg = await loja().get("c/" + id, { type: "json" }); if (reg) await confirmarPagamento(id, reg); }
+    // Pix separados: "<id>_renova" ("Tornar ela para sempre") e "<id>_voz" (mensagem em áudio depois de pagar, 06/12).
+    // Só vale se existir a carta-base e ela tiver esse pedido; senão segue como carta normal.
+    const sep = typeof id === "string" && id.match(/^(.+)[._](renova|voz)$/);
+    const regSep = sep && idValido(sep[1]) ? await loja().get("c/" + sep[1], { type: "json" }) : null;
+    if (regSep && sep[2] === "renova") await confirmarRenovacao(sep[1], regSep);
+    else if (regSep && sep[2] === "voz") await confirmarVoz(sep[1], regSep);
+    else if (idValido(id)) { const reg = await loja().get("c/" + id, { type: "json" }); if (reg) await confirmarPagamento(id, reg); }
   } catch (e) { console.error(e); }
   return resposta({ ok: true });
 };

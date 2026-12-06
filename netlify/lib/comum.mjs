@@ -187,7 +187,7 @@ export async function confirmarPagamento(id, reg, { email = true } = {}) {
 // ===== Renovar a carta Padrão que passou do prazo: "Tornar ela para sempre" (26/11) =====
 // Pix separado, com external_reference "<id>.renova". Pago: a carta ganha o "vit" e volta a abrir para sempre.
 export const PRECO_RENOVA = 9.97;
-export const refRenova = id => id + ".renova";
+export const refRenova = id => id + "_renova"; // 06/12: era ".renova", mas o Mercado Pago não aceita ponto na referência (só letras, números, - e _)
 export async function confirmarRenovacao(id, reg) {
   if (!reg || reg.plano !== "padrao") return false;
   if (temRecurso(reg, "vit")) return true;
@@ -224,9 +224,9 @@ export async function confirmarRenovacao(id, reg) {
 }
 
 // ===== Mensagem em áudio depois de pagar (06/12) =====
-// Pix separado de 4,99, com external_reference "<id>.voz". A carta com o áudio fica guardada em reg.vozPendente;
+// Pix separado de 4,99, com external_reference "<id>_voz". A carta com o áudio fica guardada em reg.vozPendente;
 // quando o Pix cai, o pedido ganha o "audio" e a carta passa a ter a voz.
-export const refVoz = id => id + ".voz";
+export const refVoz = id => id + "_voz"; // o Mercado Pago não aceita ponto na referência
 export const audioValido = u => typeof u === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
 export async function confirmarVoz(id, reg) {
   if (!reg || !reg.pago) return false;
