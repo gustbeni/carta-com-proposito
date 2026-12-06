@@ -1508,6 +1508,22 @@ const Voz = {
 };
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.voz-play'); if (!b) return; e.preventDefault(); e.stopPropagation(); Voz.tocar(b.closest('.voz')); }, true);
 
+/* 06/12: quem grava vê só a parte do pergaminho com a voz, como a pessoa vai receber */
+function previaVoz() {
+  const L = resolveLetter(S); if (!L.au) return;
+  const C = L.C, v = $('#viewer');
+  closeViewer(true);
+  v.dataset.theme = L.theme;
+  v.innerHTML = `<div class="vw-fx" aria-hidden="true"><div class="cv-motes">${motes(18)}</div><div class="twinkle">${sparkles(10)}</div></div>
+    <div class="vw-scroll vw-previa-voz" id="vwScroll"><div class="lt" data-theme="${L.theme}" data-mode="full"><div class="lb">
+      <section class="lsec in written" id="s-message"><p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, false, true)}${vozHTML(L, false)}</section>
+    </div></div></div>
+    <div class="vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">Prévia</span></div>`;
+  v.hidden = false; document.documentElement.classList.add('noscroll');
+  const fechar = () => { try { v.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} closeViewer(); };
+  $('#vwClose').addEventListener('click', fechar);
+  setTimeout(() => { const vz = v.querySelector('.voz'); if (vz) vz.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
+}
 /* gravador do passo "Mensagem" (quem compra) */
 const Gravador = {
   box: null, rec: null, stream: null, partes: [], t0: 0, timer: null, estado: 'parado', localUrl: '', erro: '',
@@ -1527,8 +1543,10 @@ const Gravador = {
     if (audioOk(S.au)) {
       b.innerHTML = `<div class="vr-pronto"><p class="vr-ok">${ICON.checkc}<span>Áudio gravado</span></p>
         <audio controls preload="metadata" src="${esc(this.localUrl || vozUrl(S.au))}"></audio>
+        <button type="button" class="btn btn-primary w vr-ver" id="vrVer">${ICON.eye}Ver como fica na carta</button>
         <div class="vr-acoes"><button type="button" class="btn btn-ghost sm" id="vrDeNovo">${MIC}Gravar de novo</button><button type="button" class="link" id="vrTira">Tirar o áudio</button></div></div>`;
       b.querySelector('#vrDeNovo').addEventListener('click', () => this.comecar());
+      b.querySelector('#vrVer').addEventListener('click', () => { etapa('voz-previa'); try { b.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} previaVoz(); });
       b.querySelector('#vrTira').addEventListener('click', () => { S.au = ''; this.localUrl = ''; save(); etapa('audio-tirou'); this.pintar(); refreshBar(); });
       return;
     }
