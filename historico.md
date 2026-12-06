@@ -323,3 +323,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 16h30: no gravador da voz (carta paga), botão "Ver como fica na carta": abre só o pergaminho com o selo "Ouça a voz de…" para quem gravou ouvir como a pessoa vai receber. Guardado sem publicar.
 - 06/12 16h35: **publicado** (prévia do pergaminho com a voz).
 - 06/12 16h40: quem fecha a janela da voz (X ou "Agora não") ou desiste de gravar ganha um quadro "Que tal <nome> ouvir a sua voz? · Adicionar minha voz" na carta pronta (Meu acesso), que leva ao gravador. Guardado sem publicar.
+- 06/12 16h45: **publicado** (quadro Adicionar minha voz na carta pronta).
