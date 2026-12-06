@@ -31,20 +31,23 @@ export const planoDe = p => p === "premium" ? "premium" : "padrao";
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 1.99, cabine: 1.99, grandes: 1.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99)
+export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 1.99, cabine: 1.99, grandes: 1.99, audio: 4.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+// adicionais cobrados também na Premium (06/12: mensagem em áudio)
+export const EXTRAS_PREMIUM = ["audio"];
 export const extrasDe = (lista, plano) => {
-  if (planoDe(plano) === "premium" || !Array.isArray(lista)) return [];
+  if (!Array.isArray(lista)) return [];
+  if (planoDe(plano) === "premium") return EXTRAS_PREMIUM.filter(k => lista.includes(k));
   const v = Object.keys(EXTRAS).filter(k => lista.includes(k));
   return v.includes("cine") ? v.filter(k => k !== "fotos") : v;
 };
-export const valorDo = (plano, extras = []) => planoDe(plano) === "premium" ? precoPremium()
-  : Math.round((precoPadrao() + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
+export const valorDo = (plano, extras = []) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
+  + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
-export const temRecurso = (reg, k) => !!reg && (reg.plano === "premium" || (Array.isArray(reg.extras) && reg.extras.includes(k)));
+export const temRecurso = (reg, k) => !!reg && ((reg.plano === "premium" && !EXTRAS_PREMIUM.includes(k)) || (Array.isArray(reg.extras) && reg.extras.includes(k)));
 // a carta como vai para o site: o servidor marca o que o pedido liberou (pl = Premium, ex = adicionais)
 export function cartaEntregue(reg, carta = reg.carta) {
-  if (reg.plano === "premium") return { ...carta, pl: "p" };
   const ex = extrasDe(reg.extras, reg.plano);
+  if (reg.plano === "premium") return ex.length ? { ...carta, pl: "p", ex } : { ...carta, pl: "p" };
   return ex.length ? { ...carta, ex } : carta;
 }
 // a carta Padrão (só pedidos com plano, feitos depois que os pacotes existiram) expira em 7 dias desde 01/12 (15 de 26/11 a 01/12; 30 nos pedidos de 10/11 a 26/11; 90 nos de antes) depois do pagamento,
@@ -101,6 +104,8 @@ export function limparCarta(c, plano, extras = []) {
   if ((premium || ex.includes("filme")) && Array.isArray(limpa.mf)) limpa.mf = limpa.mf.slice(0, premium ? 7 : 3); else delete limpa.mf;
   // cabine de fotos (16/11): até 4 fotos só dela
   if ((premium || ex.includes("cabine")) && Array.isArray(limpa.cb)) limpa.cb = limpa.cb.slice(0, 4); else delete limpa.cb;
+  // mensagem em áudio (06/12): só o endereço do Cloudinary da conta, e só se o pedido comprou o áudio
+  if (!(ex.includes("audio") && typeof limpa.au === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(limpa.au))) delete limpa.au;
   return limpa;
 }
 
@@ -237,12 +242,12 @@ async function avisarDono(id, reg, tok) {
   const premium = planoDe(reg.plano) === "premium";
   const valor = (Number(reg.valor) || PRECO).toFixed(2).replace(".", ",");
   const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
-  const nAd = premium ? 0 : extrasDe(reg.extras, reg.plano).length;
+  const nAd = extrasDe(reg.extras, reg.plano).length;
   const tipo = premium ? "PREMIUM" : nAd ? "PADRÃO + ADICIONAL" : "PADRÃO";
   const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
   await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
     method: "POST",
-    body: `${premium ? "Premium" : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸\nToque para ver 👀`,
+    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸\nToque para ver 👀`,
   }), 5000);
 }
 

@@ -44,6 +44,7 @@ Cartas no Netlify Blobs, store `cartas`, chave `c/<id>`. Fotos no Cloudinary (`k
 - **Padrão R$ 22,99:** 4 fotos (3 polaroides + foto final na câmera). Fica no ar **7 dias** (`reg.diasPadrao` = 7 desde 01/12; de 26/11 a 01/12 = 15; de 10/11 a 26/11 = 30; antes de 10/11, 3 meses; antes dos pacotes, para sempre).
 - **Premium R$ 29,99:** vitalícia, abertura de cinema, 6 fotos no álbum de ouro, **cabine de fotos** e mini filme (até 7 fotos). Quem decide é o pedido (`reg.plano`), nunca a carta.
 - **Adicionais da Padrão à venda:** Cabine de fotos 1,99 (`cabine`; era 4,99 até 26/11). Álbum de ouro saiu de venda em 27/11 (`oculto`). **Carta para sempre** 3,99 (`vit`, `separado`) não fica na lista: aparece na janelinha `vitSheet` antes de pagar. Fora de venda mas válidos em cartas antigas: `album`, `filme`, `fotos`, `cine`, `grandes` (`oculto`). (A janela `premiumDepoisVit` existe mas está sem uso desde 27/11.)
+- **Mensagem em áudio (06/12, rascunho):** 4,99 na Padrão **e na Premium** (`audio`, única em `EXTRAS_PREMIUM` no servidor). No passo Mensagem: Escrever / Gravar voz / Os dois (`S.auModo`). Grava até 60 s (MediaRecorder), sobe no Cloudinary (`video/upload`, pasta `audios`), fica em `S.au`/carta `au` (+ `sa` = só áudio). Na carta, selo "Ouça a voz de…" abaixo do pergaminho (toca em .mp3, a música abaixa). Preço mostrado: `precoFinal`; pedido: `extrasPedido()`.
 - Slots de foto no rascunho: 0-2 polaroides, 3 foto final, 4-6 extras, 7-13 mini filme, 14 4ª da abertura, 15-18 cabine (`NFOTOS` = 19).
 
 ## Caminho da compra

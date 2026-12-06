@@ -247,6 +247,12 @@ const temRec = (src, k) => { if (src.plano === 'premium') return true; const v =
 const polIdx = src => src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src, 'cine') ? [0, 1, 2, 4, 5, 6, 14] : temRec(src, 'fotos') ? [0, 1, 2, 4, 5, 6] : [0, 1, 2];
 const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine'))); /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
 const precoTotal = (plano, ex) => plano === 'premium' ? PRICE_PREMIUM : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
+/* 06/12: mensagem em áudio (adicional de 4,99 na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
+const AUDIO_PRECO = 4.99, AUDIO_MAX = 60;
+const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au ? AUDIO_PRECO : 0)) * 100) / 100;
+const extrasPedido = () => extrasValidos(S.plano, S.extras).concat(S.au ? ['audio'] : []);
+const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
+const vozUrl = u => u.replace(/\.[a-z0-9]+$/i, '.mp3'); /* o Cloudinary entrega em mp3, que toca em todo celular */
 const NFOTOS = 19; // 0-2 polaroides, 3 foto final, 4-6 polaroides do Premium, 7-13 mini filme (Premium), 14 a 4ª polaroide da abertura de cinema, 15-18 as 4 fotos da cabine
 const CAB = [15, 16, 17, 18];
 const API = '/api';        // funções do Netlify (Mercado Pago, cartas)
@@ -616,7 +622,9 @@ const Music = (() => {
       master.gain.setValueAtTime(master.gain.value, now);
       master.gain.linearRampToValueAtTime(0, now + .5);
     },
-    toggle() { playing ? this.stop() : this.start(); }
+    toggle() { playing ? this.stop() : this.start(); },
+    /* 06/12: abaixa a música enquanto toca a voz gravada */
+    baixo(on) { if (!ac || !playing) return; const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(on ? .1 : .75, now + .6); }
   };
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Music.stop(); });
@@ -1287,7 +1295,8 @@ function resolveLetter(src) {
     premium: src.plano === 'premium', album: temRec(src, 'album'), cine: temRec(src, 'cine'), maisFotos: temRec(src, 'fotos'), pol: polIdx(src), vitalicia: temRec(src, 'vit'),
     grandes: src.plano !== 'premium' && temRec(src, 'grandes'), cabine: temRec(src, 'cabine'),
     film: src.plano === 'premium' ? filmeFotos(src.photos || []) : temRec(src, 'filme') ? filmePadrao(src) : [],
-    initial: (src.from || '').trim() ? from.charAt(0).toUpperCase() : ''
+    initial: (src.from || '').trim() ? from.charAt(0).toUpperCase() : '',
+    au: audioOk(src.au) ? src.au : '', soVoz: !!(audioOk(src.au) && src.auSo)
   };
 }
 /* mini filme: as fotos do filme; se ficou vazio, usa as fotos da carta */
@@ -1316,6 +1325,7 @@ function cartaParaServidor(fotos) {
   if (S.photos[3] && fotos[3]) { P.ffu = fotos[3]; if ((S.captions[3] || '').trim()) P.ffc = S.captions[3].trim(); }
   if (temRec(S, 'filme')) { const mf = (S.plano === 'premium' ? [7, 8, 9, 10, 11, 12, 13] : [7, 8, 9]).filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (mf.length) P.mf = mf; }
   if (temRec(S, 'cabine')) { const cb = CAB.filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (cb.length) P.cb = cb; }
+  if (audioOk(S.au)) { P.au = S.au; if (S.auSo) P.sa = 1; } /* 06/12: mensagem em áudio (o servidor só guarda se o pedido pagou o áudio) */
   return P;
 }
 function cartaDoServidor(P) {
@@ -1332,7 +1342,8 @@ function cartaDoServidor(P) {
     photos: [fu[0] || null, fu[1] || null, fu[2] || null, nuvem(P.ffu), fu[3] || null, fu[4] || null, fu[5] || null].concat(mf, Array(7).fill(null)).slice(0, 14).concat(fu[6] || null, cb.concat(Array(4).fill(null)).slice(0, 4)),
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
     plano: premium ? 'premium' : 'padrao', extras, legado: true,
-    music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1
+    music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1,
+    au: audioOk(P.au) ? P.au : '', auSo: !!P.sa
   };
   let L;
   if (P.x === 2) {
@@ -1456,6 +1467,123 @@ function scrollHTML(text, full, aberto) {
     ${full && !aberto ? `<div class="tie" aria-hidden="true"><i class="tie-band"></i><i class="tie-tail a"></i><i class="tie-tail b"></i><span class="seal tie-seal"><span>${SEAL_EMBLEM}</span></span></div>` : ''}
   </div>`;
 }
+
+/* ===== 06/12: mensagem em áudio =====
+   Na carta: depois que a pena termina, aparece o selo "Ouça a voz de ..."; a música abaixa enquanto a voz toca. */
+const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const mmss = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+function vozHTML(L, full) {
+  return `<div class="voz"${full ? ' hidden' : ''}><button type="button" class="voz-play" aria-label="Ouvir a voz de ${esc(L.from)}">${ICON.play}</button>
+    <div class="voz-info"><b>Ouça a voz de ${esc(L.from)}</b><span class="voz-onda" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--h:${(30 + ((i * 47) % 70))}%"></i>`).join('')}</span><small class="voz-t">Toque para ouvir</small></div>
+    <audio preload="none" src="${esc(vozUrl(L.au))}"></audio></div>`;
+}
+/* quem toca a voz: abaixa a música (fundo de adoração ou YouTube) e volta no fim */
+const Voz = {
+  atual: null, spPausou: false,
+  baixo(on) {
+    try { Music.baixo(on); } catch (e) {}
+    try { if (Som.yt && Som.yt.setVolume) Som.yt.setVolume(on ? 12 : 100); else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; } } } catch (e) {}
+  },
+  tocar(box) {
+    const a = box.querySelector('audio'), b = box.querySelector('.voz-play'), t = box.querySelector('.voz-t');
+    if (this.atual && this.atual !== a) this.atual.pause();
+    if (!a.paused) { a.pause(); return; }
+    this.atual = a;
+    if (!a.dataset.ok) {
+      a.dataset.ok = 1;
+      const pinta = () => { const d = a.duration && isFinite(a.duration) ? a.duration : 0; box.style.setProperty('--p', d ? (a.currentTime / d * 100).toFixed(1) + '%' : '0%'); t.textContent = d ? `${mmss(a.currentTime)} / ${mmss(d)}` : mmss(a.currentTime); };
+      a.addEventListener('timeupdate', () => { if (!box.isConnected) { a.pause(); return; } pinta(); });
+      a.addEventListener('play', () => { box.classList.add('tocando'); b.innerHTML = ICON.pause; b.setAttribute('aria-label', 'Pausar'); this.baixo(true); });
+      a.addEventListener('pause', () => { box.classList.remove('tocando'); b.innerHTML = ICON.play; b.setAttribute('aria-label', 'Ouvir'); this.baixo(false); });
+      a.addEventListener('ended', () => { box.classList.add('ouviu'); t.textContent = 'Toque para ouvir de novo'; });
+      a.addEventListener('waiting', () => { t.textContent = 'Carregando…'; });
+      a.addEventListener('error', () => { t.textContent = 'Não deu para tocar agora. Tente de novo.'; box.classList.remove('tocando'); a.dataset.ok = ''; });
+    }
+    t.textContent = 'Carregando…';
+    const pr = a.play(); if (pr && pr.catch) pr.catch(() => { t.textContent = 'Toque de novo para ouvir'; });
+    try { etapa('voz-ouviu'); } catch (e) {}
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.voz-play'); if (!b) return; e.preventDefault(); e.stopPropagation(); Voz.tocar(b.closest('.voz')); }, true);
+
+/* gravador do passo "Mensagem" (quem compra) */
+const Gravador = {
+  box: null, rec: null, stream: null, partes: [], t0: 0, timer: null, estado: 'parado', localUrl: '', erro: '',
+  pode() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
+  tipo() { const ts = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']; try { return ts.find(t => MediaRecorder.isTypeSupported(t)) || ''; } catch (e) { return ''; } },
+  montar(box) { this.box = box; this.pintar(); },
+  pintar() {
+    const b = this.box; if (!b || !b.isConnected) return;
+    const to = esc(toName());
+    if (this.estado === 'gravando') {
+      b.innerHTML = `<div class="vr-gravando"><button type="button" class="vr-mic rec" id="vrStop" aria-label="Parar de gravar"><i></i></button>
+        <div><b class="vr-tempo" id="vrTempo">0:00</b><small>Gravando… toque para parar (máximo 1 minuto)</small><span class="vr-lim"><i id="vrLim"></i></span></div></div>`;
+      b.querySelector('#vrStop').addEventListener('click', () => this.parar());
+      return;
+    }
+    if (this.estado === 'salvando') { b.innerHTML = `<div class="vr-salva"><span class="spin"></span><span>Salvando o seu áudio…</span></div>`; return; }
+    if (audioOk(S.au)) {
+      b.innerHTML = `<div class="vr-pronto"><p class="vr-ok">${ICON.checkc}<span>Áudio gravado</span></p>
+        <audio controls preload="metadata" src="${esc(this.localUrl || vozUrl(S.au))}"></audio>
+        <div class="vr-acoes"><button type="button" class="btn btn-ghost sm" id="vrDeNovo">${MIC}Gravar de novo</button><button type="button" class="link" id="vrTira">Tirar o áudio</button></div></div>`;
+      b.querySelector('#vrDeNovo').addEventListener('click', () => this.comecar());
+      b.querySelector('#vrTira').addEventListener('click', () => { S.au = ''; this.localUrl = ''; save(); etapa('audio-tirou'); this.pintar(); refreshBar(); });
+      return;
+    }
+    b.innerHTML = `<button type="button" class="vr-grava" id="vrGo"><span class="vr-mic">${MIC}</span><span><b>Toque para gravar</b><small>Fale com calma, como se ${to} estivesse do seu lado</small></span></button>
+      ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}`;
+    b.querySelector('#vrGo').addEventListener('click', () => this.comecar());
+  },
+  async comecar() {
+    this.erro = '';
+    if (!this.pode()) { this.erro = 'Este navegador não deixa gravar. Se estiver no Instagram ou Facebook, toque nos <b>3 pontinhos</b> e escolha <b>Abrir no navegador</b>.'; etapa('audio-sem-suporte'); return this.pintar(); }
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { this.erro = 'Não conseguimos usar o microfone. Toque em <b>Permitir</b> quando o celular perguntar. Se estiver no Instagram, abra o site no navegador pelos <b>3 pontinhos</b>.'; etapa('audio-sem-permissao'); return this.pintar(); }
+    try { Music.stop(); } catch (e) {}
+    const tipo = this.tipo();
+    try { this.rec = new MediaRecorder(this.stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 64000 } : undefined); }
+    catch (e) { try { this.rec = new MediaRecorder(this.stream); } catch (x) { this.fechar(); this.erro = 'Não deu para gravar neste celular.'; return this.pintar(); } }
+    this.partes = [];
+    this.rec.ondataavailable = ev => { if (ev.data && ev.data.size) this.partes.push(ev.data); };
+    this.rec.onstop = () => this.terminou();
+    this.rec.start(500); this.t0 = Date.now(); this.estado = 'gravando'; etapa('audio-gravando'); this.pintar();
+    this.timer = setInterval(() => {
+      const seg = (Date.now() - this.t0) / 1000, te = document.getElementById('vrTempo'), li = document.getElementById('vrLim');
+      if (te) te.textContent = mmss(seg); if (li) li.style.width = Math.min(100, seg / AUDIO_MAX * 100) + '%';
+      if (seg >= AUDIO_MAX) this.parar();
+    }, 250);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+  },
+  parar(descartar) {
+    clearInterval(this.timer); this.timer = null;
+    if (descartar) { this.partes = []; if (this.rec) this.rec.onstop = null; }
+    try { if (this.rec && this.rec.state !== 'inactive') this.rec.stop(); } catch (e) {}
+    if (descartar) { this.fechar(); this.estado = 'parado'; }
+  },
+  fechar() { try { (this.stream && this.stream.getTracks() || []).forEach(t => t.stop()); } catch (e) {} this.stream = null; },
+  async terminou() {
+    this.fechar();
+    const seg = (Date.now() - this.t0) / 1000;
+    const blob = new Blob(this.partes, { type: (this.rec && this.rec.mimeType) || 'audio/webm' }); this.partes = [];
+    if (seg < 1.5 || blob.size < 2000) { this.estado = 'parado'; this.erro = 'O áudio ficou curtinho demais. Toque e grave de novo.'; return this.pintar(); }
+    this.estado = 'salvando'; this.pintar();
+    const ext = /mp4|m4a|aac/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+    let url = '';
+    for (let tent = 0; tent < 3 && !url; tent++) {
+      try {
+        const fd = new FormData(); fd.append('file', blob, 'voz.' + ext); fd.append('upload_preset', CLOUD.preset); fd.append('folder', 'audios');
+        const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD.nome)}/video/upload`, { method: 'POST', body: fd });
+        if (r.ok) url = (await r.json()).secure_url || '';
+      } catch (e) {}
+      if (!url) await new Promise(r => setTimeout(r, 1200));
+    }
+    this.estado = 'parado';
+    if (!audioOk(url)) { this.erro = 'Não conseguimos salvar o áudio (internet fraca?). Toque e grave de novo.'; etapa('audio-erro-upload'); return this.pintar(); }
+    try { if (this.localUrl) URL.revokeObjectURL(this.localUrl); this.localUrl = URL.createObjectURL(blob); } catch (e) { this.localUrl = ''; }
+    S.au = url; save(); etapa('audio-gravou'); track('adicional_audio');
+    this.pintar(); refreshBar();
+  }
+};
 
 /* ===== Pote dos motivos: papeizinhos enrolados com fitinhas coloridas ===== */
 const NOTE_COLORS = ['#F79AB4', '#FFC764', '#BFA0F5', '#7FD9BA', '#FF9178', '#8EC2F7', '#FFE07A', '#F08FCB'];
@@ -1935,7 +2063,7 @@ function letterHTML(L, mode, opt = {}) {
     ${full ? '' : '<div class="slip" hidden aria-live="polite"><p></p><span class="slip-n"></span></div>'}
     ${full ? '<p class="gate-note">Leia todos os bilhetes para continuar a carta</p>' : ''}${SKIP}</div>`);
   h += sec('s-verses', 'l-verses', 'next', `<p class="l-label">Versículos que escolhi para você</p>${L.verses.map(verseHTML).join(FLOURISH)}`);
-  h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.message, full, false)}`);
+  h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, full, false)}${L.au ? vozHTML(L, full) : ''}`);
   if (L.stats || mini) h += sec('s-numbers', `l-numbers${L.stats ? '' : ' ph-mode'}`, 'next', numbersHTML(L, C, !L.stats));
   const cab = L.cabine ? fotosCabine(L) : [];
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
@@ -2128,6 +2256,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     let i = 0, n = 0, fim = false;
     const acabar = () => {
       if (fim) return; fim = true; ink.textContent = txt; s.classList.add('written');
+      const vz = s.querySelector('.voz'); if (vz && vz.hidden) { vz.hidden = false; later(() => { mostrar(vz, 150); if (!reduced()) sparkBurst(vz); }, 250); }
       later(() => { const b = nextBtn(s); if (b) { b.hidden = false; mostrar(b, 130); } }, 600);
     };
     /* a tela acompanha a pena só o necessário, sem cortar o alto do pergaminho à toa */
@@ -2397,7 +2526,7 @@ document.addEventListener('keydown', e => {
 /* ===== Funil passo a passo ===== */
 const KEY = 'cp2:draft';
 const PKEY = i => 'cp2:photo:' + i;
-const BLANK = { step: 0, view: 'step', recipient: null, occasion: null, to: '', from: '', date: '', captions: ['', '', '', '', '', '', ''], plano: 'padrao', extras: [], verses: [], message: '', reasons: [], prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', musicNome: '', theme: null, email: '', semEmail: false, mailMe: true, pay: 'pix', code: null };
+const BLANK = { step: 0, view: 'step', recipient: null, occasion: null, to: '', from: '', date: '', captions: ['', '', '', '', '', '', ''], plano: 'padrao', extras: [], verses: [], message: '', reasons: [], prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', musicNome: '', theme: null, email: '', semEmail: false, mailMe: true, pay: 'pix', code: null, au: '', auSo: false, auModo: 'escrever' };
 const S = loadDraft();
 const ui = { moreVerses: false, acesso: false, editando: false };
 const desk = window.matchMedia('(min-width: 1040px)');
@@ -2445,7 +2574,7 @@ const STEPS = [
   { id: 'motivos', label: 'Pote dos motivos', sec: 's-jar', optional: true, empty: () => !S.reasons.length, ok: () => true, summary: () => S.reasons.length ? `${S.reasons.length} motivos` : '5 motivos prontos' },
   { id: 'data', label: 'Data especial', sec: 's-numbers', optional: true, empty: () => !S.date, ok: () => !S.date || validDate(S.date), summary: () => S.date ? longDate(parseISO(S.date)) : 'Sem data' },
   { id: 'versiculos', label: 'Versículos', sec: 's-verses', ok: () => S.verses.length > 0, summary: () => S.verses.map(id => VERSES[id][0]).join(' · ') },
-  { id: 'mensagem', label: 'Mensagem', sec: 's-message', optional: true, empty: () => !S.message.trim(), ok: () => true, summary: () => S.message.trim() ? S.message.trim().slice(0, 60) + '…' : 'Mensagem pronta' },
+  { id: 'mensagem', label: 'Mensagem', sec: 's-message', optional: true, empty: () => !S.message.trim() && !S.au, ok: () => true, summary: () => (S.au ? (S.auSo ? '🎙️ Mensagem em áudio' : '🎙️ Áudio + ') : '') + (S.au && S.auSo ? '' : S.message.trim() ? S.message.trim().slice(0, 60) + '…' : 'Mensagem pronta') },
   { id: 'oracao', label: 'Oração', sec: 's-prayer', ok: () => S.prayer !== 3 || !!S.prayerCustom.trim(), summary: () => S.prayer === -1 ? 'Sem oração' : S.prayer === 3 ? 'Oração própria' : `Oração ${S.prayer + 1}` },
   { id: 'final', label: 'Cor e música', sec: 's-cover', ok: () => S.music !== 'link' || !!lerMusica(S.musicLink), summary: () => `${THEMES.find(t => t.id === curTheme()).label} · ${S.music === 'none' ? 'sem música' : S.music === 'link' ? 'música de vocês' : 'instrumental'}` },
   /* oferta do Premium (some numa carta já paga) e, se escolher o Premium, as fotos a mais */
@@ -2544,11 +2673,21 @@ const VIEWS = {
   },
   mensagem() {
     const opts = messageOptions(S.recipient, S.occasion);
-    return `<h1 class="h1" tabindex="-1">Escreva do seu <em>coração</em></h1>
-      <p class="sub">Sem pressão: toque numa sugestão e ajuste do seu jeito.</p>
-      <div class="sugrow">${opts.map((m, i) => `<button class="chip" data-tpl="${i}">${ICON.sparkle}${esc(m.label)}</button>`).join('')}</div>
+    /* 06/12: a pessoa escolhe escrever, gravar a voz (adicional) ou os dois. Na carta já paga, só mexe no áudio quem já comprou */
+    const podeVoz = !editavel() || audioOk(S.au), modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar';
+    return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
+      <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
+      ${podeVoz && !editavel() ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
+        <button type="button" role="radio" aria-checked="${modo === 'escrever'}" class="mm${modo === 'escrever' ? ' on' : ''}" data-modo="escrever"><span class="mm-i" aria-hidden="true">✍️</span><b>Escrever</b></button>
+        <button type="button" role="radio" aria-checked="${modo === 'gravar'}" class="mm${modo === 'gravar' ? ' on' : ''}" data-modo="gravar"><span class="mm-i" aria-hidden="true">🎙️</span><b>Gravar voz</b><small>+ ${brl(AUDIO_PRECO)}</small></button>
+        <button type="button" role="radio" aria-checked="${modo === 'ambos'}" class="mm${modo === 'ambos' ? ' on' : ''}" data-modo="ambos"><span class="mm-i" aria-hidden="true">✍️🎙️</span><b>Os dois</b><small>+ ${brl(AUDIO_PRECO)}</small></button>
+      </div>` : ''}
+      ${voz ? `<div class="voz-rec"><p class="vr-t"><span class="vr-sel" aria-hidden="true">🎙️</span>Mensagem em áudio</p>
+        <p class="vr-s">Grave até 1 minuto com a sua voz. ${esc(toName())} ouve no pergaminho, com a música baixinha ao fundo.</p>
+        <div class="vr-box" id="vrBox"></div></div>` : ''}
+      ${texto ? `${voz ? '<p class="group-label">E a mensagem escrita</p>' : ''}<div class="sugrow">${opts.map((m, i) => `<button class="chip" data-tpl="${i}">${ICON.sparkle}${esc(m.label)}</button>`).join('')}</div>
       <div class="paper"><textarea id="fMsg" aria-label="Sua mensagem" maxlength="600" placeholder="Escreva aqui a sua mensagem…">${esc(S.message)}</textarea><span class="count" id="msgCount">${S.message.length}/600</span></div>
-      <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>Se preferir pular, a carta usa a primeira sugestão.</p>`;
+      <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>Se preferir pular, a carta usa a primeira sugestão.</p>` : ''}`;
   },
   motivos() {
     const C = copyFor(S.recipient, curOcc()), sugs = REASONS[S.recipient].filter(x => !S.reasons.includes(x));
@@ -2700,7 +2839,15 @@ const BIND = {
     const more = $('#moreV', el); if (more) more.addEventListener('click', () => { ui.moreVerses = true; rerender(); });
   },
   mensagem(el) {
-    const ta = $('#fMsg', el), cnt = $('#msgCount', el), hint = $('#msgHint', el), opts = messageOptions(S.recipient, S.occasion);
+    el.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+      const m = b.dataset.modo; if (m === (S.auModo || 'escrever')) return;
+      Gravador.parar(true);
+      S.auModo = m; S.auSo = m === 'gravar'; if (m === 'escrever' && S.au) { S.au = ''; etapa('audio-tirou'); }
+      etapa('audio-modo-' + m); save(); rerender(); refreshBar();
+    }));
+    const box = $('#vrBox', el); if (box) Gravador.montar(box);
+    const ta = $('#fMsg', el); if (!ta) return;
+    const cnt = $('#msgCount', el), hint = $('#msgHint', el), opts = messageOptions(S.recipient, S.occasion);
     const sync = () => { S.message = ta.value; cnt.textContent = `${ta.value.length}/600`; hint.hidden = !!ta.value.trim(); autoGrow(ta, 288); changed(); };
     ta.addEventListener('input', sync); autoGrow(ta, 288);
     el.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => {
@@ -2813,7 +2960,7 @@ function readyView() {
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? 'Vitalícia, com abertura de cinema e mini filme' : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
     ${pago || prem ? '' : `<div class="adic-res"><span><b>Adicionais</b><small>${extrasValidos(S.plano, S.extras).length ? EXTRAS.filter(e => extrasValidos(S.plano, S.extras).includes(e.id)).map(e => e.t).join(' · ') : 'Nenhum'}</small></span><button class="link" id="mudarAdic">${extrasValidos(S.plano, S.extras).length ? 'Mudar' : 'Adicionar'}</button></div>`}
-    ${pago ? '' : `<div class="price"><strong>${brl(precoTotal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : '<span class="tag">Premium · vitalícia</span>') : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
+    ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : '<span class="tag">Premium · vitalícia</span>') : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`}
     <button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>`;
 }
@@ -2842,7 +2989,7 @@ function checkoutView() {
   const n = (k, um, varios) => `${k} ${k === 1 ? um : varios}`;
   const itens = [n(L.verses.length, 'versículo', 'versículos')];
   if (fotosIdx.length) itens.push(n(fotosIdx.length, 'foto de vocês', 'fotos de vocês'));
-  itens.push('Sua mensagem', 'Motivos no pote');
+  itens.push(L.au ? (L.soVoz ? 'Sua mensagem em áudio' : 'Sua mensagem escrita e em áudio') : 'Sua mensagem', 'Motivos no pote');
   if (L.prayer) itens.push('Uma oração');
   itens.push(L.music === 'link' ? 'A música de vocês' : 'Música de fundo');
   if (prem) itens.push('Abertura de cinema', 'Álbum de ouro', 'Mini filme do casal', 'Cabine de fotos', 'Carta para sempre');
@@ -3118,7 +3265,8 @@ function rascunhoDoServidor(P, plano, extras) {
     prayer, prayerCustom, plano: plano === 'premium' ? 'premium' : 'padrao', extras: extrasValidos(plano === 'premium' ? 'premium' : 'padrao', extras || P.ex, true),
     music: mus ? 'link' : P.mu ? 'instrumental' : 'none', musicLink: mus ? (mus.tipo === 'y' ? 'https://youtu.be/' + mus.id : 'https://open.spotify.com/' + mus.id) : '', musicNome: txt(P.mt, 120),
     theme: THEMES.some(t => t.id === P.th) ? P.th : null,
-    captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100))
+    captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
+    au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
   };
   return { campos, caminhos, fotos: caminhos.map(u => u ? `https://res.cloudinary.com/${CLOUD.nome}/image/upload/${u}` : null) };
 }
@@ -3270,7 +3418,7 @@ async function pay(daJanela) {
   if (ocupado) return;
   ocupado = true; $('#nextBtn').disabled = true;
   const metodo = S.pay === 'card' && !cfg.reserva ? 'cartao' : 'pix';
-  const valor = precoTotal(S.plano, S.extras);
+  const valor = precoFinal(S.plano, S.extras);
   const t0 = Date.now();
   openSheet(metodo === 'pix' ? `<p class="eyebrow">Pix · ${brl(valor)}</p><h2 class="h2">Preparando o pagamento</h2><div class="waiting"><span class="spin"></span><span id="payMsg">Salvando a sua carta…</span></div>`
     : `<div class="mp-ida"><span class="mp-cad">${ICON.lock}</span><p class="eyebrow">Cartão de crédito · ${brl(valor)}</p><h2 class="h2">Indo para o pagamento seguro</h2><p class="mp-txt">Você vai digitar o cartão no <span class="mp-forte">ambiente seguro do Mercado Pago</span>.</p>${BANDEIRAS}<div class="waiting"><span class="spin"></span><span id="payMsg">Salvando a sua carta…</span></div><p class="mp-volta">Depois de pagar, você volta para cá e a carta já aparece pronta.</p></div>`);
@@ -3282,8 +3430,8 @@ async function pay(daJanela) {
     track('InitiateCheckout', { currency: 'BRL', value: valor });
     await carregarConfig();
     const querEmail = !!cfg.email && !S.semEmail; /* a carta vai sempre para o e-mail da compra (a caixinha saiu em 10/11) */
-    const j = await api('/pagar', { metodo, plano: S.plano, extras: extrasValidos(S.plano, S.extras), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
-    pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasValidos(S.plano, S.extras), valor }; store.set(PED, pedido);
+    const j = await api('/pagar', { metodo, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
+    pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasPedido(), valor }; store.set(PED, pedido);
     if (metodo === 'cartao') { const falta = 1800 - (Date.now() - t0); if (falta > 0) await new Promise(r => setTimeout(r, falta)); location.href = j.link; return; }
     pedido.pix = { qr: (j.pix || {}).qr || '', copia: (j.pix || {}).copia || '', ate: Date.now() + ((j.pix || {}).min ? j.pix.min * 60e3 : PIX_MS) }; store.set(PED, pedido);
     etapa('pix-gerado');
@@ -3302,7 +3450,7 @@ function emailSheet() {
   aquecerPagamento(); preSubirFotos();
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
-  const valor = brl(precoTotal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
+  const valor = brl(precoFinal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${promoRelogio(false)}
@@ -3352,7 +3500,7 @@ function seguirPagamento() {
 /* 19/11: janela do WhatsApp para quem não tem e-mail: número opcional para o suporte, "Não quero colocar o WhatsApp" e o mesmo botão de pagar */
 function zapSheet() {
   etapa('abriu-zap');
-  const valor = brl(precoTotal(S.plano, S.extras));
+  const valor = brl(precoFinal(S.plano, S.extras));
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     <h2 class="h2 zp-t">Seu WhatsApp</h2>
     <p class="zp-sub">Coloque seu WhatsApp para o suporte auxiliar em caso de erro.</p>
@@ -3403,7 +3551,7 @@ function semFotosSheet() {
 }
 function vitSheet() {
   const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit');
-  const sem = precoTotal(S.plano, S.extras), com = precoTotal(S.plano, (S.extras || []).concat('vit'));
+  const sem = precoFinal(S.plano, S.extras), com = precoFinal(S.plano, (S.extras || []).concat('vit'));
   etapa('oferta-vit');
   const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Antes de pagar</p>
     <span class="vit-ico" aria-hidden="true">${ICON.heart}</span>
@@ -3444,7 +3592,7 @@ function premiumDepoisVit(com) {
 
 function openPix(pix, ate) {
   const qr = String(pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(pix.copia || '');
-  openSheet(`<p class="eyebrow">Pix · ${brl(precoTotal(S.plano, S.extras))}</p><h2 class="h2">Pague com Pix para liberar a carta</h2>
+  openSheet(`<p class="eyebrow">Pix · ${brl(precoFinal(S.plano, S.extras))}</p><h2 class="h2">Pague com Pix para liberar a carta</h2>
     <div class="pix-expira" id="pixExp"><div class="pe-topo"><span class="pe-rel">⏳</span><span class="pe-txt">Este QR code <b>expira em</b></span><b class="pe-tempo" id="pixTimer">${Math.round(((ate || Date.now() + PIX_MS) - Date.now()) / 6e4)}:00</b></div>
       <div class="pe-barra"><i id="pixBarra"></i></div><p class="pe-info">Pague antes do tempo acabar. Depois disso, o código para de funcionar e é preciso gerar outro.</p></div>
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
@@ -3467,7 +3615,7 @@ function openPix(pix, ate) {
 /* o Mercado Pago (antifraude) não gerou o Pix: avisa e oferece tentar de novo ou pagar com cartão */
 function pixRecusadoSheet() {
   track('pix_recusado');
-  const valor = brl(precoTotal(S.plano, S.extras));
+  const valor = brl(precoFinal(S.plano, S.extras));
   openSheet(`<p class="eyebrow">Pix</p><h2 class="h2">Não conseguimos gerar o seu Pix</h2>
     <p class="sub">O Mercado Pago não liberou o Pix desta vez. Isso acontece por segurança e nada foi cobrado. Confira se o seu e-mail está certinho e tente de novo${cfg.reserva ? '' : ', ou pague com <b>cartão</b>'}.</p>
     <button class="btn btn-primary w" id="pixDeNovo" style="margin-top:20px">${ICON.lock}Tentar de novo com Pix</button>
@@ -3479,7 +3627,7 @@ function pixRecusadoSheet() {
 }
 function cartaoRecusadoSheet() {
   clearTimeout(esperando); esperando = null; track('cartao_recusado');
-  const valor = brl(precoTotal(S.plano, S.extras));
+  const valor = brl(precoFinal(S.plano, S.extras));
   openSheet(`<p class="eyebrow">Cartão de crédito</p><h2 class="h2">Seu cartão não foi aprovado</h2>
     <p class="sub">O Mercado Pago recusou por segurança. Isso é comum na <b>primeira vez</b> que o cartão é usado em um site novo ou em um celular diferente do que você costuma usar. <b>Nada foi cobrado.</b></p>
     <p class="sub" style="margin-top:10px">Pague pelo <b>Pix</b>, que é aprovado na hora, ou tente de novo <b>à vista</b>.</p>
@@ -3690,7 +3838,7 @@ function refreshBar() {
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
     if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
-    else { nx.innerHTML = `Quero enviar · ${brl(precoTotal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
+    else { nx.innerHTML = `Quero enviar · ${brl(precoFinal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
   } else if (S.view === 'checkout') {
     nx.disabled = ocupado; nx.innerHTML = `${ICON.lock}Finalizar minha carta`;
     note.textContent = ''; /* sem a frase embaixo do botão (pedido do dono, 16/11) */
