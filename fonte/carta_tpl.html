@@ -934,7 +934,7 @@ const Sfx = (() => {
 /* todo clique em botão faz um toque macio (menos os que já têm som próprio) */
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button, a, .btn, [role="button"], label, summary, input[type="checkbox"], input[type="radio"]');
-  if (!b || b.disabled || b.closest('.wheel-hub, .wheel-btn, .jar, .env-seal, .amen, [data-sem-som]')) return;
+  if (!b || b.disabled || b.closest('.wheel-hub, .wheel-btn, .jar, .env-seal, .amen, [data-sem-som], .voz-rec, .voz-play')) return;
   Sfx.toque();
 }, true);
 
@@ -3683,7 +3683,7 @@ function approve(j = {}) {
   if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
   irAcesso(pedido.id, true);
   toast('Pagamento confirmado!');
-  if (!pedido.vozOferta && !vozPaga()) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 3500); }
+  if (!pedido.vozOferta && !vozPaga()) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 1200); }
 }
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 4,99). Aceitou: abre a carta na edição, no passo da mensagem */
 /* 06/12: depois que a janela da voz apareceu (fechou no X, "Agora não" ou desistiu de gravar), fica um quadro na carta pronta para adicionar depois */
