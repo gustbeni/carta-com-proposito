@@ -1,5 +1,5 @@
 // O Mercado Pago avisa aqui quando um pagamento muda (libera a carta mesmo se a pessoa fechou o site)
-import { loja, resposta, idValido, mp, confirmarPagamento, confirmarRenovacao } from "../lib/comum.mjs";
+import { loja, resposta, idValido, mp, confirmarPagamento, confirmarRenovacao, confirmarVoz } from "../lib/comum.mjs";
 
 export default async (req) => {
   try {
@@ -15,6 +15,9 @@ export default async (req) => {
     if (typeof id === "string" && id.endsWith(".renova")) { // "Tornar ela para sempre" de uma carta Padrão que passou do prazo
       const base = id.slice(0, -7);
       if (idValido(base)) { const reg = await loja().get("c/" + base, { type: "json" }); if (reg) await confirmarRenovacao(base, reg); }
+    } else if (typeof id === "string" && id.endsWith(".voz")) { // mensagem em áudio comprada depois de pagar a carta (06/12)
+      const base = id.slice(0, -4);
+      if (idValido(base)) { const reg = await loja().get("c/" + base, { type: "json" }); if (reg) await confirmarVoz(base, reg); }
     } else if (idValido(id)) { const reg = await loja().get("c/" + id, { type: "json" }); if (reg) await confirmarPagamento(id, reg); }
   } catch (e) { console.error(e); }
   return resposta({ ok: true });

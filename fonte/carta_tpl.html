@@ -249,8 +249,9 @@ const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.
 const precoTotal = (plano, ex) => plano === 'premium' ? PRICE_PREMIUM : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 4,99 na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
 const AUDIO_PRECO = 4.99, AUDIO_MAX = 60;
-const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au ? AUDIO_PRECO : 0)) * 100) / 100;
-const extrasPedido = () => extrasValidos(S.plano, S.extras).concat(S.au ? ['audio'] : []);
+const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code ? AUDIO_PRECO : 0)) * 100) / 100;
+const extrasPedido = () => extrasValidos(S.plano, S.extras).concat(S.au && !editavel() ? ['audio'] : []);
+const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
 const vozUrl = u => u.replace(/\.[a-z0-9]+$/i, '.mp3'); /* o Cloudinary entrega em mp3, que toca em todo celular */
 const NFOTOS = 19; // 0-2 polaroides, 3 foto final, 4-6 polaroides do Premium, 7-13 mini filme (Premium), 14 a 4ª polaroide da abertura de cinema, 15-18 as 4 fotos da cabine
@@ -1470,7 +1471,7 @@ function scrollHTML(text, full, aberto) {
 
 /* ===== 06/12: mensagem em áudio =====
    Na carta: depois que a pena termina, aparece o selo "Ouça a voz de ..."; a música abaixa enquanto a voz toca. */
-const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const MIC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
 const mmss = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function vozHTML(L, full) {
   return `<div class="voz"${full ? ' hidden' : ''}><button type="button" class="voz-play" aria-label="Ouvir a voz de ${esc(L.from)}">${ICON.play}</button>
@@ -2673,14 +2674,14 @@ const VIEWS = {
   },
   mensagem() {
     const opts = messageOptions(S.recipient, S.occasion);
-    /* 06/12: a pessoa escolhe escrever, gravar a voz (adicional) ou os dois. Na carta já paga, só mexe no áudio quem já comprou */
-    const podeVoz = !editavel() || audioOk(S.au), modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar';
+    /* 06/12: a voz é oferecida só DEPOIS de pagar (pedido do dono): quem aceita volta aqui pela edição e escolhe escrever, gravar ou os dois */
+    const podeVoz = editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga()), modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = vozPaga() ? '' : `<small>+ ${brl(AUDIO_PRECO)}</small>`;
     return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
       <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
-      ${podeVoz && !editavel() ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
+      ${podeVoz ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
         <button type="button" role="radio" aria-checked="${modo === 'escrever'}" class="mm${modo === 'escrever' ? ' on' : ''}" data-modo="escrever"><span class="mm-i" aria-hidden="true">✍️</span><b>Escrever</b></button>
-        <button type="button" role="radio" aria-checked="${modo === 'gravar'}" class="mm${modo === 'gravar' ? ' on' : ''}" data-modo="gravar"><span class="mm-i" aria-hidden="true">🎙️</span><b>Gravar voz</b><small>+ ${brl(AUDIO_PRECO)}</small></button>
-        <button type="button" role="radio" aria-checked="${modo === 'ambos'}" class="mm${modo === 'ambos' ? ' on' : ''}" data-modo="ambos"><span class="mm-i" aria-hidden="true">✍️🎙️</span><b>Os dois</b><small>+ ${brl(AUDIO_PRECO)}</small></button>
+        <button type="button" role="radio" aria-checked="${modo === 'gravar'}" class="mm${modo === 'gravar' ? ' on' : ''}" data-modo="gravar"><span class="mm-i" aria-hidden="true">🎙️</span><b>Só a voz</b>${taxa}</button>
+        <button type="button" role="radio" aria-checked="${modo === 'ambos'}" class="mm${modo === 'ambos' ? ' on' : ''}" data-modo="ambos"><span class="mm-i" aria-hidden="true">✍️🎙️</span><b>Os dois</b>${taxa}</button>
       </div>` : ''}
       ${voz ? `<div class="voz-rec"><p class="vr-t"><span class="vr-sel" aria-hidden="true">🎙️</span>Mensagem em áudio</p>
         <p class="vr-s">Grave até 1 minuto com a sua voz. ${esc(toName())} ouve no pergaminho, com a música baixinha ao fundo.</p>
@@ -3098,7 +3099,7 @@ function itensAcesso() {
   /* a compra que acabou de cair neste aparelho aparece mesmo antes do servidor listar */
   if (pedido && pedido.pago && S.view === 'done' && S.code === pedido.id && !lista.some(c => c.id === pedido.id)) {
     const pg = pedido.pagoEm || Date.now();
-    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: pedido.plano === 'padrao' && !(pedido.extras || []).includes('vit') ? pg + 15 * 864e5 : null, editarAte: pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
+    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: pedido.plano === 'padrao' && !(pedido.extras || []).includes('vit') ? pg + 7 * 864e5 : null, editarAte: pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
   }
   return lista;
 }
@@ -3147,6 +3148,7 @@ function cartaAcessoHTML(c, ehNovo) {
     <a class="btn btn-primary w" href="${waLink(`${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`)}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
     <p class="ace-ou"><span>ou</span></p>
     <div class="qr-card"><div class="qr" data-qr></div><div><b>Cartão com QR code</b><p>Envie ou imprima. A pessoa que recebe aponta a câmera para o QR code e a carta abre automaticamente no celular dela.</p><button class="btn btn-ghost sm" data-cartao>${ICON.download}Baixar QR code</button></div></div>
+    ${edita && !c.expirada && !(c.L && c.L.au) && !((c.extras || []).includes('audio')) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div><b>Que tal ${esc(L.to)} ouvir a sua voz?</b><p>Grave um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta.</p><button class="btn btn-ghost sm" data-voz>${MIC}Gravar minha voz · + ${brl(AUDIO_PRECO)}</button></div></div>` : ''}
     <div class="ace-mini"><button class="ace-mb" data-abrir>${ICON.eye}<span>Abrir carta</span></button>${edita ? `<button class="ace-mb" data-editar>${ICON.edit}<span>Editar carta</span></button>` : ''}</div>
     <p class="ace-nota">${edita ? `Dá para editar até ${esc(dataCurta(c.editarAte))}.` : 'O prazo para editar acabou.'}${ehNovo || !cfg.email || c.semEmail ? '' : ` <button class="link" data-email>Receber no meu e-mail</button>`}</p>`}
   </article>`;
@@ -3173,6 +3175,7 @@ function bindAcesso(el) {
     on('[data-cartao]', () => mostrarCartao(c.L, url));
     on('[data-abrir]', () => openViewer(c.L, { mode: 'recipient', onMake: criarOutra }));
     on('[data-editar]', () => editarCarta(c));
+    on('[data-voz]', () => { etapa('voz-card'); quererVoz(c); });
     on('[data-email]', async e => {
       const b = e.currentTarget; if (b.disabled) return; b.disabled = true;
       try { await api('/email', { id: c.id, chave: c.chave }); toast('Enviamos o link e o QR code para o seu e-mail'); }
@@ -3661,6 +3664,58 @@ function approve(j = {}) {
   if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
   irAcesso(pedido.id, true);
   toast('Pagamento confirmado!');
+  if (!pedido.vozOferta && !vozPaga()) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 3500); }
+}
+/* 06/12: depois de pagar, oferece a mensagem em áudio (+ 4,99). Aceitou: abre a carta na edição, no passo da mensagem */
+function vozOfertaSheet() {
+  const c = itensAcesso().find(x => x.id === (pedido && pedido.id)); if (!c) return;
+  etapa('voz-oferta');
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Um toque a mais</p>
+    <span class="vit-ico" aria-hidden="true">${MIC}</span>
+    <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
+    <p class="vit-txt">Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.</p>
+    <p class="vit-preco">+ ${brl(AUDIO_PRECO)}</p>
+    <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}Quero gravar minha voz</button>
+    <button class="btn btn-ghost w vit-nao" id="vozNao">Agora não</button></div>`);
+  card.querySelector('#vozSim').addEventListener('click', () => { etapa('voz-quer'); closeSheet(); setTimeout(() => quererVoz(c), 250); });
+  card.querySelector('#vozNao').addEventListener('click', () => { etapa('voz-agora-nao'); closeSheet(); });
+}
+function quererVoz(c) {
+  editarCarta(c);
+  if (!editavel()) return;
+  ui.vozCompra = true; ui.editando = true; if (!audioOk(S.au)) S.auModo = 'ambos'; save();
+  setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 60);
+}
+async function comprarVoz() {
+  if (!editavel() || !audioOk(S.au)) return;
+  ocupado = true; refreshBar();
+  openSheet(`<p class="eyebrow">Pix · ${brl(AUDIO_PRECO)}</p><h2 class="h2">Preparando o pagamento</h2><div class="waiting"><span class="spin"></span>Gerando o seu Pix…</div>`);
+  let j = null;
+  try { j = await api('/voz', { id: pedido.id, chave: pedido.chave, au: S.au, sa: !!S.auSo }); } catch (e) { j = null; }
+  ocupado = false; refreshBar();
+  const pronto = () => {
+    pedido.extras = (pedido.extras || []).concat('audio'); store.set(PED, pedido);
+    etapa('voz-pago'); track('adicional_voz_pago'); try { Sfx.aprovado(); } catch (e) {}
+    ui.vozCompra = false; closeSheet(); S.view = 'done'; save(); irAcesso(pedido.id); toast('Pronto! A sua voz já está na carta 🎙️');
+  };
+  if (j && j.pago) return pronto();
+  if (!j || !j.pix || !j.pix.copia) { closeSheet(); toast('Não conseguimos gerar o Pix agora. Tente de novo em instantes.'); return; }
+  etapa('voz-pix');
+  const qr = String(j.pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(j.pix.copia), min = j.pix.min || 7;
+  openSheet(`<p class="eyebrow">Pix · ${brl(AUDIO_PRECO)}</p><h2 class="h2">Pague para colocar a sua voz na carta</h2>
+    <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
+    <button class="btn btn-ghost w" id="copyPixV">${ICON.copy}Copiar código Pix</button>
+    <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a sua voz entra na carta na hora. O link e o QR code continuam os mesmos.</li></ol>
+    <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por ${min} minutos</div>
+    <p class="hint pix-note">O resto das mudanças já foi salvo. Se não pagar agora, a carta continua sem a voz.</p>`);
+  $('#copyPixV').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
+  const fim = Date.now() + (min + 1) * 60e3;
+  const ver = async () => {
+    if (!$('#copyPixV') || Date.now() > fim) return;
+    try { const x = await api('/voz?id=' + encodeURIComponent(pedido.id)); if (x && x.pago) return pronto(); } catch (e) {}
+    setTimeout(ver, 4000);
+  };
+  setTimeout(ver, 4000);
 }
 /* depois de pago, quem comprou pode mudar a carta por 7 dias (o servidor confere o prazo) */
 async function salvarMudancas() {
@@ -3669,7 +3724,8 @@ async function salvarMudancas() {
   try {
     const fotos = await subirFotos(t => { nx.textContent = t; });
     await api('/atualizar', { id: pedido.id, chave: pedido.chave, carta: cartaParaServidor(fotos) });
-    S.view = 'done'; save(); irAcesso(); toast('Mudanças salvas. O mesmo link já abre a carta nova.');
+    if (audioOk(S.au) && !vozPaga()) { ocupado = false; refreshBar(); return comprarVoz(); }
+    ui.vozCompra = false; S.view = 'done'; save(); irAcesso(pedido.semEmail ? pedido.id : undefined); toast('Mudanças salvas. O mesmo link já abre a carta nova.');
   } catch (e) { toast(erroTexto(e, true)); }
   ocupado = false; refreshBar();
 }
@@ -3837,7 +3893,8 @@ function refreshBar() {
     note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
-    if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
+    if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(AUDIO_PRECO)}`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; }
+    else if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
     else { nx.innerHTML = `Quero enviar · ${brl(precoFinal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
   } else if (S.view === 'checkout') {
     nx.disabled = ocupado; nx.innerHTML = `${ICON.lock}Finalizar minha carta`;

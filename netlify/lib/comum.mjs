@@ -223,6 +223,51 @@ export async function confirmarRenovacao(id, reg) {
   return true;
 }
 
+// ===== Mensagem em áudio depois de pagar (06/12) =====
+// Pix separado de 4,99, com external_reference "<id>.voz". A carta com o áudio fica guardada em reg.vozPendente;
+// quando o Pix cai, o pedido ganha o "audio" e a carta passa a ter a voz.
+export const refVoz = id => id + ".voz";
+export const audioValido = u => typeof u === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
+export async function confirmarVoz(id, reg) {
+  if (!reg || !reg.pago) return false;
+  if (temRecurso(reg, "audio")) return true;
+  if (!reg.vozPendente || !audioValido(reg.vozPendente.au)) return false;
+  const ref = refVoz(id), preco = EXTRAS.audio;
+  let aprovado = null;
+  if (reg.voz && reg.voz.order) {
+    try {
+      const o = await mp("/v1/orders/" + encodeURIComponent(reg.voz.order));
+      if (o.external_reference === ref && o.status === "processed" && Number(o.total_amount) >= preco - 0.01) aprovado = o.id;
+    } catch (e) {}
+  }
+  if (!aprovado) {
+    try {
+      const j = await mp("/v1/payments/search?sort=date_created&criteria=desc&external_reference=" + encodeURIComponent(ref));
+      const ok = (j.results || []).find(p => p.status === "approved" && p.external_reference === ref && Number(p.transaction_amount) >= preco - 0.01);
+      if (ok) aprovado = ok.id;
+    } catch (e) {}
+  }
+  if (!aprovado) return false;
+  const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null) || reg;
+  if (temRecurso(atual, "audio")) return true;
+  const pend = atual.vozPendente || reg.vozPendente;
+  atual.extras = [...(Array.isArray(atual.extras) ? atual.extras : []), "audio"];
+  atual.carta = { ...(atual.carta || {}), au: pend.au };
+  if (pend.sa) atual.carta.sa = 1; else delete atual.carta.sa;
+  atual.voz = { ...(atual.voz || {}), pagoEm: Date.now(), mpId: aprovado, valor: preco };
+  delete atual.vozPendente;
+  await loja().setJSON("c/" + id, atual);
+  try {
+    const topico = (process.env.NTFY_TOPICO || "").trim();
+    if (topico) {
+      const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
+      const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
+      await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", body: "Voz adicionada na carta 🎙️ 💰R$ " + preco.toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" }), 5000);
+    }
+  } catch (e) { console.error("Aviso da voz", e.message); }
+  return true;
+}
+
 // cartão: o pagamento mais recente deste pedido foi recusado pelo Mercado Pago (antifraude, saldo etc.)?
 export async function cartaoRecusado(id) {
   const j = await mp("/v1/payments/search?sort=date_created&criteria=desc&external_reference=" + encodeURIComponent(id));
