@@ -744,6 +744,32 @@ const Sfx = (() => {
     violino(5.4, 86, 2, .016); celesta(5.5, [86, 90, 93, 98, 93, 98], .13);
     return () => { try { const n = ac.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(0, n + .5); setTimeout(() => bus.disconnect(), 900); } catch (e) {} };
   }
+  /* 07/12: coro de anjos ("Aaaah") em Ré maior, para a janela da voz. Vozes de serra com vibrato passando por
+     filtros de vogal "a" (formantes), sala de concerto, um sopro de ar e uma celesta brilhando por cima (≈ 4 s). */
+  function coro() {
+    const T = agora() + .03, H = n => 440 * Math.pow(2, (n - 69) / 12);
+    const bus = ac.createGain(); bus.gain.value = .55; bus.connect(out); bus.connect(salaDeConcerto());
+    /* vogal "a": três formantes em paralelo */
+    const vogal = ac.createGain(); vogal.gain.value = 1;
+    [[750, 6, 1], [1180, 9, .55], [2900, 12, .22]].forEach(([f, q, v]) => { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = v; vogal.connect(b).connect(g).connect(bus); });
+    const corpo = ac.createBiquadFilter(); corpo.type = 'lowpass'; corpo.frequency.value = 1400; const cg = ac.createGain(); cg.gain.value = .22; vogal.connect(corpo).connect(cg).connect(bus);
+    const cantor = (t, n, dur, pico, at = .45, rel = 1.9, n2) => {
+      [-11, -4, 3, 10].forEach(d => {
+        const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(H(n), T + t); if (n2) o.frequency.exponentialRampToValueAtTime(H(n2), T + t + .35);
+        o.detune.value = d; l.frequency.value = r(4.6, 5.6); lg.gain.value = r(9, 15); l.connect(lg).connect(o.detune);
+        g.gain.value = .0001; g.gain.setValueAtTime(.0001, T + t); g.gain.linearRampToValueAtTime(pico, T + t + at); g.gain.setValueAtTime(pico, T + t + dur); g.gain.exponentialRampToValueAtTime(.0001, T + t + dur + rel);
+        o.connect(g).connect(vogal); [o, l].forEach(x => { x.start(T + t); x.stop(T + t + dur + rel + .1); });
+      });
+    };
+    /* baixos e tenores entram, sopranos sobem até o Ré agudo */
+    [38, 50, 57].forEach(n => cantor(0, n, 2.2, .05, .5));
+    [62, 66, 69].forEach(n => cantor(.12, n, 2.1, .042, .4));
+    cantor(.2, 74, 2, .036, .35, 2.1, 78); cantor(.2, 78, 2, .03, .35, 2.1, 81); cantor(.25, 81, 1.95, .026, .3, 2.2, 86);
+    ruido(T, 2.4, 3800, .5, .02, 'bandpass', 1.1, 7000, bus); /* sopro de ar celestial */
+    [86, 90, 93, 98, 93, 98, 102].forEach((n, i) => { tom(T + .5 + i * .14, H(n), .03, .002, 1.6, 'sine', undefined, bus); tom(T + .5 + i * .14, H(n) * 4, .005, .002, .4, 'sine', undefined, bus); });
+    sino(T + .45, H(86), .55);
+  }
   const fim = f => (...a) => { if (!pronto()) return; try { f(...a); } catch (e) {} };
   /* uma batida grave e abafada do coração (dest: para onde vai o som) */
   function bate(t, v, dest) {
@@ -770,6 +796,7 @@ const Sfx = (() => {
     coracaoLoop: (...x) => { try { return coracaoLoop(...x); } catch (e) { return null; } },
     coracaoPara: () => { try { if (ac) coracaoPara(); } catch (e) {} },
     abertura: () => { try { return pronto() ? abertura() : () => {}; } catch (e) { return () => {}; } },
+    coro: fim(coro),
     /* toque de botão: "ding-ding" bem macio, duas notinhas suaves subindo (escolhido pelo dono em 03/12) */
     toque: fim(() => {
       /* "tecla macia" (escolhida pelo dono em 03/12): um tic seco e baixinho, com um toque grave bem leve */
@@ -3708,6 +3735,7 @@ function vozOfertaSheet() {
     <p class="vit-preco">+ ${brl(AUDIO_PRECO)}</p>
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}Quero gravar minha voz</button>
     <button class="btn btn-ghost w vit-nao" id="vozNao">Agora não</button></div>`);
+  Sfx.coro(); /* 07/12: som glorioso de coro ao abrir (pedido do dono) */
   card.querySelector('#vozSim').addEventListener('click', () => { etapa('voz-quer'); closeSheet(); setTimeout(() => quererVoz(c), 250); });
   card.querySelector('#vozNao').addEventListener('click', () => { etapa('voz-agora-nao'); closeSheet(); });
 }

@@ -338,3 +338,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 06:10: microfone da oferta da voz balança de um lado para o outro; "Abrir carta" e "Editar carta" subiram para o topo do quadro, deixando o quadro da voz sozinho no fim (guardado, sem publicar).
 - 07/12 06:15: filete de ouro mais forte dentro do botão "Adicionar minha voz" (faixa larga, ouro vivo e brilho) (guardado, sem publicar).
 - 07/12 06:16: **publicado** (filete de ouro no quadro da voz e mais forte no botão; música em 20% enquanto a voz toca; microfone balançando; Abrir/Editar no topo do quadro).
+- 07/12 06:20: som glorioso de coro ("Aaaah" em Ré maior, celesta e sino, ≈ 4 s) ao abrir a janela da voz depois do pagamento (guardado, sem publicar).
