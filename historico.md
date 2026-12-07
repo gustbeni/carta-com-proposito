@@ -342,3 +342,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 06:21: **publicado** (coro glorioso ao abrir a janela da voz).
 - 07/12 07h35: carta do Valentim (rGOMt7IEGREs), paga sem e-mail, ligada ao e-mail da cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono. **Publicado.**
 - 07/12 08:02: nomes do exemplo trocados: Ana e Pedro → Vitória e Gustavo (prévias, mensagem de exemplo, álbum de exemplo e os "Ex.:" dos campos; o João do álbum também virou Gustavo) (guardado, sem publicar).
+- 07/12 08:03: **publicado** (nomes do exemplo: Vitória e Gustavo).
