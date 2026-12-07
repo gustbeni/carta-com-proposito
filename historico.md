@@ -336,3 +336,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 06h10: filete de ouro passando dentro do título "Que tal <nome> ouvir a sua voz?" e do botão "Adicionar minha voz" na carta pronta. Guardado sem publicar.
 - 07/12 06h20: enquanto a voz toca na carta, o instrumental fica em 20% (era ~13%) e a música do YouTube em 20% (era 12%); no iPhone/iPad o YouTube não deixa mudar o volume, então a música pausa e volta sozinha no fim da voz. Guardado sem publicar.
 - 07/12 06:10: microfone da oferta da voz balança de um lado para o outro; "Abrir carta" e "Editar carta" subiram para o topo do quadro, deixando o quadro da voz sozinho no fim (guardado, sem publicar).
+- 07/12 06:15: filete de ouro mais forte dentro do botão "Adicionar minha voz" (faixa larga, ouro vivo e brilho) (guardado, sem publicar).
