@@ -327,3 +327,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 16h55: janela da voz abre 1,2 s depois do pagamento (era 3,5 s) e o toque de clique não toca mais nos botões do gravador (saía gravado no áudio). Guardado sem publicar.
 - 06/12 17h00: **publicado** (janela da voz em 1,2 s; sem som de clique no gravador).
 - 06/12 21h20: cliente reclamou que a música começava pela metade. Causa: o limite diário da chave do YouTube acabou (429), a troca Spotify→YouTube falhou e a carta ficou no Spotify, que sem login toca só 30 s do meio. Correção (guardada sem publicar): busca no YouTube sem chave quando o limite acaba (conversão do Spotify e busca de música do criador) e nova tentativa a cada 20 min (era 6 h).
+- 06/12 21h15: **publicado** (busca no YouTube sem chave quando o limite acaba).
