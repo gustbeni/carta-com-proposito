@@ -2729,7 +2729,7 @@ const VIEWS = {
   mensagem() {
     const opts = messageOptions(S.recipient, S.occasion);
     /* 06/12: a voz é oferecida só DEPOIS de pagar (pedido do dono): quem aceita volta aqui pela edição e escolhe escrever, gravar ou os dois */
-    const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio')), /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
+    const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio') && (S.vozDaLista || audioOk(S.au))), /* só depois do Continuar dos adicionais (ou já gravada) */ /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
     return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
       <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
       ${podeVoz ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
