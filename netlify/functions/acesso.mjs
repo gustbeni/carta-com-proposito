@@ -4,6 +4,7 @@ import { loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, 
 // cartas pagas sem e-mail que o dono ligou ao e-mail da cliente (só o hash do e-mail, sem dado pessoal no código)
 const ACESSO_MANUAL = {
   "dbc02f6b9c170c6546f5ba42aa41077fa4efdcbf2d88aa7e0a0fc97f21cbcf70": ["OQPebwkYwWL5"], // 06/12: carta do Mauricio
+  "230f2f2e0e0220af6c920493e842cb792845569d6e42048027542e5720853864": ["rGOMt7IEGREs"], // 07/12: carta do Valentim
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 

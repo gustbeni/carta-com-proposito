@@ -340,3 +340,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 06:16: **publicado** (filete de ouro no quadro da voz e mais forte no botão; música em 20% enquanto a voz toca; microfone balançando; Abrir/Editar no topo do quadro).
 - 07/12 06:20: som glorioso de coro ("Aaaah" em Ré maior, celesta e sino, ≈ 4 s) ao abrir a janela da voz depois do pagamento (guardado, sem publicar).
 - 07/12 06:21: **publicado** (coro glorioso ao abrir a janela da voz).
+- 07/12 07h35: carta do Valentim (rGOMt7IEGREs), paga sem e-mail, ligada ao e-mail da cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono. **Publicado.**
