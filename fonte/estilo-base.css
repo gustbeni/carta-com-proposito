@@ -2116,3 +2116,8 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .voz-oferta p{margin:4px 0 10px;font:400 13.5px/1.45 var(--f-ui);color:var(--ink-2)}
 .voz-oferta .btn svg,.vit-sim svg{width:18px;height:18px}
 .vit-ico svg{width:30px;height:30px}
+/* 07/12: filete de ouro passando dentro do título e do botão da voz (pedido do dono) */
+.voz-oferta b,.voz-oferta .vo-txt{background-image:linear-gradient(105deg,var(--ink) 0%,var(--ink) 36%,#F8D98A 42%,#E2A93E 47%,#FFF4CF 50%,#E2A93E 53%,#F8D98A 58%,var(--ink) 64%,var(--ink) 100%);background-size:300% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:vozFilete 3s linear infinite}
+.voz-oferta .vo-txt{animation-delay:.3s}
+@keyframes vozFilete{0%{background-position:100% 0}70%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.voz-oferta b,.voz-oferta .vo-txt{animation:none;background:none;-webkit-text-fill-color:currentColor;color:var(--ink)}}
