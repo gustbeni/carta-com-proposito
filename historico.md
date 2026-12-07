@@ -331,3 +331,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 21h35: carta do Mauricio (OQPebwkYwWL5) liberada para editar sem prazo (pedido do dono): lista EDITAR_SEM_PRAZO no servidor (comum.mjs) e no site. Guardado sem publicar.
 - 06/12 21h40: a cliente da carta do Mauricio (pagou sem e-mail) passa a entrar pelo Meu acesso com o e-mail dela (ligação manual por hash em ACESSO_MANUAL no acesso.mjs). Guardado sem publicar.
 - 06/12 21h42: **publicado** (acesso pelo e-mail e edição sem prazo para a carta do Mauricio).
+- 06/12 22h43: orçamentos na Meta (pedido do dono): VENDA CARTA 2 847→1.017/dia, Cópia 2 (VIDEO NOTIFICACAO) 170→207/dia, Cópia 3 (VIDEO PRESENTE) segue 57. Total 1.281/dia. A CARTA 2 já tinha gastado 1.037 no dia, então só volta à meia-noite.
