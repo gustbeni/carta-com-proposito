@@ -2130,3 +2130,11 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 
 /* 07/12: Abrir/Editar subiram para o topo do quadro (destaque na voz) */
 .ace-mini+.ace-nota{margin-bottom:16px}
+
+/* 07/12: a voz na lista de adicionais, mais destacada que os outros, com filete de ouro e microfone balançando */
+.bump-voz{border-color:rgba(243,213,138,.55);background:linear-gradient(135deg,rgba(243,213,138,.12),rgba(243,213,138,.03));box-shadow:0 0 18px rgba(243,213,138,.14)}
+.bump-voz.on{border-color:#F3D58A;background:linear-gradient(135deg,rgba(243,213,138,.2),rgba(243,213,138,.06))}
+.bump-voz-t{display:flex!important;align-items:center;gap:6px;font-size:15.5px!important}
+.bump-voz-t .vo-bal{color:#F3D58A;line-height:0}
+.bump-voz-t .vo-txt{font-weight:700;background-image:linear-gradient(105deg,var(--ink) 0%,var(--ink) 28%,#FFE6A3 34%,#F0B43C 40%,#FFFFFF 50%,#F0B43C 60%,#FFE6A3 66%,var(--ink) 72%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vozFilete 2.2s linear infinite;filter:drop-shadow(0 0 5px rgba(255,214,120,.5))}
+@media (prefers-reduced-motion:reduce){.bump-voz-t .vo-txt{animation:none}}

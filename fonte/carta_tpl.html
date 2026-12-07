@@ -227,8 +227,10 @@ const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
 const EXTRAS = [
-  { id: 'cabine', preco: 1.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.', novo: true },
-  { id: 'album', preco: 1.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.', novo: true }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
+  /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
+  { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Depois de pagar, você grava um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.', novo: true },
+  { id: 'cabine', preco: 1.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
+  { id: 'album', preco: 1.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.' }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
   { id: 'filme', preco: 3.99, t: 'Mini filme do casal', d: 'As fotos da carta e mais 3 viram um filminho com transições, frases, música e tela final.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
   { id: 'fotos', preco: 3.99, t: 'Mais 3 fotos do casal', d: 'Mais 3 polaroides penduradas junto com as outras, 6 no total.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
@@ -249,8 +251,8 @@ const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.
 const precoTotal = (plano, ex) => plano === 'premium' ? PRICE_PREMIUM : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 3,99 desde 07/12, antes 4,99, na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
 const AUDIO_PRECO = 3.99, AUDIO_MAX = 60;
-const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code ? AUDIO_PRECO : 0)) * 100) / 100;
-const extrasPedido = () => extrasValidos(S.plano, S.extras).concat(S.au && !editavel() ? ['audio'] : []);
+const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? AUDIO_PRECO : 0)) * 100) / 100;
+const extrasPedido = () => { const v = extrasValidos(S.plano, S.extras); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
 const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
@@ -3021,8 +3023,8 @@ function readyView() {
 function bumpsHTML() {
   const ex = extrasValidos(S.plano, S.extras), soma = precoTotal('padrao', ex);
   return `<div class="bumps"><p class="bumps-t">${ICON.sparkle}Deixe a sua carta ainda mais especial</p>
-    ${bumpsVisiveis(ex).map(e => `<label class="bump${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span>
-      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b>${e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
+    ${bumpsVisiveis(ex).map(e => `<label class="bump${e.id === 'audio' ? ' bump-voz' : ''}${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span>
+      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
     ${ex.includes('fotos') || ex.includes('cine') || ex.includes('filme') || ex.includes('cabine') ? `<p class="hint bump-fotos">${ICON.image}No próximo passo você escolhe as fotos dos adicionais.</p>` : ''}
     ${soma >= PRICE_PREMIUM - 0.01 ? `<div class="bump-comp" role="note">
       <p class="bc-t">${ICON.sparkle}Compensa mais a <em>Premium</em></p>
@@ -3203,7 +3205,8 @@ function cartaAcessoHTML(c, ehNovo) {
     <a class="btn btn-primary w" href="${waLink(`${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`)}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
     <p class="ace-ou"><span>ou</span></p>
     <div class="qr-card"><div class="qr" data-qr></div><div><b>Cartão com QR code</b><p>Envie ou imprima. A pessoa que recebe aponta a câmera para o QR code e a carta abre automaticamente no celular dela.</p><button class="btn btn-ghost sm" data-cartao>${ICON.download}Baixar QR code</button></div></div>
-    ${edita && !c.expirada && vozJaOferecida(c.id) && !(c.L && c.L.au) && !((c.extras || []).includes('audio')) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div><i class="bump-novo">Novidade</i><b>Que tal ${esc(L.to)} ouvir a sua voz?</b><p>Grave um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta.</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">Adicionar minha voz</span></button></div></div>` : ''}
+    ${(() => { const pg = (c.extras || []).includes('audio') || ((c.L && c.L.ex) || []).includes('audio') || (pedido && pedido.id === c.id && vozPaga()); /* 07/12: voz paga na lista e ainda não gravada: o quadro chama para gravar */
+      return edita && !c.expirada && (pg || vozJaOferecida(c.id)) && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div>${pg ? '' : '<i class="bump-novo">Novidade</i>'}<b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto para ' + esc(L.to) + '.' : 'Grave um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta.'}</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">${pg ? 'Gravar minha voz' : 'Adicionar minha voz'}</span></button></div></div>` : ''; })()}
 `}
   </article>`;
 }
@@ -3718,23 +3721,24 @@ function approve(j = {}) {
   if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
   irAcesso(pedido.id, true);
   toast('Pagamento confirmado!');
-  if (!pedido.vozOferta && !vozPaga()) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 1200); }
+  if (!pedido.vozOferta) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 1200); }
 }
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 3,99). Aceitou: abre a carta na edição, no passo da mensagem */
 /* 06/12: depois que a janela da voz apareceu (fechou no X, "Agora não" ou desistiu de gravar), fica um quadro na carta pronta para adicionar depois */
 const vozJaOferecida = id => { try { return (store.get('cp2:vozVista') || []).includes(id); } catch (e) { return false; } };
 function vozOfertaSheet() {
   const c = itensAcesso().find(x => x.id === (pedido && pedido.id)); if (!c) return;
-  etapa('voz-oferta');
+  const paga = vozPaga(); if (paga && c.L && audioOk(c.L.au)) return; /* já pagou e já gravou */
+  etapa(paga ? 'voz-gravar-paga' : 'voz-oferta');
   try { const l = store.get('cp2:vozVista') || []; if (!l.includes(c.id)) store.set('cp2:vozVista', l.concat(c.id).slice(-30)); } catch (e) {}
   render(null);
-  const card = openSheet(`<div class="vit-sh"><p class="eyebrow"><i class="bump-novo">Novidade ✨</i></p>
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${paga ? 'Falta só a sua voz' : '<i class="bump-novo">Novidade ✨</i>'}</p>
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
-    <p class="vit-txt">Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.</p>
-    <p class="vit-preco">+ ${brl(AUDIO_PRECO)}</p>
-    <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}Quero gravar minha voz</button>
-    <button class="btn btn-ghost w vit-nao" id="vozNao">Agora não</button></div>`);
+    <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
+    ${paga ? '' : `<p class="vit-preco">+ ${brl(AUDIO_PRECO)}</p>`}
+    <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
+    <button class="btn btn-ghost w vit-nao" id="vozNao">${paga ? 'Gravo depois' : 'Agora não'}</button></div>`);
   Sfx.coro(); /* 07/12: som glorioso de coro ao abrir (pedido do dono) */
   card.querySelector('#vozSim').addEventListener('click', () => { etapa('voz-quer'); closeSheet(); setTimeout(() => quererVoz(c), 250); });
   card.querySelector('#vozNao').addEventListener('click', () => { etapa('voz-agora-nao'); closeSheet(); });

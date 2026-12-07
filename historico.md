@@ -345,3 +345,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 08:03: **publicado** (nomes do exemplo: Vitória e Gustavo).
 - 07/12 11:08: voz por **R$ 3,99** (era 4,99; EXTRAS.audio e AUDIO_PRECO) e selo "Novidade" na janela da voz e no quadro do Meu acesso (guardado, sem publicar).
 - 07/12 11:09: **publicado** (voz por R$ 3,99 com selo Novidade).
+- 07/12 14:15: voz também na lista de adicionais da Padrão (R$ 3,99, primeira da lista, borda e fundo de ouro, filete de ouro no nome e microfone balançando); só ela leva "Novidade" (saiu da cabine e do álbum). Quem compra na lista grava depois de pagar: janela "Falta só a sua voz" (sem preço) e quadro "Falta gravar a sua voz" no Meu acesso (guardado, sem publicar).
