@@ -1,5 +1,5 @@
 // Salva mudanças na carta depois de paga (até 7 dias), usando a chave secreta que ficou no celular de quem comprou
-import { loja, resposta, idValido, limparCarta, confirmarPagamento, DIAS_PARA_EDITAR } from "../lib/comum.mjs";
+import { loja, resposta, idValido, limparCarta, confirmarPagamento, editarAteDe } from "../lib/comum.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
@@ -13,7 +13,7 @@ export default async (req) => {
   if (!carta) return resposta({ erro: "carta" }, 400);
   const igual = JSON.stringify(carta) === JSON.stringify(reg.carta);
   if (!igual) {
-    if (Date.now() - (reg.pagoEm || reg.criado) > DIAS_PARA_EDITAR * 864e5) return resposta({ erro: "prazo" }, 409);
+    if (Date.now() > editarAteDe(b.id, reg.pagoEm || reg.criado)) return resposta({ erro: "prazo" }, 409);
     reg.carta = carta; reg.editado = Date.now();
     await loja().setJSON("c/" + b.id, reg);
   }

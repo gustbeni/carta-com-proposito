@@ -58,6 +58,9 @@ export function expirou(reg) {
 }
 export const DESCRICAO = "Carta com Propósito";
 export const DIAS_PARA_EDITAR = 7;
+// cartas que o dono liberou para editar sem prazo (06/12: carta do Mauricio, a da música cortada)
+export const EDITAR_SEM_PRAZO = new Set(["OQPebwkYwWL5"]);
+export const editarAteDe = (id, desde) => EDITAR_SEM_PRAZO.has(id) ? desde + 100 * 365 * 864e5 : desde + DIAS_PARA_EDITAR * 864e5;
 const MP = "https://api.mercadopago.com";
 
 export const loja = () => getStore({ name: "cartas", consistency: "strong" });
