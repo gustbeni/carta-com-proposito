@@ -626,7 +626,7 @@ const Music = (() => {
     },
     toggle() { playing ? this.stop() : this.start(); },
     /* 06/12: abaixa a música enquanto toca a voz gravada */
-    baixo(on) { if (!ac || !playing) return; const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(on ? .1 : .75, now + .6); }
+    baixo(on) { if (!ac || !playing) return; const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(on ? .15 : .75, now + .6); } /* 07/12: 20% do volume normal */
   };
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Music.stop(); });
@@ -1481,10 +1481,16 @@ function vozHTML(L, full) {
 }
 /* quem toca a voz: abaixa a música (fundo de adoração ou YouTube) e volta no fim */
 const Voz = {
-  atual: null, spPausou: false,
+  atual: null, spPausou: false, ytPausou: false,
+  /* 07/12: música em 20% enquanto a voz toca e volta ao normal no fim. No iPhone/iPad o site não consegue mudar o volume do YouTube (a Apple não deixa), então lá a música pausa e volta sozinha */
   baixo(on) {
     try { Music.baixo(on); } catch (e) {}
-    try { if (Som.yt && Som.yt.setVolume) Som.yt.setVolume(on ? 12 : 100); else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; } } } catch (e) {}
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    try { if (Som.yt && Som.yt.setVolume) {
+      if (!ios) Som.yt.setVolume(on ? 20 : 100);
+      else if (on) { if (Som.yt.getPlayerState && Som.yt.getPlayerState() === 1) { Som.yt.pauseVideo(); this.ytPausou = true; } }
+      else if (this.ytPausou) { Som.yt.playVideo(); this.ytPausou = false; }
+    } else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; } } } catch (e) {}
   },
   tocar(box) {
     const a = box.querySelector('audio'), b = box.querySelector('.voz-play'), t = box.querySelector('.voz-t');
