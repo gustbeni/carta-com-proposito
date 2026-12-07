@@ -349,3 +349,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 14:25: marcou a voz nos adicionais → vai direto gravar no passo da mensagem ("Continuar" volta aos adicionais); a voz entra na carta e no Pix (26,98). Quem marcou e gravou não vê a janela da voz depois de pagar; quem não marcou continua vendo. Desmarcar tira a gravação (guardado, sem publicar).
 - 07/12 14:30: **publicado** (voz nos adicionais com Novidade e filete de ouro; marcou, grava na hora).
 - 07/12 14:22: veio dos adicionais para gravar a voz: a seta de voltar leva de volta aos adicionais (dá para desmarcar); texto da voz na lista sem "depois de pagar" (guardado, sem publicar).
+- 07/12 14:24: **publicado** (voltar da gravação leva aos adicionais; texto da voz).
