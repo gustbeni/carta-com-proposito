@@ -119,3 +119,10 @@ Ordem nova dos passos desde 14h22: quem, nomes, ocasião, fotos, motivos, data (
 
 **Resumo (até 23h50):** 46 compras pela Meta (≈ 54 pelos registros do site), R$ 1.299,33 líquido no Mercado Pago, anúncio R$ 1.069,79 com imposto (Meta R$ 939,81), lucro ≈ R$ 229,54, ROAS 1,21. CARTA 2 a R$ 20,16 por compra (R$ 38 à tarde, caiu muito à noite), VIDEO NOTIFICACAO a R$ 15,79 (melhor criativo novo), VIDEO SAUDADE pausado (1 compra a R$ 63), PRO MAX pausada às 15h43. Preço cheio o dia todo.
 Vendas por período (registros do site): 0h–11h ≈ 15 (forte de 7h a 11h); 11h–17h ≈ 13; 17h–19h fraco (1–2, muita gente na tela de pagamento sem pagar); 19h–20h17 5; 20h17–21h56 9; 21h56–23h28 9. CARTA 2 bateu o orçamento ~22h30 e o movimento caiu.
+
+## 06/12 (dom)
+
+**Resumo (até 23h40):** RECORDE. 83 compras pela Meta, R$ 2.377,00 líquido no Mercado Pago, anúncio R$ 1.457,84 com imposto (Meta R$ 1.280,72), lucro ≈ R$ 919,16, ROAS 1,63. CARTA 2: 70 a R$ 15,32; VIDEO NOTIFICACAO: 11 a R$ 14,44; VIDEO PRESENTE (criativo novo desde 11h45, R$ 57/dia): 2 a R$ 21,83 (sem imposto). Preço cheio.
+Funil até 22h03: começaram 1.526, carta pronta 571, tela de pagamento 487, finalizar 427, Pix gerados 113 (+10 cartão), "para sempre" 56. Manhã muito forte (≈ 33 pagas até 10h14); tarde fraca 12h–16h30; volta forte 16h50–21h30; depois das 22h30 a CARTA 2 bateu o orçamento (R$ 1.037 de 847) e o movimento caiu.
+Voz (4,99, oferecida depois de pagar desde 16h): 26 viram a janela, 19 "Agora não", 2 aceitaram, 1 compra real (+ teste do dono).
+Problema do dia: limite diário da busca do YouTube acabou à noite (música do Spotify tocava 30 s do meio); corrigido 21h15 com busca sem chave.
