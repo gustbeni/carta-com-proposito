@@ -21,7 +21,7 @@ export default async (req) => {
   let carta = reg.carta;
   if (typeof c.ml === "string" && c.ml.startsWith("s:track/")) {
     let conv = reg.musicaYT && reg.musicaYT.de === c.ml ? reg.musicaYT : null;
-    if (!conv || (conv.falhou && Date.now() - conv.falhou > 6 * 3600e3)) {
+    if (!conv || (conv.falhou && Date.now() - conv.falhou > 20 * 60e3)) { // 06/12: tenta de novo a cada 20 min (era 6 h)
       try { const r = await spotifyParaYouTube(c.ml.slice(2)); conv = r ? { de: c.ml, y: r.y, t: r.t, mt: r.musica ? r.musica + (r.artista ? " · " + r.artista : "") : "" } : { de: c.ml, falhou: Date.now() }; reg.musicaYT = conv; await loja().setJSON("c/" + id, reg); } catch (e) {}
     }
     if (conv && conv.y) carta = { ...c, ml: "y:" + conv.y, mt: c.mt || conv.mt || conv.t || "" };

@@ -433,10 +433,29 @@ export async function nomeSpotify(tipoId) {
   } catch (e) {}
   return null;
 }
+// 06/12: quando o limite diário da chave do YouTube acaba (429/403), busca direto na página de resultados do YouTube, sem chave.
+// Antes, a carta com música do Spotify ficava no Spotify, que sem login toca só 30 s do meio da música.
+export async function buscaSemChave(q, n = 5) {
+  try {
+    const r = await prazo(fetch("https://www.youtube.com/results?hl=pt&gl=BR&search_query=" + encodeURIComponent(q), {
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "pt-BR,pt;q=0.9" },
+    }), 7000);
+    if (!r || !r.ok) return [];
+    const h = await r.text(), out = [];
+    const re = /"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"[\s\S]{0,2500}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g;
+    let m;
+    while ((m = re.exec(h)) && out.length < n) {
+      if (out.some(o => o.y === m[1])) continue;
+      let t = m[2]; try { t = JSON.parse('"' + t + '"'); } catch (e) {}
+      out.push({ y: m[1], t: desfazer(t), c: "", img: "https://i.ytimg.com/vi/" + m[1] + "/default.jpg" });
+    }
+    return out;
+  } catch (e) { console.error("YouTube sem chave", e.message); return []; }
+}
 export async function buscarYouTube(q) {
   const u = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&regionCode=BR&q=" + encodeURIComponent(q) + "&key=" + encodeURIComponent(YT_CHAVE);
   const r = await fetch(u, { headers: { Referer: "https://carta-com-proposito.netlify.app/" } });
-  if (!r.ok) { console.error("YouTube busca", r.status); return null; }
+  if (!r.ok) { console.error("YouTube busca", r.status); const v = await buscaSemChave(q, 1); return v[0] || null; }
   const j = await r.json();
   const it = (j.items || []).find(x => x.id && x.id.videoId); if (!it) return null;
   return { y: it.id.videoId, t: desfazer(it.snippet.title), c: desfazer(it.snippet.channelTitle) };
@@ -449,7 +468,7 @@ export async function sugestoesYouTube(q, n = 6) {
     const j = await r.json().catch(() => ({}));
     const motivo = (((j.error || {}).errors || [])[0] || {}).reason || "";
     console.error("YouTube sugestões", r.status, motivo);
-    if (r.status === 403 || r.status === 429) throw Object.assign(new Error("limite"), { limite: true });
+    if (r.status === 403 || r.status === 429) { const v = await buscaSemChave(q, n); if (v.length) return v; throw Object.assign(new Error("limite"), { limite: true }); }
     throw new Error("youtube " + r.status);
   }
   const j = await r.json();
