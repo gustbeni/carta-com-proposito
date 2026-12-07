@@ -1,6 +1,10 @@
 // Página /meuacesso: a pessoa digita o e-mail da compra e vê as cartas pagas (link, QR code e edição por 7 dias)
 import { loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe } from "../lib/comum.mjs";
 
+// cartas pagas sem e-mail que o dono ligou ao e-mail da cliente (só o hash do e-mail, sem dado pessoal no código)
+const ACESSO_MANUAL = {
+  "dbc02f6b9c170c6546f5ba42aa41077fa4efdcbf2d88aa7e0a0fc97f21cbcf70": ["OQPebwkYwWL5"], // 06/12: carta do Mauricio
+};
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
 export default async (req) => {
@@ -12,10 +16,12 @@ export default async (req) => {
   await indexarAntigas();
 
   const ind = (await acessos().get(chaveEmail(email), { type: "json" }).catch(() => null)) || { ids: [] };
+  const manuais = ACESSO_MANUAL[sha(email)] || [];
+  ind.ids = [...new Set([...(ind.ids || []), ...manuais])];
   const regs = await Promise.all(ind.ids.slice(-60).map(id => loja().get("c/" + id, { type: "json" }).then(r => [id, r]).catch(() => [id, null])));
   const cartas = [];
   for (const [id, reg] of regs) {
-    if (!reg || String(reg.email || "").trim().toLowerCase() !== email) continue;
+    if (!reg || (!manuais.includes(id) && String(reg.email || "").trim().toLowerCase() !== email)) continue;
     // pedido recente que ainda não aparece como pago: confere no Mercado Pago (o webhook pode ter atrasado)
     if (!reg.pago && Date.now() - (reg.criado || 0) < 864e5) { try { await confirmarPagamento(id, reg); } catch {} }
     if (!reg.pago) continue;
