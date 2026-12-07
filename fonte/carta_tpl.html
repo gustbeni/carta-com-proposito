@@ -2729,7 +2729,7 @@ const VIEWS = {
   mensagem() {
     const opts = messageOptions(S.recipient, S.occasion);
     /* 06/12: a voz é oferecida só DEPOIS de pagar (pedido do dono): quem aceita volta aqui pela edição e escolhe escrever, gravar ou os dois */
-    const podeVoz = editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga()), modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
+    const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio')), /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
     return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
       <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
       ${podeVoz ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
@@ -3080,7 +3080,11 @@ function bindBumps(el) {
   el.querySelectorAll('[data-extra]').forEach(c => c.addEventListener('change', () => {
     const k = c.dataset.extra, ex = new Set(S.extras || []);
     if (c.checked) { ex.add(k); track('adicional_' + k); if (k === 'cine') ex.delete('fotos'); } else ex.delete(k);
-    S.extras = EXTRAS.filter(e => !e.oculto).map(e => e.id).filter(x => ex.has(x)); save(); render(); refreshBar();
+    if (k === 'audio' && !c.checked) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; } /* tirou a voz: a gravação sai junto (não cobra) */
+    S.extras = EXTRAS.filter(e => !e.oculto).map(e => e.id).filter(x => ex.has(x)); save();
+    /* 07/12: marcou a voz: já leva para gravar, no passo da mensagem; depois volta para os adicionais */
+    if (k === 'audio' && c.checked && !editavel()) { ui.vozDaLista = true; if (!audioOk(S.au)) S.auModo = 'ambos'; save(); etapa('voz-lista-gravar'); return setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 350); }
+    render(); refreshBar();
   }));
 }
 /* tela de pagamento: as fotos da carta passam uma a uma na miniatura (no Premium, com luz e faíscas de ouro) */
@@ -3845,6 +3849,7 @@ function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
     if (!st.ok()) return;
+    if (st.id === 'mensagem' && ui.vozDaLista && !editavel()) { ui.vozDaLista = false; track('passo_' + st.id); return go(idxPasso('adicionais'), 'fwd'); } /* 07/12: gravou a voz marcada nos adicionais: volta para eles */
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
     if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
@@ -3954,7 +3959,7 @@ function refreshBar() {
     const st = STEPS[S.step], last = S.step === ultimoPasso();
     nx.disabled = !st.ok() || ocupado;
     if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; return; }
-    nx.innerHTML = st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
+    nx.innerHTML = st.id === 'mensagem' && ui.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
     note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
