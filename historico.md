@@ -344,3 +344,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 08:02: nomes do exemplo trocados: Ana e Pedro → Vitória e Gustavo (prévias, mensagem de exemplo, álbum de exemplo e os "Ex.:" dos campos; o João do álbum também virou Gustavo) (guardado, sem publicar).
 - 07/12 08:03: **publicado** (nomes do exemplo: Vitória e Gustavo).
 - 07/12 11:08: voz por **R$ 3,99** (era 4,99; EXTRAS.audio e AUDIO_PRECO) e selo "Novidade" na janela da voz e no quadro do Meu acesso (guardado, sem publicar).
+- 07/12 11:09: **publicado** (voz por R$ 3,99 com selo Novidade).
