@@ -228,7 +228,7 @@ const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
    A Premium já vem com todos. */
 const EXTRAS = [
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
-  { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Depois de pagar, você grava um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.', novo: true },
+  { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.', novo: true },
   { id: 'cabine', preco: 1.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
   { id: 'album', preco: 1.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.' }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
@@ -3080,10 +3080,10 @@ function bindBumps(el) {
   el.querySelectorAll('[data-extra]').forEach(c => c.addEventListener('change', () => {
     const k = c.dataset.extra, ex = new Set(S.extras || []);
     if (c.checked) { ex.add(k); track('adicional_' + k); if (k === 'cine') ex.delete('fotos'); } else ex.delete(k);
-    if (k === 'audio' && !c.checked) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; } /* tirou a voz: a gravação sai junto (não cobra) */
+    if (k === 'audio' && !c.checked) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; } /* tirou a voz: a gravação sai junto (não cobra) */
     S.extras = EXTRAS.filter(e => !e.oculto).map(e => e.id).filter(x => ex.has(x)); save();
     /* 07/12: marcou a voz: já leva para gravar, no passo da mensagem; depois volta para os adicionais */
-    if (k === 'audio' && c.checked && !editavel()) { ui.vozDaLista = true; if (!audioOk(S.au)) S.auModo = 'ambos'; save(); etapa('voz-lista-gravar'); return setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 350); }
+    if (k === 'audio' && c.checked && !editavel()) { S.vozDaLista = true; if (!audioOk(S.au)) S.auModo = 'ambos'; save(); etapa('voz-lista-gravar'); return setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 350); }
     render(); refreshBar();
   }));
 }
@@ -3849,7 +3849,7 @@ function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
     if (!st.ok()) return;
-    if (st.id === 'mensagem' && ui.vozDaLista && !editavel()) { ui.vozDaLista = false; track('passo_' + st.id); return go(idxPasso('adicionais'), 'fwd'); } /* 07/12: gravou a voz marcada nos adicionais: volta para eles */
+    if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; track('passo_' + st.id); return go(idxPasso('adicionais'), 'fwd'); } /* 07/12: gravou a voz marcada nos adicionais: volta para eles */
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
     if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
@@ -3864,6 +3864,7 @@ function next() {
   if (S.view === 'checkout') pay();
 }
 function back() {
+  if (S.view === 'step' && S.vozDaLista && !editavel() && STEPS[S.step] && STEPS[S.step].id === 'mensagem') { S.vozDaLista = false; save(); return go(idxPasso('adicionais'), 'back'); } /* 07/12: veio dos adicionais para gravar: voltar leva para eles (dá para desmarcar) */
   if (S.view === 'step') { const ant = passosValidos().filter(i => i < S.step).pop(); if (ant != null) go(ant, 'back'); return; }
   if (S.view === 'ready') return go(ultimoPasso(), 'back');
   if (S.view === 'checkout') { S.view = 'ready'; save(); render('back'); }
@@ -3959,7 +3960,7 @@ function refreshBar() {
     const st = STEPS[S.step], last = S.step === ultimoPasso();
     nx.disabled = !st.ok() || ocupado;
     if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; return; }
-    nx.innerHTML = st.id === 'mensagem' && ui.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
+    nx.innerHTML = st.id === 'mensagem' && S.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
     note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
