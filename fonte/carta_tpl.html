@@ -3083,7 +3083,7 @@ function bindBumps(el) {
     if (k === 'audio' && !c.checked) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; } /* tirou a voz: a gravação sai junto (não cobra) */
     S.extras = EXTRAS.filter(e => !e.oculto).map(e => e.id).filter(x => ex.has(x)); save();
     /* 07/12: marcou a voz: já leva para gravar, no passo da mensagem; depois volta para os adicionais */
-    if (k === 'audio' && c.checked && !editavel()) { S.vozDaLista = true; if (!audioOk(S.au)) S.auModo = 'ambos'; save(); etapa('voz-lista-gravar'); return setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 350); }
+    if (k === 'audio' && c.checked && !audioOk(S.au)) { S.auModo = 'ambos'; save(); } /* 07/12: não pula sozinho; grava depois do "Continuar" */
     render(); refreshBar();
   }));
 }
@@ -3849,7 +3849,9 @@ function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
     if (!st.ok()) return;
-    if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; track('passo_' + st.id); return go(idxPasso('adicionais'), 'fwd'); } /* 07/12: gravou a voz marcada nos adicionais: volta para eles */
+    /* 07/12: marcou a voz nos adicionais: o "Continuar" leva para gravar, e de lá segue para a frente */
+    if (st.id === 'adicionais' && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-lista-gravar'); return go(idxPasso('mensagem'), 'fwd'); }
+    if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
     if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
