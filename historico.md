@@ -330,3 +330,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 06/12 21h15: **publicado** (busca no YouTube sem chave quando o limite acaba).
 - 06/12 21h35: carta do Mauricio (OQPebwkYwWL5) liberada para editar sem prazo (pedido do dono): lista EDITAR_SEM_PRAZO no servidor (comum.mjs) e no site. Guardado sem publicar.
 - 06/12 21h40: a cliente da carta do Mauricio (pagou sem e-mail) passa a entrar pelo Meu acesso com o e-mail dela (ligação manual por hash em ACESSO_MANUAL no acesso.mjs). Guardado sem publicar.
+- 06/12 21h42: **publicado** (acesso pelo e-mail e edição sem prazo para a carta do Mauricio).
