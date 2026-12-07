@@ -352,3 +352,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 14:24: **publicado** (voltar da gravação leva aos adicionais; texto da voz).
 - 07/12 14:28: marcar a voz nos adicionais não pula mais sozinho: a pessoa marca o que quiser e, no "Continuar", vai gravar; depois segue (fotos da cabine ou carta pronta) (guardado, sem publicar).
 - 07/12 14:32: no passo da mensagem do caminho normal não aparecem mais as opções de voz (Escrever / Só a voz / Os dois); só aparecem depois do "Continuar" dos adicionais com a voz marcada (ou se já gravou) (guardado, sem publicar).
+- 07/12 14:34: **publicado** (voz nos adicionais: grava depois do Continuar; opções de voz só aparecem por lá).
