@@ -31,7 +31,7 @@ export const planoDe = p => p === "premium" ? "premium" : "padrao";
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 1.99, cabine: 1.99, grandes: 1.99, audio: 4.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 1.99, cabine: 1.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
 export const EXTRAS_PREMIUM = ["audio"];
 export const extrasDe = (lista, plano) => {
@@ -227,7 +227,7 @@ export async function confirmarRenovacao(id, reg) {
 }
 
 // ===== Mensagem em áudio depois de pagar (06/12) =====
-// Pix separado de 4,99, com external_reference "<id>_voz". A carta com o áudio fica guardada em reg.vozPendente;
+// Pix separado de 3,99 (era 4,99 até 07/12), com external_reference "<id>_voz". A carta com o áudio fica guardada em reg.vozPendente;
 // quando o Pix cai, o pedido ganha o "audio" e a carta passa a ter a voz.
 export const refVoz = id => id + "_voz"; // o Mercado Pago não aceita ponto na referência
 export const audioValido = u => typeof u === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);

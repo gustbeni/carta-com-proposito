@@ -1,4 +1,4 @@
-// Mensagem em áudio depois de pagar a carta (06/12): quem comprou grava a voz e paga R$ 4,99 num Pix separado.
+// Mensagem em áudio depois de pagar a carta (06/12): quem comprou grava a voz e paga R$ 3,99 (era 4,99 até 07/12) num Pix separado.
 // POST { id, chave, au, sa } cria o Pix (a voz fica guardada esperando); GET ?id= pergunta se já caiu.
 import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, EXTRAS, refVoz, audioValido, confirmarVoz } from "../lib/comum.mjs";
 
