@@ -3146,7 +3146,7 @@ async function carregarAcesso(email) {
   if (!isEmail(acesso.email)) { acesso.cartas = null; return; }
   store.set(ACE, { email: acesso.email });
   acesso.carregando = true; acesso.erro = ''; redesenharAcesso();
-  try { const j = await api('/acesso', { email: acesso.email }); acesso.cartas = Array.isArray(j.cartas) ? j.cartas : []; }
+  try { const j = await api('/acesso', { email: acesso.email }); acesso.cartas = Array.isArray(j.cartas) ? j.cartas : []; if (acesso.boasVindas && acesso.cartas.length) { acesso.boasVindas = false; setTimeout(boasVindasSheet, 450); } }
   catch (e) { acesso.erro = e.status === 429 ? 'Muitas consultas seguidas. Espere um pouco e tente de novo.' : 'Não foi possível buscar as cartas agora. Confira sua internet e tente de novo.'; }
   acesso.carregando = false; redesenharAcesso();
 }
@@ -3219,7 +3219,7 @@ function bindAcesso(el) {
   if (f) f.addEventListener('submit', e => {
     e.preventDefault(); const v = $('#aceEmail', el).value.trim();
     if (!isEmail(v)) { $('#aceErr', el).hidden = false; $('#aceEmail', el).classList.add('bad'); return; }
-    acesso.trocar = false; acesso.cartas = null; carregarAcesso(v);
+    acesso.trocar = false; acesso.cartas = null; acesso.boasVindas = true; carregarAcesso(v);
   });
   const tr = $('#aceTrocar', el); if (tr) tr.addEventListener('click', () => { acesso.trocar = true; render(null); const i = $('#aceEmail'); if (i) i.focus(); });
   const dn = $('#aceDeNovo', el); if (dn) dn.addEventListener('click', () => carregarAcesso());
@@ -3333,6 +3333,25 @@ function rascunhoDoServidor(P, plano, extras) {
     au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
   };
   return { campos, caminhos, fotos: caminhos.map(u => u ? `https://res.cloudinary.com/${CLOUD.nome}/image/upload/${u}` : null) };
+}
+/* 08/12 (pedido do dono): ao entrar no Meu acesso, janela de boas-vindas com os 3 caminhos */
+function boasVindasSheet() {
+  if (!naAcesso() || !$('#sheet').hidden) return;
+  const itens = itensAcesso(); const c = itens[0]; if (!c) return;
+  try { sessionStorage.setItem('cp2:bv', '1'); } catch (e) {}
+  etapa('boas-vindas');
+  const edita = podeEditar(c) && !c.expirada, de = c.L && c.L.from ? esc(c.L.from) : '', para = c.L && c.L.to ? esc(c.L.to) : 'quem você ama';
+  const card = openSheet(`<div class="vit-sh bv-sh"><p class="eyebrow">Meu acesso</p>
+    <span class="vit-ico" aria-hidden="true">💌</span>
+    <h2 class="h2">${de ? `Que bom ter você aqui, <em>${de}</em>!` : 'Que bom ter você aqui!'}</h2>
+    <p class="vit-txt">Obrigado pela sua compra 💛 A carta para ${para} está pronta. O que você quer fazer agora?</p>
+    ${c.expirada ? '' : `<button class="btn btn-primary w" id="bvEditar"${edita ? '' : ' disabled'}>${ICON.edit}Editar a sua carta</button>${edita ? '' : '<p class="hint bv-hint">O prazo para editar esta carta já acabou.</p>'}
+    <button class="btn btn-ghost w" id="bvVer">${ICON.eye}Ver a carta que vou presentear</button>`}
+    <button class="btn btn-ghost w" id="bvNova">${ICON.sparkle}Fazer uma carta nova para outra pessoa</button></div>`);
+  const on = (id, fn) => { const b = card.querySelector(id); if (b) b.addEventListener('click', () => { closeSheet(); setTimeout(fn, 250); }); };
+  on('#bvEditar', () => { etapa('bv-editar'); editarCarta(c); });
+  on('#bvVer', () => { etapa('bv-ver'); openViewer(c.L, { mode: 'recipient', onMake: criarOutra }); });
+  on('#bvNova', () => { etapa('bv-nova'); criarOutra(); });
 }
 function criarOutra() {
   closeViewer(true); sairAcesso();
@@ -4107,6 +4126,7 @@ function iniciarCriador() {
   $('#eyeBtn').addEventListener('click', () => openPreview(S.view === 'ready' || S.step === ultimoPasso()));
   $('#brandBtn').addEventListener('click', () => { if (S.view === 'done') return; if (ui.acesso) { sairAcesso(); render('back'); return; } ui.editando = false; go(0, 'back'); });
   /* /meuacesso: entrou pelo endereço ou a carta deste aparelho já está paga */
+  if (rotaAcessoUrl() && !(pedido && pedido.pago && Date.now() - (pedido.pagoEm || 0) < 9e5)) { let vista = false; try { vista = sessionStorage.getItem('cp2:bv') === '1'; } catch (e) {} if (!vista) acesso.boasVindas = true; } /* 08/12: boas-vindas também ao abrir /meuacesso já logado (1x por visita) */
   if (rotaAcessoUrl() || S.view === 'done') { ui.acesso = true; if (!rotaAcessoUrl()) { try { history.replaceState(null, '', '/meuacesso'); } catch (e) {} } carregarAcesso(); }
   window.addEventListener('popstate', () => {
     const a = rotaAcessoUrl();
