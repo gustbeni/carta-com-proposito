@@ -368,3 +368,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 08/12 11:35: Wellington (carta da Andreza, SNAtDuvZMgO7, comprada sem e-mail): e-mail dele ligado à carta no Meu acesso (só o hash) e brinde do dono de +3 polaroides (adicional "fotos", 6 no varal) via BRINDES no comum.mjs (guardado, sem publicar).
 - 08/12 11:45: **publicado** (acesso do Wellington e +3 polaroides de presente, com aviso "Estas 3 fotos são um presente nosso" na tela das fotos).
 - 08/12 12:50: botão "Sair do Meu acesso" no fim do Meu acesso (apaga o e-mail guardado no aparelho e volta para o campo de e-mail) (guardado, sem publicar).
+- 08/12 12:50: **publicado** (botão "Sair do Meu acesso"; e-mail do cliente do cartão de 26,98 de 13h28 ligado à carta 4gq_foNGestW no Meu acesso, só o hash).

@@ -7,6 +7,7 @@ const ACESSO_MANUAL = {
   "230f2f2e0e0220af6c920493e842cb792845569d6e42048027542e5720853864": ["rGOMt7IEGREs"], // 07/12: carta do Valentim
   "907938eac1c49673cf7bf6e26a7969b4ba9e914f4995b67cd3aa8f10c7e963b6": ["mp:193795747810"], // 08/12: Pix de 26,98 de 06/12 22h30 (Brasília); o id da carta vem do pagamento no Mercado Pago
   "07c060dc266458b31720f28d72818985db277845cd45df87b3ec3ff8ac51e2d8": ["SNAtDuvZMgO7"], // 08/12: carta da Andreza (comprada sem e-mail)
+  "2bb6f5b947753d95d615aa7d231458909a4d2649e5fa83e33f526833bccbdc3b": ["4gq_foNGestW"], // 08/12: cartão de crédito de 26,98 (13h28 Brasília)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
