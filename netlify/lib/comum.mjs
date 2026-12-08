@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 
-export const PRECO = Number(process.env.PRECO || "22.99"); // valor cobrado de verdade (carta Padrão)
+export const PRECO = Number(process.env.PRECO || "23.99"); // valor cobrado de verdade (carta Padrão); 23,99 desde 08/12 (era 22,99)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
 // Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
@@ -31,7 +31,7 @@ export const planoDe = p => p === "premium" ? "premium" : "padrao";
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 1.99, cabine: 1.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
 export const EXTRAS_PREMIUM = ["audio"];
 export const extrasDe = (lista, plano) => {

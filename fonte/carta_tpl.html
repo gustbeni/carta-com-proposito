@@ -208,7 +208,7 @@ const PROMOS = [
   { de: '2026-12-05T02:25:00Z', ate: '2026-12-05T04:00:00Z', padrao: 19.99, premium: 24.99, motivo: '⚡ <b>Oferta relâmpago</b>: só até a meia-noite' },
 ];
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
-const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 22.99; // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
+const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 23.99; /* 23,99 desde 08/12 (era 22,99) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
 const PRICE_OLD = 34.90;
 /* Promoção de verdade, só em 26/11 (horário de MS): Premium de 29,99 por 27,99. Acaba sozinha à meia-noite (aqui e no servidor, PROMO_PREMIUM em comum.mjs). */
 const PROMO = { de: 29.99, por: PROMO_AGORA ? PROMO_AGORA.premium : 29.99, ate: PROMO_AGORA ? Date.parse(PROMO_AGORA.ate) : 0 }; /* histórico: 26/11 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h (+1.000 seguidores) */
@@ -219,18 +219,18 @@ const PROMO_FIM = PROMO.ate - Date.now() < 24 * 3600e3 ? 'até ' + PROMO_HORA : 
 const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
 /* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
 const promoResta = () => { const t = Math.max(0, Math.floor((PROMO.ate - Date.now()) / 1000)); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
-const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 22.99 ? `Padrão de <s>${brl(22.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
+const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 23.99 ? `Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
 setInterval(() => { const els = document.querySelectorAll('.promo-rel, .vit-prem'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
-const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(22.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
+const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
 const EXTRAS = [
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
   { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span>', novo: true },
-  { id: 'cabine', preco: 1.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
-  { id: 'album', preco: 1.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.' }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
+  { id: 'cabine', preco: 2.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
+  { id: 'album', preco: 2.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.' }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
   { id: 'filme', preco: 3.99, t: 'Mini filme do casal', d: 'As fotos da carta e mais 3 viram um filminho com transições, frases, música e tela final.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
   { id: 'fotos', preco: 3.99, t: 'Mais 3 fotos do casal', d: 'Mais 3 polaroides penduradas junto com as outras, 6 no total.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
@@ -508,7 +508,7 @@ const FAQ = [
   ['Posso mudar a carta depois de pagar?', 'Pode. O link continua o mesmo e as mudanças aparecem na hora.'],
   ['Por quanto tempo o link funciona?', 'Na carta Padrão, por 7 dias depois do pagamento. Na Premium, para sempre: a carta é vitalícia.'],
   ['Qual a diferença entre Padrão e Premium?', 'A Premium tem abertura de cinema, 7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e é vitalícia. A Padrão tem 4 fotos e fica no ar por 7 dias.'],
-  ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos (+ R$ 1,99) e carta vitalícia (+ R$ 3,99).'],
+  ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos (+ R$ 2,99), álbum de ouro (+ R$ 2,99), mensagem com a sua voz (+ R$ 3,99) e carta vitalícia (+ R$ 3,99).'],
   ['E se eu me arrepender?', 'Você tem 7 dias para pedir o reembolso, como garante o Código de Defesa do Consumidor.'],
   ['Qual Bíblia vocês usam?', 'A Bíblia Livre (BLIVRE), uma tradução em português do Brasil baseada em Almeida, de uso livre com os devidos créditos.']
 ];
