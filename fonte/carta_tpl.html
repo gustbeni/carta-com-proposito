@@ -3664,6 +3664,7 @@ function openPix(pix, ate) {
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento…</div>
     <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
+  { const cd = $('#sheet .sheet-card'); if (cd) cd.classList.add('pix-card'); } /* 08/12: X mais aparente na tela do Pix */
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
   Sfx.pix();
   /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */

@@ -2146,3 +2146,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .vit-dica,.voz-dica{background-image:linear-gradient(105deg,#F3D58A 0%,#F3D58A 30%,#FFE6A3 36%,#F0B43C 42%,#FFFFFF 50%,#F0B43C 58%,#FFE6A3 64%,#F3D58A 70%,#F3D58A 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vozFilete 2.6s linear infinite;filter:drop-shadow(0 0 4px rgba(255,214,120,.45))}
 .voz-dica{font-style:italic;font-weight:600}
 @media (prefers-reduced-motion:reduce){.vit-dica,.voz-dica{animation:none}}
+
+/* 08/12: na tela do Pix o X de fechar fica bem aparente (pedido do dono) */
+.pix-card .sheet-x{width:48px;height:48px;top:12px;right:12px;color:#2A0F1F;background:linear-gradient(180deg,#F8DE9C,#D9A444);border:2px solid #FFF1CC;box-shadow:0 0 0 4px rgba(243,213,138,.18),0 6px 18px rgba(0,0,0,.4)}
+.pix-card .sheet-x svg{width:22px;height:22px;stroke-width:3}

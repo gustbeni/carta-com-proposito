@@ -361,3 +361,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 22:02: **publicado** (frase "Pode ser curtinho..." com filete de ouro na oferta da voz).
 - 07/12 fechamento: 86 compras pela Meta (CARTA 2 73 a R$ 15,16; VIDEO PRESENTE 9 a R$ 16,39; VIDEO NOTIFICACAO 4 a R$ 42,86, sem imposto), R$ 2.420,00 líquido no Mercado Pago, anúncio R$ 1.622,64 com imposto (Meta R$ 1.425,49), lucro ≈ R$ 797,36, ROAS 1,49. Novo recorde de vendas e de faturamento. Orçamentos para 08/12 (dono): CARTA 2 1.200, Cópia 3 147, Cópia 2 100.
 - 08/12 00:10: a pedido do dono, saiu do relatorios/vendas-por-dia.csv a linha de AJUSTE de 30/10 (R$ 768,12: gasto da Meta sem data, R$ 674,80 + imposto, que nunca foi explicado). Por isso a semana 26/10–01/11 deixa de aparecer negativa no painel.
+- 08/12 00:25: X de fechar da tela do Pix bem aparente (botão dourado maior, com borda clara) (guardado, sem publicar).
