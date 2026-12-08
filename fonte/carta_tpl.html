@@ -3190,6 +3190,7 @@ function acessoView() {
   if (temLista && itens.length) h += `<div class="ace-lista">${itens.map(c => cartaAcessoHTML(c, novo && c.id === novo.id)).join('')}</div>`;
   /* 25/11: "Criar outra carta" era um link miúdo no rodapé e clientes não achavam; agora é um quadro com botão logo depois das cartas */
   if (temLista && itens.length) h += `<div class="ace-outra"><span class="ace-outra-ic" aria-hidden="true">💌</span><p class="ace-outra-t">Tem mais alguém especial?</p><p class="ace-outra-s">Faça uma carta para sua mãe, filha, amiga ou para quem você ama.</p><button class="btn btn-primary w" id="aceNova">Fazer outra carta</button></div>`;
+  if (isEmail(acesso.email) && !acesso.trocar) h += `<button class="btn btn-ghost w ace-sair" id="aceSair">Sair do Meu acesso</button>`; /* 08/12: sair para entrar com outro e-mail */
   h += ajudaLinha('Precisa de ajuda com a carta?', 'Oi! Já paguei minha carta e preciso de ajuda.');
   h += `<p class="done-foot ace-pe">${novo ? `Para voltar depois: <b>${esc(siteBase().replace(/^https?:\/\//, ''))}/meuacesso</b>` : ''}${temLista && itens.length ? '' : `${novo ? '<br>' : ''}<button class="link" id="aceNova">Criar outra carta</button>`}</p>`;
   return h;
@@ -3222,6 +3223,7 @@ function bindAcesso(el) {
     if (!isEmail(v)) { $('#aceErr', el).hidden = false; $('#aceEmail', el).classList.add('bad'); return; }
     acesso.trocar = false; acesso.cartas = null; acesso.boasVindas = true; carregarAcesso(v);
   });
+  const sr = $('#aceSair', el); if (sr) sr.addEventListener('click', () => { etapa('acesso-sair'); acesso.email = ''; acesso.cartas = null; acesso.erro = ''; acesso.trocar = false; try { store.set(ACE, {}); } catch (e) {} render(null); window.scrollTo(0, 0); setTimeout(() => { const i = $('#aceEmail'); if (i) i.focus(); }, 300); toast('Você saiu. Entre com outro e-mail.'); });
   const tr = $('#aceTrocar', el); if (tr) tr.addEventListener('click', () => { acesso.trocar = true; render(null); const i = $('#aceEmail'); if (i) i.focus(); });
   const dn = $('#aceDeNovo', el); if (dn) dn.addEventListener('click', () => carregarAcesso());
   $('#aceNova', el).addEventListener('click', () => { etapa('fazer-outra'); criarOutra(); });
