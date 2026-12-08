@@ -356,3 +356,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 21:10: nome do exemplo Vitória → Celeste (guardado, sem publicar).
 - 07/12 21:11: nome do exemplo volta a ser Ana (Celeste desfeito; o outro nome segue Gustavo) (guardado, sem publicar).
 - 07/12 21:12: **publicado** (exemplo com Ana e Gustavo).
+- 07/12 21:55: frase "Pode ser curtinho: só um 'eu te amo' com a sua voz já emociona" na janela da voz (em ouro), na voz dos adicionais e no quadro do Meu acesso (guardado, sem publicar).

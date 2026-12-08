@@ -2138,3 +2138,6 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .bump-voz-t .vo-bal{color:#F3D58A;line-height:0}
 .bump-voz-t .vo-txt{font-weight:700;background-image:linear-gradient(105deg,var(--ink) 0%,var(--ink) 28%,#FFE6A3 34%,#F0B43C 40%,#FFFFFF 50%,#F0B43C 60%,#FFE6A3 66%,var(--ink) 72%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:vozFilete 2.2s linear infinite;filter:drop-shadow(0 0 5px rgba(255,214,120,.5))}
 @media (prefers-reduced-motion:reduce){.bump-voz-t .vo-txt{animation:none}}
+
+/* 07/12: frase que tira a vergonha de gravar (janela da voz) */
+.vit-dica{margin:6px auto 14px;max-width:30ch;font-family:'Lora',Georgia,serif;font-style:italic;font-size:15px;line-height:1.45;color:#F3D58A;text-align:center}
