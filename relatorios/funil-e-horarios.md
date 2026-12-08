@@ -126,3 +126,9 @@ Vendas por período (registros do site): 0h–11h ≈ 15 (forte de 7h a 11h); 11
 Funil até 22h03: começaram 1.526, carta pronta 571, tela de pagamento 487, finalizar 427, Pix gerados 113 (+10 cartão), "para sempre" 56. Manhã muito forte (≈ 33 pagas até 10h14); tarde fraca 12h–16h30; volta forte 16h50–21h30; depois das 22h30 a CARTA 2 bateu o orçamento (R$ 1.037 de 847) e o movimento caiu.
 Voz (4,99, oferecida depois de pagar desde 16h): 26 viram a janela, 19 "Agora não", 2 aceitaram, 1 compra real (+ teste do dono).
 Problema do dia: limite diário da busca do YouTube acabou à noite (música do Spotify tocava 30 s do meio); corrigido 21h15 com busca sem chave.
+
+## 07/12 (seg)
+
+**Resumo (até 00h03):** 86 compras pela Meta (novo recorde), R$ 2.420,00 líquido no Mercado Pago, anúncio R$ 1.622,64 com imposto (Meta R$ 1.425,49), lucro ≈ R$ 797,36, ROAS 1,49. CARTA 2: 73 a R$ 15,16; VIDEO PRESENTE (Cópia 3): 9 a R$ 16,39 (melhor que o esperado); VIDEO NOTIFICACAO (Cópia 2): 4 a R$ 42,86 (fraco). Preço cheio.
+Funil até 20h57: começaram 1.416, carta pronta 525 (37%), tela de pagamento 458, finalizar 396, Pix gerados 87 (+8 cartão). Finalizar → Pix 22% (ontem 26%).
+Voz (3,99 desde 11h09; nos adicionais desde 14h30; frase "Pode ser curtinho" desde 22h02): até 20h57, 70 viram a janela depois de pagar, 57 "Agora não", 3 aceitaram, 1–2 vozes pagas; nos adicionais 2 marcaram e foram gravar, nenhuma gravou.
