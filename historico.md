@@ -358,3 +358,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 21:12: **publicado** (exemplo com Ana e Gustavo).
 - 07/12 21:55: frase "Pode ser curtinho: só um 'eu te amo' com a sua voz já emociona" na janela da voz (em ouro), na voz dos adicionais e no quadro do Meu acesso (guardado, sem publicar).
 - 07/12 22:00: filete de ouro passando na frase "Pode ser curtinho..." (janela, adicionais e Meu acesso) (guardado, sem publicar).
+- 07/12 22:02: **publicado** (frase "Pode ser curtinho..." com filete de ouro na oferta da voz).
