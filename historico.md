@@ -354,3 +354,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 07/12 14:32: no passo da mensagem do caminho normal não aparecem mais as opções de voz (Escrever / Só a voz / Os dois); só aparecem depois do "Continuar" dos adicionais com a voz marcada (ou se já gravou) (guardado, sem publicar).
 - 07/12 14:34: **publicado** (voz nos adicionais: grava depois do Continuar; opções de voz só aparecem por lá).
 - 07/12 21:10: nome do exemplo Vitória → Celeste (guardado, sem publicar).
+- 07/12 21:11: nome do exemplo volta a ser Ana (Celeste desfeito; o outro nome segue Gustavo) (guardado, sem publicar).

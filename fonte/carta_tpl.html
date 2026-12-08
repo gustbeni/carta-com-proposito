@@ -381,7 +381,7 @@ const OCC = Object.fromEntries(Object.entries(OCCASIONS).flatMap(([r, list]) => 
 
 const COPY = {
   amor: {
-    namesH: 'O <em>casal</em>', toLabel: 'Nome do seu amor', toPh: 'Ex.: Celeste', toFallback: 'Meu amor',
+    namesH: 'O <em>casal</em>', toLabel: 'Nome do seu amor', toPh: 'Ex.: Ana', toFallback: 'Meu amor',
     dateH: 'Desde quando vocês estão <em>juntos</em>?', dateLabel: 'Começamos a namorar em',
     since: 'Juntos desde', big: 'dias em que o meu amor se renovou', rows: [['hours', 'horas pensando em nós'], ['nights', 'noites sonhando com nós dois']],
     numbersLabel: 'Nossa história em números', jarH: 'Por que eu te amo', reasonsH: 'Por que você ama <em>{para}</em>?',
@@ -514,10 +514,10 @@ const FAQ = [
 ];
 
 const EXAMPLE = {
-  recipient: 'amor', occasion: 'aniv_namoro', to: 'Celeste', from: 'Gustavo', date: '2025-06-10',
+  recipient: 'amor', occasion: 'aniv_namoro', to: 'Ana', from: 'Gustavo', date: '2025-06-10',
   captions: ['Nosso cantinho', 'Nosso primeiro pôr do sol', 'Seu abraço é meu lugar', 'Pra sempre nós', 'Testa com testa', 'Abraço de fim de tarde', 'Nossa viagem dos sonhos'],
   verses: ['ec4_12', 'co13_4', 'ct8_7'],
-  message: 'Celeste, quando eu olho para a nossa história, vejo o cuidado de Deus em cada detalhe. Você chegou como resposta de oração e transformou os meus dias comuns em dias felizes.\n\nAgradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu lado, inclusive nos dias difíceis. Eu te amo, e quero seguir aprendendo a te amar do jeito que Cristo ensina.',
+  message: 'Ana, quando eu olho para a nossa história, vejo o cuidado de Deus em cada detalhe. Você chegou como resposta de oração e transformou os meus dias comuns em dias felizes.\n\nAgradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu lado, inclusive nos dias difíceis. Eu te amo, e quero seguir aprendendo a te amar do jeito que Cristo ensina.',
   reasons: ['Seu sorriso logo cedo', 'O jeito que você ora por nós', 'Seu abraço que acalma', 'Como você me faz rir', 'Sua fé que me inspira', 'Você me faz querer ser melhor'],
   prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', theme: 'rosa'
 };
@@ -1916,7 +1916,7 @@ function rodarCabine(bt, onFim, timers = [], opt = {}) {
 }
 function previaCabine() {
   etapa('previa-cabine');
-  const fs = [6, 1, 5, 2, 7, 3, 4, 2].map(EXEMPLO_FOTOS), L = { to: 'Celeste', from: 'Gustavo' };
+  const fs = [6, 1, 5, 2, 7, 3, 4, 2].map(EXEMPLO_FOTOS), L = { to: 'Ana', from: 'Gustavo' };
   const card = openSheet(`<button type="button" class="sh-voltar" id="cabVoltar">${ICON.back}Voltar</button><p class="eyebrow">Novidade ✨</p><h2 class="h2">Cabine de <em>fotos</em></h2>
     <div class="bt-previa lt" data-theme="rosa">${boothHTML(fs, L)}</div>
     <button class="btn btn-ghost w" id="cabDeNovo" style="margin-top:14px" hidden>Ver de novo</button>`);
@@ -2029,10 +2029,10 @@ function previaAlbum() {
   const pics = fotosExemplo('padrao').slice(0, 3).map((src, i) => ({ src, cap: ['Nosso cantinho', 'Meu lugar favorito', 'Te amo pra sempre'][i] }));
   const card = openSheet(`<p class="eyebrow">Novidade ✨</p><h2 class="h2">Álbum de <em>ouro</em></h2>
     <p class="sub">Assim as fotos da sua carta aparecem para quem recebe. Depois, elas ficam todas juntas no varal.</p>
-    <div class="ab-previa">${slidesHTML(pics, { to: 'Celeste', from: 'Gustavo' })}</div>
+    <div class="ab-previa">${slidesHTML(pics, { to: 'Ana', from: 'Gustavo' })}</div>
     <button class="btn btn-ghost w" id="albDeNovo" style="margin-top:14px" hidden>Ver de novo</button>`);
   const host = card.querySelector('.ab-previa'), bt = card.querySelector('#albDeNovo');
-  const rodar = () => { bt.hidden = true; host.innerHTML = slidesHTML(pics, { to: 'Celeste', from: 'Gustavo' }); rodarAlbum(host.querySelector('.cine-slides'), () => { bt.hidden = false; }); };
+  const rodar = () => { bt.hidden = true; host.innerHTML = slidesHTML(pics, { to: 'Ana', from: 'Gustavo' }); rodarAlbum(host.querySelector('.cine-slides'), () => { bt.hidden = false; }); };
   bt.addEventListener('click', rodar);
   rodarAlbum(host.querySelector('.cine-slides'), () => { bt.hidden = false; });
 }
