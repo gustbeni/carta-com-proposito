@@ -1,11 +1,11 @@
 // Salva mudanças na carta depois de paga (até 7 dias), usando a chave secreta que ficou no celular de quem comprou
-import { loja, resposta, idValido, limparCarta, confirmarPagamento, editarAteDe } from "../lib/comum.mjs";
+import { comBrindes, loja, resposta, idValido, limparCarta, confirmarPagamento, editarAteDe } from "../lib/comum.mjs";
 
 export default async (req) => {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   let b; try { b = await req.json(); } catch { return resposta({ erro: "dados" }, 400); }
   if (!idValido(b.id)) return resposta({ erro: "id" }, 400);
-  const reg = await loja().get("c/" + b.id, { type: "json" });
+  const reg = comBrindes(b.id, await loja().get("c/" + b.id, { type: "json" }));
   if (!reg || typeof b.chave !== "string" || b.chave !== reg.chave) return resposta({ erro: "chave" }, 403);
   if (!(await confirmarPagamento(b.id, reg, { email: false }).catch(() => false))) return resposta({ erro: "nao-paga" }, 402);
   const carta = limparCarta(b.carta, reg.plano, reg.extras);

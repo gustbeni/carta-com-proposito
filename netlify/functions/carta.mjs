@@ -1,10 +1,10 @@
 // Entrega a carta para quem escaneou o QR code (só se estiver paga)
-import { loja, resposta, idValido, confirmarPagamento, spotifyParaYouTube, tituloYouTube, expirou, cartaEntregue } from "../lib/comum.mjs";
+import { comBrindes, loja, resposta, idValido, confirmarPagamento, spotifyParaYouTube, tituloYouTube, expirou, cartaEntregue } from "../lib/comum.mjs";
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
   if (!idValido(id)) return resposta({ erro: "id" }, 404);
-  const reg = await loja().get("c/" + id, { type: "json" });
+  const reg = comBrindes(id, await loja().get("c/" + id, { type: "json" }));
   if (!reg) return resposta({ erro: "nao-encontrada" }, 404);
   let pago = reg.pago;
   if (!pago) { try { pago = await confirmarPagamento(id, reg); } catch {} }

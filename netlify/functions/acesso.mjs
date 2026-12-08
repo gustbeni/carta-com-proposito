@@ -1,11 +1,12 @@
 // Página /meuacesso: a pessoa digita o e-mail da compra e vê as cartas pagas (link, QR code e edição por 7 dias)
-import { mp, loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe } from "../lib/comum.mjs";
+import { comBrindes, mp, loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe } from "../lib/comum.mjs";
 
 // cartas pagas sem e-mail que o dono ligou ao e-mail da cliente (só o hash do e-mail, sem dado pessoal no código)
 const ACESSO_MANUAL = {
   "dbc02f6b9c170c6546f5ba42aa41077fa4efdcbf2d88aa7e0a0fc97f21cbcf70": ["OQPebwkYwWL5"], // 06/12: carta do Mauricio
   "230f2f2e0e0220af6c920493e842cb792845569d6e42048027542e5720853864": ["rGOMt7IEGREs"], // 07/12: carta do Valentim
   "907938eac1c49673cf7bf6e26a7969b4ba9e914f4995b67cd3aa8f10c7e963b6": ["mp:193795747810"], // 08/12: Pix de 26,98 de 06/12 22h30 (Brasília); o id da carta vem do pagamento no Mercado Pago
+  "07c060dc266458b31720f28d72818985db277845cd45df87b3ec3ff8ac51e2d8": ["SNAtDuvZMgO7"], // 08/12: carta da Andreza (comprada sem e-mail)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
@@ -25,7 +26,7 @@ export default async (req) => {
     try { const p = await mp("/v1/payments/" + m.slice(3)); const ref = String(p.external_reference || "").replace(/[._](voz|renova)$/, ""); if (/^[A-Za-z0-9_-]{6,20}$/.test(ref)) manuais.push(ref); } catch {}
   }
   ind.ids = [...new Set([...(ind.ids || []), ...manuais])];
-  const regs = await Promise.all(ind.ids.slice(-60).map(id => loja().get("c/" + id, { type: "json" }).then(r => [id, r]).catch(() => [id, null])));
+  const regs = await Promise.all(ind.ids.slice(-60).map(id => loja().get("c/" + id, { type: "json" }).then(r => [id, comBrindes(id, r)]).catch(() => [id, null])));
   const cartas = [];
   for (const [id, reg] of regs) {
     if (!reg || (!manuais.includes(id) && String(reg.email || "").trim().toLowerCase() !== email)) continue;

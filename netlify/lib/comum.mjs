@@ -43,6 +43,9 @@ export const extrasDe = (lista, plano) => {
 export const valorDo = (plano, extras = []) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
   + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
+// brindes dados pelo dono a pedidos específicos (adicional liberado sem cobrar)
+export const BRINDES = { "SNAtDuvZMgO7": ["fotos"] }; // 08/12: mais 3 polaroides (6 no varal), presente do dono
+export function comBrindes(id, reg) { if (reg && BRINDES[id]) reg.extras = [...new Set([...(Array.isArray(reg.extras) ? reg.extras : []), ...BRINDES[id]])]; return reg; }
 export const temRecurso = (reg, k) => !!reg && ((reg.plano === "premium" && !EXTRAS_PREMIUM.includes(k)) || (Array.isArray(reg.extras) && reg.extras.includes(k)));
 // a carta como vai para o site: o servidor marca o que o pedido liberou (pl = Premium, ex = adicionais)
 export function cartaEntregue(reg, carta = reg.carta) {
