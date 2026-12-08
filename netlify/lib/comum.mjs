@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 
-export const PRECO = Number(process.env.PRECO || "23.99"); // valor cobrado de verdade (carta Padrão); 23,99 desde 08/12 (era 22,99)
+export const PRECO = Number(process.env.PRECO || "24.99"); // valor cobrado de verdade (carta Padrão); 24,99 desde 08/12 (era 22,99)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
 // Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
