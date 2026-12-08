@@ -2157,3 +2157,6 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .bv-sh .vit-ico{font-size:30px}
 .bv-hint{text-align:center;margin:6px 0 0}
 .bv-sh .btn{white-space:normal;line-height:1.25;padding-left:18px;padding-right:18px}
+
+/* 08/12: aviso de fotos de presente */
+.brinde-fotos{margin:-2px 0 12px;padding:10px 14px;border-radius:14px;border:1px solid rgba(243,213,138,.45);background:rgba(243,213,138,.1);color:#F3D58A;font-size:14.5px;line-height:1.4}

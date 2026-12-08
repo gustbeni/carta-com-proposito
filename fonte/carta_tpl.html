@@ -2679,7 +2679,7 @@ const VIEWS = {
     return `<h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 4. As três primeiras viram polaroides, e a última sai de uma câmera antiga, perto do fim da carta. Na versão Premium, que aparece mais para frente, dá para colocar mais fotos.</p>
       <div class="photos">${[0, 1, 2, 3].map(photoSlot).join('')}</div>
-      ${S.plano === 'padrao' && temRec(S, 'fotos') ? `<p class="group-label">Mais ${temRec(S, 'cine') ? 4 : 3} polaroides (adicional)</p><div class="photos">${polIdx(S).slice(3).map(photoSlot).join('')}</div>` : ''}`;
+      ${S.plano === 'padrao' && temRec(S, 'fotos') ? `<p class="group-label">Mais ${temRec(S, 'cine') ? 4 : 3} polaroides ${BRINDES_FOTOS.includes(S.code) ? '' : '(adicional)'}</p>${BRINDES_FOTOS.includes(S.code) ? '<p class="brinde-fotos">🎁 Estas 3 fotos são um <b>presente nosso</b> para você. Obrigado pelo carinho!</p>' : ''}<div class="photos">${polIdx(S).slice(3).map(photoSlot).join('')}</div>` : ''}`;
   },
   versiculos() {
     const occ = curOcc(), ids = ui.moreVerses ? occ.verses : occ.verses.slice(0, 5), rest = occ.verses.length - 5;
@@ -3161,6 +3161,7 @@ function itensAcesso() {
   }
   return lista;
 }
+const BRINDES_FOTOS = ['SNAtDuvZMgO7']; /* 08/12: +3 polaroides de presente do dono (igual a BRINDES no servidor) */
 const EDITAR_SEM_PRAZO = ['OQPebwkYwWL5']; /* liberadas pelo dono para editar sem prazo (igual a EDITAR_SEM_PRAZO no servidor) */
 const podeEditar = c => Date.now() < c.editarAte && (c.local || !!(c.carta && c.carta.x === 2));
 const dataCurta = t => new Date(t).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
