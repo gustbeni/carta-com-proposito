@@ -364,3 +364,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 08/12 00:25: X de fechar da tela do Pix bem aparente (botão dourado maior, com borda clara) (guardado, sem publicar).
 - 08/12 00:27: **publicado** (X dourado bem aparente na tela do Pix).
 - 08/12 08:20: Meu acesso com janela de boas-vindas ao entrar ("Que bom ter você aqui, <nome>!", obrigado pela compra, Editar a sua carta / Ver a carta que vou presentear / Fazer uma carta nova para outra pessoa; 1x por visita, não aparece logo depois de pagar). Acesso manual do cliente do Pix de 26,98 de 06/12 22h30 (sem e-mail na compra): o e-mail dele (só o hash) leva à carta pelo pagamento 193795747810 do Mercado Pago (ACESSO_MANUAL aceita "mp:<pagamento>") (guardado, sem publicar).
+- 08/12 08:15: **publicado** (boas-vindas no Meu acesso; acesso manual do cliente do Pix de 06/12 pelo pagamento).
