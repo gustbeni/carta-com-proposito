@@ -2163,3 +2163,9 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 
 /* 08/12: botão Sair do Meu acesso */
 .ace-sair{margin:18px 0 6px}
+
+/* 09/12: janela "carta atualizada" depois de editar */
+.env-sh .btn { margin-top: 10px; }
+.env-qr { display: flex; justify-content: center; margin: 14px auto 6px; }
+.env-qr canvas, .env-qr img, .env-qr svg { width: 150px; height: auto; }
+.env-fechar { display: block; margin: 14px auto 0; }

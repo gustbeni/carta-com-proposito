@@ -3787,7 +3787,7 @@ async function comprarVoz() {
   const pronto = () => {
     pedido.extras = (pedido.extras || []).concat('audio'); store.set(PED, pedido);
     etapa('voz-pago'); track('adicional_voz_pago'); try { Sfx.aprovado(); } catch (e) {}
-    ui.vozCompra = false; closeSheet(); S.view = 'done'; save(); irAcesso(pedido.id); toast('Pronto! A sua voz já está na carta 🎙️');
+    ui.vozCompra = false; closeSheet(); S.view = 'done'; save(); irAcesso(pedido.id); setTimeout(() => enviarDeNovoSheet('Pronto! A sua voz já está na carta 🎙️'), 350);
   };
   if (j && j.pago) return pronto();
   if (!j || !j.pix || !j.pix.copia) { closeSheet(); toast('Não conseguimos gerar o Pix agora. Tente de novo em instantes.'); return; }
@@ -3816,9 +3816,30 @@ async function salvarMudancas() {
     const fotos = await subirFotos(t => { nx.textContent = t; });
     await api('/atualizar', { id: pedido.id, chave: pedido.chave, carta: cartaParaServidor(fotos) });
     if (audioOk(S.au) && !vozPaga()) { ocupado = false; refreshBar(); return comprarVoz(); }
-    ui.vozCompra = false; S.view = 'done'; save(); irAcesso(pedido.semEmail ? pedido.id : undefined); toast('Mudanças salvas. O mesmo link já abre a carta nova.');
+    ui.vozCompra = false; S.view = 'done'; save(); irAcesso(pedido.semEmail ? pedido.id : undefined); setTimeout(() => enviarDeNovoSheet(), 350);
   } catch (e) { toast(erroTexto(e, true)); }
   ocupado = false; refreshBar();
+}
+/* 09/12 (pedido do dono): depois de salvar a edição, a pessoa já envia de novo (WhatsApp, cartão com QR code ou link) sem precisar pedir */
+function enviarDeNovoSheet(titulo) {
+  if (!pedido || !pedido.id) return;
+  const L = resolveLetter(S), url = cartaUrl(pedido.id);
+  etapa('editou-enviar');
+  const card = openSheet(`<div class="vit-sh env-sh"><p class="eyebrow">Mudanças salvas ✓</p>
+    <h2 class="h2">${titulo ? esc(titulo) : `A carta para <em>${esc(L.to)}</em> foi atualizada`}</h2>
+    <p class="vit-txt">O mesmo link e o mesmo QR code já abrem a carta nova. Quer enviar de novo para ${esc(L.to)}?</p>
+    <div class="env-qr" data-qr aria-hidden="true"></div>
+    <a class="btn btn-primary w" id="envZap" href="${waLink(`${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`)}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
+    <button class="btn btn-ghost w" id="envQr">${ICON.download}Salvar cartão com QR code</button>
+    <button class="btn btn-ghost w" id="envCopiar">${ICON.copy}Copiar link da carta</button>
+    <button class="link env-fechar" id="envFechar">Agora não</button></div>`);
+  const qr = card.querySelector('[data-qr]');
+  const pintar = () => { if (!qr || qr.firstChild) return true; const qc = qrCoracao(url, 300); if (qc) { qr.appendChild(qc); return true; } return false; };
+  if (!pintar()) qrPronto().then(pintar);
+  card.querySelector('#envZap').addEventListener('click', () => etapa('editou-zap'));
+  card.querySelector('#envQr').addEventListener('click', () => { etapa('editou-qr'); mostrarCartao(L, url); });
+  card.querySelector('#envCopiar').addEventListener('click', () => { etapa('editou-copiar'); copyText(url, 'Link copiado'); });
+  card.querySelector('#envFechar').addEventListener('click', closeSheet);
 }
 function resetDraft() {
   clearTimeout(esperando); pedido = null; store.raw(PED, null);
