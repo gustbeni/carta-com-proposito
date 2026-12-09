@@ -34,8 +34,9 @@ export const planoDe = p => p === "premium" ? "premium" : "padrao";
 export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
 export const EXTRAS_PREMIUM = ["audio", "vit"]; // 09/12: "para sempre" virou adicional também na Premium
-export const VIT_PREMIUM = 2.99; // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
-const precoExtra = (k, plano) => k === "vit" && planoDe(plano) === "premium" ? VIT_PREMIUM : EXTRAS[k];
+export const VIT_PREMIUM = 2.99;
+export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
+export const precoExtra = (k, plano) => planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
   if (planoDe(plano) === "premium") return EXTRAS_PREMIUM.filter(k => lista.includes(k));
@@ -241,7 +242,7 @@ export async function confirmarVoz(id, reg) {
   if (!reg || !reg.pago) return false;
   if (temRecurso(reg, "audio")) return true;
   if (!reg.vozPendente || !audioValido(reg.vozPendente.au)) return false;
-  const ref = refVoz(id), preco = EXTRAS.audio;
+  const ref = refVoz(id), preco = precoExtra("audio", reg.plano);
   let aprovado = null;
   if (reg.voz && reg.voz.order) {
     try {

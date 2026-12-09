@@ -250,11 +250,12 @@ const polIdx = src => src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src,
 const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine'))); /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
 /* 09/12: "para sempre" também na Premium, por 2,99 (VIT_PREMIUM no servidor) */
 const VIT_PREMIUM = 2.99;
-const precoTotal = (plano, ex) => plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
+const precoTotal = (plano, ex) => plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0) + ((ex || []).includes('audio') ? 2.99 : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 3,99 desde 07/12, antes 4,99, na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
-const AUDIO_PRECO = 3.99, AUDIO_MAX = 60;
-const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? AUDIO_PRECO : 0)) * 100) / 100;
-const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium' && (S.extras || []).includes('vit')) v = v.concat('vit'); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
+const AUDIO_PRECO_PADRAO = 3.99, AUDIO_PREMIUM = 2.99, AUDIO_MAX = 60; /* 09/12: voz por 2,99 na Premium */
+const audioPreco = () => S.plano === 'premium' ? AUDIO_PREMIUM : AUDIO_PRECO_PADRAO;
+const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? audioPreco() : 0)) * 100) / 100;
+const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium') v = v.concat(['vit', 'audio'].filter(k => (S.extras || []).includes(k))); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
 const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
@@ -2701,8 +2702,9 @@ const VIEWS = {
         ${item('Mais 3 fotos, num álbum de ouro', 'As 6 fotos aparecem grandes num álbum de ouro que abre e vira as páginas com luz e faíscas.')}
         ${item('Mini filme do casal', 'Mais 7 fotos viram um filminho com transições, frases românticas, música e uma tela final especial.')}
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
-        ${item('Carta para sempre por só + R$ 2,99', 'Na Premium, deixar a carta para sempre custa menos (na Padrão é + R$ 3,99). Sem ela, a carta fica no ar por 7 dias.')}
       </ul>
+      ${(() => { const on = (S.extras || []).includes('audio'); /* 09/12: só a voz como adicional na Premium, por 2,99 */
+        return `<div class="bumps prem-bumps"><label class="bump bump-voz${on ? ' on' : ''}"><input type="checkbox" data-extra="audio"${on ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span><span class="bump-txt"><i class="bump-novo">Novidade</i><b class="bump-voz-t"><span class="vo-bal">${MIC}</span><span class="vo-txt">Mensagem com a sua voz</span></b><small>Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span></small></span><strong>+ ${brl(AUDIO_PREMIUM)}</strong></label></div>`; })()}
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
       <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button></div>`;
   },
@@ -2932,6 +2934,7 @@ const BIND = {
   },
   adicionais(el) { bindBumps(el); },
   premium(el) {
+    bindBumps(el);
     $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); });
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
@@ -3767,7 +3770,7 @@ function vozOfertaSheet() {
     <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
     <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
-    ${paga ? '' : `<p class="vit-preco">+ ${brl(AUDIO_PRECO)}</p>`}
+    ${paga ? '' : `<p class="vit-preco">+ ${brl(audioPreco())}</p>`}
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
     <button class="btn btn-ghost w vit-nao" id="vozNao">${paga ? 'Gravo depois' : 'Agora não'}</button></div>`);
   Sfx.coro(); /* 07/12: som glorioso de coro ao abrir (pedido do dono) */
@@ -3783,7 +3786,7 @@ function quererVoz(c) {
 async function comprarVoz() {
   if (!editavel() || !audioOk(S.au)) return;
   ocupado = true; refreshBar();
-  openSheet(`<p class="eyebrow">Pix · ${brl(AUDIO_PRECO)}</p><h2 class="h2">Preparando o pagamento</h2><div class="waiting"><span class="spin"></span>Gerando o seu Pix…</div>`);
+  openSheet(`<p class="eyebrow">Pix · ${brl(audioPreco())}</p><h2 class="h2">Preparando o pagamento</h2><div class="waiting"><span class="spin"></span>Gerando o seu Pix…</div>`);
   let j = null;
   try { j = await api('/voz', { id: pedido.id, chave: pedido.chave, au: S.au, sa: !!S.auSo }); } catch (e) { j = null; }
   ocupado = false; refreshBar();
@@ -3796,7 +3799,7 @@ async function comprarVoz() {
   if (!j || !j.pix || !j.pix.copia) { closeSheet(); toast('Não conseguimos gerar o Pix agora. Tente de novo em instantes.'); return; }
   etapa('voz-pix');
   const qr = String(j.pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(j.pix.copia), min = j.pix.min || 7;
-  openSheet(`<p class="eyebrow">Pix · ${brl(AUDIO_PRECO)}</p><h2 class="h2">Pague para colocar a sua voz na carta</h2>
+  openSheet(`<p class="eyebrow">Pix · ${brl(audioPreco())}</p><h2 class="h2">Pague para colocar a sua voz na carta</h2>
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPixV">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a sua voz entra na carta na hora. O link e o QR code continuam os mesmos.</li></ol>
@@ -3902,7 +3905,7 @@ function next() {
     if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
-    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
+    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
     if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
     if (st.id === 'adicionais') { ui.editando = false; return verCartaFinal(); }
     if (ui.editando) return voltarParaPronta();
@@ -3914,7 +3917,7 @@ function next() {
   if (S.view === 'checkout') pay();
 }
 function back() {
-  if (S.view === 'step' && S.vozDaLista && !editavel() && STEPS[S.step] && STEPS[S.step].id === 'mensagem') { S.vozDaLista = false; save(); return go(idxPasso('adicionais'), 'back'); } /* 07/12: veio dos adicionais para gravar: voltar leva para eles (dá para desmarcar) */
+  if (S.view === 'step' && S.vozDaLista && !editavel() && STEPS[S.step] && STEPS[S.step].id === 'mensagem') { S.vozDaLista = false; save(); return go(idxPasso(S.plano === 'premium' ? 'premium' : 'adicionais'), 'back'); } /* 07/12: veio dos adicionais para gravar: voltar leva para eles (dá para desmarcar) */
   if (S.view === 'step') { const ant = passosValidos().filter(i => i < S.step).pop(); if (ant != null) go(ant, 'back'); return; }
   if (S.view === 'ready') return go(ultimoPasso(), 'back');
   if (S.view === 'checkout') { S.view = 'ready'; save(); render('back'); }
@@ -4009,12 +4012,12 @@ function refreshBar() {
   if (S.view === 'step') {
     const st = STEPS[S.step], last = S.step === ultimoPasso();
     nx.disabled = !st.ok() || ocupado;
-    if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; return; }
+    if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; return; }
     nx.innerHTML = st.id === 'mensagem' && S.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
     note.textContent = st.id === 'premium' ? 'Com cinema, álbum de ouro, cabine e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
-    if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(AUDIO_PRECO)}`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; }
+    if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(audioPreco())}`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; }
     else if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
     else { nx.innerHTML = `Quero enviar · ${brl(precoFinal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
   } else if (S.view === 'checkout') {

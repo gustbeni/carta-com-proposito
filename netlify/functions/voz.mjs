@@ -1,6 +1,6 @@
 // Mensagem em áudio depois de pagar a carta (06/12): quem comprou grava a voz e paga R$ 3,99 (era 4,99 até 07/12) num Pix separado.
 // POST { id, chave, au, sa } cria o Pix (a voz fica guardada esperando); GET ?id= pergunta se já caiu.
-import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, EXTRAS, refVoz, audioValido, confirmarVoz } from "../lib/comum.mjs";
+import { precoExtra, DESCRICAO, loja, resposta, idValido, mp, temRecurso, EXTRAS, refVoz, audioValido, confirmarVoz } from "../lib/comum.mjs";
 
 export default async (req) => {
   const u = new URL(req.url);
@@ -20,7 +20,7 @@ export default async (req) => {
     reg.editado = Date.now(); await loja().setJSON("c/" + id, reg);
     return resposta({ pago: true });
   }
-  const valor = EXTRAS.audio.toFixed(2);
+  const valor = precoExtra("audio", reg.plano).toFixed(2); // 09/12: 2,99 na Premium
   const email = reg.email || "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";
   try {
     const pedir = min => mp("/v1/orders", {
