@@ -28,7 +28,7 @@ export default async (req, context) => {
   const chave = randomBytes(16).toString("hex");
   const site = enderecoSite(req);
   const whats = zapValido(b.whats);
-  const reg = { carta, chave, email, semEmail, whats: whats || undefined, zapTok: whats ? randomBytes(12).toString("hex") : undefined, querEmail: !semEmail && b.enviarEmail === true, plano, extras, diasPadrao: DIAS_PADRAO, pago: false, criado: Date.now(), nav: dadosNavegador(req), valor: PRECO };
+  const reg = { carta, chave, email, semEmail, whats: whats || undefined, zapTok: whats ? randomBytes(12).toString("hex") : undefined, querEmail: !semEmail && b.enviarEmail === true, plano, extras, diasPadrao: DIAS_PADRAO, premiumExpira: plano === "premium" ? true : undefined, pago: false, criado: Date.now(), nav: dadosNavegador(req), valor: PRECO };
   await loja().setJSON("c/" + id, reg);
   if (email) await guardarNoAcesso(email, id).catch(e => console.error("acesso", e.message)); // para aparecer em /meuacesso
   const emailMP = email || "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";

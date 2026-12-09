@@ -8,7 +8,7 @@ export default async (req) => {
   if (req.method === "POST") { const b = await req.json().catch(() => ({})); id = b.id || id; }
   if (!idValido(id)) return resposta({ erro: "id" }, 400);
   const reg = await loja().get("c/" + id, { type: "json" });
-  if (!reg || !reg.pago || reg.plano !== "padrao") return resposta({ erro: "nao-pode" }, 404);
+  if (!reg || !reg.pago || !(reg.plano === "padrao" || (reg.plano === "premium" && reg.premiumExpira))) return resposta({ erro: "nao-pode" }, 404);
   if (req.method !== "POST") {
     try { return resposta({ pago: await confirmarRenovacao(id, reg) }); } catch { return resposta({ pago: false }); }
   }

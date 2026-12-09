@@ -208,10 +208,10 @@ const PROMOS = [
   { de: '2026-12-05T02:25:00Z', ate: '2026-12-05T04:00:00Z', padrao: 19.99, premium: 24.99, motivo: '⚡ <b>Oferta relâmpago</b>: só até a meia-noite' },
 ];
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
-const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 24.99; /* 24,99 desde 08/12 (era 22,99) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
+const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 23.99; /* 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
 const PRICE_OLD = 34.90;
 /* Promoção de verdade, só em 26/11 (horário de MS): Premium de 29,99 por 27,99. Acaba sozinha à meia-noite (aqui e no servidor, PROMO_PREMIUM em comum.mjs). */
-const PROMO = { de: 29.99, por: PROMO_AGORA ? PROMO_AGORA.premium : 29.99, ate: PROMO_AGORA ? Date.parse(PROMO_AGORA.ate) : 0 }; /* histórico: 26/11 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h (+1.000 seguidores) */
+const PROMO = { de: 27.99, por: PROMO_AGORA ? PROMO_AGORA.premium : 27.99, /* 09/12: Premium 27,99 (era 29,99) */ ate: PROMO_AGORA ? Date.parse(PROMO_AGORA.ate) : 0 }; /* histórico: 26/11 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h (+1.000 seguidores) */
 const PROMO_HOJE = Date.now() < PROMO.ate;
 /* 29/11: no último dia (menos de 24 h para acabar) o aviso vira "até meia-noite" */
 const PROMO_HORA = ((h, m) => m ? `as ${h}h${String(m).padStart(2, '0')}${h < 12 ? ' da manhã' : ''}` : h === 0 ? 'meia-noite' : h === 12 ? 'meio-dia' : `as ${h}h${h < 12 ? ' da manhã' : ''}`)(new Date(PROMO.ate).getHours(), new Date(PROMO.ate).getMinutes()); /* hora de quem vê (MS 0h = Brasília 1h) */
@@ -219,10 +219,10 @@ const PROMO_FIM = PROMO.ate - Date.now() < 24 * 3600e3 ? 'até ' + PROMO_HORA : 
 const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
 /* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
 const promoResta = () => { const t = Math.max(0, Math.floor((PROMO.ate - Date.now()) / 1000)); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
-const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 24.99 ? `Padrão de <s>${brl(24.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
+const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 23.99 ? `Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
 setInterval(() => { const els = document.querySelectorAll('.promo-rel, .vit-prem'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
-const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(24.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
+const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 const precoDe = plano => plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
@@ -248,11 +248,13 @@ const temRec = (src, k) => { if (src.plano === 'premium') return true; const v =
 /* posições das polaroides no rascunho: 0-2 da carta, 4-6 do adicional (ou Premium), 14 a 4ª foto da abertura de cinema */
 const polIdx = src => src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src, 'cine') ? [0, 1, 2, 4, 5, 6, 14] : temRec(src, 'fotos') ? [0, 1, 2, 4, 5, 6] : [0, 1, 2];
 const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine'))); /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
-const precoTotal = (plano, ex) => plano === 'premium' ? PRICE_PREMIUM : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
+/* 09/12: "para sempre" também na Premium, por 2,99 (VIT_PREMIUM no servidor) */
+const VIT_PREMIUM = 2.99;
+const precoTotal = (plano, ex) => plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 3,99 desde 07/12, antes 4,99, na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
 const AUDIO_PRECO = 3.99, AUDIO_MAX = 60;
 const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? AUDIO_PRECO : 0)) * 100) / 100;
-const extrasPedido = () => { const v = extrasValidos(S.plano, S.extras); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
+const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium' && (S.extras || []).includes('vit')) v = v.concat('vit'); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
 const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
@@ -506,8 +508,8 @@ const FAQ = [
   ['Precisa baixar alguma coisa?', 'Não. A carta abre direto no navegador do celular, sem aplicativo e sem cadastro.'],
   ['Posso ver antes de pagar?', 'Pode. Você monta a carta inteira e vê a prévia exatamente como a pessoa vai receber. Só paga se gostar.'],
   ['Posso mudar a carta depois de pagar?', 'Pode. O link continua o mesmo e as mudanças aparecem na hora.'],
-  ['Por quanto tempo o link funciona?', 'Na carta Padrão, por 7 dias depois do pagamento. Na Premium, para sempre: a carta é vitalícia.'],
-  ['Qual a diferença entre Padrão e Premium?', 'A Premium tem abertura de cinema, 7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e é vitalícia. A Padrão tem 4 fotos e fica no ar por 7 dias.'],
+  ['Por quanto tempo o link funciona?', 'Por 7 dias depois do pagamento, na Padrão e na Premium. Antes de pagar, você pode escolher a Carta para sempre: + R$ 3,99 na Padrão e + R$ 2,99 na Premium.'],
+  ['Qual a diferença entre Padrão e Premium?', 'A Premium tem abertura de cinema, 7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e a cabine de fotos. A Padrão tem 4 fotos e fica no ar por 7 dias.'],
   ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos (+ R$ 2,99), álbum de ouro (+ R$ 2,99), mensagem com a sua voz (+ R$ 3,99) e carta vitalícia (+ R$ 3,99).'],
   ['E se eu me arrepender?', 'Você tem 7 dias para pedir o reembolso, como garante o Código de Defesa do Consumidor.'],
   ['Qual Bíblia vocês usam?', 'A Bíblia Livre (BLIVRE), uma tradução em português do Brasil baseada em Almeida, de uso livre com os devidos créditos.']
@@ -2699,7 +2701,7 @@ const VIEWS = {
         ${item('Mais 3 fotos, num álbum de ouro', 'As 6 fotos aparecem grandes num álbum de ouro que abre e vira as páginas com luz e faíscas.')}
         ${item('Mini filme do casal', 'Mais 7 fotos viram um filminho com transições, frases românticas, música e uma tela final especial.')}
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
-        ${item('Carta vitalícia', 'O link funciona para sempre. A Padrão fica no ar por 7 dias.')}
+        ${item('Carta para sempre por só + R$ 2,99', 'Na Premium, deixar a carta para sempre custa menos (na Padrão é + R$ 3,99). Sem ela, a carta fica no ar por 7 dias.')}
       </ul>
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
       <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button></div>`;
@@ -3015,7 +3017,7 @@ function readyView() {
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? 'Vitalícia, com abertura de cinema e mini filme' : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
     ${pago || prem ? '' : `<div class="adic-res"><span><b>Adicionais</b><small>${extrasValidos(S.plano, S.extras).length ? EXTRAS.filter(e => extrasValidos(S.plano, S.extras).includes(e.id)).map(e => e.t).join(' · ') : 'Nenhum'}</small></span><button class="link" id="mudarAdic">${extrasValidos(S.plano, S.extras).length ? 'Mudar' : 'Adicionar'}</button></div>`}
-    ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : '<span class="tag">Premium · vitalícia</span>') : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
+    ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : ((S.extras || []).includes('vit') ? '<span class="tag">Premium · para sempre</span>' : '<span class="tag">Premium</span>')) : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`}
     <button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>`;
 }
@@ -3031,7 +3033,7 @@ function bumpsHTML() {
       <div class="bc-lin"><span>Padrão com ${ex.length > 1 ? 'esses adicionais' : 'esse adicional'}</span><s>${brl(soma)}</s></div>
       <div class="bc-lin prem"><span>Premium com tudo</span><b>${brl(PRICE_PREMIUM)}</b></div>
       <p class="bc-eco">Você economiza ${brl(Math.round((soma - PRICE_PREMIUM) * 100) / 100)}</p>
-      <p class="bc-s">A Premium já vem com a cabine de fotos, o álbum de ouro e a carta para sempre, e ainda tem a abertura de cinema, o mini filme e 6 fotos.</p>
+      <p class="bc-s">A Premium já vem com a cabine de fotos e o álbum de ouro, e ainda tem a abertura de cinema, o mini filme e 6 fotos.</p>
       <button type="button" class="bc-btn" data-ir-premium>${ICON.sparkle}Quero a Premium por ${brl(PRICE_PREMIUM)}</button>
     </div>` : ''}
   </div>`;
@@ -3047,7 +3049,7 @@ function checkoutView() {
   itens.push(L.au ? (L.soVoz ? 'Sua mensagem em áudio' : 'Sua mensagem escrita e em áudio') : 'Sua mensagem', 'Motivos no pote');
   if (L.prayer) itens.push('Uma oração');
   itens.push(L.music === 'link' ? 'A música de vocês' : 'Música de fundo');
-  if (prem) itens.push('Abertura de cinema', 'Álbum de ouro', 'Mini filme do casal', 'Cabine de fotos', 'Carta para sempre');
+  if (prem) itens.push('Abertura de cinema', 'Álbum de ouro', 'Mini filme do casal', 'Cabine de fotos', (S.extras || []).includes('vit') ? 'Carta para sempre' : 'Fica no ar por 7 dias');
   else {
     if (ex.includes('album')) itens.push('Álbum de ouro');
     if (ex.includes('filme')) itens.push('Mini filme do casal');
@@ -3157,7 +3159,7 @@ function itensAcesso() {
   /* a compra que acabou de cair neste aparelho aparece mesmo antes do servidor listar */
   if (pedido && pedido.pago && S.view === 'done' && S.code === pedido.id && !lista.some(c => c.id === pedido.id)) {
     const pg = pedido.pagoEm || Date.now();
-    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: pedido.plano === 'padrao' && !(pedido.extras || []).includes('vit') ? pg + 7 * 864e5 : null, editarAte: EDITAR_SEM_PRAZO.includes(pedido.id) ? pg + 36500 * 864e5 : pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
+    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: !(pedido.extras || []).includes('vit') && (pedido.plano === 'padrao' || (pedido.plano === 'premium' && pg > Date.parse('2026-12-09T21:00:00Z'))) ? pg + 7 * 864e5 : null, editarAte: EDITAR_SEM_PRAZO.includes(pedido.id) ? pg + 36500 * 864e5 : pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
   }
   return lista;
 }
@@ -3197,8 +3199,9 @@ function acessoView() {
 }
 function cartaAcessoHTML(c, ehNovo) {
   const L = c.L, url = cartaUrl(c.id), link = url.replace(/^https?:\/\//, '');
-  const meta = c.expirada ? `<p class="ace-meta fim">Carta Padrão · o prazo acabou em ${esc(dataCurta(c.expira))}</p>`
-    : c.plano === 'premium' ? `<p class="ace-meta">✨ Premium · vitalícia, o link funciona para sempre</p>`
+  const meta = c.expirada ? `<p class="ace-meta fim">Carta ${c.plano === 'premium' ? 'Premium' : 'Padrão'} · o prazo acabou em ${esc(dataCurta(c.expira))}</p>`
+    : c.plano === 'premium' && c.expira ? `<p class="ace-meta">✨ Premium · fica no ar até ${esc(dataCurta(c.expira))}</p>`
+    : c.plano === 'premium' ? `<p class="ace-meta">✨ Premium · o link funciona para sempre</p>`
     : c.plano === 'padrao' && !c.expira ? `<p class="ace-meta">Padrão · vitalícia, o link funciona para sempre</p>`
     : c.plano === 'padrao' ? `<p class="ace-meta">Padrão · fica no ar até ${esc(dataCurta(c.expira))}</p>` : '';
   const edita = podeEditar(c);
@@ -3580,7 +3583,7 @@ function ligarPadrao(card, seguir) {
 }
 /* depois do e-mail (ou do WhatsApp): Padrão sem a vitalícia ganha a janelinha da "Carta para sempre" (18/11); senão, paga */
 function seguirPagamento() {
-  const ofereceVit = S.plano !== 'premium' && !extrasValidos(S.plano, S.extras).includes('vit');
+  const ofereceVit = S.plano === 'premium' ? !(S.extras || []).includes('vit') : !extrasValidos(S.plano, S.extras).includes('vit'); /* 09/12: Premium também */
   setTimeout(() => ofereceVit ? vitSheet() : pay(true), 250);
 }
 /* 19/11: janela do WhatsApp para quem não tem e-mail: número opcional para o suporte, "Não quero colocar o WhatsApp" e o mesmo botão de pagar */
@@ -3636,15 +3639,15 @@ function semFotosSheet() {
   card.querySelector('#sfNao').addEventListener('click', () => { etapa('sem-fotos-seguir'); S.semFotosOk = true; closeSheet(); setTimeout(() => pay(false), 250); });
 }
 function vitSheet() {
-  const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit');
+  const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit'), vitPreco = S.plano === 'premium' ? VIT_PREMIUM : vit.preco;
   const sem = precoFinal(S.plano, S.extras), com = precoFinal(S.plano, (S.extras || []).concat('vit'));
   etapa('oferta-vit');
   const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Antes de pagar</p>
     <span class="vit-ico" aria-hidden="true">${ICON.heart}</span>
     <h2 class="h2">Quer que a carta dure <em>para sempre</em>?</h2>
-    <p class="vit-txt">Na versão Padrão, a carta fica no ar por <b>7&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
-    <p class="vit-preco">+ ${brl(vit.preco)}</p>
-    ${S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium já é para sempre</b> e sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
+    <p class="vit-txt">Na versão ${S.plano === 'premium' ? 'Premium' : 'Padrão'}, a carta fica no ar por <b>7&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
+    <p class="vit-preco">+ ${brl(vitPreco)}</p>
+    ${S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium</b> sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
     <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
     <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 7 dias · ${brl(sem)}</button></div>`);
   card.querySelector('#vitSim').addEventListener('click', () => {
@@ -3665,7 +3668,7 @@ function premiumDepoisVit(com) {
       <div class="bc-lin"><span>Padrão para sempre${temEx ? ' com adicionais' : ''}</span>${dif <= 0 ? `<s>${brl(com)}</s>` : `<b>${brl(com)}</b>`}</div>
       <div class="bc-lin prem"><span>Premium com tudo</span><b>${brl(prem)}</b></div>
       <p class="bc-eco">${dif > 0 ? `Só ${brl(dif)} a mais` : `Você economiza ${brl(-dif)}`}</p>
-      <p class="bc-s">A Premium também é para sempre, e ainda vem com a abertura de cinema, o álbum de ouro, a cabine de fotos, o mini filme e 6 fotos.</p>
+      <p class="bc-s">A Premium vem com a abertura de cinema, o álbum de ouro, a cabine de fotos, o mini filme e 6 fotos.</p>
     </div>
     <button class="btn btn-primary w vit-sim" id="pvSim">${ICON.sparkle}Quero a Premium · ${brl(prem)}</button>
     <button class="btn btn-ghost w vit-nao" id="pvNao">Seguir com a Padrão · ${brl(com)}</button></div>`);
@@ -3998,7 +4001,7 @@ function refreshBar() {
   const todos = S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'adicionais' && (ex => precoTotal('padrao', ex) >= PRICE_PREMIUM - 0.01)(extrasValidos(S.plano, S.extras)); /* só quando a soma já chegou no preço da Premium (27/11: marcar a cabine não oferece mais a Premium) */
   document.body.classList.toggle('bar-junto', S.view === 'step' && !!STEPS[S.step] && STEPS[S.step].id === 'adicionais'); /* nos adicionais, os botões ficam logo abaixo do texto */
   const somaEx = precoTotal('padrao', extrasValidos(S.plano, S.extras));
-  if (bp) { bp.hidden = !todos; bp.innerHTML = `${ICON.sparkle}<span class="bp-t">QUERO A VERSÃO PREMIUM<small>${somaEx > PRICE_PREMIUM ? `de <s>${brl(somaEx)}</s> por ${brl(PRICE_PREMIUM)} · com tudo` : `${brl(PRICE_PREMIUM)} · vitalícia, com tudo`}</small></span>`; note.hidden = todos; bar.classList.toggle('com-prem', todos); }
+  if (bp) { bp.hidden = !todos; bp.innerHTML = `${ICON.sparkle}<span class="bp-t">QUERO A VERSÃO PREMIUM<small>${somaEx > PRICE_PREMIUM ? `de <s>${brl(somaEx)}</s> por ${brl(PRICE_PREMIUM)} · com tudo` : `${brl(PRICE_PREMIUM)} · com tudo`}</small></span>`; note.hidden = todos; bar.classList.toggle('com-prem', todos); }
   const hide = naAcesso() || (S.view === 'step' && S.step === 0);
   bar.hidden = hide; document.body.classList.toggle('nobar', hide);
   if (hide) return;
@@ -4008,7 +4011,7 @@ function refreshBar() {
     nx.disabled = !st.ok() || ocupado;
     if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; return; }
     nx.innerHTML = st.id === 'mensagem' && S.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
-    note.textContent = st.id === 'premium' ? 'Vitalícia, com cinema, álbum de ouro e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
+    note.textContent = st.id === 'premium' ? 'Com cinema, álbum de ouro, cabine e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
     if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(AUDIO_PRECO)}`; note.textContent = 'Pix de ' + brl(AUDIO_PRECO) + ' · o link e o QR code continuam os mesmos'; }

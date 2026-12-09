@@ -3,8 +3,8 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 
-export const PRECO = Number(process.env.PRECO || "24.99"); // valor cobrado de verdade (carta Padrão); 24,99 desde 08/12 (era 22,99)
-export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "29.99"); // carta Premium
+export const PRECO = Number(process.env.PRECO || "23.99"); // valor cobrado de verdade (carta Padrão); 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes)
+export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "27.99"); // carta Premium; 27,99 desde 09/12 17h (era 29,99 e vitalícia)
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
 // Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
 // Histórico: 26/11 Premium 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h.
@@ -33,7 +33,9 @@ export const planoDe = p => p === "premium" ? "premium" : "padrao";
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
 export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
-export const EXTRAS_PREMIUM = ["audio"];
+export const EXTRAS_PREMIUM = ["audio", "vit"]; // 09/12: "para sempre" virou adicional também na Premium
+export const VIT_PREMIUM = 2.99; // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
+const precoExtra = (k, plano) => k === "vit" && planoDe(plano) === "premium" ? VIT_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
   if (planoDe(plano) === "premium") return EXTRAS_PREMIUM.filter(k => lista.includes(k));
@@ -41,7 +43,7 @@ export const extrasDe = (lista, plano) => {
   return v.includes("cine") ? v.filter(k => k !== "fotos") : v;
 };
 export const valorDo = (plano, extras = []) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
-  + extrasDe(extras, plano).reduce((s, k) => s + EXTRAS[k], 0)) * 100) / 100;
+  + extrasDe(extras, plano).reduce((s, k) => s + precoExtra(k, plano), 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
 // brindes dados pelo dono a pedidos específicos (adicional liberado sem cobrar)
 export const BRINDES = { "SNAtDuvZMgO7": ["fotos"] }; // 08/12: mais 3 polaroides (6 no varal), presente do dono
@@ -56,7 +58,8 @@ export function cartaEntregue(reg, carta = reg.carta) {
 // a carta Padrão (só pedidos com plano, feitos depois que os pacotes existiram) expira em 7 dias desde 01/12 (15 de 26/11 a 01/12; 30 nos pedidos de 10/11 a 26/11; 90 nos de antes) depois do pagamento,
 // a não ser que tenha comprado o adicional "carta vitalícia"
 export function expirou(reg) {
-  if (!reg || reg.plano !== "padrao" || temRecurso(reg, "vit")) return false;
+  /* 09/12: Premium de pedidos novos (premiumExpira) também fica 7 dias, a não ser que tenha "para sempre"; as Premium antigas seguem vitalícias */
+  if (!reg || temRecurso(reg, "vit") || !(reg.plano === "padrao" || (reg.plano === "premium" && reg.premiumExpira))) return false;
   return Date.now() > (reg.pagoEm || reg.criado || 0) + diasDe(reg) * 864e5;
 }
 export const DESCRICAO = "Carta com Propósito";
@@ -195,7 +198,7 @@ export async function confirmarPagamento(id, reg, { email = true } = {}) {
 export const PRECO_RENOVA = 9.97;
 export const refRenova = id => id + "_renova"; // 06/12: era ".renova", mas o Mercado Pago não aceita ponto na referência (só letras, números, - e _)
 export async function confirmarRenovacao(id, reg) {
-  if (!reg || reg.plano !== "padrao") return false;
+  if (!reg || !(reg.plano === "padrao" || (reg.plano === "premium" && reg.premiumExpira))) return false;
   if (temRecurso(reg, "vit")) return true;
   const ref = refRenova(id);
   let aprovado = null;

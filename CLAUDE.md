@@ -1,6 +1,6 @@
 # Carta com Propósito
 
-Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 24,99** (desde 08/12; era 22,99 de 26/11 a 08/12 e 21,99 antes) e **Premium R$ 29,99** (promoção real a 27,99 de 26/11 e 25,99 com cronômetro de 29/11 22h30 até as 3h de 30/11; volta sozinha a 29,99 via `PROMO`/`PROMO_PREMIUM`), com Pix ou cartão (Mercado Pago). Quem compra monta a carta no site; quem recebe abre por `/c/<id>` ou QR code.
+Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 23,99** (desde 09/12 17h; 24,99 de 08/12 18h a 09/12; 22,99 de 26/11 a 08/12; 21,99 antes) e **Premium R$ 27,99** (desde 09/12 17h; era 29,99 e vitalícia), com Pix ou cartão (Mercado Pago). Quem compra monta a carta no site; quem recebe abre por `/c/<id>` ou QR code.
 
 - Site: https://cartacomproposito.com.br (antigo: carta-com-proposito.netlify.app) · Repo: github.com/gustbeni/carta-com-proposito (deploy automático no Netlify a cada push na `main`; siteId `ad41fbad-e2d7-48fe-8d45-b13d3d141d31`).
 - O dono (Gustavo Benites) fala português do Brasil e não é programador: responda sempre em português simples.
@@ -41,8 +41,8 @@ Cartas no Netlify Blobs, store `cartas`, chave `c/<id>`. Fotos no Cloudinary (`k
 
 ## Pacotes e adicionais (hoje)
 
-- **Padrão R$ 24,99:** 4 fotos (3 polaroides + foto final na câmera). Fica no ar **7 dias** (`reg.diasPadrao` = 7 desde 01/12; de 26/11 a 01/12 = 15; de 10/11 a 26/11 = 30; antes de 10/11, 3 meses; antes dos pacotes, para sempre).
-- **Premium R$ 29,99:** vitalícia, abertura de cinema, 6 fotos no álbum de ouro, **cabine de fotos** e mini filme (até 7 fotos). Quem decide é o pedido (`reg.plano`), nunca a carta.
+- **Padrão R$ 23,99:** 4 fotos (3 polaroides + foto final na câmera). Fica no ar **7 dias** (`reg.diasPadrao` = 7 desde 01/12; de 26/11 a 01/12 = 15; de 10/11 a 26/11 = 30; antes de 10/11, 3 meses; antes dos pacotes, para sempre).
+- **Premium R$ 27,99:** desde 09/12 17h fica no ar **7 dias** (pedido marcado `reg.premiumExpira`), com "para sempre" por **+ R$ 2,99** (`vit`, `VIT_PREMIUM`, oferecido na `vitSheet` antes de pagar); Premium de antes (sem `premiumExpira`) seguem vitalícias. Abertura de cinema, 6 fotos no álbum de ouro, **cabine de fotos** e mini filme (até 7 fotos). Quem decide é o pedido (`reg.plano`), nunca a carta.
 - **Adicionais da Padrão à venda:** Cabine de fotos 2,99 (`cabine`; 2,99 desde 08/12, 1,99 de 26/11 a 08/12, antes 4,99). Álbum de ouro 2,99 (`album`; de volta à venda em 03/12 por 1,99, 2,99 desde 08/12). **Carta para sempre** 3,99 (`vit`, `separado`) não fica na lista: aparece na janelinha `vitSheet` antes de pagar. Fora de venda mas válidos em cartas antigas: `album`, `filme`, `fotos`, `cine`, `grandes` (`oculto`). (A janela `premiumDepoisVit` existe mas está sem uso desde 27/11.)
 - **Mensagem em áudio (06/12):** 3,99 desde 07/12 (era 4,99), selo "Novidade", oferecida **só depois de pagar** (Padrão e Premium): só a janela `vozOfertaSheet`, 1,2 s após a aprovação (o quadro no Meu acesso saiu a pedido do dono) → `quererVoz` abre a edição no passo Mensagem (Escrever / Só a voz / Os dois, `S.auModo`) → grava até 60 s (MediaRecorder → Cloudinary `video/upload`, pasta `audios`) → "Colocar a voz · R$ 4,99" salva as mudanças (`/atualizar`, que tira o áudio não pago) e gera Pix separado em `/api/voz` (referência `<id>_voz`, voz guardada em `reg.vozPendente`). Pago (`confirmarVoz`, também pelo `aviso`): pedido ganha `audio` e a carta `au` (+ `sa` = só a voz). Na carta: selo "Ouça a voz de…" abaixo do pergaminho, toca em .mp3 e a música abaixa.
 - Slots de foto no rascunho: 0-2 polaroides, 3 foto final, 4-6 extras, 7-13 mini filme, 14 4ª da abertura, 15-18 cabine (`NFOTOS` = 19).
