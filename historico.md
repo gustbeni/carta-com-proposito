@@ -371,3 +371,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 08/12 12:50: **publicado** (botão "Sair do Meu acesso"; e-mail do cliente do cartão de 26,98 de 13h28 ligado à carta 4gq_foNGestW no Meu acesso, só o hash).
 - 08/12 18:00: preço novo: Padrão R$ 23,99 (era 22,99), cabine de fotos e álbum de ouro R$ 2,99 cada (eram 1,99), dos dois lados (comum.mjs e carta_tpl.html); pergunta frequente atualizada (guardado, sem publicar).
 - 08/12 18:00: **publicado** preço novo: Padrão R$ 24,99 (era 22,99; o dono passou de 23,99 para 24,99 antes de publicar), cabine de fotos e álbum de ouro R$ 2,99 cada (eram 1,99).
+- 09/12 05h20: carta da Ingrid (OsBBJxoQjiQQ), paga sem e-mail, ligada ao e-mail do cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono. **Publicado.**
