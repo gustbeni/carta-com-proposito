@@ -377,3 +377,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 09/12 17:20: tela da Premium sem o item "Carta para sempre por só + R$ 2,99"; no lugar, o adicional de voz (único ali) por R$ 2,99 na Premium (servidor: AUDIO_PREMIUM/precoExtra; /api/voz e confirmarVoz cobram 2,99 na Premium). Marcou e tocou "Quero a Premium": vai gravar e depois segue para as fotos (guardado, sem publicar).
 - 09/12 17:25: **publicado** (voz por R$ 2,99 na tela da Premium; sem o item "para sempre por só 2,99" na tela).
 - 10/12: acesso pelo e-mail para a carta da Tainá (cliente sem e-mail). Publicado.
+- 10/12: acesso pelo e-mail para a carta da Flor (Pix de 31,97, 11h54). Publicado.

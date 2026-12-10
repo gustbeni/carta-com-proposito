@@ -10,6 +10,7 @@ const ACESSO_MANUAL = {
   "2bb6f5b947753d95d615aa7d231458909a4d2649e5fa83e33f526833bccbdc3b": ["4gq_foNGestW"], // 08/12: cartão de crédito de 26,98 (13h28 Brasília)
   "cf71162f0b36f69707164c957989b1017c8f5d46f5364ad0c304e66e9664e185": ["OsBBJxoQjiQQ"], // 09/12: carta da Ingrid (Pix de 32,97, 2h09 Brasília)
   "b3cdf8d97aeb87844d6a767c12ff7c3fe9872917559355a5eddabf56bd2824b7": ["xo7cMmxrUcJ7"], // 10/12: carta da Tainá (Pix de 27,98, 10h49 Brasília)
+  "d86147589e8ae2ba74cd59ea89691d747bb87cfb971c116bdbf8fb4d09dfd619": ["vsti5yTUcOzs"], // 10/12: carta da Flor (Pix de 31,97, 11h54 Brasília)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
