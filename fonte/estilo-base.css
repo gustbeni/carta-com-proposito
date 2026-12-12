@@ -2238,3 +2238,74 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .nc-jesus.neon-leve .nh-h4{stroke-width:11.6px;stroke-opacity:.11}
 .nc-jesus.neon-leve .nh-h5{stroke-width:15.6px;stroke-opacity:.06}
 .nc-jesus.neon-leve .nh-luz{stroke-width:3px}
+
+/* 12/12: animação só roda no que está na tela (página de trás com a carta aberta, partes da carta fora da tela) */
+.pausa,.pausa::before,.pausa::after,.pausa *,.pausa *::before,.pausa *::after{animation-play-state:paused!important}
+/* 12/12: parte da carta fora da tela nem é desenhada (o celular só desenha o que aparece) */
+.lt[data-mode="full"] .lb > .lsec.in{content-visibility:auto;contain-intrinsic-size:auto 700px}
+
+/* ===== 12/12: animações fluidas (pedido do dono: nada pode travar, em nenhuma tela).
+   Regra: o que fica rodando sem parar só mexe em posição (transform) e transparência (opacity), que o celular anima sem redesenhar a tela. ===== */
+/* brilhos que passam pelos botões, envelope e avisos: andavam com "left" (redesenha a cada quadro); agora andam com transform */
+@keyframes btnShine{0%,62%{transform:skewX(-20deg)}100%{transform:translateX(475%) skewX(-20deg)}}
+@keyframes envShine{0%,55%{transform:skewX(-18deg)}100%{transform:translateX(545%) skewX(-18deg)}}
+@keyframes heroRaio{0%{transform:skewX(-18deg)}55%,100%{transform:translateX(422%) skewX(-18deg)}}
+@keyframes ntVarre{0%{transform:skewX(-18deg)}60%,100%{transform:translateX(422%) skewX(-18deg)}}
+.btn-primary::after,.bar.com-prem .bar-prem::after,.bump-previa::after,.env-shine::after,.hero-raio::before,.aviso-som::after,.promo-rel.natal::after{will-change:transform}
+/* corações e enfeites que pulsavam mudando a sombra (filter): sombra fica parada, só o tamanho pulsa */
+@keyframes quemPulsa{0%,100%{transform:scale(1)}14%{transform:scale(1.6)}28%{transform:scale(1)}42%{transform:scale(1.45)}60%{transform:scale(1)}}
+.quem-emo.pulsa{filter:drop-shadow(0 0 8px rgba(255,40,60,.7))}
+@keyframes occPulsa{0%,100%{transform:scale(1);opacity:1}14%{transform:scale(1.32)}28%{transform:scale(1);opacity:.75}42%{transform:scale(1.25);opacity:1}60%{transform:scale(1)}}
+.tile .occ-emo.pulsa{filter:drop-shadow(0 0 6px rgba(255,40,60,.65))}
+@keyframes asPisca{0%,100%{opacity:.82}50%{opacity:1}}
+.aviso-som .as-txt{filter:drop-shadow(0 0 6px rgba(255,205,100,.55))}
+@keyframes pompomBrilha{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.brand .gorro .pompom{filter:drop-shadow(0 0 2px #fff)}
+@keyframes tieGlow{0%,100%{opacity:.85}50%{opacity:1}}
+.scroll.fechado:not(.rompe) .tie{filter:drop-shadow(0 0 8px rgba(255,200,110,.6))}
+/* anel que pulsa em volta dos botões (Continuar da carta, play do filme, Premium): era sombra mudando; agora é um anel que cresce e some */
+@keyframes nextPulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(var(--anel,1.12),var(--anelY,1.45));opacity:0}}
+@keyframes premPulse{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.04,1.3);opacity:0}}
+.l-next,.prem-ver.prem-ver-dest{position:relative}
+.l-next{animation:nextIn .7s var(--ease) both}
+.fc-play{animation:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(40,12,30,.42)}
+.bar-prem,.prem-ver.prem-ver-dest{animation:none}
+.l-next::before,.fc-play::before,.bar-prem::before,.prem-ver.prem-ver-dest::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid rgba(236,193,107,.75);pointer-events:none;will-change:transform,opacity}
+.l-next::before{animation:nextPulse 2.4s ease-out .7s infinite}
+.fc-play::before{--anel:1.3;--anelY:1.3;animation:nextPulse 2.2s ease-out infinite}
+.bar-prem::before,.prem-ver.prem-ver-dest::before{border-color:rgba(243,213,138,.8);animation:premPulse 2s ease-out infinite}
+/* luzinhas de Natal da roleta: piscam em 4 grupos, acendendo e apagando de uma vez (redesenha poucas vezes por segundo) */
+.wheel-rim .lz{animation-timing-function:steps(1,end)}
+.wheel-rim .lz:nth-child(4n+1){animation-delay:0s}.wheel-rim .lz:nth-child(4n+2){animation-delay:-.35s}.wheel-rim .lz:nth-child(4n+3){animation-delay:-.7s}.wheel-rim .lz:nth-child(4n){animation-delay:-1.05s}
+/* Jesus da roleta: o balanço vai para o desenho inteiro (sem redesenhar); o braço acena e descansa; a auréola fica acesa parada */
+.jz-body{animation:none}
+.jesus svg{animation:jzBobTodo 4.2s ease-in-out infinite;will-change:transform}
+@keyframes jzBobTodo{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes jzWave{0%,55%,100%{transform:rotate(0)}27%{transform:rotate(-4deg)}}
+.jz-halo{animation:none}
+@media (prefers-reduced-motion:reduce){.l-next::before,.fc-play::before,.bar-prem::before,.prem-ver.prem-ver-dest::before,.jesus svg{animation:none}}
+/* poeirinhas douradas que sobem: as velhas usavam variáveis dentro da animação (o celular não acelera); agora 3 caminhos fixos, todos acelerados */
+@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}15%,85%{opacity:.55}100%{transform:translate3d(-22px,-104vh,0);opacity:0}}
+@keyframes moteB{0%{transform:translate3d(0,0,0);opacity:0}15%,85%{opacity:.45}100%{transform:translate3d(4px,-104vh,0);opacity:0}}
+@keyframes moteC{0%{transform:translate3d(0,0,0);opacity:0}15%,85%{opacity:.6}100%{transform:translate3d(24px,-104vh,0);opacity:0}}
+.cv-motes i:nth-child(3n+2),.ab-motes i:nth-child(3n+2),.bt-motes i:nth-child(3n+2),.co-dust i:nth-child(3n+2){animation-name:moteB}
+.cv-motes i:nth-child(3n),.ab-motes i:nth-child(3n),.bt-motes i:nth-child(3n),.co-dust i:nth-child(3n){animation-name:moteC}
+.cv-motes i,.ab-motes i,.bt-motes i,.co-dust i{will-change:transform,opacity}
+/* brilho dourado que corre nos textos: antes corria sem parar (redesenhava o texto o tempo todo); agora passa e descansa */
+@keyframes goldShine{0%{background-position:0% 50%}38%,100%{background-position:-200% 50%}}
+.gold-t.shine,.h1 em,.cv-name.gold-t,.tile.occ-ouro .occ-txt,.plano.premium strong{animation-timing-function:ease-in-out}
+@keyframes fzBrilho{0%{background-position:0% 50%}45%,100%{background-position:250% 50%}}
+@keyframes ntBrilho{0%{background-position:0 0}45%,100%{background-position:250% 0}}
+/* luzinhas da placa da cabine: piscam só na transparência (a sombra fica parada) */
+@keyframes btLuz{0%,100%{opacity:1}50%{opacity:.3}}
+.bt-luzes i{will-change:opacity}
+/* pontinhos dentro do coração de neon: piscam em 2 grupos, de uma vez (o coração não é redesenhado a cada quadro) */
+.neon-h .nh-pt{animation-timing-function:steps(1,end)}
+.neon-h .nh-pt:nth-of-type(odd){animation-delay:0s}.neon-h .nh-pt:nth-of-type(even){animation-delay:-1.3s}
+/* moldura das fotos: a luz que dava a volta na borda redesenhava as 4 fotos a cada quadro (era o mais pesado do criador). Agora a borda brilha parada */
+.ph::before{animation:none;--phA:200deg;filter:none;opacity:.9}
+/* pote dos motivos: o balanço passa do corpo de dentro do desenho para o desenho inteiro (o celular gira sem redesenhar) */
+.jar .jar-body{animation:none}
+.jar svg{animation:jarBob 3.8s ease-in-out infinite,jarGira 5s ease-in-out infinite;transform-origin:50% 92%;will-change:transform}
+@keyframes jarGira{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@media (prefers-reduced-motion:reduce){.jar svg{animation:none}}

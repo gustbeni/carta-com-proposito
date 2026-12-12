@@ -1557,7 +1557,7 @@ function previaVoz() {
       <section class="lsec in written" id="s-message"><p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, false, true)}${vozHTML(L, false)}</section>
     </div></div></div>
     <div class="vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">Prévia</span></div>`;
-  v.hidden = false; document.documentElement.classList.add('noscroll');
+  v.hidden = false; document.documentElement.classList.add('noscroll'); $('#app').classList.add('pausa'); /* 12/12: a página de trás para de animar enquanto a carta está aberta */
   const fechar = () => { try { v.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} closeViewer(); };
   $('#vwClose').addEventListener('click', fechar);
   setTimeout(() => { const vz = v.querySelector('.voz'); if (vz) vz.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
@@ -2245,6 +2245,11 @@ function bindLetter(root, L, mode, hooks = {}) {
 
   /* ----- passo a passo: cada parte aparece depois de uma ação ----- */
   const steps = full ? [...root.querySelectorAll('.lb > .lsec')] : [];
+  /* 12/12: parte da carta fora da tela fica com as animações pausadas (o celular só trabalha no que aparece) */
+  if (full && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pausa', !e.isIntersecting)), { rootMargin: '120px 0px' });
+    steps.forEach(s => io.observe(s)); cleanups.push(() => io.disconnect());
+  }
   let cur = -1;
   const nextBtn = s => s.querySelector(':scope > .l-next-wrap .l-next');
   const delayFor = s => s.id === 's-photos' ? 900 + s.querySelectorAll('.pol').length * 450 : s.id === 's-numbers' ? 3400
@@ -2524,8 +2529,9 @@ function openViewer(L, opt = {}) {
     <div class="vw-top"><button class="pill" id="vwClose">${ICON.x}<span>${mode === 'recipient' ? 'Fechar' : 'Voltar'}</span></button>${mode === 'recipient' ? '' : `<span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span>`}<span class="vw-sp"></span>${music}</div>
     ${bottom}${mode === 'example' ? `<div class="vw-dica" aria-hidden="true" hidden>${ICON.down}<span>Role a tela para ver a próxima parte</span></div>` : ''}
     <div class="lightbox" id="lightbox" hidden><img alt=""><p></p></div>`;
-  v.hidden = false; document.documentElement.classList.add('noscroll');
+  v.hidden = false; document.documentElement.classList.add('noscroll'); $('#app').classList.add('pausa');
   const scroll = $('#vwScroll'), cover = $('#vwCover'), lb = $('#lightbox'), mBtn = $('#vwMusic');
+  const fxFundo = v.querySelector('.vw-fx'); if (fxFundo) fxFundo.classList.add('pausa'); /* 12/12: o fundo de trás do envelope só anima depois que a carta abre */
   const letter = bindLetter(scroll, L, 'full', {
     host: v, rapido: mode === 'example',
     onMusica() { if (mBtn) mBtn.hidden = false; },
@@ -2573,6 +2579,7 @@ function openViewer(L, opt = {}) {
       cover.classList.add('gone'); scroll.classList.remove('locked'); scroll.scrollTop = 0;
       letter.start();
       const b = v.querySelector('.vw-bottom'); if (b) setTimeout(() => b.classList.remove('wait'), 900);
+      if (fxFundo) fxFundo.classList.remove('pausa');
       setTimeout(() => { cover.hidden = true; }, 850);
       };
       if (L.cine) { cineOpen(v, L, abrir); setTimeout(() => cover.classList.add('gone'), 900); } else abrir();
@@ -2592,6 +2599,7 @@ function closeViewer(silent) {
   if (musicOff) { musicOff(); musicOff = null; }
   Music.stop(); Som.parar(true);
   if (!v.hidden || silent) { v.hidden = true; v.innerHTML = ''; }
+  $('#app').classList.remove('pausa');
   document.documentElement.classList.remove('noscroll');
 }
 document.addEventListener('keydown', e => {
@@ -4208,6 +4216,6 @@ function iniciarCriador() {
 try { const t = +(localStorage.getItem('cp2:ping') || 0); if (Date.now() - t > 5 * 60e3) { localStorage.setItem('cp2:ping', String(Date.now())); setTimeout(() => fetch('/api/ping', { keepalive: true }).catch(() => {}), 3000); } } catch (e) {}
 const rotaCarta = location.pathname.match(/\/c\/([A-Za-z0-9_-]{8,40})\/?$/);
 /* Natal: pisca-pisca no topo, igual ao das polaroides da carta de Natal (fio ondulado verde e ouro, lâmpadas redondas com brilho, correndo) */
-try { document.querySelectorAll('.luzes').forEach(lz => { const cs = ['#FFD54F', '#FF2E4D', '#FFFFFF', '#3DFF7A', '#3AB8FF', '#FF8A1F'], passo = 17, n = 120, W = n * passo, pts = []; for (let k = 0; k <= n; k++) pts.push([k * passo, 11 + Math.sin(k * 1.6) * 7]); const fio = 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'); let t = `<svg class="fio" width="${W}" height="24" viewBox="0 0 ${W} 24"><path d="${fio}" fill="none" stroke="#1E5A2E" stroke-width="1.6" opacity=".9"/><path d="${fio}" fill="none" stroke="#FFD54F" stroke-width=".6" opacity=".6"/>`; pts.forEach((q, k) => { if (k % 2) return; const c = cs[(k / 2) % cs.length]; t += `<circle class="luz" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" fill="${c}" style="filter:drop-shadow(0 0 4px ${c}) drop-shadow(0 0 8px ${c});animation-delay:-${((k / 2) % 6 * .2).toFixed(1)}s"/>`; }); lz.innerHTML = t + '</svg>'; }); } catch (e) {}
+try { document.querySelectorAll('.luzes').forEach(lz => { const cs = ['#FFD54F', '#FF2E4D', '#FFFFFF', '#3DFF7A', '#3AB8FF', '#FF8A1F'], passo = 17, n = 120, W = n * passo, pts = []; for (let k = 0; k <= n; k++) pts.push([k * passo, 11 + Math.sin(k * 1.6) * 7]); const fio = 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'); let t = `<svg class="fio" width="${W}" height="24" viewBox="0 0 ${W} 24"><path d="${fio}" fill="none" stroke="#1E5A2E" stroke-width="1.6" opacity=".9"/><path d="${fio}" fill="none" stroke="#FFD54F" stroke-width=".6" opacity=".6"/>`; pts.forEach((q, k) => { if (k % 2) return; const c = cs[(k / 2) % cs.length]; t += `<g class="luz" style="animation-delay:-${((k / 2) % 6 * .2).toFixed(1)}s"><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="${c}" opacity=".12"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6" fill="${c}" opacity=".3"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" fill="${c}"/></g>`; /* 12/12: brilho com círculos transparentes em vez de desfoque (leve) */ }); lz.innerHTML = t + '</svg>'; }); } catch (e) {}
 if (rotaCarta) abrirCartaRecebida(rotaCarta[1]); else iniciarCriador();
 </script>
