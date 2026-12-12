@@ -1550,6 +1550,36 @@ function scrollHTML(text, full, aberto) {
   </div>`;
 }
 
+/* ===== 12/12: som gravado da abertura (pedido do dono): Premium = versão 3, Padrão = versão 1 (ElevenLabs, no Cloudinary).
+   Começa no toque do selo (o celular só deixa tocar dentro do toque) e a música da carta abaixa enquanto ele toca.
+   Se o arquivo ainda não carregou (internet lenta) ou o celular recusar, ficam os sons feitos pelo site. ===== */
+const ABERTURA_SOM = { premium: 'https://res.cloudinary.com/kmd9kglx/video/upload/v1797117084/site/abertura_premium_3.mp3', padrao: 'https://res.cloudinary.com/kmd9kglx/video/upload/v1797117083/site/abertura_premium_1.mp3' };
+const AbSom = {
+  a: null, tocando: false,
+  preparar(premium) {
+    this.parar(true);
+    try { const a = new Audio(); a.preload = 'auto'; a.src = premium ? ABERTURA_SOM.premium : ABERTURA_SOM.padrao; a.volume = .95; a.load(); this.a = a; } catch (e) { this.a = null; }
+  },
+  /* no toque do selo: devolve true se a gravação começou a tocar */
+  tocar() {
+    const a = this.a; if (!a || a.readyState < 3) return false;
+    try {
+      const pr = a.play(); this.tocando = true;
+      const fim = () => { if (!this.tocando || this.a !== a) return; this.tocando = false; try { Voz.baixo(false); } catch (e) {} };
+      a.addEventListener('ended', fim, { once: true });
+      if (pr && pr.catch) pr.catch(() => { this.tocando = false; try { Voz.baixo(false); Sfx.envelope(); } catch (e) {} });
+      [0, 900, 2200].forEach(ms => setTimeout(() => { if (this.tocando && this.a === a) try { Voz.baixo(true); } catch (e) {} }, ms));
+      return true;
+    } catch (e) { this.tocando = false; return false; }
+  },
+  /* pular / fechar: abaixa até sumir */
+  parar(ja) {
+    const a = this.a; if (!a) return; const era = this.tocando; this.tocando = false;
+    if (ja) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} this.a = null; if (era) try { Voz.baixo(false); } catch (e) {} return; }
+    let v = a.volume; const id = setInterval(() => { v -= .08; if (v <= 0) { clearInterval(id); try { a.pause(); } catch (e) {} if (era) try { Voz.baixo(false); } catch (e) {} } else a.volume = v; }, 40);
+  }
+};
+
 /* ===== 06/12: mensagem em áudio =====
    Na carta: depois que a pena termina, aparece o selo "Ouça a voz de ..."; a música abaixa enquanto a voz toca. */
 const MIC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
@@ -2129,7 +2159,7 @@ function cineOpen(host, L, onDone) {
   o.querySelector('.co-skip').addEventListener('click', () => acabar(true));
   /* só começa com a letra cursiva já carregada, para o nome não trocar de fonte no meio (espera no máximo 0,8 s) */
   let comecou = false;
-  const comecar = () => { if (comecou || feito) return; comecou = true; ajustar(); if (!reduced()) pararSom = Sfx.abertura(); requestAnimationFrame(() => o.classList.add('on')); setTimeout(acabar, reduced() ? 600 : 7200); };
+  const comecar = () => { if (comecou || feito) return; comecou = true; ajustar(); if (AbSom.tocando) pararSom = () => AbSom.parar(); else if (!reduced()) pararSom = Sfx.abertura(); requestAnimationFrame(() => o.classList.add('on')); setTimeout(acabar, reduced() ? 600 : 7200); };
   try { document.fonts.load('400 80px "Alex Brush"').then(() => { ajustar(); comecar(); }, comecar); } catch (e) { comecar(); }
   setTimeout(comecar, 800);
 }
@@ -2277,7 +2307,7 @@ function bindCover(root, mode, hooks = {}) {
   seal.addEventListener('click', () => {
     if (env.dataset.state !== 'closed') return;
     const full = mode === 'full', cv = root.querySelector('.cv');
-    env.dataset.state = 'opening'; seal.classList.add('break'); Sfx.envelope();
+    env.dataset.state = 'opening'; seal.classList.add('break'); if (!(full && AbSom.tocar())) Sfx.envelope();
     if (cv) { cv.classList.add('opening'); glory(cv, env, mode); if (cv.classList.contains('cv-prem')) aberturaPremium(cv, env); }
     try { if (navigator.vibrate) navigator.vibrate([18, 60, 30]); } catch (e) {}
     if (hooks.onSeal) hooks.onSeal();
@@ -2638,6 +2668,7 @@ function openViewer(L, opt = {}) {
     info.addEventListener('click', vai); info.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vai(); } });
     const off = player.onChange(on => c.classList.toggle('on', on)); const ant = musicOff; musicOff = () => { off(); if (ant) ant(); };
   });
+  AbSom.preparar(!!L.cine);
   bindCover(cover, 'full', {
     onSeal() { letter.prime(); iniciarMusica(); },
     onOpen() {
@@ -2663,7 +2694,7 @@ function closeViewer(silent) {
   const v = $('#viewer');
   if (viewerCleanup) { viewerCleanup(); viewerCleanup = null; }
   if (musicOff) { musicOff(); musicOff = null; }
-  Music.stop(); Som.parar(true);
+  Music.stop(); Som.parar(true); AbSom.parar(true);
   if (!v.hidden || silent) { v.hidden = true; v.innerHTML = ''; }
   $('#app').classList.remove('pausa');
   document.documentElement.classList.remove('noscroll');
