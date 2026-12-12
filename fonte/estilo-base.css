@@ -2204,3 +2204,8 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 /* 12/12: moldura de neon na música do YouTube (player da carta e música escolhida na busca) */
 .lsec.l-music .mplayer,.sug-yt.on{border-color:#FFF4DC;animation:nhCaixa 3.2s linear infinite}
 @media (prefers-reduced-motion:reduce){.lsec.l-music .mplayer,.sug-yt.on{animation:none;box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6)}}
+/* 12/12 14h10: só o coração pisca; pote, bilhete, Jesus e música ficam com neon aceso parado */
+.neon-c .nh-halo,.neon-c .nh-luz,.neon-c .nh-fio{animation:none}
+.note-in,.lsec.l-music .mplayer,.sug-yt.on{animation:none;box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6),0 0 46px 14px rgba(255,110,30,.28)}
+.slip{box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6),0 0 46px 14px rgba(255,110,30,.28)}
+.slip.in{animation:unfold .7s var(--ease)}
