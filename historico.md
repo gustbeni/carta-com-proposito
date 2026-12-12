@@ -383,3 +383,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 12/12 14h08: neon (mesmo piscar do coração) no pote dos motivos (vidro e tampa), no bilhete que abre, na roupa de Jesus da roleta (túnica, faixa e mangas) e moldura de neon na música do YouTube (player da carta e música escolhida na busca). Publicado junto com o coração de neon.
 - 12/12 14h12: só o coração pisca; pote, bilhete, roupa de Jesus e música ficam com neon aceso sem piscar. Publicado 14h12.
 - 12/12: acesso pelo e-mail para a carta da Ana Ramos. Publicado.
+- 12/12: pote dos motivos estava lento (o neon usava desfoque recalculado a cada quadro do balanço); trocado por brilho sem desfoque (`neonTraco(..., leve)`, `.neon-leve`). Guardado, sem publicar.

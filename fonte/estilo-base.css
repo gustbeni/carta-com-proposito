@@ -2209,3 +2209,10 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .note-in,.lsec.l-music .mplayer,.sug-yt.on{animation:none;box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6),0 0 46px 14px rgba(255,110,30,.28)}
 .slip{box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6),0 0 46px 14px rgba(255,110,30,.28)}
 .slip.in{animation:unfold .7s var(--ease)}
+
+/* 12/12: neon leve do pote (sem blur, para o balanço não ficar lento): camadas largas e claras imitam o brilho */
+.neon-leve .nh-halo{stroke:#FFA23F;stroke-width:8px;stroke-opacity:.55}
+.neon-leve .nh-halo.nh-h2{stroke-width:14px;stroke-opacity:.22}
+.neon-leve .nh-halo.nh-h3{stroke-width:22px;stroke-opacity:.1}
+.neon-leve .nh-luz{stroke:#FFC070;stroke-width:4px;stroke-opacity:.9}
+.neon-leve .nh-fio{stroke-width:1.8px}
