@@ -1437,6 +1437,26 @@ function sparkles(n) {
   for (let i = 0; i < n; i++) h += `<i style="--x:${(3 + Math.random() * 92).toFixed(1)}%;--y:${(4 + Math.random() * 88).toFixed(1)}%;--s:${(7 + Math.random() * 11).toFixed(0)}px;--d:${(2.2 + Math.random() * 2.8).toFixed(1)}s;--dl:-${(Math.random() * 4).toFixed(1)}s"></i>`;
   return h;
 }
+/* 12/12: envelope da Premium com filigrana de ouro (moldura, cantos e contas na aba) */
+const ENV_FILIGRANA = (() => {
+  const canto = 'M8 40C8 22 16 12 30 10M8 40c4-8 12-10 16-4s-2 12-8 10M30 10c-8 4-10 12-4 16s12-2 10-8M14 14l4 4';
+  const contas = []; for (let i = 1; i < 12; i++) { const t = i / 12; contas.push(`<circle cx="${(150 * t).toFixed(1)}" cy="${(124 * t).toFixed(1)}" r="1.5"/><circle cx="${(300 - 150 * t).toFixed(1)}" cy="${(124 * t).toFixed(1)}" r="1.5"/>`); }
+  return `<svg class="env-filig" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <rect x="7" y="7" width="286" height="186" rx="6" stroke="rgba(110,70,10,.45)" stroke-width="1.4" transform="translate(0 .8)"/>
+      <rect x="7" y="7" width="286" height="186" rx="6" stroke="#FFF1C0" stroke-width="1.1" opacity=".85"/>
+      <rect x="12" y="12" width="276" height="176" rx="4" stroke="#FFF1C0" stroke-width=".6" opacity=".55" stroke-dasharray="2 3"/>
+      <g stroke="#FFF4CF" stroke-width="1.3" opacity=".9">
+        <path d="${canto}" transform="translate(0 200) scale(1 -1)"/>
+        <path d="${canto}" transform="translate(300 200) scale(-1 -1)"/>
+      </g>
+      <path d="M2 2L150 124L298 2" stroke="rgba(110,70,10,.4)" stroke-width="1.6" transform="translate(0 1)"/>
+      <path d="M2 2L150 124L298 2" stroke="#FFF1C0" stroke-width="1"/>
+    </g>
+    <g fill="#FFF6D8" opacity=".9">${contas.join('')}</g>
+    <g fill="#FFF6D8"><path d="M150 168l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" opacity=".85"/><path d="M128 176h14M158 176h14" stroke="#FFF1C0" stroke-width=".8"/></g>
+  </svg>`;
+})();
 function envHTML(L, opts = {}) {
   return `<div class="env${opts.static ? ' static' : ''}" data-state="closed">
     <div class="env-back"></div>
@@ -1446,6 +1466,7 @@ function envHTML(L, opts = {}) {
     <span class="env-shine"></span>
     <span class="env-ring"></span>
     <span class="env-ribbon" aria-hidden="true"><i></i><i></i></span>
+    ${opts.prem ? ENV_FILIGRANA + '<span class="env-orbita" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
     ${opts.static ? `<span class="seal env-seal"><span>${SEAL_EMBLEM}</span></span>` : `<button class="seal env-seal" aria-label="Abrir a carta"><span>${SEAL_EMBLEM}</span></button>`}
   </div>`;
 }
@@ -1457,11 +1478,13 @@ function nomeBonito(t) {
 }
 function coverHTML(L, mode) {
   const fx = mode !== 'thumb';
-  return `<section class="cv" id="s-cover">
+  const prem = !!L.premium && fx;
+  return `<section class="cv${prem ? ' cv-prem' : ''}" id="s-cover">
+    ${prem ? '<div class="cv-halo" aria-hidden="true"></div>' : ''}
     ${fx ? `<div class="cv-rays" aria-hidden="true"></div><div class="cv-motes" aria-hidden="true">${motes(mode === 'full' ? 26 : 12)}</div><div class="twinkle" aria-hidden="true">${sparkles(mode === 'full' ? 14 : 8)}</div>` : ''}
-    <p class="cv-kicker">Uma carta para</p>
+    <p class="cv-kicker">${prem ? '<i class="kk-l" aria-hidden="true"></i>' : ''}Uma carta para${prem ? '<i class="kk-r" aria-hidden="true"></i>' : ''}</p>
     <h2 class="cv-name gold-t shine" style="--maior:${Math.max(4, ...nomeBonito(L.to).split(/\s+/).map(w => [...w].length))}">${esc(nomeBonito(L.to))}</h2>
-    ${envHTML(L, { static: mode === 'thumb' })}
+    ${envHTML(L, { static: mode === 'thumb', prem })}
     <p class="cv-hint">Toque no selo para abrir</p>
     ${fx ? '<div class="glory" aria-hidden="true"></div>' : ''}
   </section>`;
@@ -2205,6 +2228,24 @@ function noteOverlay(host, from, text, n, total, paper, onClose) {
   setTimeout(() => { const b = o.querySelector('.note-ok'); if (b) b.focus({ preventScroll: true }); }, 600);
 }
 
+/* 12/12: abertura da Premium: o selo de cera se quebra em pedaços e sobem folhas de ouro do envelope.
+   Só transform e opacity (leve), e tudo some sozinho. */
+function aberturaPremium(cv, env) {
+  if (reduced()) return;
+  const r = env.getBoundingClientRect(), c = cv.getBoundingClientRect();
+  const o = document.createElement('div'); o.className = 'ab-prem'; o.setAttribute('aria-hidden', 'true');
+  o.style.left = (r.left - c.left + r.width / 2) + 'px'; o.style.top = (r.top - c.top + r.height * .62) + 'px';
+  let h = '';
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + Math.random() * .5, d = 46 + Math.random() * 50;
+    h += `<i class="cera" style="--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d * .7 + 70).toFixed(0)}px;--r:${((Math.random() - .5) * 540).toFixed(0)}deg;--z:${(7 + Math.random() * 8).toFixed(0)}px"></i>`;
+  }
+  for (let i = 0; i < 22; i++) {
+    const x = (Math.random() - .5) * r.width * .9, up = 140 + Math.random() * 200;
+    h += `<i class="folha" style="--x0:${x.toFixed(0)}px;--tx:${(x * .6 + (Math.random() - .5) * 120).toFixed(0)}px;--ty:${(-up).toFixed(0)}px;--r:${((Math.random() - .5) * 720).toFixed(0)}deg;--z:${(6 + Math.random() * 9).toFixed(0)}px;--dl:${(.15 + Math.random() * .6).toFixed(2)}s;--du:${(1.6 + Math.random() * 1).toFixed(2)}s"></i>`;
+  }
+  o.innerHTML = h; cv.appendChild(o); setTimeout(() => o.remove(), 3600);
+}
 function bindCover(root, mode, hooks = {}) {
   const env = root.querySelector('.env'), seal = root.querySelector('button.env-seal');
   if (!env || !seal) return;
@@ -2212,7 +2253,7 @@ function bindCover(root, mode, hooks = {}) {
     if (env.dataset.state !== 'closed') return;
     const full = mode === 'full', cv = root.querySelector('.cv');
     env.dataset.state = 'opening'; seal.classList.add('break'); Sfx.envelope();
-    if (cv) { cv.classList.add('opening'); glory(cv, env, mode); }
+    if (cv) { cv.classList.add('opening'); glory(cv, env, mode); if (cv.classList.contains('cv-prem')) aberturaPremium(cv, env); }
     try { if (navigator.vibrate) navigator.vibrate([18, 60, 30]); } catch (e) {}
     if (hooks.onSeal) hooks.onSeal();
     setTimeout(() => { env.dataset.state = 'open'; }, 240);

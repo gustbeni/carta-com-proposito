@@ -2334,3 +2334,31 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 @keyframes exFioA{0%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
 @keyframes exFioB{0%{transform:translateX(100%)}65%,100%{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ex-links .ex-fio{display:none}}
+/* 12/12: envelope do começo da Premium mais enfeitado e abertura nova (pedido do dono). Só transform/opacity. */
+.env-filig{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease}
+.env[data-state="opening"] .env-filig,.env[data-state="open"] .env-filig{opacity:0}
+.cv-prem .env{animation:envPremFlutua 4.6s ease-in-out infinite}
+@keyframes envPremFlutua{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.cv-prem.opening .env{animation:none}
+.cv-halo{position:absolute!important;left:50%;top:50%;width:min(130cqw,560px);aspect-ratio:1;margin:calc(min(130cqw,560px)/-2) 0 0 calc(min(130cqw,560px)/-2);border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.42) 0%,rgba(255,200,110,.16) 32%,rgba(255,190,100,0) 62%);pointer-events:none;animation:halo 4.6s ease-in-out infinite;will-change:transform,opacity}
+@keyframes halo{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.cv-prem.opening .cv-halo{animation:none;transform:scale(1.25);opacity:1;transition:transform 1.2s ease,opacity 1.2s ease}
+.env-orbita{position:absolute;left:50%;top:62%;z-index:7;width:calc(var(--w)*.34);height:calc(var(--w)*.34);margin:calc(var(--w)*-.17) 0 0 calc(var(--w)*-.17);pointer-events:none;animation:orbita 6s linear infinite;will-change:transform}
+.env-orbita i{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;background:#FFF4CF;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);box-shadow:0 0 6px #FFD98A}
+.env-orbita i:nth-child(2){transform:rotate(120deg);transform-origin:4.5px calc(var(--w)*.17)}
+.env-orbita i:nth-child(3){transform:rotate(240deg) scale(.7);transform-origin:4.5px calc(var(--w)*.17)}
+@keyframes orbita{to{transform:rotate(360deg)}}
+.env[data-state="opening"] .env-orbita,.env[data-state="open"] .env-orbita{display:none}
+.cv-prem .cv-kicker{display:inline-flex;align-items:center;gap:10px}
+.cv-prem .cv-kicker i{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,#F3D58A)}
+.cv-prem .cv-kicker i.kk-r{background:linear-gradient(270deg,transparent,#F3D58A)}
+.cv-prem .cv-kicker i::after{content:"";display:block;width:5px;height:5px;margin-top:-2px;background:#F3D58A;transform:rotate(45deg)}
+.cv-prem .cv-kicker i.kk-l::after{margin-left:auto}
+/* abertura */
+.ab-prem{position:absolute!important;width:0;height:0;z-index:8;pointer-events:none}
+.ab-prem i{position:absolute;left:0;top:0;width:var(--z);height:var(--z);will-change:transform,opacity}
+.ab-prem .cera{margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);background:radial-gradient(circle at 35% 30%,var(--seal-hi,#C23A5A),var(--seal,#8E1630) 55%,var(--seal-lo,#4E0818));border-radius:42% 58% 46% 54%/55% 40% 60% 45%;animation:cera 1.3s cubic-bezier(.2,.6,.4,1) .12s both}
+@keyframes cera{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(1);opacity:0}}
+.ab-prem .folha{left:var(--x0);top:calc(var(--z)*-1);background:linear-gradient(135deg,#FFF6D2,#F3D58A 45%,#C8922E);clip-path:polygon(50% 0,100% 40%,70% 100%,10% 80%,0 30%);opacity:0;animation:folha var(--du) cubic-bezier(.15,.7,.35,1) var(--dl) both}
+@keyframes folha{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:0}15%{opacity:1}70%{opacity:.95}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cv-prem .env,.cv-halo,.env-orbita{animation:none}}

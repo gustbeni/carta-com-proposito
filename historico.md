@@ -390,3 +390,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 12/12 19h: "Ver prévia carta Premium/Padrão" viraram botões dourados com brilho que passa (Premium cheio de ouro, Padrão com borda de ouro). Guardado, sem publicar.
 - 12/12 19h10: botões de prévia 50% menores (pedido do dono). Guardado, sem publicar.
 - 12/12 19h25: filetes dourados passando nas escritas dos botões de prévia (pedido do dono), feitos só com transform (leve: +~10 ms/s, quase nada). Publicado 12/12 com os botões dourados e 50% menores.
+- 12/12 19h50: envelope do começo da carta Premium enfeitado (filigrana de ouro com cantos e contas na aba, enfeite dos lados de "Uma carta para", estrelinhas girando em volta do selo, envelope flutuando com halo de luz) e abertura nova (selo de cera se quebra em pedaços e sobem folhas de ouro). Só transform/opacity: +13 ms/s no celular 4x mais lento. Padrão igual. Guardado, sem publicar.
