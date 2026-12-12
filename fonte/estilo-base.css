@@ -2362,3 +2362,15 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .ab-prem .folha{left:var(--x0);top:calc(var(--z)*-1);background:linear-gradient(135deg,#FFF6D2,#F3D58A 45%,#C8922E);clip-path:polygon(50% 0,100% 40%,70% 100%,10% 80%,0 30%);opacity:0;animation:folha var(--du) cubic-bezier(.15,.7,.35,1) var(--dl) both}
 @keyframes folha{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:0}15%{opacity:1}70%{opacity:.95}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cv-prem .env,.cv-halo,.env-orbita{animation:none}}
+/* 12/12: aviso "tire o celular do silencioso" no meio da tela, igual aos do iPhone */
+.ios-alerta{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .22s ease}
+.ios-alerta.on{opacity:1}.ios-alerta.sai{opacity:0}
+.ia-caixa{position:relative;width:min(290px,100%);border-radius:16px;overflow:hidden;text-align:center;color:#111;background:rgba(246,244,247,.94);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 18px 50px rgba(0,0,0,.45);transform:scale(1.12);transition:transform .26s cubic-bezier(.2,.9,.3,1.15);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f-ui),sans-serif}
+.ios-alerta.on .ia-caixa{transform:scale(1)}.ios-alerta.sai .ia-caixa{transform:scale(.96)}
+.ia-ic{display:grid;place-items:center;width:52px;height:52px;margin:20px auto 8px;border-radius:14px;color:#fff;background:linear-gradient(180deg,#FF5E7E,#D8124A);box-shadow:0 4px 12px rgba(216,18,74,.35)}
+.ia-caixa b{display:block;padding:0 18px;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.ia-caixa p{margin:6px 0 0;padding:0 18px 18px;font-size:13.5px;line-height:1.38;color:#333}
+.ia-ok{display:block;width:100%;padding:12px 0 13px;border:0;border-top:.5px solid rgba(60,60,67,.3);background:none;font:600 17px/1.2 inherit;font-family:inherit;color:#0A7AFF;cursor:pointer}
+.ia-ok:active{background:rgba(0,0,0,.06)}
+.ia-x{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(120,120,128,.16);color:#3c3c43;font-size:13px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ios-alerta,.ia-caixa{transition:none}}
