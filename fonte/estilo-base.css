@@ -2169,3 +2169,22 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .env-qr { display: flex; justify-content: center; margin: 14px auto 6px; }
 .env-qr canvas, .env-qr img, .env-qr svg { width: 150px; height: auto; }
 .env-fechar { display: block; margin: 14px auto 0; }
+
+/* 12/12: coração de neon no "Juntos desde" (construção, prévia e carta) */
+.neon-h path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.neon-h .nh-vidro{fill:rgba(255,170,90,.10);stroke:none}
+.neon-h .nh-halo{stroke:#FF8A2A;stroke-width:9px;opacity:.28;filter:blur(5px)}
+.neon-h .nh-luz{stroke:#FFB257;stroke-width:4px;opacity:.85;filter:blur(1.4px)}
+.neon-h .nh-fio{stroke:#FFF4DC;stroke-width:1.6px}
+.neon-h .nh-in.nh-halo{stroke-width:7px;opacity:.24}
+.neon-h .nh-in.nh-luz{stroke-width:3px;opacity:.75}
+.neon-h .nh-in.nh-fio{stroke-width:1.2px}
+.neon-h .nh-pt{opacity:.5;animation:nhPisca 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes nhPisca{0%,100%{opacity:.18}50%{opacity:.75}}
+.heart-count .neon-h{filter:drop-shadow(0 0 14px rgba(255,140,50,.45)) drop-shadow(0 0 30px rgba(255,120,40,.22))}
+.rel-cor .heart-count .neon-h{filter:drop-shadow(0 0 9px rgba(255,140,50,.45)) drop-shadow(0 0 20px rgba(255,120,40,.2))}
+.rel-cor .neon-h .nh-halo{stroke-width:6px;filter:blur(3.5px)}
+.rel-cor .neon-h .nh-luz{stroke-width:3px;filter:blur(1px)}
+.rel-cor .neon-h .nh-fio{stroke-width:1.2px}
+.rel-cor .neon-h .nh-in.nh-fio{stroke-width:1px}
+@media (prefers-reduced-motion:reduce){.neon-h .nh-pt{animation:none}}
