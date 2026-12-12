@@ -2322,9 +2322,15 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .ex-links{align-items:center;gap:8px;margin-top:16px}
 .ex-links .ex-link{width:auto;min-width:62%;min-height:34px;padding:7px 16px;gap:7px;font-size:13.5px;border-width:1.2px}
 .ex-links .ex-link .emo{font-size:14px}
-/* 12/12: filetes dourados passando nas escritas dos botões de prévia (pedido do dono) */
-.ex-links .ex-txt{background:linear-gradient(100deg,#E8C26A 0%,#E8C26A 34%,#FFE9A8 42%,#FFFFFF 50%,#FFE9A8 58%,#E8C26A 66%,#E8C26A 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:exFilete 3s ease-in-out infinite}
-.ex-links .ex-premium .ex-txt{background-image:linear-gradient(100deg,#3A1408 0%,#3A1408 34%,#9A5A10 42%,#C98A1E 50%,#9A5A10 58%,#3A1408 66%,#3A1408 100%);animation-delay:.4s}
-.ex-links .ex-link:not(.ex-premium) .ex-txt{animation-delay:1.5s}
-@keyframes exFilete{0%{background-position:100% 0}65%,100%{background-position:0% 0}}
-@media (prefers-reduced-motion:reduce){.ex-links .ex-txt{animation:none}}
+/* 12/12: filetes dourados passando nas escritas dos botões de prévia (pedido do dono).
+   Leve: só transform numa cópia da escrita (janela anda para um lado, texto para o outro), sem redesenhar. */
+.ex-links .ex-txt{position:relative;display:inline-block;color:#E8C26A}
+.ex-links .ex-premium .ex-txt{color:#3A1408}
+.ex-links .ex-fio{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 78%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 78%,#000 89%,transparent 100%);animation:exFioA 3s ease-in-out infinite;will-change:transform}
+.ex-links .ex-fio>span{display:block;white-space:nowrap;color:#FFF8E0;text-shadow:0 0 6px rgba(255,236,180,.6);animation:exFioB 3s ease-in-out infinite;will-change:transform}
+.ex-links .ex-premium .ex-fio>span{color:#C98A1E;text-shadow:none}
+.ex-links .ex-premium .ex-fio,.ex-links .ex-premium .ex-fio>span{animation-delay:.4s}
+.ex-links .ex-link:not(.ex-premium) .ex-fio,.ex-links .ex-link:not(.ex-premium) .ex-fio>span{animation-delay:1.5s}
+@keyframes exFioA{0%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes exFioB{0%{transform:translateX(100%)}65%,100%{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ex-links .ex-fio{display:none}}
