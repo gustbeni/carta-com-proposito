@@ -385,4 +385,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 12/12: acesso pelo e-mail para a carta da Ana Ramos. Publicado.
 - 12/12: pote dos motivos estava lento (o neon usava desfoque recalculado a cada quadro do balanço); trocado por brilho sem desfoque (`neonTraco(..., leve)`, `.neon-leve`). Guardado, sem publicar.
 - 12/12 22h: todo neon que se mexe (pote, coração que bate e pisca, roupa de Jesus) agora é leve: sem desfoque e sem drop-shadow, 5 traços transparentes (`NEON_CAMADAS`, `.neon-leve`). Bilhete e música já tinham neon parado (leve). Guardado, sem publicar.
-- 12/12 18h05: e-mail do cartão de 27,98 (18h58 Brasília, operação 194959804264) vinculado à carta no Meu acesso. Guardado sem publicar.
+- 12/12 18h05: e-mail do cartão de 27,98 (18h58 Brasília, operação 194959804264) vinculado à carta no Meu acesso. Publicado 18h06.
