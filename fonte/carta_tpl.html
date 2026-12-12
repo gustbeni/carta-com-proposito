@@ -1649,14 +1649,17 @@ const NOTE_PAPER = ['#FFE0E9', '#FFF0C9', '#EEE3FE', '#DCF6EC', '#FFE3DA', '#E0E
 const RIBBONS = ['#C2185B', '#B07A26', '#6A3FB5', '#1F8A6A', '#D2462E', '#2B6CB0', '#B8860B', '#A0307A'];
 const HEART_PATH = 'M0 10C-13 2-15-6-9.5-9.5-5.5-12-1.5-10 0-6.5 1.5-10 5.5-12 9.5-9.5 15-6 13 2 0 10Z';
 /* 12/12: coração de neon (igual luminária de acrílico): contorno aceso, acrílico com pontinhos de luz (12/12: sem o coração menor, a pedido do dono) */
+neonHeart.n = 0;
 function neonHeart(extra) {
   const pts = [[-11,-5,.35],[-7,3,.25],[8,-6,.3],[11,1,.22],[-3,-9,.2],[4,7,.28],[-12,-1,.18],[13,-4,.2],[0,11,.18],[6,-10,.22]]
     .map(([x, y, r], i) => `<circle class="nh-pt" style="--d:${(i * .37).toFixed(2)}s" cx="${x}" cy="${y}" r="${r}" fill="#FFE6B8"/>`).join('');
   const o = 'transform="translate(0 2) scale(1.55)"';
+  const id = 'nh' + (++neonHeart.n);
   return `<svg class="hc-heart neon-h${extra ? ' ' + extra : ''}" viewBox="-20 -18 40 36" aria-hidden="true">
+    <defs><filter id="${id}a" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".38"/></filter></defs>
     <path d="${HEART_PATH}" ${o} class="nh-vidro"/>
     ${pts}
-    <path d="${HEART_PATH}" ${o} class="nh-halo"/><path d="${HEART_PATH}" ${o} class="nh-luz"/><path d="${HEART_PATH}" ${o} class="nh-fio"/>
+    <path d="${HEART_PATH}" ${o} class="nh-halo" filter="url(#${id}a)"/><path d="${HEART_PATH}" ${o} class="nh-luz" filter="url(#${id}b)"/><path d="${HEART_PATH}" ${o} class="nh-fio"/>
   </svg>`;
 }
 function noteShape(i) {

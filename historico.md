@@ -379,4 +379,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 10/12: acesso pelo e-mail para a carta da Tainá (cliente sem e-mail). Publicado.
 - 10/12: acesso pelo e-mail para a carta da Flor (Pix de 31,97, 11h54). Publicado.
 - 12/12: acesso pelo e-mail para a carta da Julia. Publicado.
-- 12/12 14h05: coração de neon no "Juntos desde" (igual luminária de acrílico: contorno aceso cor de âmbar, pontinhos de luz piscando e um coração menor dentro), no passo da data, na prévia e na carta final. Guardado sem publicar. 13h58: tirado o coração pequeno de dentro (fica só o grande de neon), a pedido do dono.
+- 12/12 14h05: coração de neon no "Juntos desde" (igual luminária de acrílico: contorno aceso cor de âmbar, pontinhos de luz piscando e um coração menor dentro), no passo da data, na prévia e na carta final. Guardado sem publicar. 13h58: tirado o coração pequeno de dentro (fica só o grande de neon), a pedido do dono. 14h05: neon mais forte (brilho laranja de verdade) e piscando como letreiro (duas tremidas rápidas a cada 3 s).

@@ -2170,21 +2170,21 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .env-qr canvas, .env-qr img, .env-qr svg { width: 150px; height: auto; }
 .env-fechar { display: block; margin: 14px auto 0; }
 
-/* 12/12: coração de neon no "Juntos desde" (construção, prévia e carta) */
+/* 12/12: coração de neon no "Juntos desde" (construção, prévia e carta); 13h59: mais forte e piscando como neon */
 .neon-h path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.neon-h .nh-vidro{fill:rgba(255,170,90,.10);stroke:none}
-.neon-h .nh-halo{stroke:#FF8A2A;stroke-width:9px;opacity:.28;filter:blur(5px)}
-.neon-h .nh-luz{stroke:#FFB257;stroke-width:4px;opacity:.85;filter:blur(1.4px)}
-.neon-h .nh-fio{stroke:#FFF4DC;stroke-width:1.6px}
-.neon-h .nh-in.nh-halo{stroke-width:7px;opacity:.24}
-.neon-h .nh-in.nh-luz{stroke-width:3px;opacity:.75}
-.neon-h .nh-in.nh-fio{stroke-width:1.2px}
+.neon-h .nh-vidro{fill:rgba(255,170,90,.14);stroke:none;animation:nhVidro 3.2s linear infinite}
+.neon-h .nh-halo{stroke:#FF7A1A;stroke-width:16px;opacity:.75;animation:nhNeon 3.2s linear infinite}
+.neon-h .nh-luz{stroke:#FFA640;stroke-width:6px;opacity:1;animation:nhNeon 3.2s linear infinite}
+.neon-h .nh-fio{stroke:#FFFBEF;stroke-width:2.2px;animation:nhFio 3.2s linear infinite}
 .neon-h .nh-pt{opacity:.5;animation:nhPisca 2.6s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes nhPisca{0%,100%{opacity:.18}50%{opacity:.75}}
-.heart-count .neon-h{filter:drop-shadow(0 0 14px rgba(255,140,50,.45)) drop-shadow(0 0 30px rgba(255,120,40,.22))}
-.rel-cor .heart-count .neon-h{filter:drop-shadow(0 0 9px rgba(255,140,50,.45)) drop-shadow(0 0 20px rgba(255,120,40,.2))}
-.rel-cor .neon-h .nh-halo{stroke-width:6px;filter:blur(3.5px)}
-.rel-cor .neon-h .nh-luz{stroke-width:3px;filter:blur(1px)}
-.rel-cor .neon-h .nh-fio{stroke-width:1.2px}
-.rel-cor .neon-h .nh-in.nh-fio{stroke-width:1px}
-@media (prefers-reduced-motion:reduce){.neon-h .nh-pt{animation:none}}
+@keyframes nhPisca{0%,100%{opacity:.2}50%{opacity:.9}}
+/* piscar de neon: acende forte, dá duas tremidas rápidas e volta */
+@keyframes nhNeon{0%,100%{opacity:1}8%{opacity:1}9%{opacity:.25}10%{opacity:1}11%{opacity:.35}13%{opacity:1}48%{opacity:.8}52%{opacity:1}70%{opacity:1}71%{opacity:.3}73%{opacity:1}}
+@keyframes nhFio{0%,100%{opacity:1}9%{opacity:.55}10%{opacity:1}11%{opacity:.6}13%{opacity:1}71%{opacity:.55}73%{opacity:1}}
+@keyframes nhVidro{0%,100%{opacity:1}9%,11%,71%{opacity:.4}10%,13%,73%{opacity:1}}
+.heart-count .neon-h{filter:drop-shadow(0 0 16px rgba(255,140,50,.65)) drop-shadow(0 0 38px rgba(255,110,30,.35))}
+.rel-cor .heart-count .neon-h{filter:drop-shadow(0 0 10px rgba(255,140,50,.65)) drop-shadow(0 0 24px rgba(255,110,30,.32))}
+.rel-cor .neon-h .nh-halo{stroke-width:11px}
+.rel-cor .neon-h .nh-luz{stroke-width:4.5px}
+.rel-cor .neon-h .nh-fio{stroke-width:1.7px}
+@media (prefers-reduced-motion:reduce){.neon-h .nh-pt,.neon-h .nh-halo,.neon-h .nh-luz,.neon-h .nh-fio,.neon-h .nh-vidro{animation:none}}
