@@ -2309,3 +2309,12 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .jar svg{animation:jarBob 3.8s ease-in-out infinite,jarGira 5s ease-in-out infinite;transform-origin:50% 92%;will-change:transform}
 @keyframes jarGira{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
 @media (prefers-reduced-motion:reduce){.jar svg{animation:none}}
+/* 12/12: "Ver prévia carta Premium/Padrão" mais dourados e com destaque (botões com borda de ouro e brilho que passa) */
+.ex-links{align-items:stretch;gap:10px;margin-top:18px}
+.ex-links .ex-link{position:relative;isolation:isolate;overflow:hidden;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;border-radius:999px;font:700 16px/1.2 var(--f-ui);letter-spacing:.01em;color:#FBE7A6;border:1.5px solid rgba(243,213,138,.7);background:linear-gradient(180deg,rgba(243,213,138,.16),rgba(243,213,138,.05));box-shadow:0 0 18px -6px rgba(243,213,138,.55),inset 0 1px 0 rgba(255,246,214,.18)}
+.ex-links .ex-link.ex-premium{color:#3A1408;border-color:#F8E3A0;background:linear-gradient(180deg,#FFF1C4 0%,#F3D58A 38%,#D9A94E 100%);box-shadow:0 8px 22px -8px rgba(240,190,90,.75),0 0 0 1px rgba(255,240,200,.35) inset}
+.ex-links .ex-link .emo{font-size:19px}
+.ex-links .ex-link::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 4.5s ease-in-out infinite;pointer-events:none;will-change:transform}
+.ex-links .ex-link:not(.ex-premium)::after{background:linear-gradient(100deg,transparent,rgba(255,236,180,.22),transparent);animation-delay:1.2s}
+.ex-links .ex-link:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.ex-links .ex-link::after{animation:none}}
