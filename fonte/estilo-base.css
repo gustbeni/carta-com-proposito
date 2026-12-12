@@ -2210,9 +2210,31 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .slip{box-shadow:0 0 0 2px #FFF4DC,0 0 6px 3px #FFA640,0 0 22px 8px rgba(255,122,26,.6),0 0 46px 14px rgba(255,110,30,.28)}
 .slip.in{animation:unfold .7s var(--ease)}
 
-/* 12/12: neon leve do pote (sem blur, para o balanço não ficar lento): camadas largas e claras imitam o brilho */
-.neon-leve .nh-halo{stroke:#FFA23F;stroke-width:8px;stroke-opacity:.55}
-.neon-leve .nh-halo.nh-h2{stroke-width:14px;stroke-opacity:.22}
-.neon-leve .nh-halo.nh-h3{stroke-width:22px;stroke-opacity:.1}
-.neon-leve .nh-luz{stroke:#FFC070;stroke-width:4px;stroke-opacity:.9}
-.neon-leve .nh-fio{stroke-width:1.8px}
+/* 12/12 22h: neon leve (sem blur e sem drop-shadow, para nada travar no celular): 5 traços largos e transparentes imitam o brilho */
+.neon-leve .nh-halo{stroke:#FF8A24}
+.neon-leve .nh-luz{stroke:#FFB860;stroke-opacity:.95}
+.heart-count .neon-h,.rel-cor .heart-count .neon-h{filter:none}
+.neon-leve .nh-h1{stroke-width:6px;stroke-opacity:.55}
+.neon-leve .nh-h2{stroke-width:9.0px;stroke-opacity:.32}
+.neon-leve .nh-h3{stroke-width:12.6px;stroke-opacity:.19}
+.neon-leve .nh-h4{stroke-width:17.4px;stroke-opacity:.11}
+.neon-leve .nh-h5{stroke-width:23.4px;stroke-opacity:.06}
+.neon-leve .nh-luz{stroke-width:4px}
+.heart-count .neon-leve .nh-h1{stroke-width:8px;stroke-opacity:.55}
+.heart-count .neon-leve .nh-h2{stroke-width:12.0px;stroke-opacity:.32}
+.heart-count .neon-leve .nh-h3{stroke-width:16.8px;stroke-opacity:.19}
+.heart-count .neon-leve .nh-h4{stroke-width:23.2px;stroke-opacity:.11}
+.heart-count .neon-leve .nh-h5{stroke-width:31.2px;stroke-opacity:.06}
+.heart-count .neon-leve .nh-luz{stroke-width:5px}
+.rel-cor .heart-count .neon-leve .nh-h1{stroke-width:6px;stroke-opacity:.55}
+.rel-cor .heart-count .neon-leve .nh-h2{stroke-width:9.0px;stroke-opacity:.32}
+.rel-cor .heart-count .neon-leve .nh-h3{stroke-width:12.6px;stroke-opacity:.19}
+.rel-cor .heart-count .neon-leve .nh-h4{stroke-width:17.4px;stroke-opacity:.11}
+.rel-cor .heart-count .neon-leve .nh-h5{stroke-width:23.4px;stroke-opacity:.06}
+.rel-cor .heart-count .neon-leve .nh-luz{stroke-width:3.5px}
+.nc-jesus.neon-leve .nh-h1{stroke-width:4px;stroke-opacity:.55}
+.nc-jesus.neon-leve .nh-h2{stroke-width:6.0px;stroke-opacity:.32}
+.nc-jesus.neon-leve .nh-h3{stroke-width:8.4px;stroke-opacity:.19}
+.nc-jesus.neon-leve .nh-h4{stroke-width:11.6px;stroke-opacity:.11}
+.nc-jesus.neon-leve .nh-h5{stroke-width:15.6px;stroke-opacity:.06}
+.nc-jesus.neon-leve .nh-luz{stroke-width:3px}
