@@ -712,41 +712,66 @@ const Sfx = (() => {
     const seco = ac.createGain(); seco.gain.value = 1; seco.connect(out); seco.connect(cv);
     return (eco = seco);
   }
-  /* Abertura de cinema (Premium): rufar de tímpanos, cordas crescendo, harpa, metais e um acorde final glorioso
-     no clarão (5,4 s). Ré maior: D → G → A → D, com uma melodia de violino por cima. Devolve a função que para. */
+  /* 12/12: abertura de cinema (Premium) nova, mais amorosa e gloriosa (pedido do dono): orquestra com coro de anjos.
+     Começa com o coro "Aaah" e cordas suaves no alto, a harpa sobe quando aparecem os nomes, o violino canta uma
+     melodia de amor (Ré → Sol → Lá), o coro cresce com os sopranos subindo e no clarão (5,4 s) vem o Ré maior cheio
+     com coro, metais, tímpano, sinos e celesta. Devolve a função que para. */
   function abertura() {
-    const bus = ac.createGain(); bus.gain.value = .5; bus.connect(out); bus.connect(salaDeConcerto());
+    const bus = ac.createGain(); bus.gain.value = .46; bus.connect(out); bus.connect(salaDeConcerto());
     const T = agora() + .05, H = n => 440 * Math.pow(2, (n - 69) / 12);
     const voz = (t, f, dur, o) => {
       const { tipo = 'sawtooth', pico = .014, at = .5, rel = 1.2, lp = 1500, det = [-7, 7], vib = 0 } = o || {};
       const fl = ac.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; fl.Q.value = .4; fl.connect(bus);
       det.forEach(d => {
         const os = ac.createOscillator(), g = ac.createGain(); os.type = tipo; os.frequency.value = f; os.detune.value = d;
-        if (vib) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = 5.3; lg.gain.value = vib; l.connect(lg).connect(os.detune); l.start(t); l.stop(t + dur + rel + .1); }
+        if (vib) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = r(4.8, 5.6); lg.gain.value = vib; l.connect(lg).connect(os.detune); l.start(t); l.stop(t + dur + rel + .1); }
         g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(pico, t + at); g.gain.setValueAtTime(pico, t + dur); g.gain.exponentialRampToValueAtTime(.0001, t + dur + rel);
         os.connect(g).connect(fl); os.start(t); os.stop(t + dur + rel + .05);
       });
     };
-    const cordas = (t, ns, dur, pico, at = .4, rel = 1.4) => ns.forEach(n => voz(T + t, H(n), dur, { pico: pico * 2.3, at, rel, vib: 5 }));
-    const metais = (t, ns, dur, pico) => ns.forEach(n => voz(T + t, H(n), dur, { pico: pico * 2.2, at: .18, rel: .9, lp: 1100, det: [0, 4] }));
-    const violino = (t, n, dur, pico = .02) => voz(T + t, H(n), dur, { pico: pico * 2, at: .22, rel: .7, lp: 3200, det: [0, 6], vib: 14 });
-    const timp = (t, v) => { tom(T + t, 73.4, .24 * v, .004, 1.2, 'sine', 60, bus); ruido(T + t, .18, 200, 1, .1 * v, 'lowpass', .003, undefined, bus); };
-    const rufo = (a, b, v0, v1) => { for (let t = a; t < b; t += .055) { const v = v0 + (v1 - v0) * (t - a) / (b - a); tom(T + t, r(70, 76), .08 * v, .003, .22, 'sine', 62, bus); } };
-    const prato = (t, dur, sobe) => sobe ? ruido(T + t, dur, 7500, .6, .045, 'bandpass', dur * .96, undefined, bus) : ruido(T + t, 2.8, 6500, .6, .07, 'bandpass', .004, undefined, bus);
-    const harpa = (t, ns, passo) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .045, .003, 1.3, 'triangle', undefined, bus); tom(T + t + i * passo, H(n) * 2, .012, .002, .6, 'sine', undefined, bus); });
-    const celesta = (t, ns, passo) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .028, .002, 1.5, 'sine', undefined, bus); tom(T + t + i * passo, H(n) * 4, .005, .002, .4, 'sine', undefined, bus); });
-    /* 0 s: o escuro, o rufar cresce */
-    cordas(0, [38, 50, 57], 1.6, .011, 1.4, .4); rufo(0, 1.55, .15, 1); prato(.2, 1.4, true);
-    /* 1,6 s: aparecem os nomes, acorde de Ré com harpa subindo */
-    timp(1.6, 1); prato(1.6); cordas(1.6, [38, 50, 57, 62, 66, 69], 1.3, .014, .12); metais(1.6, [50, 57, 66], 1.1, .016);
-    harpa(1.62, [62, 66, 69, 74, 78, 81, 86], .085);
-    /* 3 s: Sol maior, o violino canta */
-    cordas(3, [43, 55, 59, 62, 67], 1.15, .013, .3); violino(3, 78, .75); violino(3.8, 79, .35);
-    /* 4,2 s: Lá maior, tensão crescendo até o clarão */
-    cordas(4.2, [45, 52, 57, 61, 64], 1.15, .014, .25); violino(4.2, 81, 1.05); rufo(4.5, 5.35, .3, 1.1); prato(4.4, 1, true);
-    /* 5,4 s: o clarão, Ré maior cheio, glorioso */
-    timp(5.4, 1.3); prato(5.4); cordas(5.4, [38, 50, 57, 62, 66, 69, 74], 2, .016, .1, 2.4); metais(5.4, [50, 57, 62, 66], 1.8, .02);
-    violino(5.4, 86, 2, .016); celesta(5.5, [86, 90, 93, 98, 93, 98], .13);
+    /* coro de anjos: vozes passando por filtros da vogal "a" */
+    const vogal = ac.createGain(); vogal.gain.value = 1;
+    [[750, 6, 1], [1180, 9, .55], [2900, 12, .22]].forEach(([f, q, v]) => { const b = ac.createBiquadFilter(), g = ac.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.value = v; vogal.connect(b).connect(g).connect(bus); });
+    const corpo = ac.createBiquadFilter(); corpo.type = 'lowpass'; corpo.frequency.value = 1400; const cg = ac.createGain(); cg.gain.value = .22; vogal.connect(corpo).connect(cg).connect(bus);
+    const anjo = (t, n, dur, pico, at = .5, rel = 1.8, n2) => {
+      [-11, -4, 3, 10].forEach(d => {
+        const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(H(n), T + t); if (n2) o.frequency.exponentialRampToValueAtTime(H(n2), T + t + .4);
+        o.detune.value = d; l.frequency.value = r(4.6, 5.6); lg.gain.value = r(9, 15); l.connect(lg).connect(o.detune);
+        g.gain.value = .0001; g.gain.setValueAtTime(.0001, T + t); g.gain.linearRampToValueAtTime(pico, T + t + at); g.gain.setValueAtTime(pico, T + t + dur); g.gain.exponentialRampToValueAtTime(.0001, T + t + dur + rel);
+        o.connect(g).connect(vogal); [o, l].forEach(x => { x.start(T + t); x.stop(T + t + dur + rel + .1); });
+      });
+    };
+    const coroAc = (t, ns, dur, pico, at, rel) => ns.forEach(n => anjo(t, n, dur, pico, at, rel));
+    const cordas = (t, ns, dur, pico, at = .4, rel = 1.4) => ns.forEach(n => voz(T + t, H(n), dur, { pico: pico * 2.1, at, rel, vib: 5, lp: 1700 }));
+    const metais = (t, ns, dur, pico) => ns.forEach(n => voz(T + t, H(n), dur, { pico: pico * 2, at: .25, rel: 1.1, lp: 1000, det: [0, 4] }));
+    const violino = (t, n, dur, pico = .02, n2) => { voz(T + t, H(n), dur, { pico: pico * 2, at: .2, rel: .8, lp: 3000, det: [0, 6], vib: 16 }); };
+    const timp = (t, v) => { tom(T + t, 73.4, .22 * v, .006, 1.6, 'sine', 62, bus); ruido(T + t, .2, 180, 1, .08 * v, 'lowpass', .004, undefined, bus); };
+    const rufo = (a, b, v0, v1) => { for (let t = a; t < b; t += .06) { const v = v0 + (v1 - v0) * (t - a) / (b - a); tom(T + t, r(70, 76), .06 * v, .004, .24, 'sine', 62, bus); } };
+    const prato = (t, dur, sobe) => sobe ? ruido(T + t, dur, 7500, .6, .035, 'bandpass', dur * .96, undefined, bus) : ruido(T + t, 3.2, 6500, .6, .055, 'bandpass', .004, undefined, bus);
+    const harpa = (t, ns, passo, v = 1) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .042 * v, .003, 1.6, 'triangle', undefined, bus); tom(T + t + i * passo, H(n) * 2, .011 * v, .002, .7, 'sine', undefined, bus); });
+    const celesta = (t, ns, passo, v = 1) => ns.forEach((n, i) => { tom(T + t + i * passo, H(n), .026 * v, .002, 1.8, 'sine', undefined, bus); tom(T + t + i * passo, H(n) * 4, .004 * v, .002, .4, 'sine', undefined, bus); });
+    /* 0 s: um sopro celestial, o coro de anjos entra bem baixinho com as cordas lá no alto */
+    ruido(T, 2.2, 3600, .5, .018, 'bandpass', 1.4, 7200, bus);
+    coroAc(0, [50, 57, 62], 1.6, .026, 1.3, 1);
+    cordas(0, [74, 78, 81], 1.6, .006, 1.3, .6); celesta(.5, [86, 90, 93, 98], .18, .7); prato(.3, 1.3, true);
+    /* 1,6 s: aparecem os nomes: harpa sobe, Ré maior quentinho, o coro abre */
+    timp(1.6, .7); harpa(1.6, [62, 66, 69, 74, 78, 81, 86, 90], .07);
+    cordas(1.6, [38, 50, 57, 62, 66], 1.45, .013, .25); coroAc(1.6, [62, 66, 69, 74], 1.4, .03, .35, 1.2);
+    violino(1.75, 78, .6); violino(2.35, 81, .6); violino(2.95, 83, .2);
+    /* 3 s: Sol maior, o violino canta mais alto e o coro acompanha */
+    cordas(3.05, [43, 55, 59, 62, 67], 1.15, .013, .3); coroAc(3.05, [62, 67, 71], 1.1, .03, .3, 1);
+    violino(3.1, 86, .75); violino(3.85, 83, .35); harpa(3.1, [55, 62, 67, 71], .09, .7);
+    /* 4,2 s: Lá maior, tudo cresce até o clarão, os sopranos sobem */
+    cordas(4.2, [45, 52, 57, 61, 64], 1.15, .015, .3); coroAc(4.2, [61, 64, 69], 1.1, .034, .4, .9);
+    anjo(4.3, 76, 1.05, .03, .5, .9, 81); violino(4.2, 85, .55); violino(4.75, 88, .6);
+    rufo(4.6, 5.38, .2, 1); prato(4.3, 1.1, true); metais(4.6, [57, 64], .75, .012);
+    /* 5,4 s: o clarão: Ré maior cheio e glorioso, coro de anjos, metais, tímpano, sinos e celesta */
+    timp(5.4, 1.2); prato(5.4);
+    cordas(5.4, [38, 50, 57, 62, 66, 69, 74], 2.1, .016, .12, 2.6); metais(5.4, [50, 57, 62, 66], 1.9, .018);
+    coroAc(5.4, [62, 66, 69, 74, 78], 2.1, .036, .25, 2.4); anjo(5.4, 81, 2.1, .032, .3, 2.6, 86);
+    violino(5.4, 90, 2, .014); celesta(5.5, [86, 90, 93, 98, 93, 98, 102], .12);
+    sino(T + 5.42, H(86), .8); sino(T + 5.9, H(93), .45);
     return () => { try { const n = ac.currentTime; bus.gain.cancelScheduledValues(n); bus.gain.setValueAtTime(bus.gain.value, n); bus.gain.linearRampToValueAtTime(0, n + .5); setTimeout(() => bus.disconnect(), 900); } catch (e) {} };
   }
   /* 07/12: coro de anjos ("Aaaah") em Ré maior, para a janela da voz. Vozes de serra com vibrato passando por
