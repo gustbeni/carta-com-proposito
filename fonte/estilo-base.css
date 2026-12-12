@@ -2318,3 +2318,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .ex-links .ex-link:not(.ex-premium)::after{background:linear-gradient(100deg,transparent,rgba(255,236,180,.22),transparent);animation-delay:1.2s}
 .ex-links .ex-link:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.ex-links .ex-link::after{animation:none}}
+/* 12/12: botões de prévia 50% menores (pedido do dono) */
+.ex-links{align-items:center;gap:8px;margin-top:16px}
+.ex-links .ex-link{width:auto;min-width:62%;min-height:34px;padding:7px 16px;gap:7px;font-size:13.5px;border-width:1.2px}
+.ex-links .ex-link .emo{font-size:14px}
