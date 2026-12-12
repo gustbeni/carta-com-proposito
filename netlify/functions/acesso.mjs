@@ -11,6 +11,7 @@ const ACESSO_MANUAL = {
   "cf71162f0b36f69707164c957989b1017c8f5d46f5364ad0c304e66e9664e185": ["OsBBJxoQjiQQ"], // 09/12: carta da Ingrid (Pix de 32,97, 2h09 Brasília)
   "b3cdf8d97aeb87844d6a767c12ff7c3fe9872917559355a5eddabf56bd2824b7": ["xo7cMmxrUcJ7"], // 10/12: carta da Tainá (Pix de 27,98, 10h49 Brasília)
   "d86147589e8ae2ba74cd59ea89691d747bb87cfb971c116bdbf8fb4d09dfd619": ["vsti5yTUcOzs"], // 10/12: carta da Flor (Pix de 31,97, 11h54 Brasília)
+  "c932eb18b13574643e244618eb6e6c96d84b8418361ec48e56c00694ed386838": ["PoByxmSHPT7g"], // 12/12: carta da Julia
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
