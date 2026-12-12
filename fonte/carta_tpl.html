@@ -2774,9 +2774,11 @@ const idxPasso = id => STEPS.findIndex(x => x.id === id);
 
 /* 12/12: aviso no meio da tela, igual aos avisos do iPhone (pedido do dono): no 1º toque em qualquer botão da
    primeira tela, pede para tirar o celular do silencioso. Aparece uma vez só por aparelho. O toque segue normal por baixo. */
-function avisoSilencioso() {
-  if (store.read('aviso_silencioso')) return;
-  store.raw('aviso_silencioso', '1');
+/* 12/12: também ao ver a Premium e no "Continuar" dos adicionais da Padrão; cada lugar aparece uma vez só (chave própria) */
+function avisoSilencioso(onde = '') {
+  const k = 'aviso_silencioso' + onde;
+  if (store.read(k) || document.querySelector('.ios-alerta')) return;
+  store.raw(k, '1');
   const o = document.createElement('div'); o.className = 'ios-alerta'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'iosAlT');
   o.innerHTML = `<div class="ia-caixa"><button class="ia-x" aria-label="Fechar">✕</button>
     <div class="ia-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M4 9.5h3.2L12 5.2v13.6l-4.8-4.3H4z" fill="currentColor"/><path d="M15.2 8.6a4.6 4.6 0 0 1 0 6.8M17.6 6.2a8 8 0 0 1 0 11.6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></div>
@@ -3083,7 +3085,7 @@ const BIND = {
   adicionais(el) { bindBumps(el); },
   premium(el) {
     bindBumps(el);
-    $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); });
+    $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
   extras(el) {
@@ -4048,6 +4050,7 @@ function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
     if (!st.ok()) return;
+    if (st.id === 'adicionais' && !editavel()) setTimeout(() => avisoSilencioso('_pronta'), 350);
     /* 07/12: marcou a voz nos adicionais: o "Continuar" leva para gravar, e de lá segue para a frente */
     if (st.id === 'adicionais' && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-lista-gravar'); return go(idxPasso('mensagem'), 'fwd'); }
     if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
