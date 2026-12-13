@@ -218,6 +218,7 @@ const VOLTA_TS = (() => { try {
 } catch (e) { return 0; } })();
 const VOLTA = VOLTA_DESC * !!VOLTA_TS;
 const voltaFim = () => { const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
+const comRisco = v => (VOLTA && !PROMO_HOJE && !editavel() ? `<s class="volta-risco">${brl(Math.round((v + VOLTA) * 100) / 100)}</s> ` : '') + brl(v); /* 13/12: preço cheio riscado (o preço real de hoje) para quem tem o desconto do remarketing */
 const voltaSelo = () => VOLTA ? `<p class="volta-selo">🎁 <b>Seu desconto de ${brl(VOLTA_DESC)} na carta está ativo</b><small>Vale até ${voltaFim()}</small></p>` : '';
 const PRICE = Math.round(((PROMO_AGORA ? PROMO_AGORA.padrao : 23.99) - VOLTA) * 100) / 100; /* 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
 const PRICE_OLD = 34.90;
@@ -3703,7 +3704,7 @@ function emailSheet() {
   aquecerPagamento(); preSubirFotos();
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
-  const valor = brl(precoFinal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
+  const valor = comRisco(precoFinal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${promoRelogio(false)}
@@ -3735,7 +3736,7 @@ function emailSheet() {
   ligarPadrao(card, seguir);
 }
 /* 23/11: na Premium, embaixo do "Seguir para pagamento", a opção de pagar a Padrão; quem escolhe já vê a oferta da "Carta para sempre" */
-const linkPadrao = () => S.plano === 'premium' && !editavel() ? `<button type="button" class="btn w sh-ir sh-padrao" id="shPadrao">Escolher pagar a Padrão · ${brl(PRICE)}</button>` : '';
+const linkPadrao = () => S.plano === 'premium' && !editavel() ? `<button type="button" class="btn w sh-ir sh-padrao" id="shPadrao">Escolher pagar a Padrão · ${comRisco(PRICE)}</button>` : '';
 function ligarPadrao(card, seguir) {
   const b = card.querySelector('#shPadrao'); if (!b) return;
   b.addEventListener('click', () => {
@@ -3753,7 +3754,7 @@ function seguirPagamento() {
 /* 19/11: janela do WhatsApp para quem não tem e-mail: número opcional para o suporte, "Não quero colocar o WhatsApp" e o mesmo botão de pagar */
 function zapSheet() {
   etapa('abriu-zap');
-  const valor = brl(precoFinal(S.plano, S.extras));
+  const valor = comRisco(precoFinal(S.plano, S.extras));
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     <h2 class="h2 zp-t">Seu WhatsApp</h2>
     <p class="zp-sub">Coloque seu WhatsApp para o suporte auxiliar em caso de erro.</p>
