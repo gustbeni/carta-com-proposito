@@ -163,8 +163,9 @@ async function pagoNoPagBank(id, reg, valorPedido) {
 // procura no Mercado Pago um pagamento aprovado para esta carta
 // Pix: API de Orders (reg.mpOrder). Cartão: Checkout Pro (busca de pagamentos por external_reference).
 // Depois de pago, manda o e-mail com o link e o QR code (se a pessoa pediu e se ainda não foi).
-export async function confirmarPagamento(id, reg, { email = true } = {}) {
-  if (reg.pago) { if (email) await mandarEmail(id, reg); return true; }
+// 13/12: com "fundo" (context.waitUntil do status), responde "pago" na hora e manda Meta, aviso do dono e e-mail depois, em segundo plano
+export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) {
+  if (reg.pago) { if (email) { if (fundo) fundo(mandarEmail(id, reg)); else await mandarEmail(id, reg); } return true; }
   const valorPedido = Number(reg.valor) || 17.99; // pedidos antigos foram criados a 17,99
   let aprovado = null;
   if (reg.pbOrder) { // pedido feito pelo plano B (PagBank)
@@ -188,9 +189,12 @@ export async function confirmarPagamento(id, reg, { email = true } = {}) {
   const tok = Math.random().toString(36).slice(2);
   reg.pago = true; reg.pagoEm = Date.now(); reg[reg.pbOrder ? "pbId" : "mpId"] = aprovado; reg.avisoTok = tok;
   await loja().setJSON("c/" + id, reg);
-  try { await avisarMeta(id, reg); } catch (e) { console.error("Meta CAPI", e.message); }
-  try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
-  if (email) await mandarEmail(id, reg);
+  const depois = async () => {
+    try { await avisarMeta(id, reg); } catch (e) { console.error("Meta CAPI", e.message); }
+    try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
+    if (email) await mandarEmail(id, reg);
+  };
+  if (fundo) fundo(depois()); else await depois();
   return true;
 }
 

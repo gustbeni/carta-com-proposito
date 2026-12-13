@@ -3889,10 +3889,13 @@ async function esperarPagamento(n) {
     const j = await api('/status?id=' + encodeURIComponent(pedido.id)); if (j.pago) return approve(j);
     if (j.recusado && pedido.metodo !== 'pix' && !pedido.recusaVista) { pedido.recusaVista = true; store.set(PED, pedido); return cartaoRecusadoSheet(); }
   } catch (e) {}
-  /* 10 minutos de 4 em 4 segundos, depois de 8 em 8 até completar o prazo do Pix */
-  if (n < 150 + (PIX_MS - 600e3) / 8000) esperando = setTimeout(() => esperarPagamento(n + 1), n < 150 ? 4000 : 8000);
+  /* 13/12: mais rápido: 3 min de 2 em 2 s (com a página aberta), depois de 4 em 4 até 10 min e de 8 em 8 até o fim do Pix */
+  const passo = n < 90 ? (document.hidden ? 4000 : 2000) : n < 195 ? 4000 : 8000;
+  if (n < 195 + (PIX_MS - 600e3) / 8000) esperando = setTimeout(() => esperarPagamento(n + 1), passo);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && pedido && !pedido.pago) esperarPagamento(0); });
+/* voltou do app do banco: pergunta na hora (visibilidade, foco ou a página voltando do cache) */
+const voltouAoSite = () => { if (!document.hidden && pedido && !pedido.pago) esperarPagamento(0); };
+document.addEventListener('visibilitychange', voltouAoSite); window.addEventListener('focus', voltouAoSite); window.addEventListener('pageshow', voltouAoSite);
 function approve(j = {}) {
   clearTimeout(esperando); closeSheet(); if (!pedido.pago) Sfx.aprovado();
   pedido.pago = true; if (j.email === 'enviado') pedido.emailOk = true;
@@ -3904,8 +3907,22 @@ function approve(j = {}) {
   if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
   irAcesso(pedido.id, true);
   toast('Pagamento confirmado!');
-  if (!pedido.vozOferta) { pedido.vozOferta = 1; store.set(PED, pedido); setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 1200); }
+  /* 13/12 (pedido do dono): o mais rápido possível depois de pagar: na hora aparece a oferta da voz; respondeu "Agora não" (ou fechou),
+     a carta já abre na tela (envelope com o selo); ao fechar a carta, fica o Meu acesso com link, QR e WhatsApp */
+  const c = itensAcesso().find(x => x.id === pedido.id);
+  const abrirCarta = () => { if (c && c.L && naAcesso()) { etapa('pago-abriu-carta'); openViewer(c.L, { mode: 'recipient', onMake: criarOutra }); } };
+  if (!pedido.vozOferta) {
+    pedido.vozOferta = 1; store.set(PED, pedido); vozEscolheu = false;
+    setTimeout(() => {
+      if (!naAcesso()) return;
+      vozOfertaSheet();
+      const sh = $('#sheet');
+      if (sh.hidden || !$('#vozSim')) return abrirCarta();
+      sh._onClose = () => { if (!vozEscolheu) setTimeout(abrirCarta, 200); };
+    }, 120);
+  } else setTimeout(abrirCarta, 300);
 }
+let vozEscolheu = false;
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 3,99). Aceitou: abre a carta na edição, no passo da mensagem */
 /* 06/12: depois que a janela da voz apareceu (fechou no X, "Agora não" ou desistiu de gravar), fica um quadro na carta pronta para adicionar depois */
 const vozJaOferecida = id => { try { return (store.get('cp2:vozVista') || []).includes(id); } catch (e) { return false; } };
@@ -3924,7 +3941,7 @@ function vozOfertaSheet() {
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
     <button class="btn btn-ghost w vit-nao" id="vozNao">${paga ? 'Gravo depois' : 'Agora não'}</button></div>`);
   Sfx.coro(); /* 07/12: som glorioso de coro ao abrir (pedido do dono) */
-  card.querySelector('#vozSim').addEventListener('click', () => { etapa('voz-quer'); closeSheet(); setTimeout(() => quererVoz(c), 250); });
+  card.querySelector('#vozSim').addEventListener('click', () => { etapa('voz-quer'); vozEscolheu = true; closeSheet(); setTimeout(() => quererVoz(c), 250); });
   card.querySelector('#vozNao').addEventListener('click', () => { etapa('voz-agora-nao'); closeSheet(); });
 }
 function quererVoz(c) {
