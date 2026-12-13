@@ -31,8 +31,8 @@ export default async (req) => {
         transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT" + min + "M" }] },
       },
     });
-    let minutos = 10, o; // 13/12: 10 min (era 7)
-    try { o = await pedir(10); } catch (e) { console.error("voz 10min", e.message); minutos = 15; o = await pedir(15); }
+    let minutos = 7, o;
+    try { o = await pedir(7); } catch (e) { console.error("voz 7min", e.message); minutos = 15; o = await pedir(15); }
     const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
     if (!pm.qr_code) return resposta({ erro: "pix_recusado" }, 402);
     reg.vozPendente = { au: b.au, sa: !!b.sa, criado: Date.now() };
