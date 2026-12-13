@@ -43,7 +43,12 @@ export const extrasDe = (lista, plano) => {
   const v = Object.keys(EXTRAS).filter(k => lista.includes(k));
   return v.includes("cine") ? v.filter(k => k !== "fotos") : v;
 };
-export const valorDo = (plano, extras = []) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
+// 13/12: desconto do remarketing: quem entrou pelo anúncio com ?volta=1 tem R$ 4 a menos só na carta (não nos adicionais)
+// por 48 h desde a 1ª entrada pelo link (o site manda a hora dessa entrada em "volta"; mesmo valor em VOLTA_DESC no carta_tpl.html)
+export const DESCONTO_VOLTA = 4;
+export const voltaValida = t => { const n = Number(t); return n > 0 && n <= Date.now() + 10 * 60e3 && Date.now() - n < 48 * 3600e3; };
+export const valorDo = (plano, extras = [], volta = false) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
+  - (volta ? DESCONTO_VOLTA : 0)
   + extrasDe(extras, plano).reduce((s, k) => s + precoExtra(k, plano), 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
 // brindes dados pelo dono a pedidos específicos (adicional liberado sem cobrar)

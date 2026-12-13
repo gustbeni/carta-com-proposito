@@ -208,7 +208,18 @@ const PROMOS = [
   { de: '2026-12-05T02:25:00Z', ate: '2026-12-05T04:00:00Z', padrao: 19.99, premium: 24.99, motivo: '⚡ <b>Oferta relâmpago</b>: só até a meia-noite' },
 ];
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
-const PRICE = PROMO_AGORA ? PROMO_AGORA.padrao : 23.99; /* 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
+/* 13/12: desconto do remarketing. Quem entra pelo anúncio de remarketing (link com ?volta=1) ganha R$ 4 a menos só na carta
+   (Padrão e Premium, não nos adicionais) por 48 h contadas da 1ª entrada pelo link. O servidor confere de novo (voltaValida em comum.mjs). */
+const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3;
+const VOLTA_TS = (() => { try {
+  let t = Number(localStorage.getItem('volta_ts')) || 0;
+  if (!t && /[?&]volta=1(&|$)/.test(location.search)) { t = Date.now(); localStorage.setItem('volta_ts', String(t)); }
+  return t && Date.now() - t < VOLTA_MS ? t : 0;
+} catch (e) { return 0; } })();
+const VOLTA = VOLTA_DESC * !!VOLTA_TS;
+const voltaFim = () => { const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
+const voltaSelo = () => VOLTA ? `<p class="volta-selo">🎁 <b>Seu desconto de ${brl(VOLTA_DESC)} na carta está ativo</b><small>Vale até ${voltaFim()}</small></p>` : '';
+const PRICE = Math.round(((PROMO_AGORA ? PROMO_AGORA.padrao : 23.99) - VOLTA) * 100) / 100; /* 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
 const PRICE_OLD = 34.90;
 /* Promoção de verdade, só em 26/11 (horário de MS): Premium de 29,99 por 27,99. Acaba sozinha à meia-noite (aqui e no servidor, PROMO_PREMIUM em comum.mjs). */
 const PROMO = { de: 27.99, por: PROMO_AGORA ? PROMO_AGORA.premium : 27.99, /* 09/12: Premium 27,99 (era 29,99) */ ate: PROMO_AGORA ? Date.parse(PROMO_AGORA.ate) : 0 }; /* histórico: 26/11 27,99; 29/11 25,99 até 3h; 30/11 relâmpago 12,99/15,99 das 11h às 16h (+1.000 seguidores) */
@@ -216,10 +227,10 @@ const PROMO_HOJE = Date.now() < PROMO.ate;
 /* 29/11: no último dia (menos de 24 h para acabar) o aviso vira "até meia-noite" */
 const PROMO_HORA = ((h, m) => m ? `as ${h}h${String(m).padStart(2, '0')}${h < 12 ? ' da manhã' : ''}` : h === 0 ? 'meia-noite' : h === 12 ? 'meio-dia' : `as ${h}h${h < 12 ? ' da manhã' : ''}`)(new Date(PROMO.ate).getHours(), new Date(PROMO.ate).getMinutes()); /* hora de quem vê (MS 0h = Brasília 1h) */
 const PROMO_FIM = PROMO.ate - Date.now() < 24 * 3600e3 ? 'até ' + PROMO_HORA : 'até domingo', PROMO_FIM_M = PROMO_FIM[0].toUpperCase() + PROMO_FIM.slice(1); /* mostra o preço riscado e "Valor promocional até domingo" enquanto vale */
-const PRICE_PREMIUM = Date.now() < PROMO.ate ? PROMO.por : PROMO.de; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
+const PRICE_PREMIUM = Math.round(((Date.now() < PROMO.ate ? PROMO.por : PROMO.de) - VOLTA) * 100) / 100; // só o texto; o valor cobrado é precoPremium() em netlify/lib/comum.mjs
 /* 29/11: faixa com cronômetro da promoção (tela da Premium, adicionais, pagamento e "para sempre" da Padrão) */
 const promoResta = () => { const t = Math.max(0, Math.floor((PROMO.ate - Date.now()) / 1000)); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
-const promoRelogio = (botao) => PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 23.99 ? `Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
+const promoRelogio = (botao) => !PROMO_HOJE && VOLTA ? voltaSelo() : PROMO_HOJE && Date.now() < PROMO.ate ? `<div class="promo-rel${PROMO_AGORA.natal ? ' natal' : ''}">${PROMO_AGORA.natal ? '<i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>' : ''}${PROMO_AGORA.motivo ? `<p class="pr-fest">${PROMO_AGORA.motivo}</p>` : ''}<p class="pr-l1">🔥 Promoção ${PROMO_FIM}: ${PRICE < 23.99 ? `Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · ` : ''}Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p><p class="pr-l2">Acaba em <span class="pr-t">${promoResta()}</span></p>${botao ? `<button type="button" class="pr-btn" data-promo-prem>${ICON.sparkle}Mudar para a Premium por ${brl(PROMO.por)}</button>` : ''}</div>` : '';
 setInterval(() => { const els = document.querySelectorAll('.promo-rel, .vit-prem'); if (!els.length) return; const fim = Date.now() >= PROMO.ate; els.forEach(e => { if (fim) e.hidden = true; else { const t = e.querySelector('.pr-t'); if (t) t.textContent = promoResta(); } }); }, 1000);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
 const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
@@ -2799,7 +2810,7 @@ document.addEventListener('click', e => {
 
 const VIEWS = {
   quem() {
-    return `<p class="aviso-som"><span class="as-ic" aria-hidden="true">🔊</span><span class="as-txt">Para melhor experiência, tire o seu celular do silencioso</span></p><div class="hero-env">${envHTML({ to: 'você', initial: '' }, { static: true })}<span class="hero-raio" aria-hidden="true"></span></div>
+    return `${voltaSelo()}<p class="aviso-som"><span class="as-ic" aria-hidden="true">🔊</span><span class="as-txt">Para melhor experiência, tire o seu celular do silencioso</span></p><div class="hero-env">${envHTML({ to: 'você', initial: '' }, { static: true })}<span class="hero-raio" aria-hidden="true"></span></div>
       <h1 class="h1" tabindex="-1">Para quem é a sua <em>carta</em>?</h1>
       <div class="stack">${RECIPIENTS.filter(r => !QUEM_FORA.includes(r.id) || r.id === S.recipient).map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
       <div class="ex-links"><button class="link ex-link ex-premium" id="exPremium"><span class="emo" aria-hidden="true">👁️</span> <span class="ex-txt">Ver prévia carta Premium<span class="ex-fio" aria-hidden="true"><span>Ver prévia carta Premium</span></span></span></button>
@@ -3672,7 +3683,7 @@ async function pay(daJanela) {
     track('InitiateCheckout', { currency: 'BRL', value: valor });
     await carregarConfig();
     const querEmail = !!cfg.email && !S.semEmail; /* a carta vai sempre para o e-mail da compra (a caixinha saiu em 10/11) */
-    const j = await api('/pagar', { metodo, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
+    const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
     pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasPedido(), valor }; store.set(PED, pedido);
     if (metodo === 'cartao') { const falta = 1800 - (Date.now() - t0); if (falta > 0) await new Promise(r => setTimeout(r, falta)); location.href = j.link; return; }
     pedido.pix = { qr: (j.pix || {}).qr || '', copia: (j.pix || {}).copia || '', ate: Date.now() + ((j.pix || {}).min ? j.pix.min * 60e3 : PIX_MS) }; store.set(PED, pedido);

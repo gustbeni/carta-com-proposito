@@ -2374,3 +2374,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .ia-ok:active{background:rgba(0,0,0,.06)}
 .ia-x{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(120,120,128,.16);color:#3c3c43;font-size:13px;line-height:1;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ios-alerta,.ia-caixa{transition:none}}
+/* 13/12: selo do desconto do remarketing (?volta=1, 48 h) */
+.volta-selo{margin:10px auto 12px;max-width:420px;padding:10px 14px;border-radius:14px;border:1px solid rgba(236,193,107,.6);background:linear-gradient(135deg,rgba(236,193,107,.22),rgba(236,193,107,.07));color:var(--ink,#f6e7d8);font:500 14.5px/1.35 var(--f-sans,'DM Sans',sans-serif);text-align:center}
+.volta-selo b{color:#F7D995;font-weight:700}
+.volta-selo small{display:block;margin-top:2px;font-size:12.5px;opacity:.85}
