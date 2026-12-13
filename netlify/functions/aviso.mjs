@@ -9,7 +9,12 @@ export default async (req) => {
     pid = String(pid || "");
     let id = null;
     // confere direto no Mercado Pago, não confia no conteúdo do aviso
-    if (/^ORD[A-Z0-9]+$/i.test(pid)) id = (await mp("/v1/orders/" + pid)).external_reference;
+    if (/^ORD[A-Z0-9]+$/i.test(pid)) {
+      const o = await mp("/v1/orders/" + pid); id = o.external_reference;
+      // 13/12: registra o que mudou no pedido (sem dados do comprador), para entender Pix cancelado antes do prazo
+      const pg = ((o.transactions || {}).payments || [])[0] || {};
+      console.log("ordem", id, "status=" + o.status, "detalhe=" + (o.status_detail || "-"), "pix=" + (pg.status || "-") + "/" + (pg.status_detail || "-"), "criado=" + (o.created_date || "-"), "mudou=" + (o.last_updated_date || "-"));
+    }
     else if (/^\d+$/.test(pid)) id = (await mp("/v1/payments/" + pid)).external_reference;
     else return resposta({ ok: true });
     // Pix separados: "<id>_renova" ("Tornar ela para sempre") e "<id>_voz" (mensagem em áudio depois de pagar, 06/12).
