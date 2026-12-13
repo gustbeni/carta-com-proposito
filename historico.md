@@ -409,3 +409,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 13/12: Meta: orçamento da campanha de remarketing subiu de R$ 40 para R$ 80/dia (a pedido do dono), dividido entre o conjunto de 7 dias e o de todos (180 dias).
 - 13/12: Publicado: preço cheio riscado ao lado do valor com desconto para quem entra pelo `?volta=1` (botões do "Finalizar presente": Padrão ~~23,99~~ 19,99; Premium ~~27,99~~ 23,99; `comRisco`).
 - 13/12 17h34: Meta: orçamento do remarketing baixou de R$ 80 para R$ 30/dia (a pedido do dono) enquanto o anúncio "todos" está em "Preparando"; tarefa de hora em hora (trig_01BcQGvYn9BFMTJBHoraBPYF) volta para R$ 80 quando ele liberar.
+- 13/12 ~18h: Meta: anúncio "todos" (180 dias) liberou e começou a rodar; o dono voltou o remarketing para R$ 80/dia à mão; tarefa de hora em hora apagada.
