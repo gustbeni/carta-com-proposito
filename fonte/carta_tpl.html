@@ -3907,20 +3907,12 @@ function approve(j = {}) {
   if (!pedido.semEmail && isEmail(S.email)) acesso.email = S.email.trim().toLowerCase();
   irAcesso(pedido.id, true);
   toast('Pagamento confirmado!');
-  /* 13/12 (pedido do dono): o mais rápido possível depois de pagar: na hora aparece a oferta da voz; respondeu "Agora não" (ou fechou),
-     a carta já abre na tela (envelope com o selo); ao fechar a carta, fica o Meu acesso com link, QR e WhatsApp */
-  const c = itensAcesso().find(x => x.id === pedido.id);
-  const abrirCarta = () => { if (c && c.L && naAcesso()) { etapa('pago-abriu-carta'); openViewer(c.L, { mode: 'recipient', onMake: criarOutra }); } };
+  /* 13/12 (pedido do dono): depois de pagar, fica só no Meu acesso ("A carta para … está pronta"); a oferta da voz aparece na hora.
+     (8h40-11h35 do 13/12 a carta abria sozinha na tela depois do "Agora não"; o dono pediu para tirar) */
   if (!pedido.vozOferta) {
     pedido.vozOferta = 1; store.set(PED, pedido); vozEscolheu = false;
-    setTimeout(() => {
-      if (!naAcesso()) return;
-      vozOfertaSheet();
-      const sh = $('#sheet');
-      if (sh.hidden || !$('#vozSim')) return abrirCarta();
-      sh._onClose = () => { if (!vozEscolheu) setTimeout(abrirCarta, 200); };
-    }, 120);
-  } else setTimeout(abrirCarta, 300);
+    setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 120);
+  }
 }
 let vozEscolheu = false;
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 3,99). Aceitou: abre a carta na edição, no passo da mensagem */
