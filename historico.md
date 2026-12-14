@@ -420,3 +420,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 14/12: o botão "Começar a música" saiu de flutuante e foi para o lugar do Continuar da 1ª parte (Para <nome>): ouro maciço com filetes de luz passando por dentro; tocar nele começa a música e segue a carta. Guardado, sem publicar.
 - 14/12: botão "Começar a música" um pouco menor (46 px de altura, letra 14), para o nome ter mais destaque. Guardado, sem publicar.
 - 14/12: nome de quem recebe (1ª parte da carta, "Para <nome>") ≈ 25% maior (até 96 px; nomes longos continuam encolhendo para caber). Guardado, sem publicar.
+- 14/12: publicadas as mudanças da música do YouTube (botão "Começar a música" de ouro no lugar do Continuar, música e etapas só depois do toque) e o nome maior.
