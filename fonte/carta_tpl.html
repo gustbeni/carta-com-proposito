@@ -9,6 +9,8 @@
 <!-- Pixel da Meta -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1595171231774957');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1595171231774957&ev=PageView&noscript=1"></noscript>
+<!-- Pixel do TikTok (14/12): só carrega quando TT_PIXEL tiver o código do pixel (TikTok Ads → Ferramentas → Eventos) -->
+<script>var TT_PIXEL='';if(TT_PIXEL){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load(TT_PIXEL);ttq.page()}(window,document,"ttq")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.cloudinary.com" crossorigin>
@@ -151,7 +153,20 @@ function identificarPixel(email, id) {
   try { if (!window.fbq || !email) return; const d = { em: String(email).trim().toLowerCase(), country: 'br' }; if (id) d.external_id = String(id); window.fbq('init', '1595171231774957', d); } catch (e) {}
 }
 function track(name, params, opt) {
-  try { if (!window.fbq) return; if (PIXEL_STD.includes(name)) window.fbq('track', name, params || {}, opt || {}); else window.fbq('trackCustom', name, params || {}); } catch (e) {}
+  try { if (window.fbq) { if (PIXEL_STD.includes(name)) window.fbq('track', name, params || {}, opt || {}); else window.fbq('trackCustom', name, params || {}); } } catch (e) {}
+  trackTT(name, params, opt);
+}
+/* 14/12: o mesmo evento vai para o Pixel do TikTok (se estiver ligado). Compra = CompletePayment, com o mesmo id da compra */
+const TT_NOME = { Purchase: 'CompletePayment' };
+function trackTT(name, params, opt) {
+  try {
+    if (!window.ttq || !window.TT_PIXEL) return;
+    const p = params || {}, d = {};
+    if (p.value != null) { d.value = Number(p.value); d.currency = p.currency || 'BRL'; }
+    if (p.content_name) d.content_name = p.content_name;
+    if (name === 'Purchase' || name === 'InitiateCheckout') { d.content_type = 'product'; d.contents = [{ content_id: 'carta', content_name: 'Carta com Propósito', quantity: 1, price: d.value }]; }
+    window.ttq.track(TT_NOME[name] || name, d, opt && opt.eventID ? { event_id: opt.eventID } : undefined);
+  } catch (e) {}
 }
 
 /* ===== Ícones ===== */

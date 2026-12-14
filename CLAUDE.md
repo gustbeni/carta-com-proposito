@@ -14,7 +14,8 @@ Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 23,99**
 - **Variáveis no Netlify** (nunca no código, nunca pedir no chat): `MP_ACCESS_TOKEN`, `META_CAPI_TOKEN`, `EMAIL_USUARIO`, `EMAIL_SENHA_APP`, `NTFY_TOPICO`; opcionais `PRECO`, `PRECO_PREMIUM`, `YOUTUBE_KEY`, `META_PIXEL_ID`, `META_TEST_CODE`, `PAGAMENTO`, `PAGBANK_TOKEN`, `PAGBANK_SANDBOX`.
 - **Não invente** depoimentos, avaliações, números de clientes, preço de referência falso ou promoção falsa (valor riscado só se for a soma real do que a pessoa marcou). Vídeo encenado leva "cena ilustrativa". Sem logo do WhatsApp.
 - **Não exponha dados de compradores** (nome, e-mail, telefone) em commits, logs, textos ou ntfy.
-- Meta: Pixel `1595171231774957`; navegador e servidor mandam `Purchase` com o mesmo `eventID` `compra_<id>`. Webhook do Mercado Pago: `/api/aviso` (Order e Pagamentos).
+- Meta: Pixel `1595171231774957`; navegador e servidor mandam `Purchase` com o mesmo `eventID` `compra_<id>`.
+- TikTok (14/12): código do pixel pronto no `<head>` do `carta_tpl.html`, **desligado** até pôr o código em `var TT_PIXEL=''`. `track()` repete cada evento no TikTok (`trackTT`; `Purchase` vira `CompletePayment` com `event_id` `compra_<id>`; `escolheu_destinatario` vai como evento próprio, para o público de remarketing). Webhook do Mercado Pago: `/api/aviso` (Order e Pagamentos).
 
 ## Domínio
 
