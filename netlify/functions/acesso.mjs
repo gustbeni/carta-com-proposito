@@ -14,6 +14,7 @@ const ACESSO_MANUAL = {
   "c932eb18b13574643e244618eb6e6c96d84b8418361ec48e56c00694ed386838": ["PoByxmSHPT7g"], // 12/12: carta da Julia
   "2c17af2c012cf07d238b82bd0f454f3985a4d752adabf0b8716c90802983f414": ["t-3GKVs1GpXG"], // 12/12: carta da Ana Ramos (cartão de 33,97, 18h02 Brasília)
   "f517adfdf8915338bf8bd9738da2d19b3075b74f57750d922336ecb2c00bc9b5": ["mp:194959804264"], // 12/12: cartão de 27,98 (18h58 Brasília); o id da carta vem do pagamento no Mercado Pago
+  "410d180616e55209dbaf17f2e4db94099bda2fa18132ea261c3d5103eb2e2db9": ["la2XmAEJr-4L"], // 14/12: carta da Maddalena (Pix de 30,98, 10h50 Brasília)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
