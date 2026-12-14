@@ -3701,9 +3701,10 @@ async function pay(daJanela) {
     const querEmail = !!cfg.email && !S.semEmail; /* a carta vai sempre para o e-mail da compra (a caixinha saiu em 10/11) */
     const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
     pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasPedido(), valor }; store.set(PED, pedido);
+    if (metodo === 'cartao' && VOLTA) etapa('cartao-volta'); /* 14/12 */
     if (metodo === 'cartao') { const falta = 1800 - (Date.now() - t0); if (falta > 0) await new Promise(r => setTimeout(r, falta)); location.href = j.link; return; }
     pedido.pix = { qr: (j.pix || {}).qr || '', copia: (j.pix || {}).copia || '', ate: Date.now() + ((j.pix || {}).min ? j.pix.min * 60e3 : PIX_MS) }; store.set(PED, pedido);
-    etapa('pix-gerado');
+    etapa('pix-gerado'); if (VOLTA) etapa('pix-gerado-volta'); /* 14/12: Pix com o desconto do remarketing */
     openPix(j.pix || {}, pedido.pix.ate);
     esperarPagamento(0);
   } catch (e) { etapa('erro-pagar'); closeSheet(); if (e.dados && e.dados.erro === 'pix_recusado') pixRecusadoSheet(); else if (e.tipo === 'upload') { ocupado = false; refreshBar(); setTimeout(internetFracaSheet, 250); return; } else toast(erroTexto(e)); }

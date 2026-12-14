@@ -199,6 +199,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
     try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
     if (email) await mandarEmail(id, reg);
   };
+  if (reg.volta) console.log("pago-volta", id, "valor=" + reg.valor); // 14/12: venda com o desconto do remarketing (sem dados do comprador)
   if (fundo) fundo(depois()); else await depois();
   return true;
 }
@@ -311,7 +312,8 @@ async function avisarDono(id, reg, tok) {
   const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
   await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
     method: "POST",
-    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸\nToque para ver 👀`,
+    // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
+    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" : ""}\nToque para ver 👀`,
   }), 5000);
 }
 
