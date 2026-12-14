@@ -418,3 +418,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 14/12: carta la2XmAEJr-4L (Premium + para sempre, Pix de 30,98, 10h50 Brasília) ligada ao e-mail do cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono. **Publicado.**
 - 14/12: carta com música do YouTube/Spotify: a música não começa mais no toque do selo; primeiro tocam os efeitos de abertura (som gravado e som do nome) e depois aparece o botão "Começar a música" (evento `musica-comecar`). Instrumental segue igual. Guardado, sem publicar.
 - 14/12: o botão "Começar a música" saiu de flutuante e foi para o lugar do Continuar da 1ª parte (Para <nome>): ouro maciço com filetes de luz passando por dentro; tocar nele começa a música e segue a carta. Guardado, sem publicar.
+- 14/12: botão "Começar a música" um pouco menor (46 px de altura, letra 14), para o nome ter mais destaque. Guardado, sem publicar.
