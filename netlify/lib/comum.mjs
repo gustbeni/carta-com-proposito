@@ -298,6 +298,7 @@ export async function cartaoRecusado(id) {
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
+const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes" };
 async function avisarDono(id, reg, tok) {
   const topico = (process.env.NTFY_TOPICO || "").trim();
   if (!topico) return;
@@ -313,7 +314,8 @@ async function avisarDono(id, reg, tok) {
   await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
     method: "POST",
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
-    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" : ""}\nToque para ver 👀`,
+    // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
+    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}\nToque para ver 👀`,
   }), 5000);
 }
 
