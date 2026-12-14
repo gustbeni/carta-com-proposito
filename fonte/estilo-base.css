@@ -2392,3 +2392,4 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .fz-garante{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
 .fz-garante li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.3;opacity:.92}
 .fz-garante li b{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(243,213,138,.12);font-size:14px;flex:none}
+.sh-fin .fz-cristo{margin:12px 0 4px;text-align:center;font-family:"Lora",Georgia,serif;font-style:italic;font-size:15px;color:#f3d58a}
