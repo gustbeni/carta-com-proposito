@@ -3706,7 +3706,12 @@ function emailSheet() {
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
   const valor = comRisco(precoFinal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
+  /* 14/12 (rascunho): no topo, a miniatura da carta (foto + nome) e as garantias, para dar segurança antes de pagar */
+  const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
+  const mini = `<div class="fz-mini lt" data-theme="${L.theme}">${fz1 != null ? `<img class="fz-foto" src="${L.photos[fz1]}" alt="">` : `<span class="seal fz-seal" style="--s:46px"><span>${sealInner(L)}</span></span>`}<div class="fz-mt"><span class="fz-para">Sua carta para</span><b class="fz-nome">${esc(L.to || 'quem você ama')}</b><span class="fz-pronta"><i></i>Pronta para enviar</span></div></div>
+    <ul class="fz-garante"><li><b>⚡</b><span><strong>Chega na hora</strong> pelo link ou QR code</span></li><li><b>📱</b><span><strong>Abre em qualquer celular</strong>, sem baixar nada</span></li><li><b>✍️</b><span><strong>Dá para editar</strong> por 7 dias depois de enviar</span></li></ul>`;
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
+    ${mini}
     ${promoRelogio(false)}
     <p class="fz-sub fz-aviso"><span class="fz-ai" aria-hidden="true">👉</span><span>Pague e <b>volte para esta página</b>: a carta para <b>${esc(S.to || 'quem você ama')}</b> abre aqui na hora, depois da aprovação do pagamento.</span></p>
     <div class="pay fz-pay">
