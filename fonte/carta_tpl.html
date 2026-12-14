@@ -2669,20 +2669,18 @@ function openViewer(L, opt = {}) {
   /* 14/12 (pedido do dono): com música do YouTube/Spotify, ela não começa no selo (cortava o som da abertura e do nome).
      Primeiro passam todos os efeitos; depois aparece "Começar a música" e o toque nele dá o play (o celular deixa, porque é um toque) */
   const musicaDepois = !!L.ml && mode !== 'example';
+  /* 14/12: o Continuar da 1ª parte ("Para <nome>") vira o botão dourado "Começar a música" */
   let btnComecar = null;
   if (musicaDepois) {
-    btnComecar = document.createElement('button'); btnComecar.type = 'button'; btnComecar.className = 'l-btn som-btn som-flut som-comecar'; btnComecar.hidden = true;
-    btnComecar.innerHTML = `${ICON.music}Começar a música`; v.appendChild(btnComecar);
-    btnComecar.addEventListener('click', () => { btnComecar.hidden = true; pingE('musica-comecar'); iniciarMusica(); });
+    btnComecar = v.querySelector('.lb > .lsec .l-next');
+    if (btnComecar) {
+      btnComecar.classList.add('l-next-musica');
+      btnComecar.innerHTML = `<b class="lnm-brilho" aria-hidden="true"><i></i><i></i><i></i></b>${ICON.music}<span>Começar a música</span>`;
+      btnComecar.addEventListener('click', () => { pingE('musica-comecar'); iniciarMusica(); });
+    }
   }
-  const mostrarComecar = () => {
-    if (!btnComecar) return;
-    const t0 = Date.now();
-    const ver = () => { if (musicaIniciada || v.hidden || !btnComecar.isConnected) return; if (AbSom.tocando && Date.now() - t0 < 9000) return setTimeout(ver, 300); btnComecar.hidden = false; };
-    setTimeout(ver, reduced() ? 300 : 3800); /* depois do som do nome (≈ 3,6 s) e do som gravado da abertura */
-  };
   function iniciarMusica() {
-    if (musicaIniciada) return; musicaIniciada = true; if (btnComecar) btnComecar.hidden = true;
+    if (musicaIniciada) return; musicaIniciada = true;
     if (L.ml) {
       const alvo = v.querySelector('.mplayer .mp-alvo'); if (alvo) alvo.closest('.mplayer').classList.add('ligado');
       Som.liberar();
@@ -2716,7 +2714,7 @@ function openViewer(L, opt = {}) {
     onOpen() {
       const abrir = () => {
       cover.classList.add('gone'); scroll.classList.remove('locked'); scroll.scrollTop = 0;
-      letter.start(); mostrarComecar();
+      letter.start();
       const b = v.querySelector('.vw-bottom'); if (b) setTimeout(() => b.classList.remove('wait'), 900);
       if (fxFundo) fxFundo.classList.remove('pausa');
       setTimeout(() => { cover.hidden = true; }, 850);
