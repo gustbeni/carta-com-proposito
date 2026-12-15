@@ -132,3 +132,9 @@ Problema do dia: limite diário da busca do YouTube acabou à noite (música do 
 **Resumo (até 00h03):** 86 compras pela Meta (novo recorde), R$ 2.420,00 líquido no Mercado Pago, anúncio R$ 1.622,64 com imposto (Meta R$ 1.425,49), lucro ≈ R$ 797,36, ROAS 1,49. CARTA 2: 73 a R$ 15,16; VIDEO PRESENTE (Cópia 3): 9 a R$ 16,39 (melhor que o esperado); VIDEO NOTIFICACAO (Cópia 2): 4 a R$ 42,86 (fraco). Preço cheio.
 Funil até 20h57: começaram 1.416, carta pronta 525 (37%), tela de pagamento 458, finalizar 396, Pix gerados 87 (+8 cartão). Finalizar → Pix 22% (ontem 26%).
 Voz (3,99 desde 11h09; nos adicionais desde 14h30; frase "Pode ser curtinho" desde 22h02): até 20h57, 70 viram a janela depois de pagar, 57 "Agora não", 3 aceitaram, 1–2 vozes pagas; nos adicionais 2 marcaram e foram gravar, nenhuma gravou.
+
+## Teste: comentários de clientes no "Finalizar presente" (publicado 15/12 11h37; versão leve 11h51)
+Medida principal: "abriu-finalizar" → "pix-gerado" (cartão à parte: "tocou-pagar-cartao").
+- Antes (base): 13/12 dia todo 425 → 91 (21%); 14/12 12h–24h 219 → 45 (21%); 15/12 0h–11h37 118 → 32 (27%, manhã costuma ser melhor).
+- Depois: 15/12 11h37–12h12: 19 → 2 (amostra pequena demais).
+- Comparar no fechamento de 15/12 e 16/12 com a mesma faixa de horário dos dias anteriores (tarde/noite ≈ 20–22%).
