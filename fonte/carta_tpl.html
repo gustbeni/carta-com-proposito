@@ -272,14 +272,14 @@ function fbFaixa(raiz) {
   tr.addEventListener('scroll', () => { if (!anim && !dedo) depois(); }, { passive: true }); /* embalo depois de soltar: espera acabar */
   setTimeout(andar, 400);
 }
-const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3;
+const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3, VOLTA_ATE = Date.parse('2027-01-02T03:59:59Z'); /* 15/12 (pedido do dono): o desconto vale até o fim de 1º de janeiro (horário de MS), mesmo depois das 48 h; igual em comum.mjs */
 const VOLTA_TS = (() => { try {
   let t = Number(localStorage.getItem('volta_ts')) || 0;
   if (!t && /[?&]volta=1(&|$)/.test(location.search)) { t = Date.now(); localStorage.setItem('volta_ts', String(t)); }
-  return t && Date.now() - t < VOLTA_MS ? t : 0;
+  return t && (Date.now() - t < VOLTA_MS || Date.now() < VOLTA_ATE) ? t : 0;
 } catch (e) { return 0; } })();
 const VOLTA = VOLTA_DESC * !!VOLTA_TS;
-const voltaFim = () => { const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
+const voltaFim = () => { if (Date.now() < VOLTA_ATE) return 'quinta-feira, 1º de janeiro'; const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
 const comRisco = v => (VOLTA && !PROMO_HOJE && !editavel() ? `<s class="volta-risco">${brl(Math.round((v + VOLTA) * 100) / 100)}</s> ` : '') + brl(v); /* 13/12: preço cheio riscado (o preço real de hoje) para quem tem o desconto do remarketing */
 const voltaSelo = () => VOLTA ? `<p class="volta-selo">🎁 <b>Seu desconto de ${brl(VOLTA_DESC)} na carta está ativo</b><small>Vale até ${voltaFim()}</small></p>` : '';
 const PRICE = Math.round(((PROMO_AGORA ? PROMO_AGORA.padrao : 23.99) - VOLTA) * 100) / 100; /* 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs

@@ -46,7 +46,8 @@ export const extrasDe = (lista, plano) => {
 // 13/12: desconto do remarketing: quem entrou pelo anúncio com ?volta=1 tem R$ 4 a menos só na carta (não nos adicionais)
 // por 48 h desde a 1ª entrada pelo link (o site manda a hora dessa entrada em "volta"; mesmo valor em VOLTA_DESC no carta_tpl.html)
 export const DESCONTO_VOLTA = 4;
-export const voltaValida = t => { const n = Number(t); return n > 0 && n <= Date.now() + 10 * 60e3 && Date.now() - n < 48 * 3600e3; };
+export const VOLTA_ATE = Date.parse("2027-01-02T03:59:59Z"); // 15/12 (pedido do dono): desconto do remarketing vale até o fim de 1º/01 (MS), mesmo passadas as 48 h
+export const voltaValida = t => { const n = Number(t); return n > 0 && n <= Date.now() + 10 * 60e3 && (Date.now() - n < 48 * 3600e3 || Date.now() < VOLTA_ATE); };
 export const valorDo = (plano, extras = [], volta = false) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : precoPadrao())
   - (volta ? DESCONTO_VOLTA : 0)
   + extrasDe(extras, plano).reduce((s, k) => s + precoExtra(k, plano), 0)) * 100) / 100;
