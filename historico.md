@@ -433,3 +433,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 15/12: música instrumental nova "Glória" (cordas, coral de anjos mais forte, duas harpas, sinos, tímpano, eco de igreja) no lugar do "Fundo de adoração"; escolhida pelo dono no teste 2 (o teste 3 com violino ficou de fora). Guardado, sem publicar.
 - 15/12: publicada a música instrumental nova "Glória".
 - 15/12 19h: Pix passa a valer 10 minutos no Mercado Pago (PT10M), mas o relógio do site mostra 5 (a pedido do dono, para dar mais pressa; antes 7). Motivo: um Pix de R$ 27,98 das 18h51 foi cancelado pelo Mercado Pago com 2,5 min ('recebimento vencido'). Guardado sem publicar.
+- 15/12: publicado o Pix de 10 min no Mercado Pago com relógio de 5 no site.
