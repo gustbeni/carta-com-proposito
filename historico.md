@@ -431,3 +431,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 15/12 12h15: começou o acompanhamento da faixa de comentários (base ≈ 21% Finalizar→Pix nos dias 13 e 14), anotado em relatorios/funil-e-horarios.md.
 - 15/12 12h20: faixa de comentários também no Pix de R$ 9,97 do "Tornar a carta para sempre" (faixaComentarios() reaproveitada). Publicado 12h20.
 - 15/12: música instrumental nova "Glória" (cordas, coral de anjos mais forte, duas harpas, sinos, tímpano, eco de igreja) no lugar do "Fundo de adoração"; escolhida pelo dono no teste 2 (o teste 3 com violino ficou de fora). Guardado, sem publicar.
+- 15/12: publicada a música instrumental nova "Glória".
