@@ -239,6 +239,12 @@ const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @
   ['Muito bommmm', '@joaopedrosp._', 'joao'],
   ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', '@gustavo9821mf', 'gustavo'],
 ];
+/* 15/12: faixa de comentários reais (usada no "Finalizar presente" e no Pix do "Tornar a carta para sempre"); depois de abrir a janela, chamar fbFaixa(janela) */
+function faixaComentarios() {
+  const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
+  return `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram · arraste para o lado 👉</small></p>
+    <div class="fb-trilho"><div class="fb-fita">${[0, 1, 2].map(() => FEEDBACKS.map(fbCard).join('')).join('')}</div></div></div>`;
+}
 /* 15/12 (2ª versão, mais leve): andando sozinha, a faixa se move só com uma animação de "transform" que o celular faz na placa de vídeo
    (nenhum código rodando a cada quadro). Quando o dedo encosta, a animação para no lugar exato e vira rolagem nativa do celular
    (arrastar para frente/trás com embalo). 3 s depois de parar de mexer, volta a andar de onde a pessoa deixou.
@@ -3791,9 +3797,7 @@ function emailSheet() {
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
   /* 15/12 (pedido do dono): no lugar da miniatura e das garantias, os comentários reais de clientes passando numa faixa.
      Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
-  const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
-  const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram · arraste para o lado 👉</small></p>
-    <div class="fb-trilho"><div class="fb-fita">${[0, 1, 2].map(() => FEEDBACKS.map(fbCard).join('')).join('')}</div></div></div>`;
+  const mini = faixaComentarios();
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${mini}
     ${promoRelogio(false)}
@@ -4384,11 +4388,13 @@ async function renovarCarta(id) {
   if (!j || !j.pix || !j.pix.copia) { toast('Não conseguimos gerar o Pix agora. Tente de novo em instantes.'); return; }
   pingE('renovar-pix');
   const qr = String(j.pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(j.pix.copia);
-  openSheet(`<p class="eyebrow">Pix · ${brl(PRECO_RENOVA)}</p><h2 class="h2">Tornar a carta para sempre</h2>
+  const jr = openSheet(`<p class="eyebrow">Pix · ${brl(PRECO_RENOVA)}</p><h2 class="h2">Tornar a carta para sempre</h2>
+    ${faixaComentarios()}
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPixR">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta abre aqui na hora, e fica no ar para sempre.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por ${j.pix.min || 7} minutos</div>`);
+  if (jr) fbFaixa(jr); /* 15/12: faixa de comentários também aqui (pedido do dono) */
   $('#copyPixR').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
   const fim = Date.now() + ((j.pix.min || 7) + 1) * 60e3;
   const ver = async () => {

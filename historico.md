@@ -429,3 +429,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 15/12 12h00: desconto do remarketing (?volta=1, R$ 4) prolongado até o fim de 1º/01/2027 (MS), também para quem entrou há mais de 48 h; selo mostra "Vale até quinta-feira, 1º de janeiro". Site e servidor (VOLTA_ATE). Publicado 11h57.
 - 15/12 12h05: aparelho do dono sem o desconto do remarketing: abrir o site com ?dono=1 guarda no aparelho e esconde o desconto para sempre ali (mesmo pelo link do anúncio); ?dono=0 desfaz. Publicado 11h59.
 - 15/12 12h15: começou o acompanhamento da faixa de comentários (base ≈ 21% Finalizar→Pix nos dias 13 e 14), anotado em relatorios/funil-e-horarios.md.
+- 15/12 12h20: faixa de comentários também no Pix de R$ 9,97 do "Tornar a carta para sempre" (faixaComentarios() reaproveitada). Publicado 12h20.
