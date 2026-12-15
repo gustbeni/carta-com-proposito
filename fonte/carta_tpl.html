@@ -239,6 +239,29 @@ const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @
   ['Perfeito', '@williansouz.a', 'willian'],
   ['Muito bommmm', '@joaopedrosp._', 'joao'],
 ];
+/* 15/12: a faixa de comentários passa sozinha devagar; a pessoa pode arrastar com o dedo para o lado (ir mais rápido ou voltar)
+   e, enquanto segura ou logo depois de soltar, ela fica parada para ler. Volta a andar 4 s depois. Faz a volta sem emenda (lista repetida). */
+function fbFaixa(raiz) {
+  const tr = raiz.querySelector('.fb-trilho'); if (!tr) return;
+  let parado = 0, ult = 0, solto = true;
+  const segurar = () => { solto = false; parado = Date.now() + 4000; };
+  const soltar = () => { solto = true; parado = Date.now() + 4000; };
+  tr.addEventListener('pointerdown', segurar); tr.addEventListener('touchstart', segurar, { passive: true });
+  tr.addEventListener('pointerup', soltar); tr.addEventListener('touchend', soltar, { passive: true }); tr.addEventListener('pointercancel', soltar);
+  tr.addEventListener('wheel', () => { parado = Date.now() + 4000; }, { passive: true });
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pos = 0; /* posição com fração (o navegador arredonda o scrollLeft; somar direto nele travaria) */
+  const passo = t => {
+    if (!tr.isConnected) return;
+    const meio = tr.scrollWidth / 2;
+    if (!solto || Date.now() <= parado || reduz) pos = tr.scrollLeft;   /* a pessoa mexeu: segue de onde ela deixou */
+    else if (ult) pos += Math.min(40, t - ult) * 0.035;                /* ~35 px por segundo */
+    if (pos >= meio) pos -= meio; else if (pos < 1 && meio > 0 && !solto) pos += meio;
+    if (Math.abs(tr.scrollLeft - pos) >= 0.5) tr.scrollLeft = pos;
+    ult = t; requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
 const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3;
 const VOLTA_TS = (() => { try {
   let t = Number(localStorage.getItem('volta_ts')) || 0;
@@ -3754,7 +3777,7 @@ function emailSheet() {
   /* 15/12 (pedido do dono): no lugar da miniatura e das garantias, os comentários reais de clientes passando numa faixa.
      Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
   const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
-  const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram</small></p>
+  const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram · arraste para o lado 👉</small></p>
     <div class="fb-trilho"><div class="fb-fita">${FEEDBACKS.map(fbCard).join('')}${FEEDBACKS.map(fbCard).join('')}</div></div></div>`;
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${mini}
@@ -3769,6 +3792,7 @@ function emailSheet() {
     <p class="fz-cristo">Só Cristo Jesus salva</p> <!-- 14/12 (pedido do dono): só a escrita, sem flores nem brilho -->
     ${ajudaLinha('Dúvidas?')}`);
   card.classList.add('sh-fin');
+  fbFaixa(card); /* 15/12: faixa de comentários anda sozinha e dá para arrastar com o dedo */
   const ir = card.querySelector('#shIr');
   const atualizar = () => {
     const pix = S.pay !== 'card';
