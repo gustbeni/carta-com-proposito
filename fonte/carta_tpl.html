@@ -239,25 +239,34 @@ const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @
   ['Muito bommmm', '@joaopedrosp._', 'joao'],
   ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', '@gustavo9821mf', 'gustavo'],
 ];
-/* 15/12: a faixa de comentários passa sozinha devagar; a pessoa pode arrastar com o dedo para o lado (ir mais rápido ou voltar)
-   e, enquanto segura ou logo depois de soltar, ela fica parada para ler. Volta a andar 4 s depois. Faz a volta sem emenda (lista repetida). */
+/* 15/12: a faixa de comentários passa sozinha; a pessoa arrasta com o dedo para frente ou para trás (rolagem nativa, com o embalo do celular)
+   e ela fica parada para ler: enquanto o dedo está nela, durante o embalo e por 3 s depois. A lista vem 3 vezes:
+   a faixa fica sempre na do meio, então dá para puxar para os dois lados sem bater no fim, e o pulo de volta só acontece parada. */
 function fbFaixa(raiz) {
-  const tr = raiz.querySelector('.fb-trilho'); if (!tr) return;
-  let parado = 0, ult = 0, solto = true;
-  const segurar = () => { solto = false; parado = Date.now() + 4000; };
-  const soltar = () => { solto = true; parado = Date.now() + 4000; };
-  tr.addEventListener('pointerdown', segurar); tr.addEventListener('touchstart', segurar, { passive: true });
-  tr.addEventListener('pointerup', soltar); tr.addEventListener('touchend', soltar, { passive: true }); tr.addEventListener('pointercancel', soltar);
-  tr.addEventListener('wheel', () => { parado = Date.now() + 4000; }, { passive: true });
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pos = 0; /* posição com fração (o navegador arredonda o scrollLeft; somar direto nele travaria) */
+  const tr = raiz.querySelector('.fb-trilho'), fita = tr && tr.querySelector('.fb-fita'); if (!fita) return;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches, VEL = 0.05; /* 50 px por segundo */
+  let copia = 0, pos = 0, escrito = -1, ult = 0, dedo = false, livre = 0;
+  const medir = () => { const n = FEEDBACKS.length, c = fita.children; copia = c[n] ? c[n].offsetLeft - c[0].offsetLeft : fita.scrollWidth / 3; }; /* tamanho exato de uma cópia, com os espaços */
+  const centrar = () => { if (!copia) return; while (pos < copia) pos += copia; while (pos >= 2 * copia) pos -= copia; };
+  const escrever = v => { escrito = Math.round(v); tr.scrollLeft = escrito; };
+  medir(); pos = copia; escrever(pos);
+  const mexeu = () => { livre = performance.now() + 3000; };
+  tr.addEventListener('touchstart', () => { dedo = true; mexeu(); }, { passive: true });
+  tr.addEventListener('touchend', () => { dedo = false; mexeu(); }, { passive: true });
+  tr.addEventListener('touchcancel', () => { dedo = false; mexeu(); }, { passive: true });
+  tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') { dedo = true; mexeu(); } });
+  addEventListener('pointerup', () => { if (dedo) { dedo = false; mexeu(); } });
+  /* rolagem que não fomos nós que fizemos (dedo, embalo, roda do mouse): segue de onde a pessoa deixou */
+  tr.addEventListener('scroll', () => { if (Math.abs(tr.scrollLeft - escrito) > 1) { pos = tr.scrollLeft; mexeu(); } }, { passive: true });
+  addEventListener('resize', medir);
   const passo = t => {
     if (!tr.isConnected) return;
-    const meio = tr.scrollWidth / 2;
-    if (!solto || Date.now() <= parado || reduz) pos = tr.scrollLeft;   /* a pessoa mexeu: segue de onde ela deixou */
-    else if (ult) pos += Math.min(40, t - ult) * 0.035;                /* ~35 px por segundo */
-    if (pos >= meio) pos -= meio; else if (pos < 1 && meio > 0 && !solto) pos += meio;
-    if (Math.abs(tr.scrollLeft - pos) >= 0.5) tr.scrollLeft = pos;
+    const parada = dedo || t < livre || reduz;
+    if (!parada) {
+      if (!copia) medir();
+      if (pos < copia || pos >= 2 * copia) { centrar(); escrever(pos); } /* pulo invisível (mesma posição na outra cópia) */
+      if (ult) { pos += Math.min(50, t - ult) * VEL; if (Math.round(pos) !== escrito) escrever(pos); }
+    }
     ult = t; requestAnimationFrame(passo);
   };
   requestAnimationFrame(passo);
@@ -3778,7 +3787,7 @@ function emailSheet() {
      Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
   const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
   const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram · arraste para o lado 👉</small></p>
-    <div class="fb-trilho"><div class="fb-fita">${FEEDBACKS.map(fbCard).join('')}${FEEDBACKS.map(fbCard).join('')}</div></div></div>`;
+    <div class="fb-trilho"><div class="fb-fita">${[0, 1, 2].map(() => FEEDBACKS.map(fbCard).join('')).join('')}</div></div></div>`;
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${mini}
     ${promoRelogio(false)}

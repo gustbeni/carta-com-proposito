@@ -2409,7 +2409,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .fb-faixa{margin:4px -4px 12px}
 .fb-tit{font-size:13px;font-weight:600;color:#F3D58A;margin:0 4px 8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .fb-tit small{font-weight:400;font-size:11.5px;color:rgba(255,236,210,.6)}
-.fb-trilho{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fb-trilho{overflow:hidden} /* 15/12: sem máscara nas pontas (deixava a rolagem pesada no iPhone) */
 .fb-fita{display:flex;gap:10px;width:max-content;align-items:stretch;animation:fbPassa 70s linear infinite}
 .fb-trilho:active .fb-fita,.fb-trilho:hover .fb-fita{animation-play-state:paused}
 @keyframes fbPassa{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
@@ -2424,6 +2424,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .fb-c figcaption img{width:26px;height:26px;border-radius:50%;border:1.5px solid #F3D58A;object-fit:cover;flex:none}
 .fb-fita{align-items:flex-start}
 /* 15/12: faixa rola com o dedo (o JS faz ela andar sozinha) */
-.fb-trilho{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab}
+.fb-trilho{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:auto;cursor:grab}
+.fb-fita{will-change:transform}
 .fb-trilho::-webkit-scrollbar{display:none}
 .fb-fita{animation:none!important}
