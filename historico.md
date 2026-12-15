@@ -421,3 +421,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 14/12: botão "Começar a música" um pouco menor (46 px de altura, letra 14), para o nome ter mais destaque. Guardado, sem publicar.
 - 14/12: nome de quem recebe (1ª parte da carta, "Para <nome>") ≈ 25% maior (até 96 px; nomes longos continuam encolhendo para caber). Guardado, sem publicar.
 - 14/12: publicadas as mudanças da música do YouTube (botão "Começar a música" de ouro no lugar do Continuar, música e etapas só depois do toque) e o nome maior.
+- 15/12 11h30: "Finalizar presente": no lugar da miniatura da carta e das 3 garantias, uma faixa passando com 10 comentários reais de clientes do Instagram (texto como escreveram; só primeiro nome e inicial; sem os perfis marcados "gerado por IA"; o da Jaqueline ficou fora por ser longo). Para ao tocar. Guardado sem publicar.

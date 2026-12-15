@@ -2404,3 +2404,18 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 @keyframes lnmFio{0%{transform:translateX(-60px) skewX(-22deg)}55%,100%{transform:translateX(320px) skewX(-22deg)}}
 @keyframes lnmNota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.lnm-brilho i,.l-next.l-next-musica svg{animation:none}.lnm-brilho i{display:none}}
+
+/* 15/12: faixa de comentários reais no topo do "Finalizar presente" */
+.fb-faixa{margin:4px -4px 12px}
+.fb-tit{font-size:13px;font-weight:600;color:#F3D58A;margin:0 4px 8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fb-tit small{font-weight:400;font-size:11.5px;color:rgba(255,236,210,.6)}
+.fb-trilho{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fb-fita{display:flex;gap:10px;width:max-content;align-items:stretch;animation:fbPassa 70s linear infinite}
+.fb-trilho:active .fb-fita,.fb-trilho:hover .fb-fita{animation-play-state:paused}
+@keyframes fbPassa{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+.fb-c{margin:0;width:190px;flex:none;padding:10px 12px 9px;border-radius:14px;border:1px solid rgba(243,213,138,.55);background:linear-gradient(180deg,rgba(255,240,215,.09),rgba(255,220,170,.03));box-shadow:inset 0 0 18px rgba(255,190,110,.05);display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.fb-c.fb-l{width:265px}
+.fb-c blockquote{margin:0;font-size:12.5px;line-height:1.38;color:#FFF4E6}
+.fb-c blockquote:before{content:"“";font-family:'Playfair Display',serif;color:#F3D58A;font-size:20px;line-height:0;margin-right:2px;vertical-align:-6px}
+.fb-c figcaption{font-size:11.5px;font-weight:600;color:#F3D58A}
+@media (prefers-reduced-motion:reduce){.fb-trilho{overflow-x:auto}.fb-fita{animation:none}}

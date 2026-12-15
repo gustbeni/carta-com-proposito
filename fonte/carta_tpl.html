@@ -225,6 +225,19 @@ const PROMOS = [
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
 /* 13/12: desconto do remarketing. Quem entra pelo anúncio de remarketing (link com ?volta=1) ganha R$ 4 a menos só na carta
    (Padrão e Premium, não nos adicionais) por 48 h contadas da 1ª entrada pelo link. O servidor confere de novo (voltaValida em comum.mjs). */
+/* 15/12: comentários reais de clientes (prints do Instagram do dono), sem mudar as frases. Mostrados na faixa do "Finalizar presente". O da Jaqueline (muito longo) ficou fora para não empurrar o pagamento para baixo. */
+const FEEDBACKS = [
+  ['Fiz ontem e minha namorada amou', 'Cliente · pelo direct'],
+  ['Melhor carta da Internet, feito com muito capricho e excelente suporte, estão de parabéns 👏👏👏', 'Luca W.'],
+  ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', 'Gustavo'],
+  ['Muito bem feito, vale muita a pena,e o atendimento pós venda é muito prestativo,sua pessoa Amanda vai adorar... RECOMENDO!!!', 'Well C.'],
+  ['É linda eu fiz !!! Amei', 'Jullyanna'],
+  ['Pô galera muito legal mesmo vale muito apena garanto que parar quem for receber vai gostar muito já mandei para minha pessoa nota 10', 'M. Souza'],
+  ['Eu fiz ficou lindo recomendo muito', 'Juan P.'],
+  ['Muito bom o trabalho de vcs', 'Izaias C.'],
+  ['Perfeito', 'Willian S.'],
+  ['Muito bommmm', 'João Pedro'],
+];
 const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3;
 const VOLTA_TS = (() => { try {
   let t = Number(localStorage.getItem('volta_ts')) || 0;
@@ -3737,8 +3750,11 @@ function emailSheet() {
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   /* 14/12 (rascunho): no topo, a miniatura da carta (foto + nome) e as garantias, para dar segurança antes de pagar */
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
-  const mini = `<div class="fz-mini lt" data-theme="${L.theme}">${fz1 != null ? `<img class="fz-foto" src="${L.photos[fz1]}" alt="">` : `<span class="seal fz-seal" style="--s:46px"><span>${sealInner(L)}</span></span>`}<div class="fz-mt"><span class="fz-para">Sua carta para</span><b class="fz-nome">${esc(L.to || 'quem você ama')}</b><span class="fz-pronta"><i></i>Pronta para enviar</span></div></div>
-    <ul class="fz-garante"><li><b>⚡</b><span><strong>Chega na hora</strong> pelo link ou QR code</span></li><li><b>📱</b><span><strong>Abre em qualquer celular</strong>, sem baixar nada</span></li><li><b>✍️</b><span><strong>Dá para editar</strong> por 7 dias depois de enviar</span></li></ul>`;
+  /* 15/12 (pedido do dono): no lugar da miniatura e das garantias, os comentários reais de clientes passando numa faixa.
+     Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
+  const fbCard = ([t, q]) => `<figure class="fb-c${t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption>${q}</figcaption></figure>`;
+  const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram</small></p>
+    <div class="fb-trilho"><div class="fb-fita">${FEEDBACKS.map(fbCard).join('')}${FEEDBACKS.map(fbCard).join('')}</div></div></div>`;
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
     ${mini}
     ${promoRelogio(false)}
