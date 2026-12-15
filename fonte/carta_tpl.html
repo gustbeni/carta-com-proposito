@@ -274,6 +274,11 @@ function fbFaixa(raiz) {
 }
 const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3, VOLTA_ATE = Date.parse('2027-01-02T03:59:59Z'); /* 15/12 (pedido do dono): o desconto vale até o fim de 1º de janeiro (horário de MS), mesmo depois das 48 h; igual em comum.mjs */
 const VOLTA_TS = (() => { try {
+  /* 15/12 (pedido do dono): aparelho do dono vê sempre a carta normal, sem o desconto, mesmo entrando pelo link do anúncio.
+     Liga com ?dono=1 (fica guardado no aparelho) e desliga com ?dono=0. */
+  const dn = location.search.match(/[?&]dono=([01])(&|$)/);
+  if (dn) { if (dn[1] === '1') { localStorage.setItem('sem_volta', '1'); localStorage.removeItem('volta_ts'); } else localStorage.removeItem('sem_volta'); }
+  if (localStorage.getItem('sem_volta') === '1') return 0;
   let t = Number(localStorage.getItem('volta_ts')) || 0;
   if (!t && /[?&]volta=1(&|$)/.test(location.search)) { t = Date.now(); localStorage.setItem('volta_ts', String(t)); }
   return t && (Date.now() - t < VOLTA_MS || Date.now() < VOLTA_ATE) ? t : 0;
