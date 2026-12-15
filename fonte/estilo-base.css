@@ -2425,6 +2425,12 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .fb-fita{align-items:flex-start}
 /* 15/12: faixa rola com o dedo (o JS faz ela andar sozinha) */
 .fb-trilho{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:auto;cursor:grab}
-.fb-fita{will-change:transform}
+.fb-fita{will-change:transform;transform:translateZ(0)}
 .fb-trilho::-webkit-scrollbar{display:none}
 .fb-fita{animation:none!important}
+
+/* 15/12: tela de pagamento mais leve: raios parados (só piscam, opacidade), sem desfoque, sem sombra e fundo animados no botão Premium */
+.ir-wrap.prem::before{animation:raiosPulsa 1.6s ease-in-out infinite;filter:none;will-change:opacity}
+.ir-wrap.prem::after{will-change:opacity}
+.sh-ir.sh-prem{animation:premMexe 2.6s ease-in-out infinite;box-shadow:0 0 0 3px rgba(255,236,170,.8),0 0 26px 6px rgba(255,205,95,.7),inset 0 1px 0 rgba(255,255,255,.7);background-position:30% 50%}
+.ir-wrap.prem::before{background:repeating-conic-gradient(from 0deg,rgba(255,222,130,1) 0 5deg,rgba(255,214,110,0) 5deg 12deg)}
