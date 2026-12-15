@@ -4015,7 +4015,7 @@ function openPix(pix, ate) {
   { const cd = $('#sheet .sheet-card'); if (cd) cd.classList.add('pix-card'); } /* 08/12: X mais aparente na tela do Pix */
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
   Sfx.pix();
-  /* o Pix vale por 7 minutos (PT7M no pagar.mjs); depois disso o Mercado Pago cancela e é preciso gerar outro */
+  /* o relógio mostra 7 minutos; desde 15/12 o Mercado Pago aceita até 10 (PT10M no pagar.mjs), e quem paga depois dos 7 é aprovado ao voltar ao site */
   const end = ate || Date.now() + PIX_MS, total = Math.max(PIX_MS, end - Date.now());
   const timer = setInterval(() => {
     const left = Math.max(0, end - Date.now()), t = $('#pixTimer'); if (!t) return clearInterval(timer);
@@ -4061,7 +4061,7 @@ async function esperarPagamento(n) {
   } catch (e) {}
   /* 13/12: mais rápido: 3 min de 2 em 2 s (com a página aberta), depois de 4 em 4 até 10 min e de 8 em 8 até o fim do Pix */
   const passo = n < 90 ? (document.hidden ? 4000 : 2000) : n < 195 ? 4000 : 8000;
-  if (n < 195 + (PIX_MS - 600e3) / 8000) esperando = setTimeout(() => esperarPagamento(n + 1), passo);
+  if (n < 195 + (PIX_MS + 3 * 60e3 - 600e3) / 8000) esperando = setTimeout(() => esperarPagamento(n + 1), passo);
 }
 /* voltou do app do banco: pergunta na hora (visibilidade, foco ou a página voltando do cache) */
 const voltouAoSite = () => { if (!document.hidden && pedido && !pedido.pago) esperarPagamento(0); };
