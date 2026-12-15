@@ -225,18 +225,19 @@ const PROMOS = [
 const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now() < Date.parse(p.ate));
 /* 13/12: desconto do remarketing. Quem entra pelo anúncio de remarketing (link com ?volta=1) ganha R$ 4 a menos só na carta
    (Padrão e Premium, não nos adicionais) por 48 h contadas da 1ª entrada pelo link. O servidor confere de novo (voltaValida em comum.mjs). */
-/* 15/12: comentários reais de clientes (prints do Instagram do dono), sem mudar as frases. Mostrados na faixa do "Finalizar presente". O da Jaqueline (muito longo) ficou fora para não empurrar o pagamento para baixo. */
-const FEEDBACKS = [
-  ['Fiz ontem e minha namorada amou', 'Cliente · pelo direct'],
-  ['Melhor carta da Internet, feito com muito capricho e excelente suporte, estão de parabéns 👏👏👏', 'Luca W.'],
-  ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', 'Gustavo'],
-  ['Muito bem feito, vale muita a pena,e o atendimento pós venda é muito prestativo,sua pessoa Amanda vai adorar... RECOMENDO!!!', 'Well C.'],
-  ['É linda eu fiz !!! Amei', 'Jullyanna'],
-  ['Pô galera muito legal mesmo vale muito apena garanto que parar quem for receber vai gostar muito já mandei para minha pessoa nota 10', 'M. Souza'],
-  ['Eu fiz ficou lindo recomendo muito', 'Juan P.'],
-  ['Muito bom o trabalho de vcs', 'Izaias C.'],
-  ['Perfeito', 'Willian S.'],
-  ['Muito bommmm', 'João Pedro'],
+/* 15/12: comentários reais de clientes (prints do Instagram do dono), sem mudar as frases. Mostrados na faixa do "Finalizar presente". */
+const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @ e foto; são comentários públicos no Instagram dele) */
+  ['Fiz ontem e minha namorada amou', 'Cliente · pelo direct', 'direct'],
+  ['Melhor carta da Internet, feito com muito capricho e excelente suporte, estão de parabéns 👏👏👏', '@luca_williams', 'luca'],
+  ['Eu fiz a carta pro meu esposo! Não sei quem se emocionou mais, ele ou eu. Com o passar do tempo, vamos perdendo detalhes simples. Amamos a experiência. Muito bem feito, e dá para sentir o carinho e amor em cada detalhe da cartinha. FAÇAM, com certeza será inesquecível para ambos. ❤️', '@jaquelinebenites_', 'jaque'],
+  ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', '@gustavo9821mf', 'gustavo'],
+  ['Muito bem feito, vale muita a pena,e o atendimento pós venda é muito prestativo,sua pessoa Amanda vai adorar... RECOMENDO!!!', '@owellcosta', 'owell'],
+  ['É linda eu fiz !!! Amei', '@jullyyannnaa', 'jully'],
+  ['Pô galera muito legal mesmo vale muito apena garanto que parar quem for receber vai gostar muito já mandei para minha pessoa nota 10', '@mdsouza_22', 'mdsouza'],
+  ['Eu fiz ficou lindo recomendo muito', '@juanp_ablo8020', 'juan'],
+  ['Muito bom o trabalho de vcs', '@izaias_cabral01', 'izaias'],
+  ['Perfeito', '@williansouz.a', 'willian'],
+  ['Muito bommmm', '@joaopedrosp._', 'joao'],
 ];
 const VOLTA_DESC = 4, VOLTA_MS = 48 * 3600e3;
 const VOLTA_TS = (() => { try {
@@ -3752,7 +3753,7 @@ function emailSheet() {
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
   /* 15/12 (pedido do dono): no lugar da miniatura e das garantias, os comentários reais de clientes passando numa faixa.
      Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
-  const fbCard = ([t, q]) => `<figure class="fb-c${t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption>${q}</figcaption></figure>`;
+  const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
   const mini = `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram</small></p>
     <div class="fb-trilho"><div class="fb-fita">${FEEDBACKS.map(fbCard).join('')}${FEEDBACKS.map(fbCard).join('')}</div></div></div>`;
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>

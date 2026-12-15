@@ -2419,3 +2419,7 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .fb-c blockquote:before{content:"“";font-family:'Playfair Display',serif;color:#F3D58A;font-size:20px;line-height:0;margin-right:2px;vertical-align:-6px}
 .fb-c figcaption{font-size:11.5px;font-weight:600;color:#F3D58A}
 @media (prefers-reduced-motion:reduce){.fb-trilho{overflow-x:auto}.fb-fita{animation:none}}
+.fb-c.fb-xl{width:400px}
+.fb-c figcaption{display:flex;align-items:center;gap:7px}
+.fb-c figcaption img{width:26px;height:26px;border-radius:50%;border:1.5px solid #F3D58A;object-fit:cover;flex:none}
+.fb-fita{align-items:flex-start}
