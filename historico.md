@@ -438,3 +438,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 15/12 21h45: pixel do TikTok criado (DCGUNLBC77UE19KMB62G) e ligado no site (TT_PIXEL). Guardado sem publicar.
 - 15/12 21h55: publicado o pixel do TikTok (compra como Purchase) e o aviso da Premium com o nome dos adicionais.
 - 16/12 (madrugada): guardado sem publicar: o site anota se a pessoa veio do anúncio do TikTok (?ttclid=, guardado 7 dias no aparelho, `reg.origem`); o aviso de venda (ntfy) ganha "📱 veio do anúncio do TikTok"; log `pago-origem`; funil `chegou-tiktok` e `pix-gerado-tiktok`.
+- 16/12 ~23h45 (Brasília): publicada a marcação das vendas do TikTok.
