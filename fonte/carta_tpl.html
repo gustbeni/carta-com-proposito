@@ -3344,21 +3344,13 @@ function readyView() {
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`}
     <button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>`;
 }
-/* order bump: adicionais avulsos para quem fica na Padrão. 16/12: o quadro "Compensa mais a Premium" só aparece quando a soma passa do preço da Premium (com 27,98 mostrava "economiza −R$ 0,01") */
+/* order bump: adicionais avulsos para quem fica na Padrão. 16/12: saiu o quadro "Compensa mais a Premium" (a pedido do dono; com 27,98 mostrava "economiza −R$ 0,01"). Está no git antes de 16/12 */
 function bumpsHTML() {
-  const ex = extrasValidos(S.plano, S.extras), soma = precoTotal('padrao', ex);
+  const ex = extrasValidos(S.plano, S.extras);
   return `<div class="bumps"><p class="bumps-t">${ICON.sparkle}Deixe a sua carta ainda mais especial</p>
     ${bumpsVisiveis(ex).map(e => `<label class="bump${e.id === 'audio' ? ' bump-voz' : ''}${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span>
       <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
     ${ex.includes('fotos') || ex.includes('cine') || ex.includes('filme') || ex.includes('cabine') ? `<p class="hint bump-fotos">${ICON.image}No próximo passo você escolhe as fotos dos adicionais.</p>` : ''}
-    ${soma > PRICE_PREMIUM ? `<div class="bump-comp" role="note">
-      <p class="bc-t">${ICON.sparkle}Compensa mais a <em>Premium</em></p>
-      <div class="bc-lin"><span>Padrão com ${ex.length > 1 ? 'esses adicionais' : 'esse adicional'}</span><s>${brl(soma)}</s></div>
-      <div class="bc-lin prem"><span>Premium com tudo</span><b>${brl(PRICE_PREMIUM)}</b></div>
-      <p class="bc-eco">Você economiza ${brl(Math.round((soma - PRICE_PREMIUM) * 100) / 100)}</p>
-      <p class="bc-s">A Premium já vem com a cabine de fotos e o álbum de ouro, e ainda tem a abertura de cinema, o mini filme e 6 fotos.</p>
-      <button type="button" class="bc-btn" data-ir-premium>${ICON.sparkle}Quero a Premium por ${brl(PRICE_PREMIUM)}</button>
-    </div>` : ''}
   </div>`;
 }
 function checkoutView() {
