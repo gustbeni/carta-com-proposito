@@ -442,3 +442,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 16/12 ~10h: guardado sem publicar: o quadro "Compensa mais a Premium" nos adicionais só aparece quando a Premium sai mesmo mais barata (com a voz, 27,98, mostrava "Você economiza −R$ 0,01").
 - 16/12 ~10h: (guardado) saiu de vez o quadro "Compensa mais a Premium" dos adicionais, a pedido do dono.
 - 16/12 ~10h: (guardado) saiu também o botão dourado "QUERO A VERSÃO PREMIUM" dos adicionais e o aviso "Premium sai por menos" da janela do para sempre (só aparecia em promoção).
+- 16/12 ~10h: publicado: sem o quadro "Compensa mais a Premium", sem o botão dourado da Premium nos adicionais e sem o aviso "Premium sai por menos".
