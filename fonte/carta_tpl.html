@@ -3860,8 +3860,8 @@ function emailSheet() {
   /* 15/12 (pedido do dono): no lugar da miniatura e das garantias, os comentários reais de clientes passando numa faixa.
      Texto como a pessoa escreveu (só o primeiro nome e a inicial, sem @ nem foto). Fora: perfis que o Instagram marca como "gerado por IA". */
   const mini = faixaComentarios();
+  /* 16/12: a faixa de comentários desceu para baixo do botão de pagar (com ela no topo, o botão ficava fora da tela no celular e quase ninguém tocava em pagar) */
   const card = openSheet(`<p class="eyebrow">Finalizar presente</p>
-    ${mini}
     ${promoRelogio(false)}
     <p class="fz-sub fz-aviso"><span class="fz-ai" aria-hidden="true">👉</span><span>Pague e <b>volte para esta página</b>: a carta para <b>${esc(S.to || 'quem você ama')}</b> abre aqui na hora, depois da aprovação do pagamento.</span></p>
     <div class="pay fz-pay">
@@ -3870,6 +3870,7 @@ function emailSheet() {
     </div>
     <div class="fz-fim"><div class="ir-wrap${prem ? ' prem' : ''}"><button class="btn btn-primary w sh-ir${prem ? ' sh-prem' : ''}" id="shIr"></button></div>${linkPadrao()}</div>
     <p class="fz-seguro">${ICON.lock}Pagamento seguro pelo Mercado Pago</p>
+    ${mini}
     <p class="fz-cristo">Só Cristo Jesus salva</p> <!-- 14/12 (pedido do dono): só a escrita, sem flores nem brilho -->
     ${ajudaLinha('Dúvidas?')}`);
   card.classList.add('sh-fin');

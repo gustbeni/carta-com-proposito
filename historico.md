@@ -445,3 +445,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 16/12 ~10h: publicado: sem o quadro "Compensa mais a Premium", sem o botão dourado da Premium nos adicionais e sem o aviso "Premium sai por menos".
 - 16/12 ~10h20: (guardado) a voz saiu da tela da Premium; depois do "Quero a Premium" abre uma janela só com a voz (R$ 2,99): sim leva para gravar, agora não segue para as fotos. Funil: voz-premium-oferta / -sim / -nao.
 - 16/12 ~10h30: publicada a janela da voz depois do "Quero a Premium" (botão "Quero gravar o áudio ❤️").
+- 16/12 ~10h40: (guardado) na janela Finalizar presente, a faixa de comentários desceu para baixo do botão de pagar (no topo, o botão ficava fora da tela no celular; 8h20–10h20 só 3 de 36 tocaram em pagar).
