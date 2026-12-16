@@ -156,8 +156,8 @@ function track(name, params, opt) {
   try { if (window.fbq) { if (PIXEL_STD.includes(name)) window.fbq('track', name, params || {}, opt || {}); else window.fbq('trackCustom', name, params || {}); } } catch (e) {}
   trackTT(name, params, opt);
 }
-/* 14/12: o mesmo evento vai para o Pixel do TikTok (se estiver ligado). Compra = CompletePayment, com o mesmo id da compra */
-const TT_NOME = { Purchase: 'CompletePayment' };
+/* 14/12: o mesmo evento vai para o Pixel do TikTok (se estiver ligado), com o mesmo id da compra. 15/12: compra vai como 'Purchase' ("Compras" no funil do TikTok; antes 'CompletePayment', nome antigo) */
+const TT_NOME = {};
 function trackTT(name, params, opt) {
   try {
     if (!window.ttq || !window.TT_PIXEL) return;
