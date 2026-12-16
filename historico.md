@@ -447,3 +447,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 16/12 ~10h30: publicada a janela da voz depois do "Quero a Premium" (botão "Quero gravar o áudio ❤️").
 - 16/12 ~10h40: (guardado) na janela Finalizar presente, a faixa de comentários desceu para baixo do botão de pagar (no topo, o botão ficava fora da tela no celular; 8h20–10h20 só 3 de 36 tocaram em pagar).
 - 16/12 ~10h50: (guardado) Finalizar presente compacto: comentários de volta no topo (menores, 3 linhas), "Pague e volte" menor, Pix/Cartão mais baixos; botão de pagar aparece sem rolar no iPhone 13, SE e Instagram.
+- 16/12 ~10h55: publicado o Finalizar presente compacto (botão de pagar visível sem rolar).
