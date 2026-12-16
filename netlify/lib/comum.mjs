@@ -200,6 +200,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
     try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
     if (email) await mandarEmail(id, reg);
   };
+  if (reg.origem) console.log("pago-origem", id, reg.origem, "valor=" + reg.valor); // 16/12: venda que veio do anúncio do TikTok ou da Meta
   if (reg.volta) console.log("pago-volta", id, "valor=" + reg.valor); // 14/12: venda com o desconto do remarketing (sem dados do comprador)
   if (fundo) fundo(depois()); else await depois();
   return true;
@@ -317,7 +318,7 @@ async function avisarDono(id, reg, tok) {
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
     // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
-    body: `${premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}\nToque para ver 👀`,
+    body: `${premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}\nToque para ver 👀`,
   }), 5000);
 }
 

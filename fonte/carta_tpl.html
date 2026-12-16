@@ -290,6 +290,14 @@ const VOLTA_TS = (() => { try {
   return t && (Date.now() - t < VOLTA_MS || Date.now() < VOLTA_ATE) ? t : 0;
 } catch (e) { return 0; } })();
 const VOLTA = VOLTA_DESC * !!VOLTA_TS;
+/* 16/12: de onde veio a pessoa. O anúncio do TikTok põe ?ttclid= no link (o da Meta, ?fbclid=). Fica guardado 7 dias neste aparelho e vai junto no pedido (reg.origem), para o aviso de venda dizer "veio do TikTok". Funil: chegou-tiktok, pix-gerado-tiktok */
+const ORIGEM = (() => { try {
+  const q = new URLSearchParams(location.search);
+  const o = (q.get('ttclid') || /tiktok/i.test(q.get('utm_source') || '')) ? 'tiktok' : q.get('fbclid') ? 'meta' : '';
+  if (o) { localStorage.setItem('cp_origem', JSON.stringify({ o, t: Date.now() })); if (o === 'tiktok') new Image().src = '/e.gif?s=chegou-tiktok'; return o; }
+  const s = JSON.parse(localStorage.getItem('cp_origem') || 'null');
+  return s && Date.now() - s.t < 7 * 864e5 ? s.o : '';
+} catch (e) { return ''; } })();
 const voltaFim = () => { if (Date.now() < VOLTA_ATE) return 'quinta-feira, 1º de janeiro'; const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
 const comRisco = v => (VOLTA && !PROMO_HOJE && !editavel() ? `<s class="volta-risco">${brl(Math.round((v + VOLTA) * 100) / 100)}</s> ` : '') + brl(v); /* 13/12: preço cheio riscado (o preço real de hoje) para quem tem o desconto do remarketing */
 const voltaSelo = () => VOLTA ? `<p class="volta-selo">🎁 <b>Seu desconto de ${brl(VOLTA_DESC)} na carta está ativo</b><small>Vale até ${voltaFim()}</small></p>` : '';
@@ -3834,12 +3842,12 @@ async function pay(daJanela) {
     track('InitiateCheckout', { currency: 'BRL', value: valor });
     await carregarConfig();
     const querEmail = !!cfg.email && !S.semEmail; /* a carta vai sempre para o e-mail da compra (a caixinha saiu em 10/11) */
-    const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
+    const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, origem: ORIGEM || undefined, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
     pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasPedido(), valor }; store.set(PED, pedido);
     if (metodo === 'cartao' && VOLTA) etapa('cartao-volta'); /* 14/12 */
     if (metodo === 'cartao') { const falta = 1800 - (Date.now() - t0); if (falta > 0) await new Promise(r => setTimeout(r, falta)); location.href = j.link; return; }
     pedido.pix = { qr: (j.pix || {}).qr || '', copia: (j.pix || {}).copia || '', ate: Date.now() + ((j.pix || {}).min ? j.pix.min * 60e3 : PIX_MS) }; store.set(PED, pedido);
-    etapa('pix-gerado'); if (VOLTA) etapa('pix-gerado-volta'); /* 14/12: Pix com o desconto do remarketing */
+    etapa('pix-gerado'); if (VOLTA) etapa('pix-gerado-volta'); if (ORIGEM === 'tiktok') etapa('pix-gerado-tiktok'); /* 14/12: Pix com o desconto do remarketing */
     openPix(j.pix || {}, pedido.pix.ate);
     esperarPagamento(0);
   } catch (e) { etapa('erro-pagar'); closeSheet(); if (e.dados && e.dados.erro === 'pix_recusado') pixRecusadoSheet(); else if (e.tipo === 'upload') { ocupado = false; refreshBar(); setTimeout(internetFracaSheet, 250); return; } else toast(erroTexto(e)); }

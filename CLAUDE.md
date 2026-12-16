@@ -15,7 +15,7 @@ Site que vende uma **carta cristã digital personalizada**: **Padrão R$ 23,99**
 - **Não invente** depoimentos, avaliações, números de clientes, preço de referência falso ou promoção falsa (valor riscado só se for a soma real do que a pessoa marcou). Vídeo encenado leva "cena ilustrativa". Sem logo do WhatsApp.
 - **Não exponha dados de compradores** (nome, e-mail, telefone) em commits, logs, textos ou ntfy.
 - Meta: Pixel `1595171231774957`; navegador e servidor mandam `Purchase` com o mesmo `eventID` `compra_<id>`.
-- TikTok (14/12): código do pixel no `<head>` do `carta_tpl.html`; pixel `DCGUNLBC77UE19KMB62G` ("Carta com Propósito", criado 15/12 na Central de Negócios) em `var TT_PIXEL`. `track()` repete cada evento no TikTok (`trackTT`; `Purchase` vai como `Purchase` ("Compras" no TikTok; até 15/12 era `CompletePayment`) com `event_id` `compra_<id>`; `escolheu_destinatario` vai como evento próprio, para o público de remarketing). Webhook do Mercado Pago: `/api/aviso` (Order e Pagamentos).
+- TikTok (14/12): código do pixel no `<head>` do `carta_tpl.html`; pixel `DCGUNLBC77UE19KMB62G` ("Carta com Propósito", criado 15/12 na Central de Negócios) em `var TT_PIXEL`. `track()` repete cada evento no TikTok (`trackTT`; `Purchase` vai como `Purchase` ("Compras" no TikTok; até 15/12 era `CompletePayment`) com `event_id` `compra_<id>`; `escolheu_destinatario` vai como evento próprio, para o público de remarketing). Origem (16/12): `?ttclid=` (ou `utm_source=tiktok`) vira `ORIGEM` (7 dias no aparelho) → `reg.origem` no pedido; ntfy "📱 veio do anúncio do TikTok", log `pago-origem`, funil `chegou-tiktok`/`pix-gerado-tiktok`. Webhook do Mercado Pago: `/api/aviso` (Order e Pagamentos).
 
 ## Domínio
 
