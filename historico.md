@@ -434,3 +434,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 15/12: publicada a música instrumental nova "Glória".
 - 15/12 19h: Pix passa a valer 10 minutos no Mercado Pago (PT10M), mas o relógio do site mostra 5 (a pedido do dono, para dar mais pressa; antes 7). Motivo: um Pix de R$ 27,98 das 18h51 foi cancelado pelo Mercado Pago com 2,5 min ('recebimento vencido'). Guardado sem publicar.
 - 15/12: publicado o Pix de 10 min no Mercado Pago com relógio de 5 no site.
+- 15/12 21h20: aviso de venda (ntfy) da Premium diz cada adicional pelo nome ("Premium + voz + para sempre"); antes dizia "+ áudio" para qualquer adicional. Guardado sem publicar.

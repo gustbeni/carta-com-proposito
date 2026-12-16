@@ -316,7 +316,8 @@ async function avisarDono(id, reg, tok) {
     method: "POST",
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
-    body: `${premium ? "Premium" + (nAd ? " + áudio" : "") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}\nToque para ver 👀`,
+    // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
+    body: `${premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}\nToque para ver 👀`,
   }), 5000);
 }
 
