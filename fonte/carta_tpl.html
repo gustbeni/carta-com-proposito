@@ -3970,7 +3970,7 @@ function vitSheet() {
     <h2 class="h2">Quer que a carta dure <em>para sempre</em>?</h2>
     <p class="vit-txt">Na versão ${S.plano === 'premium' ? 'Premium' : 'Padrão'}, a carta fica no ar por <b>7&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
     <p class="vit-preco">+ ${brl(vitPreco)}</p>
-    ${S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium</b> sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
+    ${false && S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium</b> sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
     <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
     <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 7 dias · ${brl(sem)}</button></div>`);
   card.querySelector('#vitSim').addEventListener('click', () => {
@@ -4334,7 +4334,7 @@ function updateChrome() {
 function querPremiumDosAdicionais() { S.plano = 'premium'; save(); track('escolheu_premium'); toast('Agora é Premium ✨'); go(idxPasso('extras'), 'fwd'); }
 function refreshBar() {
   const bar = $('#bar'), nx = $('#nextBtn'), note = $('#barNote'), eye = $('#eyeBtn'), bp = $('#barPrem');
-  const todos = S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'adicionais' && (ex => precoTotal('padrao', ex) >= PRICE_PREMIUM - 0.01)(extrasValidos(S.plano, S.extras)); /* só quando a soma já chegou no preço da Premium (27/11: marcar a cabine não oferece mais a Premium) */
+  const todos = false; /* 16/12: saiu o botão dourado "QUERO A VERSÃO PREMIUM" dos adicionais (a pedido do dono, junto com o quadro "Compensa mais a Premium"). Antes: aparecia quando a soma dos adicionais chegava no preço da Premium */
   document.body.classList.toggle('bar-junto', S.view === 'step' && !!STEPS[S.step] && STEPS[S.step].id === 'adicionais'); /* nos adicionais, os botões ficam logo abaixo do texto */
   const somaEx = precoTotal('padrao', extrasValidos(S.plano, S.extras));
   if (bp) { bp.hidden = !todos; bp.innerHTML = `${ICON.sparkle}<span class="bp-t">QUERO A VERSÃO PREMIUM<small>${somaEx > PRICE_PREMIUM ? `de <s>${brl(somaEx)}</s> por ${brl(PRICE_PREMIUM)} · com tudo` : `${brl(PRICE_PREMIUM)} · com tudo`}</small></span>`; note.hidden = todos; bar.classList.toggle('com-prem', todos); }
