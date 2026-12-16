@@ -3023,8 +3023,6 @@ const VIEWS = {
         ${item('Mini filme do casal', 'Mais 7 fotos viram um filminho com transições, frases românticas, música e uma tela final especial.')}
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
       </ul>
-      ${(() => { const on = (S.extras || []).includes('audio'); /* 09/12: só a voz como adicional na Premium, por 2,99 */
-        return `<div class="bumps prem-bumps"><label class="bump bump-voz${on ? ' on' : ''}"><input type="checkbox" data-extra="audio"${on ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span><span class="bump-txt"><i class="bump-novo">Novidade</i><b class="bump-voz-t"><span class="vo-bal">${MIC}</span><span class="vo-txt">Mensagem com a sua voz</span></b><small>Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span></small></span><strong>+ ${brl(AUDIO_PREMIUM)}</strong></label></div>`; })()}
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
       <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button></div>`;
   },
@@ -4088,6 +4086,28 @@ let vozEscolheu = false;
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 3,99). Aceitou: abre a carta na edição, no passo da mensagem */
 /* 06/12: depois que a janela da voz apareceu (fechou no X, "Agora não" ou desistiu de gravar), fica um quadro na carta pronta para adicionar depois */
 const vozJaOferecida = id => { try { return (store.get('cp2:vozVista') || []).includes(id); } catch (e) { return false; } };
+/* 16/12: depois do "Quero a Premium", janela oferecendo só a voz (R$ 2,99). Sim → marca a voz e leva para gravar; Agora não (ou fechar) → segue para as fotos da Premium */
+function vozPremiumSheet() {
+  etapa('voz-premium-oferta');
+  let feito = false;
+  const seguir = () => { if (feito) return; feito = true; go(idxPasso('extras'), 'fwd'); };
+  const nome = (S.to || '').trim();
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Sua carta agora é Premium ✨</p>
+    <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
+    <p><i class="bump-novo">Novidade</i></p>
+    <h2 class="h2">Que tal ${nome ? esc(nome) + ' ouvir' : 'colocar'} <em>a sua voz</em>?</h2>
+    <p class="vit-txt">Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.</p>
+    <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
+    <p class="vit-preco">+ ${brl(AUDIO_PREMIUM)}</p>
+    <button class="btn btn-primary w vit-sim" id="vpSim">${MIC}Quero gravar minha voz</button>
+    <button class="btn btn-ghost w vit-nao" id="vpNao">Agora não</button></div>`, seguir);
+  card.querySelector('#vpSim').addEventListener('click', () => {
+    feito = true; etapa('voz-premium-sim');
+    S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'audio'); S.vozDaLista = true; save(); refreshBar();
+    closeSheet(); setTimeout(() => go(idxPasso('mensagem'), 'fwd'), 200);
+  });
+  card.querySelector('#vpNao').addEventListener('click', () => { etapa('voz-premium-nao'); closeSheet(); });
+}
 function vozOfertaSheet() {
   const c = itensAcesso().find(x => x.id === (pedido && pedido.id)); if (!c) return;
   const paga = vozPaga(); if (paga && c.L && audioOk(c.L.au)) return; /* já pagou e já gravou */
@@ -4237,7 +4257,7 @@ function next() {
     if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
-    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } return go(idxPasso('extras'), 'fwd'); } // o botão de baixo é o "Quero a versão Premium"
+    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } if (!(S.extras || []).includes('audio') && !editavel()) return vozPremiumSheet(); return go(idxPasso('extras'), 'fwd'); } /* 16/12: a voz saiu da tela da Premium; depois do "Quero a Premium" abre a janela vozPremiumSheet */ // o botão de baixo é o "Quero a versão Premium"
     if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
     if (st.id === 'adicionais') { ui.editando = false; return verCartaFinal(); }
     if (ui.editando) return voltarParaPronta();
