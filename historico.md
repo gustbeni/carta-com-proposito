@@ -449,4 +449,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 16/12 ~10h50: (guardado) Finalizar presente compacto: comentários de volta no topo (menores, 3 linhas), "Pague e volte" menor, Pix/Cartão mais baixos; botão de pagar aparece sem rolar no iPhone 13, SE e Instagram.
 - 16/12 ~10h55: publicado o Finalizar presente compacto (botão de pagar visível sem rolar).
 - 16/12 ~11h: publicado o "Pague e volte" menor no Finalizar presente.
-- 16/12 22h10: carta do Mateus (rw2OJDL9nANG, cartão de 23,99, 21h50 Brasília) ligada ao e-mail da cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono, para ela editar a música. Guardado sem publicar.
+- 16/12 22h10: carta do Mateus (rw2OJDL9nANG, cartão de 23,99, 21h50 Brasília) ligada ao e-mail da cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono, para ela editar a música. **Publicado.**
