@@ -1980,11 +1980,11 @@ body::before{background:#2A0309}
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
 .ed-pedido{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
 .ed-pedido .nt-sub{margin:0}
-#edCampo{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(239,200,106,.55);background:rgba(20,8,42,.55);color:#FFF1CE;font:600 20px/1.4 var(--f-ink);resize:none;outline:none;text-align:center;box-shadow:inset 0 0 18px rgba(255,210,120,.08)}
-#edCampo::placeholder{color:rgba(255,236,190,.45)}
-#edCampo:focus{border-color:#F3D27A;box-shadow:0 0 0 3px rgba(243,210,122,.18),inset 0 0 18px rgba(255,210,120,.1)}
-#edCampo.treme{animation:edTreme .4s ease}
-@keyframes edTreme{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* 17/12: a oração é escolhida por quem dá a carta; quem recebe só lê e ela sobe sozinha para o céu (pedido do dono) */
+.ed-oracao{margin:0;max-width:32ch;font:italic 400 clamp(20px,5.6vw,23px)/1.55 var(--f-display);color:#FFF1CE;text-wrap:balance;text-shadow:0 0 12px rgba(255,210,130,.35);transition:opacity 1.2s ease}
+.ed-oracao .wd{display:inline-block;white-space:nowrap}
+.ed-oracao .ch{animation-name:edLetra;animation-duration:.7s}
+.ed-oracao.subiu{opacity:.7}
 .ed-sec>.ed-voo{position:absolute;z-index:5;width:14px;height:14px;margin:-7px;border-radius:50%;background:#FFFBEA;box-shadow:0 0 12px 4px rgba(255,220,130,.95),0 0 28px 10px rgba(255,190,80,.5);pointer-events:none}
 .ed-voo::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,#FFF8DC,rgba(255,240,200,0));transform-origin:0 50%;transform:rotate(var(--rastro,90deg))}
 .ed-fim{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
@@ -2707,17 +2707,12 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       <p class="ed-txt" id="edTxt"></p>
     </div>
     <div class="ed-pedido" id="edPedido" hidden>
-      <p class="ed-aviso" id="edAviso" hidden></p><p class="ed-k" id="edVez">Agora é a sua vez</p>
-      <p class="nt-sub">Faça a sua oração pelo casal: escreva o seu desejo ou escolha uma oração pronta.</p>
-      <textarea id="edCampo" maxlength="200" rows="2" placeholder="Eu desejo…" aria-label="O seu desejo"></textarea>
-      <p class="ed-ou" id="edOu">ou escolha uma oração</p>
-      <div class="ed-oras" id="edOras"><button type="button" class="ed-ora" aria-pressed="false">Que Deus abençoe o nosso amor e nos guarde juntos todos os dias, em nome de Jesus Cristo, amém.</button><button type="button" class="ed-ora" aria-pressed="false">Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.</button><button type="button" class="ed-ora" aria-pressed="false">Que Deus seja o centro da nossa história, hoje e sempre, em nome de Jesus Cristo, amém.</button><button type="button" class="ed-ora" aria-pressed="false">Que nunca falte entre nós paciência, perdão e carinho, em nome de Jesus Cristo, amém.</button><button type="button" class="ed-ora" aria-pressed="false">Senhor, realiza os sonhos que sonhamos juntos, no Teu tempo, em nome de Jesus Cristo, amém.</button><button type="button" class="ed-ora" aria-pressed="false">Que o nosso amor cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.</button></div>
-      <button type="button" class="nt-btn" id="edManda">✦ Mandar para o céu</button>
+      <p class="ed-k">Nossa oração</p>
+      <p class="ed-oracao" id="edOracao"></p>
     </div>
     <div class="ed-fim" id="edFim" hidden aria-live="polite">
-      <p class="ed-ok">A sua oração subiu até o céu ✨</p>
+      <p class="ed-ok">A nossa oração subiu até o céu ✨</p>
       <blockquote class="l-verse"><p class="chars" id="edVerso"></p><cite>Salmos 37:4</cite></blockquote>
-      <button type="button" class="nt-btn sec" id="edOutro">Fazer outro desejo</button>
     </div>
   </section>
 
@@ -2890,6 +2885,7 @@ const Musica = (() => {
 const LEGENDAS = ["Com você qualquer data é especial", "Amo sua companhia", "Você é meu presente", "Nossos dias mais felizes", "Meu lugar favorito é ao seu lado", "Que venham muitos anos juntos", "Meu milagre é você"];
 const MENSAGEM = '{para}, eu agradeço a Deus todos os dias por você. Foi o Senhor quem guiou o meu caminho até o seu, e cada dia ao seu lado é prova do cuidado d\'Ele. Que este dia nos lembre do maior presente que já recebemos, e que o nosso amor seja sempre um reflexo do amor d\'Ele.';
 const MOTIVOS = ['Porque você sorri como criança com as coisas simples.', 'Porque você ora por mim, mesmo quando eu não peço.', 'Porque o seu abraço é o meu lugar favorito.', 'Porque com você até os dias difíceis ficam leves.', 'Porque Deus me deu você, e você é o meu presente.', 'Porque ao seu lado todo dia parece festa.'];
+const ORACAO_PADRAO = 'Que Deus abençoe o nosso amor e nos guarde juntos todos os dias, em nome de Jesus Cristo, amém.';
 const DESEJO_PADRAO = 'Que neste novo ano Deus continue cuidando de você, realize os sonhos do seu coração, e que a gente viva cada dia de mãos dadas.';
 /* 17/12: dados da carta. O site (página de cima) deixa a carta em window.__natalL antes de abrir esta página;
    sem dados (link direto ou prévia), mostra o exemplo da Ana e do Gabriel. */
@@ -2919,6 +2915,7 @@ const NL = (() => {
     mensagem: t(L.message, 1500) || fill(MENSAGEM),
     motivos: motivos.length ? motivos : MOTIVOS,
     desejo: t(L.desejo, 300) || DESEJO_PADRAO,
+    oracao: t(L.oracao, 420) || ORACAO_PADRAO,
     voz
   };
 })();
@@ -3746,7 +3743,7 @@ const Som = (() => {
     function cena(i) {
       const sh = document.createElement('div'); sh.className = `fm-shot t-${trans[i % trans.length]} kb${i % 4}`;
       sh.innerHTML = `<img src="${FOTOS[i]}" alt="">`; stage.appendChild(sh);
-      void sh.offsetWidth; sh.classList.add('on'); Som.cena(i);
+      void sh.offsetWidth; sh.classList.add('on'); /* 17/12: sem sino a cada foto (pedido do dono) */
       const ant = stage.children[stage.children.length - 2]; if (ant) { ant.classList.add('sai'); setTimeout(() => ant.remove(), 1400); }
       txt.classList.remove('on'); later(() => { txt.textContent = FRASES[i % FRASES.length]; txt.classList.add('on'); }, 500);
     }
@@ -3799,20 +3796,28 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; window.ntFeito && ntFeito('ed'); }, t); }, 700);
+    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); setTimeout(orar, 900); }, t); }, 700);
   });
-  const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu'), oras = $('edOras');
-  /* orações prontas: tocar em uma coloca ela no campo (dá para mudar depois) */
-  const marca = b => oras.querySelectorAll('.ed-ora').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-  oras.addEventListener('click', e => { const b = e.target.closest('.ed-ora'); if (!b) return; campo.value = b.textContent; marca(b); try { if (navigator.vibrate) navigator.vibrate(10); } catch (er) {} });
-  campo.addEventListener('input', () => { const b = [...oras.children].find(x => x.textContent === campo.value); marca(b || null); });
-  $('edManda').addEventListener('click', () => {
-    let txt = campo.value.trim(); if (txt && !/am[eé]m[.!]*$/i.test(txt)) { txt = txt.replace(/[.!\s]+$/, '') + ', em nome de Jesus Cristo, amém.'; campo.value = txt; }
-    if (!txt) { [campo, oras].forEach(el => el.classList.remove('treme', 'lembra')); void campo.offsetWidth; campo.classList.add('treme'); oras.classList.add('lembra'); $('edOu').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    campo.blur();
-    /* o desejo vira uma estrelinha e voa até um lugar do céu, onde fica brilhando */
-    const rc = campo.getBoundingClientRect(), rs = sec.getBoundingClientRect();
-    /* destino: um ponto do céu que esteja na tela, acima do campo */
+  const sec = $('edSec'), ceu = $('edCeu'), ora = $('edOracao');
+  /* 17/12: a oração de quem deu a carta aparece letra por letra e, depois de dar tempo de ler, sobe sozinha para o céu (quem recebe não precisa fazer nada) */
+  let orou = false;
+  function orar() {
+    if (orou) return; orou = true;
+    const ped = $('edPedido'); ped.hidden = false;
+    const t = letras(ora, NL.oracao, 38);
+    setTimeout(() => ped.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+    setTimeout(subir, t + Math.min(4500, 1800 + NL.oracao.length * 22));
+  }
+  function subir() {
+    const fim = () => {
+      ora.classList.add('subiu'); const f = $('edFim'); f.hidden = false;
+      const p = $('edVerso'); p.classList.remove('lit'); const t = letras(p, VERSO, 34); setTimeout(() => p.classList.add('lit'), t);
+      setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+      window.ntFeito && ntFeito('ed');
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) { fim(); return; }
+    /* a oração vira uma estrelinha e voa até um lugar do céu, onde fica brilhando */
+    const rc = ora.getBoundingClientRect(), rs = sec.getBoundingClientRect();
     const topo = Math.max(rs.top, 0) + 30, base = Math.max(topo + 40, rc.top - 90);
     const ax = rs.width * (.12 + Math.random() * .76), ay = topo + Math.random() * (base - topo) - rs.top;
     const px = ax / rs.width * 100, py = ay / rs.height * 100;
@@ -3820,17 +3825,10 @@ const Som = (() => {
     const v = document.createElement('i'); v.className = 'ed-voo'; v.style.left = x0 + 'px'; v.style.top = y0 + 'px';
     v.style.setProperty('--rastro', (Math.atan2(y0 - ay, x0 - ax) * 180 / Math.PI).toFixed(0) + 'deg');
     sec.appendChild(v); Som.desejo();
-    campo.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9) translateY(-10px)' }], { duration: 500, fill: 'forwards' });
     const dx = ax - x0, dy = ay - y0;
     const voo = v.animate([{ transform: 'translate(0,0) scale(.4)' }, { transform: `translate(${dx * .35}px,${dy * .6}px) scale(1.2)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.8)` }], { duration: 1700, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' });
-    voo.onfinish = () => {
-      v.remove(); const n = document.createElement('i'); n.className = 'nova'; n.style.left = px + '%'; n.style.top = py + '%'; ceu.appendChild(n); Som.chegou();
-      $('edPedido').hidden = true; const f = $('edFim'); f.hidden = false;
-      const p = $('edVerso'); p.classList.remove('lit'); const t = letras(p, VERSO, 34); setTimeout(() => p.classList.add('lit'), t);
-      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-  });
-  $('edOutro').addEventListener('click', () => { $('edFim').hidden = true; campo.value = ''; marca(null); campo.getAnimations().forEach(a => a.cancel()); $('edPedido').hidden = false; campo.focus(); });
+    voo.onfinish = () => { v.remove(); const n = document.createElement('i'); n.className = 'nova'; n.style.left = px + '%'; n.style.top = py + '%'; ceu.appendChild(n); Som.chegou(); fim(); };
+  }
 })();
 </script>
 
@@ -3969,13 +3967,5 @@ const Som = (() => {
   new MutationObserver(() => { if (!s.classList.contains('np-espera')) setTimeout(() => { if (visivel()) entra(); }, 500); }).observe(s, { attributes: true, attributeFilter: ['class'] });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !s.classList.contains('np-espera')) { io.disconnect(); entra(); } }, { threshold: .35 }); io.observe(s); } else entra();
   $('fimDeNovo').addEventListener('click', () => { try { scrollTo(0, 0); } catch (e) {} location.reload(); });
-})();
-</script>
-<script>
-/* 17/12: "Agora é a sua vez" leva o nome de quem recebe; na prévia, um aviso diz que essa parte é para ela (pedido do dono) */
-(() => {
-  const nome = (typeof NL !== 'undefined' && NL.para) || '', vez = document.getElementById('edVez'), av = document.getElementById('edAviso');
-  if (vez && nome) vez.textContent = 'Agora é a sua vez, ' + nome;
-  if (av && document.documentElement.classList.contains('com-barra')) { av.textContent = nome ? '✦ Esta parte é para ' + nome + ': quando receber a carta, ' + nome + ' escreve aqui o próprio desejo e manda para o céu.' : '✦ Esta parte é para quem recebe: quando receber a carta, a pessoa escreve aqui o próprio desejo e manda para o céu.'; av.hidden = false; }
 })();
 </script>
