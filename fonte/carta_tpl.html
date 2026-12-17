@@ -617,8 +617,8 @@ const EXAMPLE = {
   reasons: ['Seu sorriso logo cedo', 'O jeito que você ora por nós', 'Seu abraço que acalma', 'Como você me faz rir', 'Sua fé que me inspira', 'Você me faz querer ser melhor'],
   prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', theme: 'rosa'
 };
-/* fotos das prévias (casais felizes); a 4 é a foto final, revelada na câmera */
-const EXEMPLO_FOTOS = n => '/img/exemplo/casal' + n + '.jpg';
+/* fotos das prévias (casal no pôr do sol, desde 17/12; antes casal1-7.jpg, no git); a 4 é a foto final, revelada na câmera */
+const EXEMPLO_FOTOS = n => '/img/exemplo/por-do-sol' + n + '.jpg';
 function fotosExemplo(plano) {
   const f = [1, 2, 3, 4].map(EXEMPLO_FOTOS);
   if (plano !== 'premium') return f;
