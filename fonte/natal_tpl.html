@@ -1502,13 +1502,12 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 @keyframes npBalanca{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 @keyframes npSacode{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}}
 .np-tampa{transform-box:view-box;transform-origin:130px 100px}
-.np-pote.sacode .np-tampa{animation:npTampa .6s ease}
 @keyframes npTampa{35%{transform:translateY(-14px) rotate(-6deg)}65%{transform:translateY(2px) rotate(2deg)}}
 .np-glow{position:absolute;left:50%;top:60%;width:118%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,210,122,.55),rgba(255,74,94,.18) 45%,transparent 70%);will-change:transform,opacity;animation:npGlow 3s ease-in-out infinite} /* brilho fora do SVG: anima sem redesenhar o pote */
 @keyframes npGlow{0%,100%{opacity:.6;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 .np.todos .np-glow{animation-duration:1.2s}
 @keyframes npPisca{50%{opacity:.25}}
-.np-mexe{position:relative;transform-origin:50% 94%}
+.np-mexe{position:relative;transform-origin:50% 94%;will-change:transform}
 .np-pote.sacode .np-mexe{animation:npSacode .6s ease}
 .np-vidro{position:absolute;left:19.2%;top:33%;width:61.5%;height:58.8%;border-radius:26% 26% 12% 12%/16% 16% 6% 6%;overflow:hidden;pointer-events:none}
 .np-vidro i{position:absolute;top:-3%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.9;will-change:transform;animation:npNeve var(--t) linear var(--d) infinite}
@@ -1518,7 +1517,7 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 
 .np-papel{transform-box:fill-box;transform-origin:center}
 @keyframes npBoia{50%{transform:translateY(-4px) rotate(7deg)}}
-.np-papel.saiu{animation:npSai .7s ease forwards}
+.np-papel.saiu{opacity:0}
 @keyframes npSai{to{opacity:0;transform:translateY(-140px) scale(.5) rotate(50deg)}}
 @keyframes npBrilho{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.np-glow,.np-l,.np-b,.np-vidro i{animation:none!important}}
@@ -1719,9 +1718,10 @@ body::before{background:#2A0309}
 .nt-bola.lida{animation:none;opacity:.55;transform:scale(.9)}
 .nt-bola.lida::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 16px/1 var(--f-ui);color:#3A0610}
 .nt-conta{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.08em;color:#FFD54F}
-.nt-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:rgba(20,0,4,.72);backdrop-filter:blur(3px)}
-.nt-bilhete{position:relative;width:min(100%,330px);padding:34px 24px 22px;border-radius:6px;text-align:center;background:linear-gradient(160deg,#FFFBEA 0%,#FBE7A6 60%,#F1CC6A 100%);box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(201,136,6,.6) inset;animation:bilheteIn .55s var(--ease) both}
-@keyframes bilheteIn{from{opacity:0;transform:translateY(30px) scale(.8) rotate(-4deg)}to{opacity:1;transform:none}}
+.nt-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:rgba(20,0,4,.8);animation:ovIn .3s ease both}
+@keyframes ovIn{from{opacity:0}}
+.nt-bilhete{position:relative;width:min(100%,330px);padding:34px 24px 22px;border-radius:6px;text-align:center;background:linear-gradient(160deg,#FFFBEA 0%,#FBE7A6 60%,#F1CC6A 100%);box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(201,136,6,.6) inset;will-change:transform,opacity;animation:bilheteIn .5s var(--ease) both}
+@keyframes bilheteIn{from{opacity:0;transform:translate(var(--fx,0px),var(--fy,60px)) scale(.25) rotate(-10deg)}to{opacity:1;transform:none}}
 .nt-bilhete .laco{position:absolute;left:50%;top:-16px;width:44px;height:30px;margin-left:-22px;background:radial-gradient(circle at 50% 55%,#FFE680 0 5px,transparent 6px),linear-gradient(90deg,#B71E36 0 44%,transparent 44% 56%,#B71E36 56%);clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,50% 55%,0 100%)}
 .nt-bilhete p{margin:0 0 16px;font:500 30px/1.3 var(--f-ink);color:#4A0A18}
 .nt-bilhete span{display:block;margin-bottom:16px;font:600 11px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:#8A5200}
@@ -1905,8 +1905,8 @@ body::before{background:#2A0309}
 .rl-azev{position:absolute;left:50%;top:-8.5%;z-index:4;width:17%;margin-left:-8.5%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 /* 17/12: neve caindo na página do presente e do pergaminho de Feliz Natal (pedido do dono) */
 .ng-neve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
-.ng-neve i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);line-height:1;color:#fff;opacity:var(--o);text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(110,50,10,.7),0 1px 3px rgba(90,30,0,.45);animation:ngNeveCai var(--du) linear var(--d) infinite;will-change:top,transform}
-@keyframes ngNeveCai{0%{top:-24px;transform:translateX(0) rotate(0)}50%{transform:translateX(var(--dx)) rotate(120deg)}100%{top:100%;transform:translateX(0) rotate(240deg)}}
+.ng-neve i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);line-height:1;color:#fff;opacity:var(--o);text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(110,50,10,.7),0 1px 3px rgba(90,30,0,.45);animation:ngNeveCai var(--du) linear var(--d) infinite;will-change:transform}
+@keyframes ngNeveCai{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),52svh) rotate(120deg)}100%{transform:translate(0,104svh) rotate(240deg)}}
 @media (prefers-reduced-motion:reduce){.ng-neve{display:none}}
 /* céu de Natal: trenó com renas passando atrás e neve caindo */
 .rl-ceu{position:absolute;left:0;right:0;top:120px;height:200px;overflow:hidden;pointer-events:none;z-index:0}
@@ -2135,7 +2135,7 @@ body::before{background:#2A0309}
 #luzesV{position:absolute;left:0;top:0;bottom:0}
 #luzesV i{position:absolute;left:var(--x);top:var(--y);width:11px;height:15px;margin-left:-5.5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#fff 0 18%,var(--c) 55%);box-shadow:0 0 10px 3px var(--c),0 0 22px 6px color-mix(in srgb,var(--c) 55%,transparent);transform:rotate(var(--r));animation:corrida 1.2s steps(1) var(--dl) infinite}
 #luzesV i::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:5px;margin-left:-3px;border-radius:1px;background:#B97A04}
-@keyframes corrida{0%{opacity:1;filter:brightness(1.25)}50%{opacity:.18;filter:brightness(.7)}}
+@keyframes corrida{0%{opacity:1}50%{opacity:.18}}
 .nt-vpol{--W:min(62%,232px);position:relative;margin:0;width:var(--W);animation:balancoV 3.4s ease-in-out var(--d) infinite}
 .nt-vpol.esq{align-self:flex-start;margin-left:calc(50% + 34px - var(--W));transform-origin:calc(100% - 34px) 0}
 .nt-vpol.dir{align-self:flex-start;margin-left:calc(50% - 34px);transform-origin:34px 0}
@@ -2182,7 +2182,7 @@ body::before{background:#2A0309}
 .nt-arvore .festao{animation:corre 2.4s linear infinite}
 .nt-arvore .brilho{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.8s ease-in-out infinite}
 .nt-arvore{animation:arvGlow 2.6s ease-in-out infinite}
-@keyframes arvGlow{0%,100%{filter:drop-shadow(0 0 14px rgba(255,190,40,.3))}50%{filter:drop-shadow(0 0 30px rgba(255,200,60,.65))}}
+@keyframes arvGlow{0%,100%{opacity:1}50%{opacity:.94}}
 
 /* 23/11: caixa de presente vista de cima, como no vídeo do dono: brilho no laço, o laço se desfaz e as fitas voam para os lados,
    a caixa chega mais perto e clareia, a tampa sobe e a foto aparece dentro da caixa com neve caindo. Fundo de madeira com pinheiros. */
@@ -2305,11 +2305,23 @@ html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:86px;padding-bottom:c
 html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 @media (max-height:760px){html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:64px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}} /* 17/12: celular de tela pequena (pedido do dono) */
 .nt-sec.np-entra{animation:npEntra 1.1s var(--ease) both}
-@keyframes npEntra{0%{opacity:0;transform:translateY(30px) scale(.98);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes npEntra{0%{opacity:0;transform:translateY(30px) scale(.98)}100%{opacity:1;transform:none}}
 .nt-sec > .np-brilho{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,rgba(255,226,150,0),rgba(255,226,150,.16),rgba(255,226,150,0));transform:translateX(-110%) skewX(-12deg);animation:npVarre 1.8s .35s var(--ease) forwards;pointer-events:none;z-index:9}
 @keyframes npVarre{to{transform:translateX(260%) skewX(-12deg)}}
+/* 17/12: árvore e pote maiores (pedido do dono): menos espaço entre título, desenho e dica; o desenho usa mais da largura */
+.nt-sec.ar-sec,.nt-sec.np-sec{gap:10px}
+.ar-sec .ar3{width:min(calc(100% + 28px),440px);margin:-12px auto -12px}
+.ar-sec .ar3-dica{margin-top:0}
+.np-sec .np{width:min(calc(100% + 16px),400px);margin:-18px auto -14px}
+/* 17/12: animações leves (pedido do dono): o bilhete enrolado voa para fora do pote fora do desenho, só com transform e opacity */
+.np-voa{position:absolute;z-index:20;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);border-radius:999px;background:var(--c);box-shadow:inset -5px 0 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.35);pointer-events:none;will-change:transform,opacity;animation:npVoa .55s cubic-bezier(.2,.7,.3,1) forwards}
+.np-voa::after{content:"";position:absolute;left:46%;top:-8%;bottom:-8%;width:13%;border-radius:2px;background:var(--f)}
+@keyframes npVoa{0%{transform:translate(var(--x),var(--y)) rotate(var(--a))}65%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) - 170px)) rotate(calc(var(--a) + 40deg)) scale(1.5);opacity:0}}
+/* parte que saiu da tela e o fundo atrás do bilhete aberto ficam parados: o celular só desenha o que está à vista */
+.nt-sec.nt-fora *,.nt-sec.nt-fora::before,.nt-sec.nt-fora::after,html.ov-aberto .nt-sec *{animation-play-state:paused!important}
+.fc-play{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(60,14,10,.55)}
 .l-next-wrap{display:flex;justify-content:center;margin-top:20px}
-.l-next{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,rgba(255,226,160,.18),rgba(236,193,107,.07));border:1px solid rgba(236,193,107,.6);color:#F7DE9C;font:600 14.5px/1 var(--f-ui);letter-spacing:.06em;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:npBtIn .7s var(--ease) both}
+.l-next{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,rgba(255,226,160,.18),rgba(236,193,107,.07));border:1px solid rgba(236,193,107,.6);color:#F7DE9C;font:600 14.5px/1 var(--f-ui);letter-spacing:.06em;cursor:pointer;background-color:rgba(40,6,14,.55);animation:npBtIn .7s var(--ease) both}
 .l-next::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid rgba(236,193,107,.75);pointer-events:none;animation:npAnel 2.4s ease-out .7s infinite}
 .l-next svg{width:18px;height:18px;animation:npNudge 1.6s ease-in-out infinite}
 @keyframes npBtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -2579,7 +2591,7 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
   </section>
 
   <!-- 1. fotos num varal vertical de pisca-pisca -->
-  <section class="nt-sec">
+  <section class="nt-sec ar-sec">
     <p class="cv-kicker">Nossos momentos</p>
     <!-- 17/12: árvore de Natal girando, com as fotos penduradas como enfeites (no lugar do varal de polaroides) -->
     <div class="ar3" id="ar3">
@@ -2592,13 +2604,13 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       <button type="button" class="ar3-q" data-i="5"><span class="f"><img src="" alt=""></span></span><span class="v"></span></button>
 <button type="button" class="ar3-q" data-i="6"><span class="f"><img src="" alt=""></span></span><span class="v"></span></button>
     </div>
-    <p class="ar3-dica">Toque numa foto para ver de perto · arraste para girar a árvore</p>
+    <p class="ar3-dica">Toque numa foto ou arraste para girar</p>
   </section>
 
   <!-- 3. pote dos motivos de Natal (17/12: no lugar da árvore dos motivos, para não ficarem duas árvores seguidas) -->
-  <section class="nt-sec">
+  <section class="nt-sec np-sec">
     <p class="cv-kicker">Pote dos motivos</p>
-    <p class="nt-sub">Toque no pote para tirar um bilhete e ler por que eu te amo.</p>
+    <p class="nt-sub">Toque no pote e leia por que eu te amo.</p>
     <div class="nt-bokeh" id="bokeh" aria-hidden="true"></div>
     <div class="nt-passam" id="passam" aria-hidden="true"></div>
     <div class="np" id="np"><i class="np-glow" aria-hidden="true"></i><button type="button" class="np-pote" id="npPote" aria-label="Tirar um bilhete do pote dos motivos"></button></div>
@@ -3240,16 +3252,25 @@ Trilha.montar();
   })();
   const papeis = [...pote.querySelectorAll('.np-papel')], lidos = new Set();
   let ordem = [...motivos.keys()].sort(() => Math.random() - .5), k = 0, ocupado = false, atualI = -1;
+  /* 17/12: na prévia (com a barra embaixo) bastam 3 bilhetes para o Continuar aparecer; quem recebe a carta lê todos (pedido do dono) */
+  const meta = document.documentElement.classList.contains('com-barra') ? Math.min(3, motivos.length) : motivos.length;
+  let liberou = false;
+  $('conta').textContent = `0 de ${meta} bilhetes lidos`;
   const abreBilhete = i => {
-    atualI = i; $('ovTxt').textContent = motivos[i]; $('ovN').textContent = `Bilhete ${lidos.size + (lidos.has(i) ? 0 : 1)} de ${motivos.length}`;
+    atualI = i; $('ovTxt').textContent = motivos[i];
+    const n = lidos.size + (lidos.has(i) ? 0 : 1); $('ovN').textContent = `Bilhete ${n} de ${n <= meta ? meta : motivos.length}`;
+    const r = pote.getBoundingClientRect(), b = $('ov').querySelector('.nt-bilhete'); /* o bilhete abre saindo da boca do pote */
+    if (b) { b.style.setProperty('--fx', Math.round(r.left + r.width / 2 - innerWidth / 2) + 'px'); b.style.setProperty('--fy', Math.round(r.top + r.height * .3 - innerHeight / 2) + 'px'); }
+    document.documentElement.classList.add('ov-aberto');
     $('ov').hidden = false; Som.bilhete(); setTimeout(() => $('ovOk').focus({ preventScroll: true }), 300);
   };
   const fecha = () => {
     if ($('ov').hidden) return;
-    $('ov').hidden = true; ocupado = false; Som.guarda();
+    $('ov').hidden = true; document.documentElement.classList.remove('ov-aberto'); ocupado = false; Som.guarda();
     if (atualI >= 0) lidos.add(atualI);
     const todos = lidos.size === motivos.length;
-    $('conta').textContent = todos ? 'Todos os bilhetes guardados no coração ♥' : `${lidos.size} de ${motivos.length} bilhetes lidos`;
+    $('conta').textContent = todos ? 'Todos os bilhetes guardados no coração ♥' : lidos.size >= meta ? `${lidos.size} de ${motivos.length} bilhetes lidos · já pode continuar` : `${lidos.size} de ${meta} bilhetes lidos`;
+    if (!todos && lidos.size >= meta && !liberou) { liberou = true; window.ntFeito && ntFeito('pote'); }
     if (todos && !$('np').classList.contains('todos')) { window.ntFeito && ntFeito('pote'); $('np').classList.add('todos'); setTimeout(() => Som.festa(), 250); setTimeout(() => papeis.forEach(x => x.classList.remove('saiu')), 700); } /* leu todos: o pote se enche de novo */
     pote.focus({ preventScroll: true });
   };
@@ -3258,9 +3279,16 @@ Trilha.montar();
     if (k >= motivos.length) { k = 0; ordem = ordem.sort(() => Math.random() - .5); papeis.forEach(x => x.classList.remove('saiu')); }
     const i = ordem[k++];
     pote.classList.remove('sacode'); void pote.offsetWidth; pote.classList.add('sacode'); Som.pote();
-    const fica = papeis.length - Math.ceil(k * papeis.length / motivos.length); papeis.forEach((x, j) => x.classList.toggle('saiu', j >= fica));
+    const fica = papeis.length - Math.ceil(k * papeis.length / motivos.length);
+    /* 17/12: o papelzinho some do desenho de uma vez e um bilhete enrolado (fora do desenho) voa para cima: só transform e opacity, sem travar */
+    const np = $('np'), nb = np.getBoundingClientRect(), z = parseFloat(np.style.zoom) || 1; /* a parte pode estar com zoom em celular pequeno */
+    papeis.forEach((x, j) => { const sai = j >= fica; if (sai && !x.classList.contains('saiu')) { const r = x.getBoundingClientRect(), ret = x.querySelector('rect'), fita = x.querySelectorAll('rect')[1];
+      if (r.width && np.querySelectorAll('.np-voa').length < 3) { const v = document.createElement('i'); v.className = 'np-voa'; v.setAttribute('aria-hidden', 'true');
+        const w = Math.max(r.width, r.height) * .9 / z; v.style.cssText = `--w:${w.toFixed(0)}px;--h:${(w * .38).toFixed(0)}px;--x:${((r.left + r.width / 2 - nb.left) / z).toFixed(0)}px;--y:${((r.top + r.height / 2 - nb.top) / z).toFixed(0)}px;--a:${(Math.random() * 40 - 20).toFixed(0)}deg;--c:${ret ? ret.getAttribute('fill') : '#FFF4DC'};--f:${fita ? fita.getAttribute('fill') : '#C8102E'}`;
+        np.appendChild(v); setTimeout(() => v.remove(), 650); } }
+      x.classList.toggle('saiu', sai); });
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
-    setTimeout(() => abreBilhete(i), 560);
+    setTimeout(() => abreBilhete(i), 430);
   });
   $('ovOk').addEventListener('click', fecha);
   $('ov').addEventListener('click', e => { if (e.target === $('ov')) fecha(); });
@@ -4026,6 +4054,8 @@ const Som = (() => {
     comeca = 1;
     setTimeout(() => { if (cur < 0) comeca = botao(cv, () => mostrar(0), 'nt-comeca'); }, reduz ? 0 : 1400);
   }).observe(cv, { attributes: true, attributeFilter: ['class'] });
+  /* 17/12: parte fora da tela fica com as animações paradas (leve como a carta Padrão); voltam quando aparece de novo */
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('nt-fora', !e.isIntersecting))); document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => io.observe(x)); }
   /* 17/12: só o botão Continuar passa de parte; deslizar ou rolar a tela não pula mais, para não atropelar os efeitos (pedido do dono) */
 })();
 </script>
