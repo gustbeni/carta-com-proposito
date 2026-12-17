@@ -471,3 +471,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: Natal (rascunho): texto do pergaminho sem "Feliz Natal, meu amor" no fim e "Que esta noite" virou "Que este dia". [skip netlify]
 - 17/12: Natal (rascunho): textos escritos sem falar de Natal (pergaminho, bilhetes do pote, legendas da árvore, legenda do presente), para poder vender antes do Natal. [skip netlify]
 - 17/12: Natal (rascunho): presente do pergaminho maior e com cara de caixa cara (3D, veludo vinho com padrão em ouro, filetes dourados, fita e laço de cetim champanhe, etiqueta marfim, brilho passando, interior com luz ao abrir). [skip netlify]
+- 17/12: Natal (rascunho): pergaminho que sai da caixa mais fino e elegante (dourado, brilho passando, pontas de ouro com bolinhas, fita vermelha fina com selo de ouro). [skip netlify]

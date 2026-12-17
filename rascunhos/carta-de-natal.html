@@ -1760,12 +1760,18 @@ body::before{background:#2A0309}
 .ng-brilho{position:absolute;left:6%;top:12.5%;width:72.7%;height:83.3%;overflow:hidden;pointer-events:none}
 .ng-brilho::before{content:"";position:absolute;top:-10%;left:0;width:45%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.16) 45%,rgba(255,255,255,.26) 50%,rgba(255,236,190,.16) 55%,transparent);transform:translateX(-120%) skewX(-12deg);animation:ngBrilho 5s ease-in-out 1s infinite;will-change:transform}
 @keyframes ngBrilho{0%{transform:translateX(-120%) skewX(-12deg)}45%,100%{transform:translateX(260%) skewX(-12deg)}}
-.ng-rolinho{position:absolute;left:50%;bottom:196px;width:190px;height:40px;margin-left:-95px;z-index:2;opacity:0;will-change:transform,opacity;border-radius:20px;
-  background:linear-gradient(180deg,#B08A4E 0%,#F6E7C2 22%,#FFF8E6 40%,#EED9A6 70%,#9C7638 100%);box-shadow:0 10px 18px -6px rgba(0,0,0,.6)}
-.ng-rolinho i{position:absolute;top:-5px;width:22px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8D6,#F3C444 30%,#A87406 70%,#5A3A04)}
-.ng-rolinho i.a{left:-12px}.ng-rolinho i.b{right:-12px}
-.ng-rolinho b{position:absolute;left:50%;top:-2px;width:16px;height:44px;margin-left:-8px;background:linear-gradient(90deg,#7A0A1E,#D3122F 50%,#7A0A1E);box-shadow:0 0 0 1px rgba(233,191,98,.7)}
-.ng-rolinho b::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E0466A,#9A1030 60%,#5A0418);box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,200,200,.15)}
+.ng-rolinho{position:absolute;left:50%;bottom:206px;width:196px;height:20px;margin-left:-98px;z-index:2;opacity:0;will-change:transform,opacity;border-radius:10px;
+  background:linear-gradient(180deg,#7A5410 0%,#D2A64A 14%,#FBEBBE 34%,#FFFDF2 45%,#F6E2A6 60%,#D9B25A 80%,#7A5410 100%);box-shadow:0 0 16px 2px rgba(255,214,120,.55),0 8px 14px -6px rgba(0,0,0,.6)}
+.ng-rolinho::before{content:"";position:absolute;left:6px;right:6px;top:64%;height:1.5px;border-radius:1px;background:linear-gradient(90deg,transparent,rgba(110,74,10,.55) 8%,rgba(110,74,10,.55) 92%,transparent);box-shadow:0 1px 0 rgba(255,248,220,.6)}
+.ng-rolinho s{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.ng-rolinho s::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85) 50%,transparent);transform:translateX(-120%);animation:ngRoloBrilho 1.8s ease-in-out .9s infinite;will-change:transform}
+@keyframes ngRoloBrilho{0%{transform:translateX(-120%)}60%,100%{transform:translateX(320%)}}
+.ng-rolinho i{position:absolute;top:50%;width:9px;height:26px;margin-top:-13px;border-radius:3px;background:linear-gradient(180deg,#5A3A04,#E6C36A 30%,#FFF6CC 45%,#C99A38 65%,#4A2E02)}
+.ng-rolinho i::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFBEA,#F3C444 35%,#9A6A0C 75%,#4A2E02);box-shadow:0 0 6px rgba(255,214,120,.8)}
+.ng-rolinho i.a{left:-6px}.ng-rolinho i.a::after{left:-10px}
+.ng-rolinho i.b{right:-6px}.ng-rolinho i.b::after{right:-10px}
+.ng-rolinho b{position:absolute;left:50%;top:-1px;width:7px;height:22px;margin-left:-3.5px;background:linear-gradient(90deg,#5A0414,#C8183A 50%,#5A0414);box-shadow:0 0 0 1px rgba(255,226,140,.6)}
+.ng-rolinho b::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6CC,#E6C36A 35%,#8A5E10 80%);box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 0 0 2px rgba(122,84,16,.35)}
 .ng.abre .ng-caixa{animation:ngTreme .55s ease}
 @keyframes ngTreme{20%{transform:rotate(-3deg) scale(1.04)}40%{transform:rotate(3deg) scale(1.04)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
 .ng.tampa .ng-tampa{transition:transform 1s cubic-bezier(.2,.8,.3,1),opacity 1s ease;transform:translate(90px,-260px) rotate(32deg);opacity:0}
@@ -2251,7 +2257,7 @@ body::before{background:#2A0309}
     <div class="ng" id="ng">
       <div class="ng-raios" aria-hidden="true"></div>
       <div class="ng-luz" aria-hidden="true"></div>
-      <div class="ng-rolinho" aria-hidden="true"><i class="a"></i><i class="b"></i><b></b></div>
+      <div class="ng-rolinho" aria-hidden="true"><s></s><i class="a"></i><i class="b"></i><b></b></div>
       <button type="button" class="ng-caixa" id="ngCaixa" aria-label="Abrir o presente com a sua carta">
         <span class="ng-tampa"><svg viewBox="0 0 300 150" aria-hidden="true"><use href="#ngTampa"/></svg></span>
         <span class="ng-corpo"><svg viewBox="0 0 300 240" aria-hidden="true"><use href="#ngCorpo"/></svg><i class="ng-brilho"></i></span>
