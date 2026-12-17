@@ -493,3 +493,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: passo "Desejo da estrela" da Natalina no estilo do pote dos motivos: sugestões ao lado de uma estrela dourada; o desejo voa até ela, ela brilha e solta faíscas; o desejo escolhido fica num cartão dourado. [guardado, sem publicar]
 - 17/12: estrela dos desejos (criador Natalina) mais fina e elegante, com luz pulsando, raios girando, reflexo e pozinho dourado subindo. [guardado, sem publicar]
 - 17/12: PUBLICADO a pedido do dono: Carta Natalina no ar (destaque na 1ª tela, criador natalino, estrela dos desejos, botão na oferta Premium).
+- 17/12: Carta Natalina por dentro agora vai por partes, igual à carta do site ("Ana," + Continuar, uma parte de cada vez com brilho, Continuar quando a parte termina, roleta gira sozinha na prévia, deslizar passa de parte). [guardado, sem publicar]
