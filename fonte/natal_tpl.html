@@ -1457,7 +1457,7 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .ar3-sobe i{position:absolute;bottom:14%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFFBE6,#FFD54F 45%,transparent 70%);opacity:0;animation:ar3Sobe var(--t) linear var(--d) infinite}
 @keyframes ar3Sobe{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}100%{opacity:0;transform:translateY(-300px) translateX(var(--dx))}}
 /* quadros de foto pendurados */
-.ar3-q{position:absolute;left:0;top:0;width:18.15%;aspect-ratio:3/4;margin:0;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;will-change:transform;-webkit-tap-highlight-color:transparent}
+.ar3-q{position:absolute;left:0;top:0;width:20.9%;aspect-ratio:3/4;margin:0;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;will-change:transform;-webkit-tap-highlight-color:transparent}
 .ar3-q::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:16px;margin-left:-.75px;background:linear-gradient(#FFE680,#C98806)}
 .ar3-q::after{content:"";position:absolute;left:50%;bottom:calc(100% + 13px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;border:1.5px solid #FFE680;box-sizing:border-box}
 .ar3-q .f,.ar3-q .v{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -1507,6 +1507,10 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 @keyframes npGlow{0%,100%{opacity:.6;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 .np.todos .np-glow{animation-duration:1.2s}
 @keyframes npPisca{50%{opacity:.25}}
+.np.recebe .np-glow{animation:npRecebe 1s ease-out}
+@keyframes npRecebe{0%{opacity:.7;transform:scale(.94)}30%{opacity:1;transform:scale(1.4)}100%{opacity:.6;transform:scale(.94)}}
+.np-fx{position:absolute;z-index:21;left:50%;top:27%;font-style:normal;font-size:var(--s);line-height:1;color:var(--c);text-shadow:0 0 8px rgba(255,220,130,.9);pointer-events:none;will-change:transform,opacity;animation:npFx .95s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes npFx{0%{opacity:0;transform:translate(-50%,10px) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(1.1) rotate(var(--r))}}
 .np-mexe{position:relative;transform-origin:50% 94%;will-change:transform}
 .np-pote.sacode .np-mexe{animation:npSacode .6s ease}
 .np-vidro{position:absolute;left:19.2%;top:33%;width:61.5%;height:58.8%;border-radius:26% 26% 12% 12%/16% 16% 6% 6%;overflow:hidden;pointer-events:none}
@@ -1539,8 +1543,8 @@ html .nt .cv{min-height:100vh;min-height:100svh;box-sizing:border-box}
 
 /* 17/12: estrela cadente que bate no selo + coluna de luz do céu na abertura */
 .ab-cometa{position:absolute!important;left:0;top:0;z-index:9;width:0;height:0;pointer-events:none;will-change:transform,opacity}
-.ab-cometa i{position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#FFF1B8 45%,rgba(255,214,110,0) 72%);box-shadow:0 0 18px 6px rgba(255,236,170,.9),0 0 46px 14px rgba(255,200,90,.55)}
-.ab-cometa i::before{content:"";position:absolute;right:9px;top:50%;width:210px;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,rgba(255,220,140,0),rgba(255,236,180,.55) 60%,#fff)}
+.ab-cometa i{position:absolute;right:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,#FFF6CC 48%,rgba(255,214,110,0) 74%);box-shadow:0 0 26px 10px rgba(255,244,200,1),0 0 70px 24px rgba(255,210,100,.75),0 0 120px 40px rgba(255,190,70,.35)}
+.ab-cometa i::before{content:"";position:absolute;right:14px;top:50%;width:300px;height:7px;margin-top:-3.5px;border-radius:7px;background:linear-gradient(90deg,rgba(255,220,140,0),rgba(255,240,190,.8) 60%,#fff);box-shadow:0 0 14px 3px rgba(255,226,140,.65)}
 .ab-bate{position:absolute!important;z-index:9;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 8%,rgba(255,240,190,.9) 18%,rgba(255,206,110,.35) 42%,rgba(255,206,110,0) 68%);animation:abBate .85s ease-out forwards}
 @keyframes abBate{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .g-ceu{width:46vmin;height:240vh;margin:-200vh 0 0 -23vmin;background:linear-gradient(180deg,rgba(255,250,225,0),rgba(255,246,210,.75) 70%,rgba(255,252,236,.95));-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);transform-origin:50% 100%}
@@ -1673,11 +1677,11 @@ body::before{background:#2A0309}
 #camelo .fio{fill:none;stroke-width:1.6;stroke-linecap:round}
 .cv.opening .nt-ceu,.cv.opening .nt-deserto{opacity:.25;transition:opacity .6s ease}
 .nt-cadentes{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}
-.nt-cadentes i{position:absolute;right:-220px;width:200px;height:3px;border-radius:3px;background:linear-gradient(90deg,#FFFDF0 0%,#FFE680 12%,rgba(255,200,60,.55) 40%,rgba(255,200,60,0) 100%);filter:drop-shadow(0 0 6px rgba(255,220,120,1)) drop-shadow(0 0 16px rgba(255,190,50,.8));transform-origin:0 50%;opacity:0}
-.nt-cadentes i::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFF3B8 35%,rgba(255,210,90,0) 72%);box-shadow:0 0 18px 6px rgba(255,220,120,.9)}
+.nt-cadentes i{position:absolute;right:-300px;width:280px;height:5px;border-radius:5px;background:linear-gradient(90deg,#FFFDF0 0%,#FFE680 12%,rgba(255,200,60,.55) 40%,rgba(255,200,60,0) 100%);filter:drop-shadow(0 0 6px rgba(255,220,120,1)) drop-shadow(0 0 16px rgba(255,190,50,.8));transform-origin:0 50%;opacity:0}
+.nt-cadentes i::before{content:"";position:absolute;left:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#FFF3B8 42%,rgba(255,210,90,0) 74%);box-shadow:0 0 24px 9px rgba(255,236,160,1),0 0 56px 18px rgba(255,200,80,.6)}
 .nt-cadentes .c1{top:34%;animation:cadente 5s cubic-bezier(.3,.1,.6,1) 1.2s infinite}
-.nt-cadentes .c2{top:16%;width:140px;animation:cadente 7s cubic-bezier(.3,.1,.6,1) 4.4s infinite}
-@keyframes cadente{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}4%{opacity:1}26%{opacity:1}34%{opacity:0;transform:translate(calc(-100vw - 260px),calc(48vw + 120px)) rotate(-24deg)}100%{opacity:0;transform:translate(calc(-100vw - 260px),calc(48vw + 120px)) rotate(-24deg)}}
+.nt-cadentes .c2{top:16%;width:200px;animation:cadente 7s cubic-bezier(.3,.1,.6,1) 4.4s infinite}
+@keyframes cadente{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}4%{opacity:1}26%{opacity:1}34%{opacity:0;transform:translate(calc(-100vw - 340px),calc(48vw + 120px)) rotate(-24deg)}100%{opacity:0;transform:translate(calc(-100vw - 340px),calc(48vw + 120px)) rotate(-24deg)}}
 /* ===== Por dentro da carta (rascunho de Natal) ===== */
 .nt-dentro{background:radial-gradient(120% 40% at 50% 0%,var(--bg3) 0%,var(--bg1) 45%,var(--bg2) 100%) var(--bg2)}
 .nt-sep{margin:0;padding:18px 16px;text-align:center;font:600 11px/1 var(--f-ui);letter-spacing:.32em;text-transform:uppercase;color:#FFD54F;background:rgba(0,0,0,.25);border-block:1px solid rgba(255,206,70,.25)}
@@ -1718,10 +1722,19 @@ body::before{background:#2A0309}
 .nt-bola.lida{animation:none;opacity:.55;transform:scale(.9)}
 .nt-bola.lida::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 16px/1 var(--f-ui);color:#3A0610}
 .nt-conta{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.08em;color:#FFD54F}
-.nt-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:rgba(20,0,4,.8);animation:ovIn .3s ease both}
+.nt-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:none}
+.nt-ov::before{content:"";position:absolute;inset:0;background:rgba(20,0,4,.8);will-change:opacity;animation:ovIn .3s ease both}
 @keyframes ovIn{from{opacity:0}}
-.nt-bilhete{position:relative;width:min(100%,330px);padding:34px 24px 22px;border-radius:6px;text-align:center;background:linear-gradient(160deg,#FFFBEA 0%,#FBE7A6 60%,#F1CC6A 100%);box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(201,136,6,.6) inset;will-change:transform,opacity;animation:bilheteIn .5s var(--ease) both}
-@keyframes bilheteIn{from{opacity:0;transform:translate(var(--fx,0px),var(--fy,60px)) scale(.25) rotate(-10deg)}to{opacity:1;transform:none}}
+.nt-ov.guarda::before{animation:ovSai .62s ease forwards}
+@keyframes ovSai{to{opacity:0}}
+.nt-bilhete{position:relative;width:min(100%,330px);padding:34px 24px 22px;border-radius:6px;text-align:center;background:linear-gradient(160deg,#FFFBEA 0%,#FBE7A6 60%,#F1CC6A 100%);box-shadow:0 24px 60px -12px rgba(0,0,0,.8),0 0 0 1px rgba(201,136,6,.6) inset;will-change:transform,opacity;animation:bilheteIn .95s cubic-bezier(.2,.8,.25,1) both}
+/* 17/12: igual à outra carta: o bilhete sai da boca do pote girando, cresce, dá um pulinho e assenta; ao guardar, volta voando para dentro do pote (pedido do dono) */
+@keyframes bilheteIn{0%{opacity:0;transform:translate(var(--fx,0px),var(--fy,60px)) scale(.18) rotate(-28deg)}18%{opacity:1}58%{transform:scale(1.1) rotate(4deg)}80%{transform:scale(.97) rotate(-2.4deg)}100%{opacity:1;transform:rotate(-1.4deg)}}
+.nt-bilhete p,.nt-bilhete span,.nt-bilhete .nt-btn{animation:bilheteTxt .45s ease .5s both}
+@keyframes bilheteTxt{from{opacity:0;transform:translateY(10px)}}
+.nt-ov.guarda .nt-bilhete{animation:bilheteGuarda .62s cubic-bezier(.55,0,.75,.4) forwards}
+@keyframes bilheteGuarda{0%{opacity:1;transform:rotate(-1.4deg)}26%{opacity:1;transform:scale(1.05) rotate(3deg)}100%{opacity:.2;transform:translate(var(--fx,0px),var(--fy,60px)) scale(.08) rotate(-40deg)}}
+.nt-ov.guarda{pointer-events:none}
 .nt-bilhete .laco{position:absolute;left:50%;top:-16px;width:44px;height:30px;margin-left:-22px;background:radial-gradient(circle at 50% 55%,#FFE680 0 5px,transparent 6px),linear-gradient(90deg,#B71E36 0 44%,transparent 44% 56%,#B71E36 56%);clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,50% 55%,0 100%)}
 .nt-bilhete p{margin:0 0 16px;font:500 30px/1.3 var(--f-ink);color:#4A0A18}
 .nt-bilhete span{display:block;margin-bottom:16px;font:600 11px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:#8A5200}
@@ -1953,6 +1966,7 @@ body::before{background:#2A0309}
 .nf .fm-title svg,.nf .fm-end .nf-az svg{display:block;width:84px;margin:0 auto 4px}
 .nf .fm-end{background:radial-gradient(90% 60% at 50% 45%,rgba(150,18,44,.94),rgba(30,3,9,.98))}
 .nf .fm-x{z-index:6}
+.nf .nf-seguir{height:40px;padding:0 18px;background:rgba(60,8,18,.72);border:1px solid rgba(236,193,107,.75);color:#F7DE9C;font-weight:600;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){.nf-neve i,.nf-flneve i,.nf-bokeh i,.nf-fio i,.nf-luzes i{animation:none!important}}
 /* 17/12: estrela dos desejos: céu de estrelas piscando (só opacidade), estrela de Belém flutuando com halo e raios girando */
 .ed-sec{overflow:hidden;background:radial-gradient(120% 70% at 50% 20%,#1E1640 0%,#14082A 40%,rgba(42,3,9,0) 100%)}
@@ -1962,8 +1976,9 @@ body::before{background:#2A0309}
 @keyframes edPisca{0%,100%{opacity:.2}50%{opacity:1}}
 .ed-ceu i.nova{width:7px;height:7px;background:#FFFBEA;box-shadow:0 0 10px 3px rgba(255,220,130,.95),0 0 22px 6px rgba(255,200,90,.45);animation:edNova 2.4s ease-in-out infinite}
 @keyframes edNova{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
-.ed-cadente{position:absolute;left:70%;top:8%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,250,230,0),#FFF8DC);transform-origin:100% 50%;opacity:0;animation:edCai 7s ease-in 2s infinite;will-change:transform,opacity}
-.ed-cadente.c2{left:30%;top:22%;width:90px;animation-delay:5.5s;animation-duration:9s}
+.ed-cadente{position:absolute;left:70%;top:8%;width:180px;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(255,250,230,0),#FFF8DC 85%,#fff);box-shadow:0 0 12px 2px rgba(255,236,170,.7);transform-origin:100% 50%;opacity:0;animation:edCai 7s ease-in 2s infinite;will-change:transform,opacity}
+.ed-cadente::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#FFF3B8 50%,rgba(255,210,90,0) 74%);box-shadow:0 0 18px 7px rgba(255,236,160,.95)}
+.ed-cadente.c2{left:30%;top:22%;width:140px;animation-delay:5.5s;animation-duration:9s}
 @keyframes edCai{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}2%{opacity:1}12%{opacity:0;transform:translate(-200px,95px) rotate(-25deg)}100%{opacity:0;transform:translate(-200px,95px) rotate(-25deg)}}
 .ed-estrela{all:unset;position:relative;display:grid;place-items:center;width:180px;height:200px;margin-top:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ed-estrela:focus-visible{outline:2px solid #FFF3B8;outline-offset:4px;border-radius:20px}
@@ -2006,7 +2021,7 @@ body::before{background:#2A0309}
 .ed-cruz::before,.ed-cruz::after{content:"";position:absolute;left:-150px;top:-1.5px;width:300px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,250,225,.95) 50%,transparent)}
 .ed-cruz::after{transform:rotate(90deg) scaleX(.75)}
 @keyframes edCruz{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.08)}}
-.ed-rastro{position:absolute;left:50%;top:46%;width:300px;height:4px;margin-top:-2px;z-index:1;border-radius:4px;background:linear-gradient(90deg,#FFFBEA,rgba(255,220,130,.55) 25%,rgba(255,220,130,0));transform-origin:0 50%;transform:rotate(-57deg);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.ed-rastro{position:absolute;left:50%;top:46%;width:400px;height:8px;margin-top:-4px;z-index:1;border-radius:8px;background:linear-gradient(90deg,#fff,#FFF3C4 12%,rgba(255,220,130,.7) 35%,rgba(255,220,130,0));box-shadow:0 0 18px 4px rgba(255,230,150,.6);transform-origin:0 50%;transform:rotate(-57deg);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .ed-estrela.voando .ed-rastro{opacity:1}
 .ed-estrela.espera{opacity:0;pointer-events:none}
 .ed-estrela:not(.fixa){pointer-events:none}
@@ -3264,9 +3279,24 @@ Trilha.montar();
     document.documentElement.classList.add('ov-aberto');
     $('ov').hidden = false; Som.bilhete(); setTimeout(() => $('ovOk').focus({ preventScroll: true }), 300);
   };
+  /* 17/12: guardar no coração: o bilhete volta voando para dentro do pote, o pote brilha, balança e solta coraçõezinhos (pedido do dono) */
+  let guardando = false;
   const fecha = () => {
-    if ($('ov').hidden) return;
-    $('ov').hidden = true; document.documentElement.classList.remove('ov-aberto'); ocupado = false; Som.guarda();
+    if ($('ov').hidden || guardando) return;
+    guardando = true; $('ov').classList.add('guarda'); Som.guarda();
+    setTimeout(() => { guardando = false; $('ov').classList.remove('guarda'); guardou(); }, 600);
+  };
+  const recebe = () => {
+    const np = $('np'); np.classList.remove('recebe'); void np.offsetWidth; np.classList.add('recebe'); setTimeout(() => np.classList.remove('recebe'), 1000);
+    pote.classList.remove('sacode'); void pote.offsetWidth; pote.classList.add('sacode');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cs = ['#FF3B55', '#FFD54F', '#FFF6DA', '#FF8FA3'];
+    for (let j = 0; j < 9; j++) { const f = document.createElement('i'); f.className = 'np-fx'; f.setAttribute('aria-hidden', 'true'); f.textContent = j % 3 ? '♥' : '✦';
+      f.style.cssText = `--s:${12 + Math.random() * 10 | 0}px;--c:${cs[j % 4]};--dx:${((j - 4) * 16 + Math.random() * 10 - 5) | 0}px;--dy:${-(60 + Math.random() * 70) | 0}px;--r:${(Math.random() * 60 - 30) | 0}deg;animation-delay:${j * 30}ms`;
+      np.appendChild(f); setTimeout(() => f.remove(), 1300); }
+  };
+  const guardou = () => {
+    $('ov').hidden = true; document.documentElement.classList.remove('ov-aberto'); ocupado = false; recebe();
     if (atualI >= 0) lidos.add(atualI);
     const todos = lidos.size === motivos.length;
     $('conta').textContent = todos ? 'Todos os bilhetes guardados no coração ♥' : lidos.size >= meta ? `${lidos.size} de ${motivos.length} bilhetes lidos · já pode continuar` : `${lidos.size} de ${meta} bilhetes lidos`;
@@ -3352,13 +3382,14 @@ Trilha.montar();
   const tinta = $('tinta'), txt = tinta.textContent, pena = $('penaSvg'), perg = tinta.closest('.nt-perg');
   const escrever = () => {
     tinta.innerHTML = [...txt].map(ch => `<span class="ltr">${ch}</span>`).join('');
-    const ls = tinta.querySelectorAll('.ltr'); let k = 0; pena.classList.add('on');
+    const ls = tinta.querySelectorAll('.ltr'); let k = 0, vz = 0; pena.classList.add('on');
+    const porVez = Math.max(2, Math.ceil(ls.length / 90)); /* 17/12: a pena escreve a carta toda em uns 3 segundos, seja qual for o tamanho (pedido do dono: mais rápido) */
     const passo = () => {
-      for (let n = 0; n < 2 && k < ls.length; n++) ls[k++].classList.add('v');
-      if (k % 6 === 0) Som.pena();
+      for (let n = 0; n < porVez && k < ls.length; n++) ls[k++].classList.add('v');
+      if (vz++ % 3 === 0) Som.pena();
       const r = ls[Math.max(0, k - 1)].getBoundingClientRect(), p = perg.getBoundingClientRect();
       pena.style.transform = `translate(${(r.right - p.left - 2).toFixed(0)}px,${(r.top - p.top - 26).toFixed(0)}px)`;
-      if (k < ls.length) setTimeout(passo, 32); else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; Som.fimCarta(); setTimeout(() => { const nv = document.getElementById('nv'); if (nv && nv.hidden) { nv.hidden = false; Som.vozSurge(); } window.ntFeito && ntFeito('perg'); }, 900); }, 500);
+      if (k < ls.length) setTimeout(passo, 30); else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; Som.fimCarta(); setTimeout(() => { const nv = document.getElementById('nv'); if (nv && nv.hidden) { nv.hidden = false; Som.vozSurge(); } window.ntFeito && ntFeito('perg'); }, 500); }, 300);
     };
     passo();
   };
@@ -3383,7 +3414,7 @@ Trilha.montar();
         tinta.innerHTML = [...txt].map(ch => `<span class="ltr">${ch}</span>`).join('');
         rolo.classList.add('chega', 'desenrola'); Som.desenrola();
         window.scrollBy(0, rolo.getBoundingClientRect().top - y0); /* o pergaminho nasce onde estava o rolinho, sem pulo na tela */
-        vez(() => escrever(), 1900);
+        vez(() => escrever(), 650); /* 17/12: a pena começa logo que o pergaminho abre (pedido do dono) */
       }, 2700);
     });
   })();
@@ -3857,7 +3888,7 @@ const Som = (() => {
     o.innerHTML = `<div class="fm-stage"></div><div class="nf-bokeh" aria-hidden="true">${bokeh}</div><div class="nf-flneve" aria-hidden="true">${neve}</div><i class="fm-bar t"></i><i class="fm-bar b"></i>
       <span class="nf-luzes t" aria-hidden="true">${fio}</span><span class="nf-luzes b" aria-hidden="true">${fio}</span>
       <div class="fm-title">${azev}<span class="nf-k">Um filme de ${NL.deH} para</span><b class="gold-t shine">${NL.paraH}</b></div>
-      <p class="fm-txt"></p><div class="fm-prog"><i></i></div><button class="fm-x">Pular</button>
+      <p class="fm-txt"></p><div class="fm-prog"><i></i></div><button class="fm-x nf-seguir">Continuar ›</button>
       <div class="fm-end" hidden><div class="nf-az">${azev}</div><p class="fm-k">Fim… ou melhor, o começo</p><b class="gold-t shine">${NL.paraH} &amp; ${NL.deH}</b>
         <p class="fm-v">Que Deus continue escrevendo a nossa história</p>
         <div class="fm-btns"><button class="nt-btn" data-fim>Continuar a carta</button><button class="nt-btn sec" data-de-novo>Assistir de novo</button></div></div>`;
@@ -3882,8 +3913,10 @@ const Som = (() => {
       later(fim, total + 300);
     }
     const fechar = () => { timers.forEach(clearTimeout); o.classList.add('fecha'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 500); };
-    o.querySelector('.fm-x').addEventListener('click', fim);
-    o.querySelector('[data-fim]').addEventListener('click', fechar);
+    /* 17/12: Continuar no filme: fecha e já vai para a próxima parte, sem precisar assistir inteiro (pedido do dono) */
+    const seguir = () => { fechar(); window.ntFeito && ntFeito('filme'); setTimeout(() => window.ntSeguir && ntSeguir('filme'), 80); };
+    o.querySelector('.fm-x').addEventListener('click', seguir);
+    o.querySelector('[data-fim]').addEventListener('click', seguir);
     o.querySelector('[data-de-novo]').addEventListener('click', rodar);
     requestAnimationFrame(() => { o.classList.add('on'); rodar(); });
   });
@@ -4034,7 +4067,7 @@ const Som = (() => {
     setTimeout(() => irPara(s), 60);
     if (s.dataset.feito && cur + 1 < secs.length) setTimeout(() => { if (secs[cur] === s && !s.querySelector(':scope > .l-next-wrap')) { const w = botao(s, () => mostrar(cur + 1)); setTimeout(() => verBotao(w), 80); } }, reduz ? 0 : 1600); /* já tinha terminado esta parte */
     if (s.querySelector('#ar3')) feito(s, 3600);
-    if (s.classList.contains('nf-sec')) setTimeout(() => feito(s, 0), 12000); /* o filme é opcional: o Continuar aparece também sem assistir */
+    if (s.classList.contains('nf-sec')) setTimeout(() => feito(s, 0), 1800); /* o filme é opcional: o Continuar aparece logo, sem precisar assistir (pedido do dono) */
     /* 17/12: na prévia o presente com o pergaminho abre sozinho se a pessoa não tocar (pedido do dono: o pergaminho e a voz têm que aparecer) */
     if (rapido && s.querySelector('#ng')) setTimeout(() => { const g = document.getElementById('ng'), b = document.getElementById('ngCaixa'); if (secs[cur] === s && g && b && !g.classList.contains('abre')) b.click(); }, 2600);
     if (rapido && s.classList.contains('rl-sec')) setTimeout(() => { const b = document.getElementById('rlBtn'); if (secs[cur] === s && !s.dataset.feito && b) b.click(); }, 1200);
@@ -4046,6 +4079,7 @@ const Som = (() => {
     setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); if (!s.classList.contains('ed-sec')) setTimeout(() => verBotao(w), 80); /* na estrela a tela fica no desejo; o Continuar espera lá embaixo */ }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
+  window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };
   window.ntFeito = k => { const s = achar(k); if (s) feito(s, k === 'rl' ? 1600 : k === 'perg' ? 1400 : k === 'ed' ? 1800 : k === 'caixa' ? 2200 : 700); };
   /* depois do selo: "Ana," e o Continuar para começar */
   let comeca = null;
