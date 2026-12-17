@@ -1743,6 +1743,40 @@ body::before{background:#2A0309}
   box-shadow:inset 0 14px 18px -12px rgba(120,70,0,.55),inset 0 -14px 18px -12px rgba(120,70,0,.55),inset 0 0 0 1px rgba(184,116,0,.55);
   animation:folha 5s ease-in-out infinite,papel 4.2s ease-in-out infinite}
 @keyframes papel{0%,100%{transform:perspective(900px) rotateX(0) skewX(0)}50%{transform:perspective(900px) rotateX(2.4deg) skewX(-.5deg)}}
+/* 17/12: pergaminho de Natal mais bonito: papel envelhecido com fibras e bordas tostadas, moldura dupla de ouro com fio vermelho,
+   ramos de pinheiro e azevinho no rolo de cima com neve, laço vermelho, capitular iluminada e título em folha de ouro.
+   Tudo parado (desenhado uma vez): só o brilho que passa e o papel balançando, com transform (leve). */
+.nt-rolo .nt-perg{padding:58px 38px 60px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23r)' opacity='.38'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .1 0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='.5'/%3E%3C/svg%3E"),
+  radial-gradient(130% 95% at 50% 45%,rgba(255,250,232,.55) 0,rgba(255,250,232,0) 55%),
+  radial-gradient(140% 110% at 50% 50%,transparent 52%,rgba(150,82,20,.34) 80%,rgba(100,46,8,.68) 100%),
+  linear-gradient(176deg,#FCF3DA 0%,#F5E4B8 45%,#EDD39A 100%);
+  box-shadow:inset 0 16px 20px -14px rgba(110,60,0,.6),inset 0 -16px 20px -14px rgba(110,60,0,.6),inset 0 0 0 1px rgba(150,96,20,.5),0 20px 40px -18px rgba(0,0,0,.8);
+  animation:papel 4.2s ease-in-out infinite;overflow:hidden}
+.nt-rolo .nt-perg::before{content:"";position:absolute;inset:14px;border:1.6px solid #C1902E;border-radius:3px;box-shadow:inset 0 0 0 4px rgba(252,243,218,.9),inset 0 0 0 5.2px #9E1B2E,0 0 0 4px rgba(252,243,218,.6),0 0 0 5px rgba(193,144,46,.7);pointer-events:none}
+.nt-rolo .nt-perg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:translateX(-120%);animation:pergBrilho 6s ease-in-out infinite;pointer-events:none}
+@keyframes pergBrilho{0%,55%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+.nt-rolo .fili{width:54px;height:54px;opacity:.9}
+.nt-rolo .fili.f1,.nt-rolo .fili.f2{display:none}
+.nt-ramo{position:absolute;top:10px;width:78px;height:62px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(60,30,0,.3))}
+.nt-ramo.e{left:8px}.nt-ramo.d{right:8px;transform:scaleX(-1)}
+.nt-estrela-t{display:block;width:26px;height:26px;margin:0 auto 4px;filter:drop-shadow(0 0 6px rgba(255,200,70,.9))}
+.nt-rolo .nt-perg-tit{font-size:44px;white-space:nowrap;gap:4px;background:linear-gradient(180deg,#D9A520 0%,#A06A08 40%,#6E4204 58%,#C48A18 78%,#8A5806 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,248,220,.9)) drop-shadow(0 2px 2px rgba(90,40,0,.35))}
+.nt-rolo .nt-perg-tit svg{width:24px;height:20px}
+.nt-rolo .nt-floreio{color:#B07A14;margin:4px auto 20px}
+.nt-rolo .nt-perg .nt-tinta{color:#3B1208;text-shadow:0 0 .6px rgba(59,18,8,.6)}
+.nt-rolo .nt-perg .nt-tinta::first-letter{font:700 2.1em/1 'Playfair Display',Georgia,serif;float:left;margin:.08em .16em 0 0;padding:.08em .22em .1em;border-radius:5px;color:#FFE08A;
+  background:radial-gradient(circle at 30% 25%,#B5162F,#7A0A1E 60%,#4E0412);border:1.5px solid #D9A520;box-shadow:inset 0 0 0 3px rgba(255,224,138,.22),0 2px 4px rgba(60,10,10,.35);text-shadow:0 1px 0 #6A0414,0 0 8px rgba(255,210,90,.55)}
+.nt-rolo .nt-perg-ass{color:#8E1022;font-size:36px}
+.nt-rolo .nt-perg-ass::after{content:" ♥";font-size:.55em;color:#C21D3A;vertical-align:middle}
+.nt-rolo .rolo{height:28px;border-radius:14px;background:linear-gradient(180deg,#2A0A06 0%,#7A1C14 18%,#B83A24 34%,#7A1C14 56%,#3A0E08 82%,#1A0603 100%);box-shadow:0 7px 14px -4px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.4)}
+.nt-rolo .rolo::before{content:"";position:absolute;inset:0 26px;background:repeating-linear-gradient(90deg,transparent 0 46px,#E9BD4E 46px 49px,#FFF1B8 49px 50px,#B67A10 50px 53px,transparent 53px 99px);opacity:.9}
+.nt-rolo .rolo .cap{top:-6px;width:30px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8D6 0,#F3C444 28%,#B67A10 62%,#5A3A04 100%);box-shadow:0 0 10px rgba(255,200,60,.55),inset 0 0 0 2px rgba(90,58,4,.35)}
+.nt-rolo .rolo .cap::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8A9A,#C8102E 55%,#5C0412);box-shadow:0 0 6px rgba(255,60,80,.7)}
+.nt-rolo .rolo .cap.l{left:-14px}.nt-rolo .rolo .cap.r{right:-14px}
+.nt-guirl{position:absolute;left:-14px;right:-14px;top:-22px;z-index:4;height:62px;pointer-events:none}
+.nt-guirl svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+
 .fili{position:absolute;width:62px;height:62px;opacity:.95}
 .fili.f1{left:6px;top:6px}.fili.f2{right:6px;top:6px;transform:scaleX(-1)}.fili.f3{left:6px;bottom:6px;transform:scaleY(-1)}.fili.f4{right:6px;bottom:6px;transform:scale(-1)}
 .nt-perg-tit{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:400 40px/1 var(--f-script);background:linear-gradient(180deg,#B87400,#7A1020);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -1980,6 +2014,7 @@ body::before{background:#2A0309}
           <circle cx="16" cy="16" r="3" fill="#E0A21E"/><circle cx="16" cy="16" r="1.2" fill="#FFF3C4"/>
           <path d="M52 10c4-3 8-3 12 0M10 52c-3 4-3 8 0 12" fill="none" stroke="#C98806" stroke-width="1" stroke-linecap="round"/>
         </symbol>
+        <symbol id="ramoNatal" viewBox="0 0 78 62"><g stroke-linecap="round" fill="none"><path d="M4 6C24 12 40 22 56 42" stroke="#5A3A12" stroke-width="2"/><g stroke="#1F6B3A" stroke-width="1.6"><path d="M10 8l-4 8M16 10l-3 9M22 13l-2 9M28 16l-1 9M34 20l0 9M40 25l1 8M46 30l2 8M10 8l6-6M16 10l7-6M22 13l8-5M28 16l8-4M34 20l8-3M40 25l8-2M46 30l8-1"/></g><g stroke="#2E8A4E" stroke-width="1.1"><path d="M13 9l-5 6M19 11l-4 8M25 15l-3 8M31 18l-2 8M37 22l-1 8M13 9l7-5M19 11l8-4M25 15l8-3M31 18l8-2M37 22l8-1"/></g></g><g transform="translate(46 40)"><path d="M0 0C-6-8-18-9-22-4-18-4-16 1-12 1-15 4-13 7-9 7-4 7-3 3 0 0Z" fill="#1F6B3A"/><path d="M0 0C6-8 18-9 22-4 18-4 16 1 12 1 15 4 13 7 9 7 4 7 3 3 0 0Z" fill="#2E8A4E"/><circle cx="-3" cy="-3" r="3.6" fill="#D3122F"/><circle cx="3.5" cy="-2.5" r="3.6" fill="#B30E28"/><circle cx="0" cy="-8" r="3.6" fill="#E01A3A"/><circle cx="-4.2" cy="-4.2" r="1" fill="#fff" fill-opacity=".8"/><circle cx="-1.2" cy="-9.2" r="1" fill="#fff" fill-opacity=".8"/></g></symbol>
         <symbol id="azevinho" viewBox="0 0 60 50">
           <path d="M30 26C24 18 14 12 3 14C7 17 6 21 2 23C8 24 9 28 7 32C13 30 18 32 21 36C21 31 25 28 30 26Z" fill="#1F6B3A" stroke="#FFD54F" stroke-width=".8"/>
           <path d="M30 26C33 17 41 8 52 5C50 10 53 13 58 14C53 17 54 21 57 25C51 24 47 27 45 32C43 27 36 26 30 26Z" fill="#185C31" stroke="#FFD54F" stroke-width=".8"/>
@@ -2103,12 +2138,15 @@ body::before{background:#2A0309}
       <div class="nt-aura" aria-hidden="true"></div>
       <div class="nt-po" id="po" aria-hidden="true"></div>
       <div class="rolo" aria-hidden="true"><i class="cap l"></i><i class="cap r"></i></div>
+      <div class="nt-guirl" id="guirl" aria-hidden="true"></div>
       <div class="nt-perg">
+        <svg class="nt-ramo e" viewBox="0 0 78 62" aria-hidden="true"><use href="#ramoNatal"/></svg><svg class="nt-ramo d" viewBox="0 0 78 62" aria-hidden="true"><use href="#ramoNatal"/></svg>
         <svg class="fili f1" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
         <svg class="fili f2" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
         <svg class="fili f3" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
         <svg class="fili f4" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
-        <p class="nt-perg-tit"><svg viewBox="0 0 60 50" aria-hidden="true"><use href="#azevinho"/></svg>Feliz Natal</p>
+        <svg class="nt-estrela-t" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-12C1-3 3-1 12 0 3 1 1 3 0 12-1 3-3 1-12 0-3-1-1-3 0-12Z" fill="#F3C444"/><path d="M0-7C.6-1.8 1.8-.6 7 0 1.8.6.6 1.8 0 7-.6 1.8-1.8.6-7 0-1.8-.6-.6-1.8 0-7Z" fill="#FFF8D6" transform="rotate(45)"/></svg>
+        <p class="nt-perg-tit"><svg viewBox="0 0 60 50" aria-hidden="true"><use href="#azevinho"/></svg>Feliz Natal<svg viewBox="0 0 60 50" aria-hidden="true" style="transform:scaleX(-1)"><use href="#azevinho"/></svg></p>
         <svg class="nt-floreio" viewBox="0 0 240 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 14C40 14 56 3 80 8c16 4 22 13 34 6"/><path d="M232 14c-32 0-48-11-72-6-16 4-22 13-34 6"/><path d="M80 8c-6 4-2 10 4 7M160 8c6 4 2 10-4 7"/><path d="M120 5l6 9-6 9-6-9z" fill="currentColor" stroke="none"/><circle cx="104" cy="14" r="1.8" fill="currentColor" stroke="none"/><circle cx="136" cy="14" r="1.8" fill="currentColor" stroke="none"/></svg>
         <p class="nt-tinta" id="tinta">Ana, neste Natal eu agradeço a Deus por você. Assim como a estrela guiou os magos até Jesus, o Senhor guiou o meu caminho até o seu. Que esta noite nos lembre do maior presente que já recebemos, e que o nosso amor seja sempre um reflexo do amor d'Ele. Feliz Natal, meu amor.</p>
         <p class="nt-perg-ass">Com amor, Gabriel</p>
@@ -2507,6 +2545,20 @@ body::before{background:#2A0309}
     passo();
   });
   $('seloPerg').innerHTML = document.getElementById('emblem').innerHTML;
+  /* 17/12: guirlanda de pinheiro com neve, bolinhas e laço vermelho no rolo de cima do pergaminho (desenho parado: leve) */
+  (() => {
+    const g = $('guirl'); if (!g) return;
+    let sem = 11; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    let h = '<svg viewBox="0 0 400 62" preserveAspectRatio="none"><defs><radialGradient id="gbV" cx=".35" cy=".3"><stop offset="0" stop-color="#FF8A9A"/><stop offset=".4" stop-color="#D3122F"/><stop offset="1" stop-color="#5C0412"/></radialGradient><radialGradient id="gbO" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF8D6"/><stop offset=".4" stop-color="#F2C140"/><stop offset="1" stop-color="#8A5A04"/></radialGradient><linearGradient id="gbL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0233F"/><stop offset="1" stop-color="#7A0A1E"/></linearGradient></defs><g stroke-linecap="round" fill="none">';
+    const verdes = ['#0F4A26', '#1F6B3A', '#2E8A4E', '#4FAE66'];
+    for (let i = 0; i < 230; i++) { const x = 8 + rnd() * 384, y = 26 + Math.sin(x / 400 * Math.PI) * 6 + (rnd() - .5) * 14, a = rnd() * Math.PI * 2, L = 7 + rnd() * 6; h += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * L).toFixed(1)} ${(Math.sin(a) * L * .7).toFixed(1)}" stroke="${verdes[i % 4]}" stroke-width="${(1.3 + rnd()).toFixed(1)}"/>`; }
+    h += '</g>';
+    for (let i = 0; i < 16; i++) { const x = 18 + i * 24 + rnd() * 6, y = 24 + Math.sin(x / 400 * Math.PI) * 6 - 6 - rnd() * 4; h += `<ellipse cx="${x.toFixed(1)}" cy="${(y + 1).toFixed(1)}" rx="${(6 + rnd() * 4).toFixed(1)}" ry="2.6" fill="#fff" opacity=".9"/><ellipse cx="${(x - 1.5).toFixed(1)}" cy="${y.toFixed(1)}" rx="2.6" ry="1" fill="#fff"/>`; }
+    [[44, 'gbV'], [92, 'gbO'], [138, 'gbV'], [262, 'gbV'], [308, 'gbO'], [356, 'gbV']].forEach(([x, gr], i) => { const y = 36 + Math.sin(x / 400 * Math.PI) * 6 + (i % 2) * 4; h += `<circle cx="${x}" cy="${y.toFixed(1)}" r="6.5" fill="url(#${gr})"/><circle cx="${x - 2}" cy="${(y - 2.4).toFixed(1)}" r="1.6" fill="#fff" opacity=".8"/>`; });
+    for (let i = 0; i < 10; i++) { const x = 30 + i * 38 + rnd() * 10, y = 30 + rnd() * 10; h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#D3122F"/>`; }
+    h += '<g transform="translate(200 30)"><path d="M0 0C-10-16-34-18-36-6-38 4-16 8 0 0Z" fill="url(#gbL)" stroke="#5C0412" stroke-width=".8"/><path d="M0 0C10-16 34-18 36-6 38 4 16 8 0 0Z" fill="url(#gbL)" stroke="#5C0412" stroke-width=".8"/><path d="M-3 3C-10 16-16 26-22 34H-13C-7 24-3 14 1 5Z" fill="url(#gbL)"/><path d="M3 3C8 16 12 26 18 35L25 31C19 21 10 11 5 3Z" fill="url(#gbL)"/><path d="M-26-9C-18-12-10-8-4-3M26-9C18-12 10-8 4-3" stroke="#FF8A9A" stroke-opacity=".6" stroke-width="1.4" fill="none"/><ellipse rx="6.5" ry="5.5" fill="#B30E28" stroke="#5C0412" stroke-width=".8"/><ellipse cx="-1.5" cy="-1.5" rx="2.2" ry="1.4" fill="#FF8A9A" opacity=".7"/></g></svg>';
+    g.innerHTML = h;
+  })();
   let po = '';
   for (let i = 0; i < 22; i++) po += `<i style="--x:${rnd(2, 98).toFixed(1)}%;--z:${rnd(1.5, 3.8).toFixed(1)}px;--d:${rnd(4, 8).toFixed(1)}s;--dl:-${rnd(0, 8).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
   $('po').innerHTML = po;
