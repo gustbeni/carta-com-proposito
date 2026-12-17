@@ -1820,14 +1820,8 @@ body::before{background:#2A0309}
 .rl-faiscas i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#FFFDF0,#FFD54F 40%,transparent 70%);animation:ar3Faisca 1s cubic-bezier(.15,.7,.3,1) forwards}
 #rlBtn{margin-top:6px}
 #rlBtn:disabled{opacity:.55;cursor:default}
-.rl-res{max-width:330px;margin-top:4px;text-align:center;animation:rlRes .8s cubic-bezier(.2,.8,.3,1) both}
+.rl-res{max-width:340px;margin-top:22px;text-align:center}
 .rl-res[hidden]{display:none}
-@keyframes rlRes{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-.rl-orn{width:120px;height:12px;margin:0 auto 10px;display:block}
-#rlTxt{margin:0;font:italic 500 19px/1.55 var(--f-text);color:#FFF1CE;text-wrap:pretty}
-#rlTxt .w{display:inline-block;opacity:0;transform:translateY(6px);animation:rlPal .5s ease forwards}
-@keyframes rlPal{to{opacity:1;transform:none}}
-#rlRef{display:block;margin-top:10px;font:700 12px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#E9C468;font-style:normal}
 /* pisca-pisca em volta da roda (HTML por cima do aro: só opacidade) */
 .rl-luzes{position:absolute;inset:0;pointer-events:none;z-index:2}
 .rl-luzes i{position:absolute;width:3.4%;aspect-ratio:1;margin:-1.7% 0 0 -1.7%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0 18%,var(--c) 55%,rgba(0,0,0,.25));box-shadow:0 0 5px 1.5px var(--c);animation:rlPisca 1.4s steps(1,end) infinite;animation-delay:calc(var(--i) * -.15s)}
@@ -2304,7 +2298,7 @@ body::before{background:#2A0309}
 <circle cx="70" cy="42" r="31" fill="#FFF3C8" fill-opacity=".12" stroke="url(#rlOuro)" stroke-width="2.6"/>
 <circle cx="70" cy="42" r="27" fill="none" stroke="#F3D27A" stroke-opacity=".45" stroke-width=".8"/>
 <path d="M46 40C44 18 96 18 94 40 98 62 96 80 90 92H50C44 80 42 62 46 40Z" fill="url(#rlCab)"/></g>
-<rect x="62" y="70" width="16" height="22" rx="5" fill="#DFA982"/>
+
 <path d="M46 100C38 118 34 140 36 162H46C46 142 48 124 54 110Z" fill="url(#rlRobe)" stroke="#C9A86A" stroke-width=".6"/>
 <path d="M35 158H47V164H35Z" fill="url(#rlOuro)"/>
 <circle cx="41" cy="168" r="5" fill="url(#rlPele)"/>
@@ -2344,7 +2338,7 @@ body::before{background:#2A0309}
       </div>
     </div>
     <button type="button" class="nt-btn" id="rlBtn">✦ Girar a roleta</button>
-    <div class="rl-res" id="rlRes" hidden aria-live="polite"><svg class="rl-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H50M70 6H118" stroke="#E9C468" stroke-width="1"/><path d="M60 1 65 6 60 11 55 6Z" fill="#E9C468"/></svg><p id="rlTxt"></p><cite id="rlRef"></cite></div>
+    <div class="rl-res wheel-res" id="rlRes" hidden aria-live="polite"><blockquote class="l-verse"><p class="chars" id="rlTxt"></p><cite id="rlRef"></cite></blockquote></div>
   </section>
 
   <!-- 1. fotos num varal vertical de pisca-pisca -->
@@ -3253,8 +3247,12 @@ const Som = (() => {
     setTimeout(() => {
       palco.classList.remove('gira'); SfxR.parou();
       const fx = $('rlFaiscas'); for (let i = 0; i < 16; i++) { const f = document.createElement('i'), a = i / 16 * Math.PI * 2, d = 50 + Math.random() * 50; f.style.cssText = `--s:${4 + Math.random() * 6}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d * .7).toFixed(0)}px`; fx.appendChild(f); setTimeout(() => f.remove(), 1100); }
-      $('rlTxt').innerHTML = v[1].split(' ').map((w, i) => `<span class="w" style="animation-delay:${(i * .07).toFixed(2)}s">${w}</span>`).join(' ');
-      $('rlRef').textContent = v[0]; res.hidden = false;
+      /* versículo igual ao do site: letra por letra (charsHTML), cada uma acende e assenta; no fim fica em ouro espelhado com brilho passando */
+      const txt = v[1], passo = Math.min(34, 4200 / Math.max(txt.length, 1)); let k = 0;
+      const p = $('rlTxt'); p.classList.remove('lit');
+      p.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
+      $('rlRef').textContent = v[0]; res.hidden = false; res.classList.remove('on'); void res.offsetWidth; res.classList.add('on');
+      clearTimeout(girar.luz); girar.luz = setTimeout(() => p.classList.add('lit'), Math.min(4200, txt.length * 34) + 1100);
       btn.textContent = '✦ Girar de novo'; ocupado = false; btn.disabled = cubo.disabled = false;
     }, 220 + DUR * 1000 + 80);
   };
