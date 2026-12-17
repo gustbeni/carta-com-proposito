@@ -3027,8 +3027,7 @@ const natalDestaque = () => `<div class="nc-wrap"><div class="nc-card"><i class=
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎄</span>Carta Natalina</span>
   <span class="nc-s">Árvore de Natal com as fotos de vocês, estrela dos desejos e música de Natal</span>
   <span class="nc-preco">Por ${brl(PRICE_NATAL)}</span>
-  <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div>
-  <button class="nc-ver" id="natalVer"><span class="nc-olho" aria-hidden="true">👁️</span> Ver prévia Presente de Natal</button></div>`;
+  <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div></div>`; /* 17/12: saiu o botão "Ver prévia Presente de Natal" (o "Ver como é essa carta" do cartão faz o mesmo) */
 function iniciarNatal() {
   if (editavel()) { toast('Esta carta já foi paga. Para fazer uma Carta Natalina, comece uma carta nova.'); return; }
   if (S.recipient !== 'amor') { S.recipient = 'amor'; S.verses = []; S.reasons = []; S.message = ''; }
