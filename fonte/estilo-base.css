@@ -2568,3 +2568,6 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .dj-estrela.cheia .dj-luz{background:radial-gradient(circle,rgba(255,250,228,.95) 0%,rgba(255,214,130,.45) 32%,rgba(255,210,122,0) 68%)}
 .dj-st.recebe svg{animation:djRecebe .8s var(--ease)}
 @media (prefers-reduced-motion:reduce){.dj-luz,.dj-raios,.dj-raio,.dj-po,.dj-reflexo,.dj-st svg{animation:none}}
+
+/* 17/12 (pedido do dono): textos de baixo da 1ª tela (Meu acesso, Dúvidas, Site oficial) mais para baixo, longe dos botões de prévia */
+.ex-links + .ja-comprou{margin-top:64px}

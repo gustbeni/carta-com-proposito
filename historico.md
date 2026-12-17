@@ -498,3 +498,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: PUBLICADO a pedido do dono: Carta Natalina fora de venda para ajustes (`NATAL_VENDA = false` no carta_tpl.html: some o destaque da 1ª tela e o botão na oferta Premium; rascunho de Natalina sem pagamento volta para a carta comum). Natalinas já pagas seguem abrindo. Para voltar: `NATAL_VENDA = true` e publicar.
 - 17/12: PUBLICADO a pedido do dono: voltaram os botões "Ver prévia carta Premium" e "Ver prévia carta Padrão" na 1ª tela (aparecem enquanto `NATAL_VENDA = false`).
 - 17/12: PUBLICADO a pedido do dono: voltou o aviso "Para melhor experiência, tire o seu celular do silencioso" no topo da 1ª tela.
+- 17/12: PUBLICADO a pedido do dono: na 1ª tela, os textos de baixo (Meu acesso, Dúvidas, Site oficial) mais para baixo, longe dos botões de prévia.
