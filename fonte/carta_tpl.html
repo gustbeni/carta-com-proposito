@@ -3056,7 +3056,9 @@ const VIEWS = {
     return `${voltaSelo()}${natalDestaque()}
       <h1 class="h1" tabindex="-1">Para quem é a sua <em>carta</em>?</h1>
       <div class="stack">${RECIPIENTS.filter(r => !QUEM_FORA.includes(r.id) || r.id === S.recipient).map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
-      <!-- 17/12 (pedido do dono): saíram as prévias Premium e Padrão daqui; fica só a do Presente de Natal, no destaque lá em cima -->
+      <!-- 17/12 (pedido do dono): com a Natalina à venda saíram as prévias Premium e Padrão daqui; com ela fora de venda (NATAL_VENDA = false) elas voltam (pedido do dono, 17/12) -->
+      ${NATAL_VENDA ? '' : `<div class="ex-links"><button class="link ex-link ex-premium" id="exPremium"><span class="emo" aria-hidden="true">👁️</span> <span class="ex-txt">Ver prévia carta Premium<span class="ex-fio" aria-hidden="true"><span>Ver prévia carta Premium</span></span></span></button>
+      <button class="link ex-link" id="exBtn"><span class="emo" aria-hidden="true">👁️</span> <span class="ex-txt">Ver prévia carta Padrão<span class="ex-fio" aria-hidden="true"><span>Ver prévia carta Padrão</span></span></span></button></div>`}
       <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Entrar no Meu acesso</a></p>${ajudaLinha('Dúvidas?', 'Oi! Tenho uma dúvida sobre a Carta com Propósito.')}
       ${seloSite('Site oficial').replace('site-oficial', 'site-oficial rodape')}`;
   },

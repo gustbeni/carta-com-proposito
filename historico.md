@@ -496,3 +496,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: Carta Natalina por dentro agora vai por partes, igual à carta do site ("Ana," + Continuar, uma parte de cada vez com brilho, Continuar quando a parte termina, roleta gira sozinha na prévia, deslizar passa de parte). [guardado, sem publicar]
 - 17/12: PUBLICADO a pedido do dono: Carta Natalina por partes.
 - 17/12: PUBLICADO a pedido do dono: Carta Natalina fora de venda para ajustes (`NATAL_VENDA = false` no carta_tpl.html: some o destaque da 1ª tela e o botão na oferta Premium; rascunho de Natalina sem pagamento volta para a carta comum). Natalinas já pagas seguem abrindo. Para voltar: `NATAL_VENDA = true` e publicar.
+- 17/12: PUBLICADO a pedido do dono: voltaram os botões "Ver prévia carta Premium" e "Ver prévia carta Padrão" na 1ª tela (aparecem enquanto `NATAL_VENDA = false`).
