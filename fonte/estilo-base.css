@@ -2576,3 +2576,36 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 
 /* 17/12 (pedido do dono): textos de baixo da 1ª tela (Meu acesso, Dúvidas, Site oficial) mais para baixo, longe dos botões de prévia */
 .ex-links + .ja-comprou{margin-top:64px}
+/* 17/12: Carta Natalina: escolha de quando abrir e a tela da carta trancada até a meia-noite do Natal */
+.ab-op small{display:block;margin-top:3px;font-size:13px;line-height:1.38;color:var(--ink-3)}
+.ntt{position:fixed;inset:0;overflow:auto;display:flex;align-items:center;justify-content:center;padding:28px 20px;color:#FFF3DA;background:radial-gradient(120% 70% at 50% 0%,#1E2A5A 0%,#14163A 42%,#3A0812 82%,#0D2A18 100%) #14163A;text-align:center;z-index:5}
+.ntt-neve{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ntt-neve i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:nttNeve var(--du) linear var(--dl) infinite;will-change:transform}
+@keyframes nttNeve{to{transform:translate(var(--dx),105vh)}}
+.ntt-in{position:relative;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ntt-k{margin:0;font:600 12px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:#F3D27A}
+.ntt-pres{position:relative;width:132px;height:128px;margin:10px 0 4px;animation:nttBalanca 3.2s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,200,110,.35))}
+.ntt-caixa{position:absolute;left:10px;right:10px;bottom:0;height:78px;border-radius:6px;background:linear-gradient(180deg,#C0182E,#8A0E20)}
+.ntt-tampa{position:absolute;left:2px;right:2px;top:34px;height:22px;border-radius:5px;background:linear-gradient(180deg,#D82238,#A0132A);z-index:1}
+.ntt-fita{position:absolute;left:50%;top:-22px;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#E9B94E,#FFE7A0,#E9B94E)}
+.ntt-tampa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#E9B94E,#FFE7A0,#E9B94E)}
+.ntt-laco{position:absolute;left:50%;top:6px;width:64px;height:32px;margin-left:-32px;z-index:2;background:radial-gradient(circle at 25% 50%,transparent 7px,#F2C663 8px,#E3A93B 15px,transparent 16px),radial-gradient(circle at 75% 50%,transparent 7px,#F2C663 8px,#E3A93B 15px,transparent 16px)}
+.ntt-cad{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;font-size:30px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+@keyframes nttBalanca{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+.ntt-t{margin:0;font:500 clamp(26px,7.4vw,32px)/1.18 var(--f-display);color:#FFF6E2;text-wrap:balance}
+.ntt-t em{font-style:italic;background:linear-gradient(90deg,#ffd27a,#fff6dc,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ntt-sub{margin:0;font:italic 400 16.5px/1.5 var(--f-text);color:#F6E4C4;text-wrap:balance}
+.ntt-cd{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.ntt-cd span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:10px 6px 8px;border-radius:14px;border:1px solid rgba(243,210,122,.45);background:rgba(20,10,40,.55)}
+.ntt-cd b{font:600 26px/1.05 var(--f-display);font-variant-numeric:tabular-nums;color:#FFE3A0}
+.ntt-cd small{margin-top:4px;font:500 11px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:#E8CFA0}
+.ntt-dica{margin:4px 0 0;font:400 13.5px/1.45 var(--f-ui);color:rgba(255,236,206,.78);max-width:30ch}
+@media (prefers-reduced-motion:reduce){.ntt-neve i,.ntt-pres{animation:none}.ntt-neve{display:none}}
+/* 17/12: destaque da Carta Natalina no começo do site 30% menor (pedido do dono) */
+.nc-wrap{margin:2px 0 14px}
+.nc-card{width:min(82%,330px);margin:0 auto;gap:4px;padding:11px 12px 11px;border-width:2.5px;border-radius:16px}
+.nc-card .nc-novo{padding:3px 9px;font-size:9px}
+.nc-card .nc-t{gap:6px;font-size:20px}
+.nc-card .nc-arv{font-size:19px}
+.nc-card .nc-s{max-width:250px;font-size:12px;line-height:1.35}
+.nc-card .nc-cta{margin-top:4px;height:32px;padding:0 15px;font-size:12.5px}

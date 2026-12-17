@@ -1,5 +1,5 @@
 // Página /meuacesso: a pessoa digita o e-mail da compra e vê as cartas pagas (link, QR code e edição por 7 dias)
-import { comBrindes, mp, loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe, temPrazo } from "../lib/comum.mjs";
+import { comBrindes, mp, loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe, temPrazo, inicioPrazo } from "../lib/comum.mjs";
 
 // cartas pagas sem e-mail que o dono ligou ao e-mail da cliente (só o hash do e-mail, sem dado pessoal no código)
 const ACESSO_MANUAL = {
@@ -45,7 +45,7 @@ export default async (req) => {
     const pagoEm = reg.pagoEm || reg.criado || 0;
     cartas.push({
       id, chave: reg.chave, plano: reg.plano || null, extras: Array.isArray(reg.extras) ? (reg.plano === "padrao" ? reg.extras : reg.extras.filter(k => k === "audio" || k === "vit")) : [], pagoEm,
-      expira: temPrazo(reg) && !temRecurso(reg, "vit") ? pagoEm + diasDe(reg) * 864e5 : null, expirada: expirou(reg),
+      expira: temPrazo(reg) && !temRecurso(reg, "vit") ? inicioPrazo(reg) + diasDe(reg) * 864e5 : null, expirada: expirou(reg),
       editarAte: editarAteDe(id, pagoEm), emailOk: !!reg.emailOk,
       carta: cartaEntregue(reg),
     });

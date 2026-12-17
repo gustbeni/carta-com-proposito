@@ -1,6 +1,38 @@
 <!doctype html>
 <html lang="pt-BR" class="fechada">
 <meta charset="utf-8">
+<script>
+/* 17/12: som dos efeitos no navegador do Instagram e do Facebook (pedido do dono): depois de sair e voltar, o iPhone deixa o áudio
+   "interrompido" e o som só voltava fechando o app. Aqui o som volta sozinho: retoma o áudio a cada toque e ao voltar para a página;
+   se continuar travado depois de dois toques, fecha o áudio antigo e o próximo som cria um novo. Também pede ao iPhone para tocar como mídia. */
+(() => {
+  const C = window.AudioContext || window.webkitAudioContext; if (!C || C.__guarda) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  const todos = new Set();
+  const tenta = c => { try { if (c.state !== 'running' && c.state !== 'closed') { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} };
+  const silencio = c => { try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} };
+  function Novo(...a) {
+    const c = new C(...a); todos.add(c);
+    try { c.addEventListener('statechange', () => { if (c.state === 'closed') todos.delete(c); else if (c.state === 'running') c._travou = 0; else if (!document.hidden) tenta(c); }); } catch (e) {}
+    return c;
+  }
+  Novo.prototype = C.prototype; Novo.__guarda = true;
+  try { Object.setPrototypeOf(Novo, C); } catch (e) {}
+  window.AudioContext = Novo; if (window.webkitAudioContext) window.webkitAudioContext = Novo;
+  let ult = 0;
+  function toque() {
+    const agora = Date.now(), novo = agora - ult > 400; ult = agora;
+    todos.forEach(c => {
+      if (c.state === 'running' || c.state === 'closed') return;
+      tenta(c); silencio(c);
+      if (novo) setTimeout(() => { if (c.state === 'running' || c.state === 'closed' || document.hidden) return; c._travou = (c._travou || 0) + 1; if (c._travou >= 2) { todos.delete(c); try { c.close(); } catch (e) {} } }, 800);
+    });
+  }
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, toque, { capture: true, passive: true }));
+  const volta = () => { if (!document.hidden) todos.forEach(tenta); };
+  document.addEventListener('visibilitychange', volta); addEventListener('pageshow', volta); addEventListener('focus', volta);
+})();
+</script>
 <title>Uma carta de Natal para você</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
@@ -2898,6 +2930,7 @@ const Musica = (() => {
   }
   const VOL = .75;
   function tick() {
+    if (ac.state === 'closed') { clearInterval(timer); timer = null; playing = false; api.tocar(); return; } /* 17/12: o áudio travado foi trocado por um novo */
     const ahead = ac.currentTime + .35;
     for (let guard = 0; guard < 64; guard++) {
       const e = EV[idx], t = loopStart + e.b * E; if (t > ahead) break;
@@ -2910,8 +2943,8 @@ const Musica = (() => {
     get tocando() { return playing; },
     tocar() {
       if (playing) return;
-      try { if (!ac) montar(); } catch (e) { return; }
-      if (ac.state === 'suspended') ac.resume();
+      try { if (!ac || ac.state === 'closed') montar(); } catch (e) { return; }
+      if (ac.state !== 'running') ac.resume();
       rampa(baixa ? VOL * .2 : VOL, 1.8); loopStart = ac.currentTime + .15; idx = 0; tick(); timer = setInterval(tick, 60); playing = true; pinta();
     },
     parar() { if (!playing) return; playing = false; clearInterval(timer); timer = null; rampa(0, .5); pinta(); },
@@ -3513,7 +3546,7 @@ Trilha.montar();
 const Som = (() => {
   let ac = null, saida = null, liberado = false;
   function abrir() {
-    if (ac) return ac;
+    if (ac && ac.state !== 'closed') return ac;
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
     ac = new C(); saida = ac.createGain(); saida.gain.value = .55;
     const eco = ac.createDelay(1), volta = ac.createGain(), filtro = ac.createBiquadFilter();
@@ -3828,7 +3861,7 @@ const Som = (() => {
   /* sons da roleta iguais aos do site (tiques da lingueta seguindo a desaceleração, guizos de Natal e sino ao parar) */
   const SfxR = (() => {
     let ac = null, out = null, nb = null;
-    function pronto() { try { if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ac = new AC(); out = ac.createGain(); out.gain.value = 2.4; out.connect(ac.destination); nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state === 'suspended') ac.resume(); return ac.state !== 'closed'; } catch (e) { return false; } }
+    function pronto() { try { if (!ac || ac.state === 'closed') { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ac = new AC(); out = ac.createGain(); out.gain.value = 2.4; out.connect(ac.destination); nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state !== 'running') ac.resume(); return ac.state !== 'closed'; } catch (e) { return false; } }
     const agora = () => ac.currentTime + .01, r = (a, b) => a + Math.random() * (b - a);
     function ruido(t, dur, f, q, pico, tipo = 'bandpass', ataque = .002, f2) { const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; s.loop = true; fl.type = tipo; fl.frequency.setValueAtTime(f, t); fl.Q.value = q; if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(g).connect(out); s.start(t, Math.random() * .8); s.stop(t + dur + .02); }
     function tom(t, f, pico, ataque, decai, tipo = 'sine') { const o = ac.createOscillator(), g = ac.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t); g.gain.value = .0001; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pico, t + ataque); g.gain.exponentialRampToValueAtTime(.0001, t + ataque + decai); o.connect(g).connect(out); o.start(t); o.stop(t + ataque + decai + .03); }
@@ -3955,10 +3988,19 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); setTimeout(orar, 900); }, t); }, 700);
+    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); setTimeout(seguirOracao, 900); }, t); }, 700);
   });
   const sec = $('edSec'), ceu = $('edCeu'), ora = $('edOracao');
   /* 17/12: a oração de quem deu a carta aparece letra por letra e, depois de dar tempo de ler, sobe sozinha para o céu (quem recebe não precisa fazer nada) */
+  /* 17/12: o Continuar aparece logo depois que a frase do desejo se revela; ele abre a oração (pedido do dono) */
+  function seguirOracao() {
+    if (orou || document.getElementById('edSeguir')) return;
+    const w = document.createElement('div'); w.className = 'l-next-wrap ed-seguir'; w.id = 'edSeguir';
+    w.innerHTML = '<button type="button" class="l-next"><span>Continuar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    w.firstChild.addEventListener('click', () => { w.remove(); orar(); });
+    $('edDesejo').after(w);
+    setTimeout(() => { const r = w.getBoundingClientRect(), lim = innerHeight - (document.documentElement.classList.contains('com-barra') ? 84 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: 'smooth' }); }, 250);
+  }
   let orou = false;
   function orar() {
     if (orou) return; orou = true;
@@ -3971,7 +4013,8 @@ const Som = (() => {
     const fim = () => {
       ora.classList.add('subiu'); const f = $('edFim'); f.hidden = false;
       setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
-      window.ntFeito && ntFeito('ed');
+      /* 17/12: depois da oração não tem mais botão: a assinatura abre sozinha (pedido do dono) */
+      setTimeout(() => { window.ntFeito && ntFeito('ed'); window.ntSeguir && ntSeguir('ed'); }, 2600);
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) { fim(); return; }
     /* a oração vira uma estrelinha e voa até um lugar do céu, onde fica brilhando */
@@ -4076,7 +4119,7 @@ const Som = (() => {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
     if (s.classList.contains('rl-sec')) setTimeout(() => { if (secs[cur] === s) { caberVerso(s); irPara(s); } }, 60); /* 17/12: com o versículo aberto, só ele se ajusta; a roleta fica do tamanho grande */
-    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), s.classList.contains('ed-sec') ? 700 : 80); /* 17/12: depois da oração final a tela desce até o Continuar, que abre a assinatura (pedido do dono) */ }, reduz ? 0 : ms);
+    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
   window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };

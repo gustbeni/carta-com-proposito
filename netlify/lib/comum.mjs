@@ -70,8 +70,10 @@ export function cartaEntregue(reg, carta = reg.carta) {
 export function expirou(reg) {
   /* 09/12: Premium de pedidos novos (premiumExpira) também fica 7 dias, a não ser que tenha "para sempre"; as Premium antigas seguem vitalícias */
   if (!reg || temRecurso(reg, "vit") || !temPrazo(reg)) return false;
-  return Date.now() > (reg.pagoEm || reg.criado || 0) + diasDe(reg) * 864e5;
+  return Date.now() > inicioPrazo(reg) + diasDe(reg) * 864e5;
 }
+// 17/12: carta trancada até uma data (Carta Natalina só no Natal): os dias no ar começam a contar quando ela abre
+export const inicioPrazo = reg => { const pg = reg.pagoEm || reg.criado || 0, ab = reg.carta && typeof reg.carta.ab === "string" ? Date.parse(reg.carta.ab) : NaN; return ab > pg ? ab : pg; };
 // pedidos que ficam 7 dias no ar (a não ser com "para sempre"): Padrão, Premium nova (premiumExpira) e Natalina
 export const temPrazo = reg => !!reg && (reg.plano === "padrao" || reg.plano === "natal" || (reg.plano === "premium" && !!reg.premiumExpira));
 export const DESCRICAO = "Carta com Propósito";
