@@ -2540,8 +2540,7 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .dj-area .sug{border-radius:14px;font-size:13.5px;line-height:1.35}
 .dj-estrela{position:sticky;top:90px}
 .dj-st{position:relative;width:110px;height:110px;margin:0 auto;animation:djFlutua 3.2s ease-in-out infinite}
-.dj-st svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,210,122,.55))}
-.dj-halo{transform-origin:50px 52px;animation:djHalo 2.4s ease-in-out infinite}
+.dj-st svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,214,130,.9)) drop-shadow(0 0 14px rgba(255,190,80,.45));animation:djGira 7s ease-in-out infinite}
 .dj-estrela.cheia .dj-st svg{filter:drop-shadow(0 0 16px rgba(255,226,150,.95))}
 .dj-st.recebe svg{animation:djRecebe .8s var(--ease)}
 @keyframes djFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -2552,3 +2551,20 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .voa-dj{background:linear-gradient(135deg,#FFF4CF,#F6D88A);color:#3B1A10;box-shadow:0 0 16px rgba(255,210,122,.8),0 10px 18px -10px rgba(0,0,0,.7)}
 @media (prefers-reduced-motion:reduce){.dj-st,.dj-halo{animation:none}}
 .dj-escreve textarea.input{min-height:60px;resize:none}
+/* 17/12: estrela mais fina, com luz, raios girando e pozinho dourado subindo */
+.dj-luz{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.7) 0%,rgba(255,210,122,.26) 28%,rgba(255,210,122,.08) 48%,rgba(255,210,122,0) 70%);animation:djHalo 2.6s ease-in-out infinite}
+.dj-raios{position:absolute;left:50%;top:52%;width:0;height:0;animation:djRoda 14s linear infinite}
+.dj-raio{position:absolute;left:-1px;top:-78px;width:2px;height:156px;transform:rotate(var(--r));background:linear-gradient(to bottom,rgba(255,236,180,0),rgba(255,236,180,.75) 50%,rgba(255,236,180,0));animation:djRaio 2.8s ease-in-out infinite}
+.dj-raio.c{top:-50px;height:100px;opacity:.6;animation-delay:-1.4s}
+.dj-po{position:absolute;left:50%;top:55%;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;background:#FFF1C2;box-shadow:0 0 6px 2px #FFD36A,0 0 14px 3px rgba(245,195,90,.6);opacity:0;z-index:2;animation:djPo var(--t) ease-out var(--d) infinite}
+.dj-po:nth-of-type(3n){border-radius:0;background:none;box-shadow:none;width:9px;height:9px;margin-left:-4.5px}
+.dj-po:nth-of-type(3n)::before{content:"✦";position:absolute;inset:-2px;font-size:13px;line-height:13px;color:#FFE08A;text-shadow:0 0 5px #F5C35A}
+.dj-reflexo{animation:djReflexo 3.6s ease-in-out infinite}
+@keyframes djRoda{to{transform:rotate(360deg)}}
+@keyframes djRaio{0%,100%{opacity:.35;transform:rotate(var(--r)) scaleY(.75)}50%{opacity:1;transform:rotate(var(--r)) scaleY(1.05)}}
+@keyframes djPo{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1;transform:translate(calc(var(--x) * .2),-8px) scale(1.1)}60%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.35)}}
+@keyframes djGira{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.05)}}
+@keyframes djReflexo{0%,55%{transform:skewX(-20deg) translateX(0)}100%{transform:skewX(-20deg) translateX(150px)}}
+.dj-estrela.cheia .dj-luz{background:radial-gradient(circle,rgba(255,250,228,.95) 0%,rgba(255,214,130,.45) 32%,rgba(255,210,122,0) 68%)}
+.dj-st.recebe svg{animation:djRecebe .8s var(--ease)}
+@media (prefers-reduced-motion:reduce){.dj-luz,.dj-raios,.dj-raio,.dj-po,.dj-reflexo,.dj-st svg{animation:none}}
