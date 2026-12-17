@@ -1744,19 +1744,23 @@ body::before{background:#2A0309}
   animation:folha 5s ease-in-out infinite,papel 4.2s ease-in-out infinite}
 @keyframes papel{0%,100%{transform:perspective(900px) rotateX(0) skewX(0)}50%{transform:perspective(900px) rotateX(2.4deg) skewX(-.5deg)}}
 /* 17/12: presente com a carta dentro (só transform/opacity; desenhos parados) */
-.ng{position:relative;width:min(90vw,340px);height:440px;margin:4px auto 0}
+.ng{position:relative;width:min(94vw,370px);height:470px;margin:4px auto 0}
 .ng.fim{display:none}
 .ng-guardado{display:none!important}
 .ng-dica.fim{display:none}
-.ng-raios{position:absolute;left:50%;bottom:110px;width:420px;height:420px;translate:-50% 50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.22) 0 6deg,transparent 6deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:ar3Gira 26s linear infinite;will-change:transform}
-.ng-luz{position:absolute;left:50%;bottom:200px;width:360px;height:360px;translate:-50% 50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,246,210,.98),rgba(255,206,90,.5) 28%,transparent 66%);opacity:0;transform:scale(.25);will-change:transform,opacity}
-.ng-caixa{all:unset;position:absolute;left:50%;bottom:28px;width:250px;margin-left:-125px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:ngRespira 2.8s ease-in-out infinite;will-change:transform}
+.ng-raios{position:absolute;left:50%;bottom:160px;width:480px;height:480px;translate:-50% 50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.22) 0 6deg,transparent 6deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:ar3Gira 26s linear infinite;will-change:transform}
+.ng-luz{position:absolute;left:50%;bottom:260px;width:360px;height:360px;translate:-50% 50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,246,210,.98),rgba(255,206,90,.5) 28%,transparent 66%);opacity:0;transform:scale(.25);will-change:transform,opacity}
+.ng-caixa{all:unset;position:absolute;left:50%;bottom:24px;width:300px;margin-left:-150px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:ngRespira 2.8s ease-in-out infinite;will-change:transform}
 .ng-caixa:focus-visible{outline:2px solid #FFF3B8;outline-offset:8px;border-radius:12px}
 @keyframes ngRespira{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.025)}}
 .ng-caixa svg{display:block;width:100%;height:auto;overflow:visible}
-.ng-tampa{display:block;position:relative;z-index:2;margin:0 -13px -9px;transform-origin:50% 100%;will-change:transform}
-.ng-corpo{display:block;position:relative;z-index:1;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
-.ng-rolinho{position:absolute;left:50%;bottom:150px;width:190px;height:40px;margin-left:-95px;z-index:2;opacity:0;will-change:transform,opacity;border-radius:20px;
+.ng-tampa{display:block;position:relative;z-index:2;margin:0 0 -15%;transform-origin:50% 100%;will-change:transform}
+.ng-corpo{display:block;position:relative;z-index:1}
+.ng-corpo::after{content:"";position:absolute;left:-4%;right:-6%;bottom:-5%;height:12%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent)}
+.ng-brilho{position:absolute;left:6%;top:12.5%;width:72.7%;height:83.3%;overflow:hidden;pointer-events:none}
+.ng-brilho::before{content:"";position:absolute;top:-10%;left:0;width:45%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.16) 45%,rgba(255,255,255,.26) 50%,rgba(255,236,190,.16) 55%,transparent);transform:translateX(-120%) skewX(-12deg);animation:ngBrilho 5s ease-in-out 1s infinite;will-change:transform}
+@keyframes ngBrilho{0%{transform:translateX(-120%) skewX(-12deg)}45%,100%{transform:translateX(260%) skewX(-12deg)}}
+.ng-rolinho{position:absolute;left:50%;bottom:196px;width:190px;height:40px;margin-left:-95px;z-index:2;opacity:0;will-change:transform,opacity;border-radius:20px;
   background:linear-gradient(180deg,#B08A4E 0%,#F6E7C2 22%,#FFF8E6 40%,#EED9A6 70%,#9C7638 100%);box-shadow:0 10px 18px -6px rgba(0,0,0,.6)}
 .ng-rolinho i{position:absolute;top:-5px;width:22px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8D6,#F3C444 30%,#A87406 70%,#5A3A04)}
 .ng-rolinho i.a{left:-12px}.ng-rolinho i.b{right:-12px}
@@ -1766,10 +1770,10 @@ body::before{background:#2A0309}
 @keyframes ngTreme{20%{transform:rotate(-3deg) scale(1.04)}40%{transform:rotate(3deg) scale(1.04)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
 .ng.tampa .ng-tampa{transition:transform 1s cubic-bezier(.2,.8,.3,1),opacity 1s ease;transform:translate(90px,-260px) rotate(32deg);opacity:0}
 .ng.tampa .ng-luz{transition:transform .9s ease,opacity .6s ease;opacity:1;transform:scale(1)}
-.ng.sobe .ng-rolinho{transition:transform 1.2s cubic-bezier(.2,.8,.3,1),opacity .3s ease;opacity:1;transform:translateY(-200px) scale(1.4)}
+.ng.sobe .ng-rolinho{transition:transform 1.2s cubic-bezier(.2,.8,.3,1),opacity .3s ease;opacity:1;transform:translateY(-170px) scale(1.4)}
 .ng.sai .ng-caixa{transition:transform .8s ease-in,opacity .8s ease-in;transform:translateY(90px) scale(.85);opacity:0;animation:none}
 .ng.sai .ng-luz{transition:opacity 1s ease;opacity:.4}
-.ng-faiscas{position:absolute;left:50%;bottom:200px;width:0;height:0;z-index:4}
+.ng-faiscas{position:absolute;left:50%;bottom:270px;width:0;height:0;z-index:4}
 .ng-faiscas i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#FFFDF0,#FFD54F 40%,transparent 70%);animation:ar3Faisca 1.1s cubic-bezier(.15,.7,.3,1) forwards}
 .nt-rolo.desenrola{--h:600px}
 .nt-rolo.desenrola .nt-perg{animation:ngDesenrola 1.6s cubic-bezier(.35,.6,.3,1) both,papel 4.2s ease-in-out 1.6s infinite}
@@ -2050,35 +2054,77 @@ body::before{background:#2A0309}
           <circle cx="16" cy="16" r="3" fill="#E0A21E"/><circle cx="16" cy="16" r="1.2" fill="#FFF3C4"/>
           <path d="M52 10c4-3 8-3 12 0M10 52c-3 4-3 8 0 12" fill="none" stroke="#C98806" stroke-width="1" stroke-linecap="round"/>
         </symbol>
-        <symbol id="ngCorpo" viewBox="0 0 240 170">
+        <symbol id="ngCorpo" viewBox="0 0 300 240">
           <defs>
-            <linearGradient id="ngVel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3122F"/><stop offset=".55" stop-color="#7E0A20"/><stop offset="1" stop-color="#4A0412"/></linearGradient>
-            <linearGradient id="ngOuroV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A08"/><stop offset=".3" stop-color="#F3C444"/><stop offset=".5" stop-color="#FFF6CC"/><stop offset=".7" stop-color="#E3AE2C"/><stop offset="1" stop-color="#8A5A08"/></linearGradient>
-            <pattern id="ngDam" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 4l2.2 6.8L22 13l-6.8 2.2L13 22l-2.2-6.8L4 13l6.8-2.2Z" fill="#F3C444" fill-opacity=".14"/><circle cx="0" cy="0" r="1.4" fill="#F3C444" fill-opacity=".18"/><circle cx="26" cy="26" r="1.4" fill="#F3C444" fill-opacity=".18"/></pattern>
+            <linearGradient id="ngVel" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#9C1230"/><stop offset=".5" stop-color="#6E0A1F"/><stop offset="1" stop-color="#3E030F"/></linearGradient>
+            <linearGradient id="ngLado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E0614"/><stop offset="1" stop-color="#22010A"/></linearGradient>
+            <linearGradient id="ngSat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E4A0A"/><stop offset=".16" stop-color="#B98A2C"/><stop offset=".36" stop-color="#F2DA98"/><stop offset=".5" stop-color="#FFF8DE"/><stop offset=".64" stop-color="#E6C36A"/><stop offset=".86" stop-color="#A27620"/><stop offset="1" stop-color="#5E3E08"/></linearGradient>
+            <linearGradient id="ngSatV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4A0A"/><stop offset=".2" stop-color="#C99A38"/><stop offset=".45" stop-color="#FFF6D6"/><stop offset=".6" stop-color="#E6C36A"/><stop offset="1" stop-color="#7A5410"/></linearGradient>
+            <linearGradient id="ngSombraT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+            <radialGradient id="ngChao"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <pattern id="ngDam" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 3 19 11 11 19 3 11Z" fill="none" stroke="#F2D27A" stroke-opacity=".13" stroke-width=".8"/><circle cx="11" cy="11" r="1.3" fill="#F2D27A" fill-opacity=".2"/><circle cx="0" cy="0" r=".9" fill="#F2D27A" fill-opacity=".22"/><circle cx="22" cy="22" r=".9" fill="#F2D27A" fill-opacity=".22"/></pattern>
           </defs>
-          <rect x="6" y="0" width="228" height="166" rx="5" fill="url(#ngVel)"/>
-          <rect x="6" y="0" width="228" height="166" rx="5" fill="url(#ngDam)"/>
-          <rect x="176" y="0" width="58" height="166" rx="5" fill="#000" fill-opacity=".2"/>
-          <rect x="6" y="0" width="228" height="14" fill="#000" fill-opacity=".28"/>
-          <rect x="104" y="0" width="32" height="166" fill="url(#ngOuroV)"/>
-          <rect x="110" y="0" width="2" height="166" fill="#fff" fill-opacity=".5"/>
-          <rect x="6" y="0" width="228" height="166" rx="5" fill="none" stroke="#E3AE2C" stroke-width="2"/>
-          <g transform="translate(36 70) rotate(-6)"><path d="M-2-24C-1-16 0-10 0-6" stroke="#E9BF62" stroke-width="1.2" fill="none"/><path d="M-26-6H18L28 10 18 26H-26Z" fill="#FFF6DA" stroke="#C99A2E" stroke-width="1.4"/><circle cx="19" cy="10" r="2.4" fill="none" stroke="#C99A2E" stroke-width="1.2"/><text x="-4" y="15" text-anchor="middle" style="font:700 13px var(--f-ink);fill:#9A1028">Para Ana</text></g>
+          <ellipse cx="148" cy="228" rx="150" ry="13" fill="url(#ngChao)"/>
+          <path d="M18 30 54 12H272L236 30Z" fill="#1A0006"/>
+          <path d="M24 28 56 15H266L234 28Z" fill="#FFD98A" fill-opacity=".35"/>
+          <path d="M18 30 54 12H272L236 30Z" fill="none" stroke="#E9C468" stroke-width="1.6"/>
+          <rect x="18" y="30" width="218" height="200" fill="url(#ngVel)"/>
+          <rect x="18" y="30" width="218" height="200" fill="url(#ngDam)"/>
+          <path d="M236 30 272 12V212L236 230Z" fill="url(#ngLado)"/>
+          <path d="M236 30 272 12V212L236 230Z" fill="url(#ngDam)" opacity=".5"/>
+          <rect x="26" y="38" width="202" height="184" fill="none" stroke="#E9C468" stroke-opacity=".75" stroke-width="1"/>
+          <rect x="30.5" y="42.5" width="193" height="175" fill="none" stroke="#E9C468" stroke-opacity=".4" stroke-width=".6"/>
+          <rect x="113" y="30" width="28" height="200" fill="url(#ngSat)"/>
+          <path d="M113 30V230M141 30V230" stroke="#5E3E08" stroke-opacity=".6" stroke-width=".8"/>
+          <path d="M122 30V230" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+          <path d="M247 24.5 261 17.5V217.5L247 224.5Z" fill="url(#ngSat)" opacity=".55"/>
+          <path d="M18 30H236L272 12" fill="none" stroke="#000" stroke-opacity=".3"/>
+          <rect x="18" y="30" width="218" height="26" fill="url(#ngSombraT)"/>
+          <rect x="18" y="30" width="3" height="200" fill="#fff" fill-opacity=".1"/>
+          <path d="M236 30V230" stroke="#F2D27A" stroke-opacity=".55" stroke-width="1.2"/>
+          <path d="M18 230H236L272 212" fill="none" stroke="#F2D27A" stroke-opacity=".45" stroke-width="1"/>
+          <g transform="translate(66 128) rotate(-7)">
+            <path d="M47-62C30-44 14-30 4-22" stroke="#E6C36A" stroke-width="1.3" fill="none"/>
+            <path d="M-34-22H26L40 0 26 22H-34Z" fill="#FFF8E6" stroke="#C9962E" stroke-width="1.6"/>
+            <path d="M-30-18H24L36 0 24 18H-30Z" fill="none" stroke="#C9962E" stroke-opacity=".55" stroke-width=".7"/>
+            <circle cx="27" cy="0" r="3" fill="#7A0A1E" stroke="#E6C36A" stroke-width="1.2"/>
+            <text x="-5" y="6" text-anchor="middle" style="font:700 15px var(--f-ink);fill:#8A0F27">Para Ana</text>
+          </g>
         </symbol>
-        <symbol id="ngTampa" viewBox="0 0 270 120">
-          <defs><linearGradient id="ngVel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8183A"/><stop offset="1" stop-color="#7A0A1E"/></linearGradient>
-          <linearGradient id="ngOuroL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".45" stop-color="#F3C444"/><stop offset="1" stop-color="#A87406"/></linearGradient></defs>
-          <rect x="4" y="72" width="262" height="44" rx="6" fill="url(#ngVel2)" stroke="#E3AE2C" stroke-width="2"/>
-          <rect x="4" y="72" width="262" height="44" rx="6" fill="url(#ngDam)"/>
-          <rect x="6" y="74" width="258" height="8" rx="4" fill="#fff" fill-opacity=".16"/>
-          <rect x="118" y="72" width="34" height="44" fill="url(#ngOuroV)"/>
-          <g transform="translate(135 74)">
-            <path d="M0 0C-14-30-58-44-66-20-72-2-34 8 0 0Z" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
-            <path d="M0 0C14-30 58-44 66-20 72-2 34 8 0 0Z" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
-            <path d="M-4-4C-16-22-44-30-52-18M4-4C16-22 44-30 52-18" stroke="#8A5A08" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
-            <path d="M-50-22C-40-30-26-28-14-16M50-22C40-30 26-28 14-16" stroke="#FFF8DC" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <ellipse rx="13" ry="11" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
-            <ellipse cx="-3" cy="-4" rx="5" ry="3" fill="#FFF8DC" fill-opacity=".8"/>
+        <symbol id="ngTampa" viewBox="0 0 300 150">
+          <defs>
+            <linearGradient id="ngTopo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8193A"/><stop offset=".6" stop-color="#86102A"/><stop offset="1" stop-color="#5C0718"/></linearGradient>
+            <linearGradient id="ngFrenteT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A1230"/><stop offset="1" stop-color="#5A0617"/></linearGradient>
+          </defs>
+          <path d="M8 104 52 82H290L246 104Z" fill="url(#ngTopo)"/>
+          <path d="M8 104 52 82H290L246 104Z" fill="url(#ngDam)" opacity=".7"/>
+          <path d="M23 96.5H261L275 89.5H37Z" fill="url(#ngSatV)"/>
+          <path d="M113 104H141L185 82H157Z" fill="url(#ngSat)"/>
+          <rect x="8" y="104" width="238" height="46" fill="url(#ngFrenteT)"/>
+          <rect x="8" y="104" width="238" height="46" fill="url(#ngDam)"/>
+          <rect x="14" y="110" width="226" height="34" fill="none" stroke="#E9C468" stroke-opacity=".7" stroke-width=".9"/>
+          <rect x="113" y="104" width="28" height="46" fill="url(#ngSat)"/>
+          <path d="M122 104V150" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+          <path d="M246 104 290 82V128L246 150Z" fill="url(#ngLado)"/>
+          <path d="M261 96.5 275 89.5V135.5L261 142.5Z" fill="url(#ngSat)" opacity=".55"/>
+          <path d="M8 104H246L290 82M246 104V150" fill="none" stroke="#FFE7A0" stroke-opacity=".85" stroke-width="1.4"/>
+          <path d="M8 104 52 82H290" fill="none" stroke="#FFE7A0" stroke-opacity=".5" stroke-width="1"/>
+          <path d="M8 150H246L290 128" fill="none" stroke="#C9962E" stroke-opacity=".7" stroke-width="1.2"/>
+          <path d="M10 106H244" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+          <g transform="translate(149 94) scale(1.2)">
+            <path d="M-4 2-36 50-30 46-26 54-6 8Z" fill="url(#ngSat)" stroke="#6E4A0A" stroke-width=".8"/>
+            <path d="M4 2 40 46 33 44 31 52 6 8Z" fill="url(#ngSat)" stroke="#6E4A0A" stroke-width=".8"/>
+            <path d="M0 0C-29-33-79-41-87-21-93-5-49 3 0 0Z" fill="url(#ngSatV)" opacity=".75" stroke="#5E3E08" stroke-width=".8"/>
+            <path d="M0 0C29-33 79-41 87-21 93-5 49 3 0 0Z" fill="url(#ngSatV)" opacity=".75" stroke="#5E3E08" stroke-width=".8"/>
+            <path d="M0 0C-19-53-61-75-73-59-85-41-53-9 0 0Z" fill="url(#ngSat)" stroke="#6E4A0A" stroke-width=".9"/>
+            <path d="M0 0C19-53 61-75 73-59 85-41 53-9 0 0Z" fill="url(#ngSat)" stroke="#6E4A0A" stroke-width=".9"/>
+            <path d="M0 0C-15-33-45-51-53-45-43-27-21-9 0 0Z" fill="#5E3E08" fill-opacity=".45"/>
+            <path d="M0 0C15-33 45-51 53-45 43-27 21-9 0 0Z" fill="#5E3E08" fill-opacity=".45"/>
+            <path d="M-70-56C-58-66-36-58-18-34M70-56C58-66 36-58 18-34" fill="none" stroke="#FFFBEA" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M-82-24C-74-34-52-32-30-18M82-24C74-34 52-32 30-18" fill="none" stroke="#FFFBEA" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="-12" y="-13" width="24" height="24" rx="8" fill="url(#ngSatV)" stroke="#6E4A0A" stroke-width=".9"/>
+            <path d="M-6-11C-4-3-4 3-6 9M6-11C4-3 4 3 6 9" stroke="#6E4A0A" stroke-opacity=".5" stroke-width=".9" fill="none"/>
+            <ellipse cx="-3" cy="-7" rx="5" ry="2.4" fill="#fff" fill-opacity=".75"/>
           </g>
         </symbol>
         <symbol id="ramoNatal" viewBox="0 0 78 62"><g stroke-linecap="round" fill="none"><path d="M4 6C24 12 40 22 56 42" stroke="#5A3A12" stroke-width="2"/><g stroke="#1F6B3A" stroke-width="1.6"><path d="M10 8l-4 8M16 10l-3 9M22 13l-2 9M28 16l-1 9M34 20l0 9M40 25l1 8M46 30l2 8M10 8l6-6M16 10l7-6M22 13l8-5M28 16l8-4M34 20l8-3M40 25l8-2M46 30l8-1"/></g><g stroke="#2E8A4E" stroke-width="1.1"><path d="M13 9l-5 6M19 11l-4 8M25 15l-3 8M31 18l-2 8M37 22l-1 8M13 9l7-5M19 11l8-4M25 15l8-3M31 18l8-2M37 22l8-1"/></g></g><g transform="translate(46 40)"><path d="M0 0C-6-8-18-9-22-4-18-4-16 1-12 1-15 4-13 7-9 7-4 7-3 3 0 0Z" fill="#1F6B3A"/><path d="M0 0C6-8 18-9 22-4 18-4 16 1 12 1 15 4 13 7 9 7 4 7 3 3 0 0Z" fill="#2E8A4E"/><circle cx="-3" cy="-3" r="3.6" fill="#D3122F"/><circle cx="3.5" cy="-2.5" r="3.6" fill="#B30E28"/><circle cx="0" cy="-8" r="3.6" fill="#E01A3A"/><circle cx="-4.2" cy="-4.2" r="1" fill="#fff" fill-opacity=".8"/><circle cx="-1.2" cy="-9.2" r="1" fill="#fff" fill-opacity=".8"/></g></symbol>
@@ -2207,8 +2253,8 @@ body::before{background:#2A0309}
       <div class="ng-luz" aria-hidden="true"></div>
       <div class="ng-rolinho" aria-hidden="true"><i class="a"></i><i class="b"></i><b></b></div>
       <button type="button" class="ng-caixa" id="ngCaixa" aria-label="Abrir o presente com a sua carta">
-        <span class="ng-tampa"><svg viewBox="0 0 270 120" aria-hidden="true"><use href="#ngTampa"/></svg></span>
-        <span class="ng-corpo"><svg viewBox="0 0 240 170" aria-hidden="true"><use href="#ngCorpo"/></svg></span>
+        <span class="ng-tampa"><svg viewBox="0 0 300 150" aria-hidden="true"><use href="#ngTampa"/></svg></span>
+        <span class="ng-corpo"><svg viewBox="0 0 300 240" aria-hidden="true"><use href="#ngCorpo"/></svg><i class="ng-brilho"></i></span>
       </button>
       <div class="ng-faiscas" id="ngFaiscas" aria-hidden="true"></div>
     </div>
