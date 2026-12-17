@@ -4026,29 +4026,7 @@ const Som = (() => {
     comeca = 1;
     setTimeout(() => { if (cur < 0) comeca = botao(cv, () => mostrar(0), 'nt-comeca'); }, reduz ? 0 : 1400);
   }).observe(cv, { attributes: true, attributeFilter: ['class'] });
-  /* prévia: deslizar para baixo no fim do que já apareceu passa para a próxima parte (igual à prévia do site) */
-  if (rapido) {
-    const noFim = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 30;
-    const pular = () => {
-      if (!cv.classList.contains('aberta') || Date.now() - ultimo < 1200) return;
-      if (cur < 0) { if (comeca && comeca.remove) comeca.remove(); mostrar(0); return; }
-      const s = secs[cur]; if (cur + 1 >= secs.length) return;
-      /* 17/12: no presente com o pergaminho, deslizar primeiro abre o presente e depois mostra a voz; só então passa de parte */
-      const g = s.querySelector('#ng');
-      if (g) {
-        if (!g.classList.contains('abre')) { ultimo = Date.now(); const b = document.getElementById('ngCaixa'); if (b) b.click(); return; }
-        const nv = document.getElementById('nv');
-        if (nv && nv.hidden) { if (!g.classList.contains('fim')) return; ultimo = Date.now(); nv.hidden = false; try { Som.vozSurge(); } catch (e) {} setTimeout(() => { const r = nv.getBoundingClientRect(); scrollBy({ top: r.bottom - (innerHeight - 140), behavior: reduz ? 'auto' : 'smooth' }); }, 60); return; }
-      }
-      s.dataset.feito = '1'; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove();
-      mostrar(cur + 1);
-    };
-    let soma = 0, y0 = null;
-    addEventListener('wheel', e => { if (e.deltaY > 0 && noFim()) { soma += e.deltaY; if (soma > 60) { soma = 0; pular(); } } else soma = 0; }, { passive: true });
-    addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', e => { if (y0 != null && y0 - e.touches[0].clientY > 50 && noFim()) { y0 = null; pular(); } }, { passive: true });
-    addEventListener('touchend', () => { y0 = null; }, { passive: true });
-  }
+  /* 17/12: só o botão Continuar passa de parte; deslizar ou rolar a tela não pula mais, para não atropelar os efeitos (pedido do dono) */
 })();
 </script>
 
