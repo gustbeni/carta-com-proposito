@@ -2515,3 +2515,5 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .nc-olho{font-size:22px}
 @keyframes ncPisca{0%,100%{opacity:1}50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.nc-ver{animation:none}}
+.nc-preco{font:600 15px/1.2 var(--f-ui);color:#FFE08A}
+.nc-cta{border:0;cursor:pointer}

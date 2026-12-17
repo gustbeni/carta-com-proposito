@@ -3018,15 +3018,16 @@ function avisoSilencioso(onde = '') {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button'); if (!b || b.closest('.ios-alerta,.viewer')) return;
-  if (!document.querySelector('#app .aviso-som')) return;
+  if (!document.querySelector('#app .nc-wrap')) return; /* 17/12: o aviso escrito no topo saiu; fica só a janelinha no 1º toque da 1ª tela */
   setTimeout(avisoSilencioso, 120);
 }, true);
 
 /* 17/12: Carta Natalina em destaque no começo do site (pedido do dono) */
-const natalDestaque = () => `<div class="nc-wrap"><button class="nc-card" id="natalBtn"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
+const natalDestaque = () => `<div class="nc-wrap"><div class="nc-card"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎄</span>Carta Natalina</span>
   <span class="nc-s">Árvore de Natal com as fotos de vocês, estrela dos desejos e música de Natal</span>
-  <span class="nc-cta">Criar a minha · ${brl(PRICE_NATAL)}</span></button>
+  <span class="nc-preco">Por ${brl(PRICE_NATAL)}</span>
+  <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div>
   <button class="nc-ver" id="natalVer"><span class="nc-olho" aria-hidden="true">👁️</span> Ver prévia Presente de Natal</button></div>`;
 function iniciarNatal() {
   if (editavel()) { toast('Esta carta já foi paga. Para fazer uma Carta Natalina, comece uma carta nova.'); return; }
@@ -3038,7 +3039,7 @@ function iniciarNatal() {
 }
 const VIEWS = {
   quem() {
-    return `${voltaSelo()}<p class="aviso-som"><span class="as-ic" aria-hidden="true">🔊</span><span class="as-txt">Para melhor experiência, tire o seu celular do silencioso</span></p>${natalDestaque()}<div class="hero-env">${envHTML({ to: 'você', initial: '' }, { static: true })}<span class="hero-raio" aria-hidden="true"></span></div>
+    return `${voltaSelo()}${natalDestaque()}
       <h1 class="h1" tabindex="-1">Para quem é a sua <em>carta</em>?</h1>
       <div class="stack">${RECIPIENTS.filter(r => !QUEM_FORA.includes(r.id) || r.id === S.recipient).map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
       <!-- 17/12 (pedido do dono): saíram as prévias Premium e Padrão daqui; fica só a do Presente de Natal, no destaque lá em cima -->
@@ -3252,6 +3253,7 @@ const BIND = {
   },
   quem(el) {
     const nb = $('#natalBtn', el); if (nb) nb.addEventListener('click', iniciarNatal);
+    const nc = $('#natalComo', el); if (nc) nc.addEventListener('click', () => { etapa('exemplo-natal-card'); track('ViewContent', { content_name: 'Exemplo de Carta Natalina' }); abrirNatal(null, { mode: 'example', onCreate: iniciarNatal }); });
     const nv = $('#natalVer', el); if (nv) nv.addEventListener('click', () => { etapa('exemplo-natal'); track('ViewContent', { content_name: 'Exemplo de Carta Natalina' }); abrirNatal(null, { mode: 'example', onCreate: iniciarNatal }); });
     el.querySelectorAll('[data-rec]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.rec;
@@ -4342,7 +4344,7 @@ function coracaoInicio(reinicia) {
   coracaoModo = modo;
   setTimeout(() => { const e = $(modo === 'inicio' ? '.quem-emo.pulsa' : '#relCor .hc-heart'); if (e) { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; } }, atraso);
 }
-['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!(naTelaInicial() || naTelaData()) || Sfx.rodando() || (e.target.closest && e.target.closest('[data-rec], #exBtn, #exPremium, #meuAcessoLink'))) return; Sfx.pronto(); setTimeout(coracaoInicio, 120); }, { capture: true, passive: true }));
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!(naTelaInicial() || naTelaData()) || Sfx.rodando() || (e.target.closest && e.target.closest('[data-rec], #exBtn, #exPremium, #natalComo, #natalVer, #meuAcessoLink'))) return; Sfx.pronto(); setTimeout(coracaoInicio, 120); }, { capture: true, passive: true }));
 document.addEventListener('visibilitychange', () => coracaoInicio());
 /* 04/12: tenta liberar o som (coração e todos os efeitos) já ao abrir, em qualquer tela. Alguns navegadores deixam (o do Instagram às vezes deixa); os que bloqueiam som sem toque
    (Safari e Chrome do celular) começam no primeiro toque na tela, como antes. */
