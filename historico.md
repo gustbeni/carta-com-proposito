@@ -510,3 +510,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: Carta Natalina: a oração agora é escolhida por quem dá a carta (passo novo "Oração" no editor, 6 opções ou escrever a própria); quem recebe não digita nada, a oração aparece depois do desejo da estrela e sobe sozinha até o céu. Tirado o sino a cada foto do mini filme. [guardado, sem publicar]
 - 17/12: Carta Natalina: tirado o versículo (Salmos 37:4) que aparecia depois da oração; agora só fica a oração escolhida por quem dá a carta. [guardado, sem publicar]
 - 17/12: Carta Natalina de volta à venda (NATAL_VENDA = true), já com os ajustes do dia. [publicado]
+- 17/12: Carta Natalina: cada parte ocupa a tela toda (sem faixas escuras nem linha embaixo, e sem pedaço da parte de cima aparecendo); na prévia o presente com o pergaminho abre sozinho e, ao deslizar, a voz aparece antes de passar para a próxima parte. [guardado, sem publicar]

@@ -2287,6 +2287,11 @@ html.por-partes .nt-dentro > .nt-sec.np-espera{display:none}
 html.por-partes .nt-desce{display:none}
 .np-folga{height:24px}
 html.com-barra .np-folga{height:120px}
+/* 17/12: cada parte ocupa a tela toda, sem faixas escuras nem linhas embaixo (pedido do dono); na prévia o conteúdo
+   desvia do Voltar/Exemplo em cima e do botão de baixo, mas o fundo e os efeitos vão até a borda */
+html.por-partes .nt-dentro > .nt-sec{min-height:100vh;min-height:100svh;box-sizing:border-box;justify-content:center;border-bottom:0}
+html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:86px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 .nt-sec.np-entra{animation:npEntra 1.1s var(--ease) both}
 @keyframes npEntra{0%{opacity:0;transform:translateY(30px) scale(.98);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
 .nt-sec > .np-brilho{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,rgba(255,226,150,0),rgba(255,226,150,.16),rgba(255,226,150,0));transform:translateX(-110%) skewX(-12deg);animation:npVarre 1.8s .35s var(--ease) forwards;pointer-events:none;z-index:9}
@@ -3859,7 +3864,7 @@ const Som = (() => {
   const folga = document.createElement('div'); folga.className = 'np-folga'; folga.setAttribute('aria-hidden', 'true'); box.after(folga); /* espaço para o botão de baixo da prévia */
   let cur = -1, ultimo = 0;
   secs.forEach(x => x.classList.add('np-espera'));
-  const topo = rapido ? 70 : 12;
+  const topo = 0; /* 17/12: a parte começa no alto da tela (sem pedaço da parte de cima aparecendo) */
   const irPara = el => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo), behavior: reduz ? 'auto' : 'smooth' });
   const verBotao = b => { const r = b.getBoundingClientRect(), lim = innerHeight - (rapido ? 130 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: reduz ? 'auto' : 'smooth' }); };
   function botao(host, ao, cls) {
@@ -3879,6 +3884,8 @@ const Som = (() => {
     if (s.dataset.feito && cur + 1 < secs.length) setTimeout(() => { if (secs[cur] === s && !s.querySelector(':scope > .l-next-wrap')) { const w = botao(s, () => mostrar(cur + 1)); setTimeout(() => verBotao(w), 80); } }, reduz ? 0 : 1600); /* já tinha terminado esta parte */
     if (s.querySelector('#ar3')) feito(s, 3600);
     if (s.classList.contains('nf-sec')) setTimeout(() => feito(s, 0), 12000); /* o filme é opcional: o Continuar aparece também sem assistir */
+    /* 17/12: na prévia o presente com o pergaminho abre sozinho se a pessoa não tocar (pedido do dono: o pergaminho e a voz têm que aparecer) */
+    if (rapido && s.querySelector('#ng')) setTimeout(() => { const g = document.getElementById('ng'), b = document.getElementById('ngCaixa'); if (secs[cur] === s && g && b && !g.classList.contains('abre')) b.click(); }, 2600);
     if (rapido && s.classList.contains('rl-sec')) setTimeout(() => { const b = document.getElementById('rlBtn'); if (secs[cur] === s && !s.dataset.feito && b) b.click(); }, 1200);
   }
   function feito(s, ms) {
@@ -3902,6 +3909,13 @@ const Som = (() => {
       if (!cv.classList.contains('aberta') || Date.now() - ultimo < 1200) return;
       if (cur < 0) { if (comeca && comeca.remove) comeca.remove(); mostrar(0); return; }
       const s = secs[cur]; if (cur + 1 >= secs.length) return;
+      /* 17/12: no presente com o pergaminho, deslizar primeiro abre o presente e depois mostra a voz; só então passa de parte */
+      const g = s.querySelector('#ng');
+      if (g) {
+        if (!g.classList.contains('abre')) { ultimo = Date.now(); const b = document.getElementById('ngCaixa'); if (b) b.click(); return; }
+        const nv = document.getElementById('nv');
+        if (nv && nv.hidden) { if (!g.classList.contains('fim')) return; ultimo = Date.now(); nv.hidden = false; try { Som.vozSurge(); } catch (e) {} setTimeout(() => { const r = nv.getBoundingClientRect(); scrollBy({ top: r.bottom - (innerHeight - 140), behavior: reduz ? 'auto' : 'smooth' }); }, 60); return; }
+      }
       s.dataset.feito = '1'; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove();
       mostrar(cur + 1);
     };
