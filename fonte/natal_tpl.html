@@ -1902,6 +1902,11 @@ body::before{background:#2A0309}
 @keyframes rlPisca{0%,100%{opacity:1}50%{opacity:.28}}
 .rl-palco.gira .rl-luzes i{animation-duration:.35s}
 .rl-azev{position:absolute;left:50%;top:-8.5%;z-index:4;width:17%;margin-left:-8.5%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+/* 17/12: neve caindo na página do presente e do pergaminho de Feliz Natal (pedido do dono) */
+.ng-neve{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.ng-neve i{position:absolute;top:-24px;left:var(--x);font-style:normal;font-size:var(--s);line-height:1;color:#fff;opacity:var(--o);text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(110,50,10,.7),0 1px 3px rgba(90,30,0,.45);animation:ngNeveCai var(--du) linear var(--d) infinite;will-change:top,transform}
+@keyframes ngNeveCai{0%{top:-24px;transform:translateX(0) rotate(0)}50%{transform:translateX(var(--dx)) rotate(120deg)}100%{top:100%;transform:translateX(0) rotate(240deg)}}
+@media (prefers-reduced-motion:reduce){.ng-neve{display:none}}
 /* céu de Natal: trenó com renas passando atrás e neve caindo */
 .rl-ceu{position:absolute;left:0;right:0;top:120px;height:200px;overflow:hidden;pointer-events:none;z-index:0}
 .rl-renas{position:absolute;left:0;top:40px;width:240px;animation:rlVoa 14s linear infinite;will-change:transform}
@@ -2600,7 +2605,9 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
   </section>
 
   <!-- 4. pergaminho de ouro: rolos nas pontas, moldura de filigrana, selo de cera e pó de ouro -->
-  <section class="nt-sec">
+  <section class="nt-sec ng-sec">
+    <!-- 17/12: neve caindo na página do presente e do pergaminho (pedido do dono) -->
+    <div class="ng-neve" aria-hidden="true"><i style="--x:0.9%;--d:-6.16s;--du:12.6s;--s:24px;--o:0.86;--dx:30px">•</i><i style="--x:3.3%;--d:-8.84s;--du:10.4s;--s:20px;--o:0.95;--dx:-26px">❄</i><i style="--x:6.9%;--d:-1.56s;--du:10.7s;--s:22px;--o:0.91;--dx:30px">❄</i><i style="--x:11.3%;--d:-10.61s;--du:11.3s;--s:28px;--o:0.91;--dx:30px">•</i><i style="--x:12.0%;--d:-5.81s;--du:8.3s;--s:14px;--o:0.97;--dx:30px">❄</i><i style="--x:15.0%;--d:-5.1s;--du:10.2s;--s:14px;--o:0.88;--dx:14px">❄</i><i style="--x:19.2%;--d:-7.29s;--du:10.3s;--s:24px;--o:0.85;--dx:30px">•</i><i style="--x:23.4%;--d:-9.24s;--du:11.5s;--s:16px;--o:0.94;--dx:30px">❄</i><i style="--x:24.7%;--d:-0.77s;--du:11.8s;--s:18px;--o:0.78;--dx:14px">❄</i><i style="--x:28.0%;--d:-10.54s;--du:12.2s;--s:20px;--o:0.8;--dx:-26px">•</i><i style="--x:31.2%;--d:-10.78s;--du:10.0s;--s:12px;--o:0.89;--dx:-16px">❄</i><i style="--x:35.0%;--d:-2.97s;--du:8.4s;--s:16px;--o:0.75;--dx:22px">❄</i><i style="--x:38.0%;--d:-1.3s;--du:9.2s;--s:20px;--o:0.75;--dx:22px">•</i><i style="--x:41.1%;--d:-1.95s;--du:10.8s;--s:18px;--o:0.88;--dx:-16px">❄</i><i style="--x:43.2%;--d:-4.22s;--du:10.0s;--s:14px;--o:0.75;--dx:30px">❄</i><i style="--x:46.0%;--d:-9.73s;--du:9.1s;--s:24px;--o:1.0;--dx:30px">•</i><i style="--x:49.8%;--d:-1.1s;--du:12.9s;--s:14px;--o:0.86;--dx:-26px">❄</i><i style="--x:53.2%;--d:-3.62s;--du:9.5s;--s:12px;--o:0.77;--dx:-16px">❄</i><i style="--x:55.8%;--d:-2.67s;--du:11.0s;--s:24px;--o:0.91;--dx:-16px">•</i><i style="--x:59.7%;--d:-5.32s;--du:10.9s;--s:18px;--o:0.8;--dx:-16px">❄</i><i style="--x:61.2%;--d:-2.51s;--du:11.1s;--s:22px;--o:0.8;--dx:30px">❄</i><i style="--x:63.9%;--d:-10.45s;--du:12.4s;--s:28px;--o:0.77;--dx:-26px">•</i><i style="--x:66.7%;--d:-0.43s;--du:12.8s;--s:14px;--o:0.93;--dx:22px">❄</i><i style="--x:70.1%;--d:-9.06s;--du:11.0s;--s:16px;--o:0.88;--dx:-26px">❄</i><i style="--x:72.9%;--d:-5.27s;--du:11.3s;--s:28px;--o:0.9;--dx:14px">•</i><i style="--x:76.1%;--d:-10.06s;--du:11.7s;--s:12px;--o:0.82;--dx:22px">❄</i><i style="--x:79.2%;--d:-0.51s;--du:9.4s;--s:20px;--o:0.89;--dx:-16px">❄</i><i style="--x:81.9%;--d:-1.52s;--du:10.3s;--s:24px;--o:0.91;--dx:30px">•</i><i style="--x:86.1%;--d:-1.54s;--du:8.2s;--s:12px;--o:0.87;--dx:14px">❄</i><i style="--x:89.4%;--d:-10.59s;--du:8.1s;--s:22px;--o:0.77;--dx:-26px">❄</i><i style="--x:92.5%;--d:-3.51s;--du:13.0s;--s:20px;--o:0.86;--dx:14px">•</i><i style="--x:95.5%;--d:-9.9s;--du:11.7s;--s:22px;--o:0.78;--dx:14px">❄</i></div>
     <!-- 17/12: a carta chega dentro de um presente: toque na caixa, a tampa voa, o pergaminho sobe e desenrola na tela -->
     <div class="ng" id="ng">
       <div class="ng-raios" aria-hidden="true"></div>

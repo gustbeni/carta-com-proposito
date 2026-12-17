@@ -514,3 +514,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: Carta Natalina: em celular de tela pequena (testado de 320x568 até 390x844), o desenho de cada parte diminui até caber inteiro na tela com o Continuar, sem cortar; a roleta encolhe junto com o versículo quando ele aparece. [publicado]
 - 17/12: Carta Natalina: o pote dos motivos agora sobe, desce e balança o tempo todo, igual ao pote da outra carta. [publicado]
 - 17/12: Carta Natalina: depois do giro a roleta fica do tamanho grande; só o versículo se ajusta embaixo dela (pedido do dono). [publicado]
+- 17/12: Carta Natalina: neve caindo na página do presente e do pergaminho de Feliz Natal, por cima da carta e do recado de voz (pedido do dono). [guardado, sem publicar]
