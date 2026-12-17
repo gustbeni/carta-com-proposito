@@ -3053,7 +3053,7 @@ function mudarParaNatal() {
 }
 const VIEWS = {
   quem() {
-    return `${voltaSelo()}${natalDestaque()}
+    return `${voltaSelo()}<p class="aviso-som"><span class="as-ic" aria-hidden="true">🔊</span><span class="as-txt">Para melhor experiência, tire o seu celular do silencioso</span></p>${natalDestaque()}
       <h1 class="h1" tabindex="-1">Para quem é a sua <em>carta</em>?</h1>
       <div class="stack">${RECIPIENTS.filter(r => !QUEM_FORA.includes(r.id) || r.id === S.recipient).map(r => `<button class="opt" data-rec="${r.id}" aria-pressed="${S.recipient === r.id}"><span class="ic">${ICON[r.icon]}</span><span><b>${r.label}${QUEM_EMO[r.id] ? ` <span class="quem-emo${r.id === 'amor' ? ' pulsa' : ''}" aria-hidden="true">${QUEM_EMO[r.id]}</span>` : ''}</b></span><span class="radio"></span></button>`).join('')}</div>
       <!-- 17/12 (pedido do dono): com a Natalina à venda saíram as prévias Premium e Padrão daqui; com ela fora de venda (NATAL_VENDA = false) elas voltam (pedido do dono, 17/12) -->
