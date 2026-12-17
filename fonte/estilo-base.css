@@ -2517,3 +2517,5 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 @media (prefers-reduced-motion:reduce){.nc-ver{animation:none}}
 .nc-preco{font:600 15px/1.2 var(--f-ui);color:#FFE08A}
 .nc-cta{border:0;cursor:pointer}
+/* 17/12: "Quero mudar para a Carta Natalina" na oferta da Premium */
+.nt-mudar{margin-top:12px;text-align:center;justify-content:center;border:2px solid transparent;background:linear-gradient(150deg,#a51d31,#5c0d1b 55%,#0e4d2c) padding-box,repeating-linear-gradient(45deg,#e8303f 0 9px,#fff 9px 18px,#2fa45a 18px 27px,#fff 27px 36px) border-box;color:#fff;font-weight:700}

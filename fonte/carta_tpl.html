@@ -3035,6 +3035,17 @@ function iniciarNatal() {
   save(); etapa('escolheu-natal'); track('escolheu_natal');
   go(idxPasso('nomes'), 'fwd');
 }
+/* 17/12: da oferta da Premium, "Quero mudar para a Carta Natalina": a carta vira Natalina sem perder o que já foi feito
+   (nomes, fotos, motivos e mensagem continuam) e a pessoa segue pelos passos da Natalina, a partir das fotos */
+function mudarParaNatal() {
+  if (editavel()) return;
+  if (S.recipient !== 'amor') { S.recipient = 'amor'; S.occasion = 'te_amo'; }
+  if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
+  S.plano = 'natal'; S.extras = []; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; S.semFotosOk = false;
+  save(); etapa('mudou-para-natal'); track('escolheu_natal');
+  toast('Agora é Carta Natalina 🎄 Confira as fotos, os motivos, a mensagem e o desejo.');
+  go(idxPasso('fotos'), 'fwd');
+}
 const VIEWS = {
   quem() {
     return `${voltaSelo()}${natalDestaque()}
@@ -3101,7 +3112,7 @@ const VIEWS = {
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
       </ul>
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
-      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button></div>`;
+      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button><button class="btn w nt-mudar" id="mudarNatal">🎄 Quero mudar para a Carta Natalina</button></div>`;
   },
   adicionais() {
     return `<p class="eyebrow">Adicionais ✨</p>
@@ -3348,6 +3359,7 @@ const BIND = {
   premium(el) {
     bindBumps(el);
     $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
+    $('#mudarNatal', el).addEventListener('click', mudarParaNatal);
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
   extras(el) {
