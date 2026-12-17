@@ -2457,3 +2457,4 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 
 /* 17/12: nas prévias, as fotos de exemplo mostram a parte de cima (cabeças) quando o quadro corta; quem corta é a parte de baixo */
 img[src*="/img/exemplo/"] { object-position: 50% 12%; }
+img[src*="/img/exemplo/filme"] { object-position: 50% 62%; } /* 17/12: fotos do mini filme da prévia: o casal fica na parte de baixo */

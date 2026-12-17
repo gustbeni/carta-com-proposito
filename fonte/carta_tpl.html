@@ -622,7 +622,9 @@ const EXEMPLO_FOTOS = n => '/img/exemplo/por-do-sol' + n + '.jpg?v=2'; /* ?v=2: 
 function fotosExemplo(plano) {
   const f = [1, 2, 3, 4].map(EXEMPLO_FOTOS);
   if (plano !== 'premium') return f;
-  return f.concat([5, 6, 7].map(EXEMPLO_FOTOS), [5, 2, 1, 7, 3, 6, 4].map(EXEMPLO_FOTOS), [null], [6, 5, 7, 2].map(EXEMPLO_FOTOS));
+  /* mini filme (17/12): as 6 fotos de pôr do sol próprias do filme (vaga 7 vazia) */
+  const filme = [1, 2, 3, 4, 5, 6].map(n => '/img/exemplo/filme' + n + '.jpg').concat([null]);
+  return f.concat([5, 6, 7].map(EXEMPLO_FOTOS), filme, [null], [6, 5, 7, 2].map(EXEMPLO_FOTOS));
 }
 
 /* ===== Música instrumental gerada no navegador (Glória, desde 15/12) ===== */
