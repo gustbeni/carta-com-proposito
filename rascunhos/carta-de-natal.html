@@ -1790,6 +1790,46 @@ body::before{background:#2A0309}
 .nt-rolo.chega{animation:ngChega .7s cubic-bezier(.2,.8,.3,1) both,flutua 5.5s ease-in-out .7s infinite}
 @keyframes ngChega{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ng-raios,.ng-caixa{animation:none!important}}
+/* 17/12: roleta da Palavra (Natal): roda de vinho, marfim e ouro num pé dourado; Jesus de manto vinho. Só transform/opacity; desenhos parados */
+.rl-tit{margin:2px 0 0;font:700 clamp(26px,7.4vw,32px)/1.15 var(--f-display);text-align:center}
+.rl-palco{position:relative;display:flex;align-items:flex-end;justify-content:center;width:min(94vw,390px);margin:14px auto 0}
+.rl-jesus{position:relative;z-index:2;flex:none;width:35%;margin:0 -7% 0 0;animation:rlBob 4.2s ease-in-out infinite;will-change:transform}
+@keyframes rlBob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.rl-jesus svg{display:block;width:100%;height:auto;overflow:visible}
+.rl-corpo{filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.rl-braco{position:absolute;inset:0;transform-origin:60% 42%;will-change:transform}
+.rl-palco.gira .rl-braco{animation:rlEmpurra .9s cubic-bezier(.3,.7,.3,1)}
+.rl-palco.gira .rl-jesus{animation:rlInclina .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes rlEmpurra{0%{transform:none}30%{transform:rotate(12deg)}55%{transform:rotate(-22deg) translateX(3px)}100%{transform:none}}
+@keyframes rlInclina{0%,100%{transform:none}30%{transform:translateX(-3px) rotate(-2deg)}55%{transform:translateX(4px) rotate(3deg)}}
+.rl-luzj{position:absolute;left:50%;top:18%;width:120%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.45),transparent);animation:glowPulse 3.4s ease-in-out infinite;pointer-events:none}
+.rl-roda{position:relative;flex:none;width:67%;aspect-ratio:1;margin-bottom:17%}
+.rl-brilho{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,110,.38),rgba(255,206,110,0));animation:glowPulse 3s ease-in-out infinite;pointer-events:none}
+.rl-disco,.rl-aro{position:absolute;inset:0;width:100%;height:100%}
+.rl-disco{transition:transform 4.6s cubic-bezier(.12,.6,.08,1);will-change:transform;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.rl-aro{pointer-events:none}
+.rl-pe{position:absolute;left:50%;top:86%;width:52%;margin-left:-26%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.rl-pino{position:absolute;left:50%;top:-5%;z-index:3;width:10%;transform:translateX(-50%);transform-origin:50% 30%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.rl-palco.gira .rl-pino{animation:pinTick .13s ease-in-out infinite}
+.rl-cubo{all:unset;position:absolute;left:50%;top:50%;z-index:3;width:24%;aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(circle at 35% 30%,#FFFBEA,#F3D27A 40%,#B98A2C 75%,#6E4A0A);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.8),0 0 0 2px #6E4A0A,0 0 0 4px #E9C468}
+.rl-cubo svg{width:52%;height:52%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.rl-cubo:active{transform:translate(-50%,-50%) scale(.94)}
+.rl-cubo:focus-visible{outline:2px solid #FFF3B8;outline-offset:4px}
+.rl-faiscas{position:absolute;left:50%;top:0;width:0;height:0;z-index:4}
+.rl-faiscas i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#FFFDF0,#FFD54F 40%,transparent 70%);animation:ar3Faisca 1s cubic-bezier(.15,.7,.3,1) forwards}
+#rlBtn{margin-top:6px}
+#rlBtn:disabled{opacity:.55;cursor:default}
+.rl-res{max-width:330px;margin-top:4px;text-align:center;animation:rlRes .8s cubic-bezier(.2,.8,.3,1) both}
+.rl-res[hidden]{display:none}
+@keyframes rlRes{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.rl-orn{width:120px;height:12px;margin:0 auto 10px;display:block}
+#rlTxt{margin:0;font:italic 500 19px/1.55 var(--f-text);color:#FFF1CE;text-wrap:pretty}
+#rlTxt .w{display:inline-block;opacity:0;transform:translateY(6px);animation:rlPal .5s ease forwards}
+@keyframes rlPal{to{opacity:1;transform:none}}
+#rlRef{display:block;margin-top:10px;font:700 12px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#E9C468;font-style:normal}
+@media (prefers-reduced-motion:reduce){.rl-jesus,.rl-brilho,.rl-luzj{animation:none!important}}
+
 
 /* 17/12: pergaminho de Natal mais bonito: papel envelhecido com fibras e bordas tostadas, moldura dupla de ouro com fio vermelho,
    ramos de pinheiro e azevinho no rolo de cima com neve, laço vermelho, capitular iluminada e título em folha de ouro.
@@ -2223,6 +2263,69 @@ body::before{background:#2A0309}
 
 <div class="lt nt nt-dentro" data-mode="full" data-theme="natal">
   <p class="nt-sep">Por dentro da carta</p>
+
+  <!-- 17/12: roleta da Palavra da carta de Natal: Jesus gira, versículos de gratidão e amor -->
+  <section class="nt-sec rl-sec">
+    <p class="cv-kicker">A roleta da Palavra</p>
+    <h3 class="rl-tit"><span class="gold-t shine">Gire e receba um versículo</span></h3>
+    <p class="nt-sub">Versículos de gratidão e amor, escolhidos por Deus para você.</p>
+    <div class="rl-palco" id="rlPalco">
+      <div class="rl-jesus"><i class="rl-luzj" aria-hidden="true"></i><svg class="rl-corpo" viewBox="0 0 140 240" aria-hidden="true"><defs>
+<linearGradient id="rlRobe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6D6B2"/><stop offset=".35" stop-color="#FFFDF6"/><stop offset=".65" stop-color="#FBF4E2"/><stop offset="1" stop-color="#D9C69C"/></linearGradient>
+<linearGradient id="rlManto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B01C40"/><stop offset=".55" stop-color="#7A0C26"/><stop offset="1" stop-color="#4A0515"/></linearGradient>
+<linearGradient id="rlOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5E10"/><stop offset=".35" stop-color="#F3D27A"/><stop offset=".5" stop-color="#FFF6D6"/><stop offset=".7" stop-color="#E3B44A"/><stop offset="1" stop-color="#8A5E10"/></linearGradient>
+<radialGradient id="rlPele" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#F8DCC0"/><stop offset="1" stop-color="#DFA982"/></radialGradient>
+<linearGradient id="rlCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E4628"/><stop offset="1" stop-color="#3A2010"/></linearGradient>
+<radialGradient id="rlHaloF"><stop offset=".55" stop-color="#FFE9A8" stop-opacity=".0"/><stop offset=".8" stop-color="#FFE9A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="70" cy="42" r="46" fill="url(#rlHaloF)"/>
+<g stroke="#F3D27A" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"><path d="M70.0 7.0L70.0 0.0"/><path d="M83.4 9.7L86.1 3.2"/><path d="M94.7 17.3L99.7 12.3"/><path d="M102.3 28.6L108.8 25.9"/><path d="M105.0 42.0L112.0 42.0"/><path d="M102.3 55.4L108.8 58.1"/><path d="M94.7 66.7L99.7 71.7"/><path d="M83.4 74.3L86.1 80.8"/><path d="M70.0 77.0L70.0 84.0"/><path d="M56.6 74.3L53.9 80.8"/><path d="M45.3 66.7L40.3 71.7"/><path d="M37.7 55.4L31.2 58.1"/><path d="M35.0 42.0L28.0 42.0"/><path d="M37.7 28.6L31.2 25.9"/><path d="M45.3 17.3L40.3 12.3"/><path d="M56.6 9.7L53.9 3.2"/></g>
+<circle cx="70" cy="42" r="31" fill="#FFF3C8" fill-opacity=".12" stroke="url(#rlOuro)" stroke-width="2.6"/>
+<circle cx="70" cy="42" r="27" fill="none" stroke="#F3D27A" stroke-opacity=".45" stroke-width=".8"/>
+<path d="M46 40C44 18 96 18 94 40 98 62 96 86 90 104H50C44 86 42 62 46 40Z" fill="url(#rlCab)"/>
+<rect x="64" y="60" width="12" height="18" rx="4" fill="#DFA982"/>
+<path d="M46 100C38 118 34 140 36 162H46C46 142 48 124 54 110Z" fill="url(#rlRobe)" stroke="#C9A86A" stroke-width=".6"/>
+<path d="M35 158H47V164H35Z" fill="url(#rlOuro)"/>
+<circle cx="41" cy="168" r="5" fill="url(#rlPele)"/>
+<path d="M50 96C40 104 36 130 34 160 32 190 30 210 28 226H112C110 210 108 190 106 160 104 130 100 104 90 96 82 92 58 92 50 96Z" fill="url(#rlRobe)" stroke="#C9A86A" stroke-width=".7"/>
+<path d="M58 128C56 170 54 200 52 222M70 118V222M84 128C86 170 88 200 90 222" stroke="#D2BC8C" stroke-opacity=".75" fill="none"/>
+<path d="M29 216H111L112 226H28Z" fill="url(#rlOuro)"/>
+<path d="M32 221H108" stroke="#7A0C26" stroke-width="1.2" stroke-dasharray="1.5 3.5"/>
+<path d="M58 95Q70 108 82 95" stroke="url(#rlOuro)" stroke-width="2.6" fill="none"/>
+<path d="M40 118C38 160 38 200 40 222H54C52 190 52 150 50 112Z" fill="url(#rlManto)" stroke="#E9C468" stroke-width="1.2"/>
+<path d="M47 97H60C70 122 86 146 104 158L99 172C80 158 62 136 50 112Z" fill="url(#rlManto)" stroke="#E9C468" stroke-width="1.2"/>
+<circle cx="55" cy="104" r="3.2" fill="url(#rlOuro)" stroke="#8A5E10" stroke-width=".5"/>
+<ellipse cx="54" cy="229" rx="9" ry="3.6" fill="#DFA982"/><ellipse cx="86" cy="229" rx="9" ry="3.6" fill="#DFA982"/>
+<path d="M47 228H61M79 228H93" stroke="#8A5E10" stroke-width="1.4"/>
+<ellipse cx="70" cy="44" rx="15" ry="18" fill="url(#rlPele)"/>
+<path d="M54 38C56 22 84 22 86 38 80 30 74 28 70 32 66 28 60 30 54 38Z" fill="url(#rlCab)"/>
+<path d="M56 48C58 66 64 73 70 73 76 73 82 66 84 48 80 56 76 57 70 57 64 57 60 56 56 48Z" fill="#5A3519"/>
+<path d="M61.5 55.5Q66 51.5 70 53.8 74 51.5 78.5 55.5 74 54.2 70 55.6 66 54.2 61.5 55.5Z" fill="#3A2010"/><path d="M66.3 58.6Q70 61.8 73.7 58.6" stroke="#E7A088" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M60 44Q63 46.6 66 44M74 44Q77 46.6 80 44" stroke="#3A2010" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<circle cx="59" cy="51" r="3" fill="#F0A090" fill-opacity=".35"/><circle cx="81" cy="51" r="3" fill="#F0A090" fill-opacity=".35"/>
+</svg><svg class="rl-braco" viewBox="0 0 140 240" aria-hidden="true">
+<path d="M82 98C96 98 112 92 124 84L129 96C114 106 98 112 86 116Z" fill="url(#rlRobe)" stroke="#C9A86A" stroke-width=".7"/>
+<path d="M121.5 85.5 126.5 82.5 132 94.5 127 97Z" fill="url(#rlOuro)"/>
+<ellipse cx="133" cy="88.5" rx="6.2" ry="5" transform="rotate(-25 133 88.5)" fill="url(#rlPele)"/>
+</svg></div>
+      <div class="rl-roda"><i class="rl-brilho" aria-hidden="true"></i><svg class="rl-pe" viewBox="0 0 120 70" aria-hidden="true"><path d="M50 0H70L76 44H44Z" fill="url(#rlOuro)" stroke="#6E4A0A" stroke-width=".8"/><path d="M14 58C14 48 40 44 60 44S106 48 106 58V64H14Z" fill="url(#rlOuro)" stroke="#6E4A0A" stroke-width=".8"/><path d="M18 58C24 52 96 52 102 58" stroke="#FFF6D6" stroke-opacity=".7" fill="none"/><path d="M58 4V42" stroke="#FFF6D6" stroke-opacity=".6"/></svg><svg class="rl-disco" id="rlDisco" viewBox="-112 -112 224 224" aria-hidden="true"><defs>
+<radialGradient id="rlSegV" cx="0" cy="0" r="96" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#C8203F"/><stop offset=".7" stop-color="#7A0C26"/><stop offset="1" stop-color="#4A0515"/></radialGradient>
+<radialGradient id="rlSegM" cx="0" cy="0" r="96" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#FFFDF3"/><stop offset=".75" stop-color="#F4E4BC"/><stop offset="1" stop-color="#D9BE7E"/></radialGradient>
+<pattern id="rlDam" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M6 1.5 10.5 6 6 10.5 1.5 6Z" fill="none" stroke="#F2D27A" stroke-opacity=".16" stroke-width=".6"/></pattern>
+</defs><path d="M0 0L0.00 -96.00A96 96 0 0 1 67.88 -67.88Z" fill="url(#rlSegV)"/><path d="M0 0L0.00 -96.00A96 96 0 0 1 67.88 -67.88Z" fill="url(#rlDam)"/><path d="M0 7C-10 0-12-7-6-10-3-12 0-10 0-7 0-10 3-12 6-10 12-7 10 0 0 7Z" transform="rotate(22.5) translate(0 -64) scale(1.05)" fill="url(#rlOuro)" stroke="#5E3E08" stroke-width=".5"/><path d="M0 0L67.88 -67.88A96 96 0 0 1 96.00 -0.00Z" fill="url(#rlSegM)"/><path d="M-2-11H2V-5H8V-1H2V12H-2V-1H-8V-5H-2Z" transform="rotate(67.5) translate(0 -64) scale(1.05)" fill="#8E1230" stroke="none" stroke-width=".5"/><path d="M0 0L96.00 -0.00A96 96 0 0 1 67.88 67.88Z" fill="url(#rlSegV)"/><path d="M0 0L96.00 -0.00A96 96 0 0 1 67.88 67.88Z" fill="url(#rlDam)"/><path d="M0-11C1.5-3 3-1.5 11 0 3 1.5 1.5 3 0 11-1.5 3-3 1.5-11 0-3-1.5-1.5-3 0-11Z" transform="rotate(112.5) translate(0 -64) scale(1.05)" fill="url(#rlOuro)" stroke="#5E3E08" stroke-width=".5"/><path d="M0 0L67.88 67.88A96 96 0 0 1 0.00 96.00Z" fill="url(#rlSegM)"/><path d="M0 7C-10 0-12-7-6-10-3-12 0-10 0-7 0-10 3-12 6-10 12-7 10 0 0 7Z" transform="rotate(157.5) translate(0 -64) scale(1.05)" fill="#8E1230" stroke="none" stroke-width=".5"/><path d="M0 0L0.00 96.00A96 96 0 0 1 -67.88 67.88Z" fill="url(#rlSegV)"/><path d="M0 0L0.00 96.00A96 96 0 0 1 -67.88 67.88Z" fill="url(#rlDam)"/><path d="M-2-11H2V-5H8V-1H2V12H-2V-1H-8V-5H-2Z" transform="rotate(202.5) translate(0 -64) scale(1.05)" fill="url(#rlOuro)" stroke="#5E3E08" stroke-width=".5"/><path d="M0 0L-67.88 67.88A96 96 0 0 1 -96.00 0.00Z" fill="url(#rlSegM)"/><path d="M0-11C1.5-3 3-1.5 11 0 3 1.5 1.5 3 0 11-1.5 3-3 1.5-11 0-3-1.5-1.5-3 0-11Z" transform="rotate(247.5) translate(0 -64) scale(1.05)" fill="#8E1230" stroke="none" stroke-width=".5"/><path d="M0 0L-96.00 0.00A96 96 0 0 1 -67.88 -67.88Z" fill="url(#rlSegV)"/><path d="M0 0L-96.00 0.00A96 96 0 0 1 -67.88 -67.88Z" fill="url(#rlDam)"/><path d="M0 7C-10 0-12-7-6-10-3-12 0-10 0-7 0-10 3-12 6-10 12-7 10 0 0 7Z" transform="rotate(292.5) translate(0 -64) scale(1.05)" fill="url(#rlOuro)" stroke="#5E3E08" stroke-width=".5"/><path d="M0 0L-67.88 -67.88A96 96 0 0 1 -0.00 -96.00Z" fill="url(#rlSegM)"/><path d="M0-11C1.5-3 3-1.5 11 0 3 1.5 1.5 3 0 11-1.5 3-3 1.5-11 0-3-1.5-1.5-3 0-11Z" transform="rotate(337.5) translate(0 -64) scale(1.05)" fill="#8E1230" stroke="none" stroke-width=".5"/><g stroke="#E9C468" stroke-width="1.6"><path d="M0.00 -30.00L0.00 -96.00"/><path d="M21.21 -21.21L67.88 -67.88"/><path d="M30.00 -0.00L96.00 -0.00"/><path d="M21.21 21.21L67.88 67.88"/><path d="M0.00 30.00L0.00 96.00"/><path d="M-21.21 21.21L-67.88 67.88"/><path d="M-30.00 0.00L-96.00 0.00"/><path d="M-21.21 -21.21L-67.88 -67.88"/></g>
+<circle r="30" fill="none" stroke="#E9C468" stroke-width="1.4"/><circle r="88" fill="none" stroke="#E9C468" stroke-opacity=".55" stroke-width=".7"/></svg><svg class="rl-aro" viewBox="-112 -112 224 224" aria-hidden="true"><defs>
+<linearGradient id="rlAroG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".25" stop-color="#E3B44A"/><stop offset=".5" stop-color="#8A5E10"/><stop offset=".75" stop-color="#E9C468"/><stop offset="1" stop-color="#FFF6D6"/></linearGradient>
+<radialGradient id="rlPer" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFF1C8"/><stop offset="1" stop-color="#C9962E"/></radialGradient></defs>
+<circle r="101.5" fill="none" stroke="url(#rlAroG)" stroke-width="11"/>
+<circle r="96.4" fill="none" stroke="#5E3E08" stroke-width="1.2"/><circle r="107" fill="none" stroke="#5E3E08" stroke-opacity=".7" stroke-width="1"/>
+<g fill="url(#rlPer)" stroke="#8A5E10" stroke-width=".5"><circle cx="0.0" cy="-101.0" r="2.7"/><circle cx="38.7" cy="-93.3" r="2.7"/><circle cx="71.4" cy="-71.4" r="2.7"/><circle cx="93.3" cy="-38.7" r="2.7"/><circle cx="101.0" cy="-0.0" r="2.7"/><circle cx="93.3" cy="38.7" r="2.7"/><circle cx="71.4" cy="71.4" r="2.7"/><circle cx="38.7" cy="93.3" r="2.7"/><circle cx="0.0" cy="101.0" r="2.7"/><circle cx="-38.7" cy="93.3" r="2.7"/><circle cx="-71.4" cy="71.4" r="2.7"/><circle cx="-93.3" cy="38.7" r="2.7"/><circle cx="-101.0" cy="0.0" r="2.7"/><circle cx="-93.3" cy="-38.7" r="2.7"/><circle cx="-71.4" cy="-71.4" r="2.7"/><circle cx="-38.7" cy="-93.3" r="2.7"/></g></svg><svg class="rl-pino" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 35 4 12A8 8 0 1 1 20 12Z" fill="url(#rlOuro)" stroke="#6E4A0A" stroke-width=".8"/><circle cx="12" cy="11.5" r="4" fill="#9A1030" stroke="#FFE7A0" stroke-width=".8"/><circle cx="10.6" cy="10" r="1.3" fill="#fff" fill-opacity=".8"/></svg>
+        <button type="button" class="rl-cubo" id="rlCubo" aria-label="Girar a roleta"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 7C-10 0-12-7-6-10-3-12 0-10 0-7 0-10 3-12 6-10 12-7 10 0 0 7Z" fill="#8E1230"/></svg></button>
+        <span class="rl-faiscas" id="rlFaiscas" aria-hidden="true"></span>
+      </div>
+    </div>
+    <button type="button" class="nt-btn" id="rlBtn">✦ Girar a roleta</button>
+    <div class="rl-res" id="rlRes" hidden aria-live="polite"><svg class="rl-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H50M70 6H118" stroke="#E9C468" stroke-width="1"/><path d="M60 1 65 6 60 11 55 6Z" fill="#E9C468"/></svg><p id="rlTxt"></p><cite id="rlRef"></cite></div>
+  </section>
 
   <!-- 1. fotos num varal vertical de pisca-pisca -->
   <section class="nt-sec">
@@ -2837,6 +2940,10 @@ const Som = (() => {
     sobe() { if (!pronto()) return; vento(1.2, 500, 2800, .05); [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3].forEach((f, i) => sino(f, i * .13, .055, 1.4)); },
     desenrola() { if (!pronto()) return; vento(1.5, 1400, 2400, .12); for (let i = 0; i < 10; i++) vento(.06, 3500, 6000, .09, .1 + i * .13 + Math.random() * .05); sino(1318.5, 1.5, .07, 1.6); },
     pena() { if (!pronto()) return; vento(.07, 3200, 5200, .09); },
+    /* roleta: um toque de sininho a cada casa que passa pelo ponteiro (agendado de uma vez, sem relógio rodando) e acorde ao parar */
+    tique(q) { if (!pronto()) return; sino(2489, q, .035, .09); vento(.03, 4200, 6000, .05, q); },
+    empurra() { if (!pronto()) return; vento(.5, 500, 2200, .08); },
+    parou() { if (!pronto()) return; [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, i * .06, .065, 2)); vento(.8, 900, 4200, .04, .05); },
     fimCarta() { if (!pronto()) return; [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, i * .05, .05, 2.2)); },
     /* pote dos motivos: guizos de Natal ao sacudir, papel abrindo com sino, guardar no coração e festa no fim */
     pote() { if (!pronto()) return; for (let i = 0; i < 7; i++) { const q = i * .07 + Math.random() * .03; vento(.09, 7000, 9000, .07, q); sino(2800 + Math.random() * 900, q, .035, .35); } },
@@ -3068,5 +3175,53 @@ const Som = (() => {
     const fechar = () => { Som.fecha(); z.classList.remove('on'); card.style.transition = 'transform .5s ease-in'; card.style.transform = `translate(${dx}px,${dy}px) scale(${sx}) rotateY(360deg)`; setTimeout(() => { z.remove(); q.style.visibility = ''; }, 500); };
     z.addEventListener('click', e => { if (e.target === z || e.target.closest('button')) fechar(); });
   }));
+})();
+</script>
+
+<script>
+/* 17/12: roleta da Palavra da carta de Natal: versículos de gratidão e amor */
+(() => {
+  const VERS = [
+    ['1 Tessalonicenses 5:18', 'Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.'],
+    ['Salmos 107:1', 'Louvai ao Senhor, porque ele é bom, porque a sua benignidade é para sempre.'],
+    ['Salmos 9:1', 'Eu te louvarei, Senhor, de todo o meu coração; contarei todas as tuas maravilhas.'],
+    ['Salmos 103:2', 'Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.'],
+    ['Efésios 5:20', 'Dando sempre graças por tudo a nosso Deus e Pai, em nome de nosso Senhor Jesus Cristo.'],
+    ['Filipenses 1:3', 'Agradeço ao meu Deus todas as vezes que me lembro de vós.'],
+    ['1 Coríntios 13:4', 'O amor é paciente, é bondoso; o amor não é invejoso; o amor não é orgulhoso, não é arrogante.'],
+    ['1 João 4:19', 'Nós o amamos, porque ele nos amou primeiro.'],
+    ['Cantares 8:7', 'Muitas águas não poderiam apagar este amor, nem os rios afogá-lo.'],
+    ['Colossenses 3:14', 'E acima de tudo isto, revesti-vos do amor, que é o vínculo da perfeição.'],
+    ['1 Coríntios 13:13', 'E agora continuam a fé, a esperança, e o amor, estes três; porém o maior destes é o amor.'],
+    ['João 15:12', 'Este é meu mandamento: que vos ameis uns aos outros, assim como eu vos amei.']
+  ];
+  const $ = id => document.getElementById(id);
+  const palco = $('rlPalco'), disco = $('rlDisco'), btn = $('rlBtn'), cubo = $('rlCubo'), res = $('rlRes');
+  if (!palco) return;
+  let rot = 0, ocupado = false, fila = [];
+  const DUR = 4.6;
+  /* curva do giro (a mesma do CSS): para saber quando cada casa passa no ponteiro */
+  const bez = (x1, y1, x2, y2) => { const pts = []; for (let i = 0; i <= 400; i++) { const u = i / 400, a = 3 * (1 - u) * (1 - u) * u, b = 3 * (1 - u) * u * u, c = u * u * u; pts.push([a * x1 + b * x2 + c, a * y1 + b * y2 + c]); } return pts; };
+  const CURVA = bez(.12, .6, .08, 1);
+  const proximo = () => { if (!fila.length) { fila = VERS.map((_, i) => i).sort(() => Math.random() - .5); } return VERS[fila.pop()]; };
+  const girar = () => {
+    if (ocupado) return; ocupado = true; btn.disabled = cubo.disabled = true;
+    const v = proximo(), antes = rot;
+    rot += 360 * 5 + Math.floor(Math.random() * 8) * 45 + 10 + Math.random() * 25;
+    palco.classList.remove('gira'); void palco.offsetWidth; palco.classList.add('gira');
+    Som.empurra();
+    setTimeout(() => { disco.style.transform = `rotate(${rot}deg)`; }, 220);
+    const total = rot - antes; let casa = Math.floor((antes % 45 + 0) / 45);
+    CURVA.forEach(([x, y]) => { const c = Math.floor((antes % 45 + y * total) / 45); if (c > casa) { casa = c; Som.tique(.22 + x * DUR); } });
+    res.hidden = true;
+    setTimeout(() => {
+      palco.classList.remove('gira'); Som.parou();
+      const fx = $('rlFaiscas'); for (let i = 0; i < 16; i++) { const f = document.createElement('i'), a = i / 16 * Math.PI * 2, d = 50 + Math.random() * 50; f.style.cssText = `--s:${4 + Math.random() * 6}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d * .7).toFixed(0)}px`; fx.appendChild(f); setTimeout(() => f.remove(), 1100); }
+      $('rlTxt').innerHTML = v[1].split(' ').map((w, i) => `<span class="w" style="animation-delay:${(i * .07).toFixed(2)}s">${w}</span>`).join(' ');
+      $('rlRef').textContent = v[0]; res.hidden = false;
+      btn.textContent = '✦ Girar de novo'; ocupado = false; btn.disabled = cubo.disabled = false;
+    }, 220 + DUR * 1000 + 80);
+  };
+  btn.addEventListener('click', girar); cubo.addEventListener('click', girar);
 })();
 </script>
