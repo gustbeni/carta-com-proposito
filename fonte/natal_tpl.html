@@ -1738,8 +1738,47 @@ body::before{background:#2A0309}
 .nt-oracao{margin:0;max-width:32ch;font:italic 400 19px/1.6 var(--f-display);color:#FBEBD0}
 
 /* despedida */
-.nt-fim{padding-block:80px 90px}
-.nt-comamor{margin:0 0 6px;font:italic 400 22px/1.3 var(--f-text);color:var(--ink-l2,#F3E3C8)} /* 17/12: dedicatória no fim, igual às cartas do site (pedido do dono) */
+.nt-fim{min-height:100svh;justify-content:center;overflow:hidden;padding-block:120px 150px;background:radial-gradient(70% 32% at 50% 48%,rgba(255,196,96,.2),rgba(255,196,96,0) 70%),radial-gradient(120% 55% at 50% 0%,#14432B 0%,rgba(20,67,43,0) 62%),linear-gradient(180deg,#0B2A1B 0%,#3E0914 50%,#22040A 100%)}
+/* 17/12: despedida igual à das cartas do site (cruz, "Com amor," e o nome em ouro, chuva de corações e estrelas, Ler de novo),
+   com fundo de Natal: pisca-pisca no alto, azevinho, luzes desfocadas, neve caindo e pinheiros nevados embaixo (pedido do dono) */
+.fim-fundo{position:absolute!important;inset:0;pointer-events:none;z-index:0}
+.fim-bokeh{position:absolute;inset:0}
+.fim-bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle,var(--c) 0,rgba(0,0,0,0) 70%);filter:blur(3px);opacity:.5;animation:fimPulsa var(--du) ease-in-out var(--dl) infinite alternate}
+@keyframes fimPulsa{from{opacity:.18;transform:scale(.85)}to{opacity:.6;transform:scale(1.08)}}
+.fim-pinheiros{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px;display:block}
+.fim-neve{position:absolute;inset:0;overflow:hidden}
+.fim-neve i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 5px rgba(255,255,255,.8);animation:fimNeve var(--du) linear var(--dl) infinite}
+@keyframes fimNeve{to{transform:translate(var(--dx),105svh)}}
+.fim-luzes{position:absolute!important;left:0;top:0;width:100%;height:64px;z-index:2;overflow:visible;pointer-events:none}
+.fim-luzes .lz{animation:fimLuz 1.4s ease-in-out var(--dl) infinite alternate}
+@keyframes fimLuz{from{opacity:1}to{opacity:.3}}
+.fim-azev{position:absolute!important;top:40px;z-index:3;width:74px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.fim-azev svg{display:block;width:100%}
+.fim-azev.e{left:-8px;transform:rotate(-24deg)}.fim-azev.d{right:-8px;transform:rotate(24deg) scaleX(-1)}
+.nt-fim .nt-chuva{z-index:1}
+.fim-conteudo{z-index:4;display:flex;flex-direction:column;align-items:center}
+.fim-orn{color:#F3D27A;width:100%}
+.nt-comamor{margin:22px 0 4px;font:italic 400 22px/1.3 var(--f-text);color:var(--ink-l2,#F3E3C8)} /* 17/12: dedicatória no fim, igual às cartas do site (pedido do dono) */
+.fim-denovo{margin-top:30px}
+.fim-cred{display:flex;flex-direction:column;gap:6px;margin:40px 0 0;font:500 12.5px/1.4 var(--f-ui);color:rgba(240,210,160,.7)}
+.fim-cred span{font-weight:600;font-size:11.5px;letter-spacing:.06em}
+/* entrada: a cruz e o "Com amor," sobem, o nome se escreve da esquerda para a direita e solta faíscas */
+.nt-fim .fim-orn,.nt-fim .nt-comamor,.nt-fim .fim-denovo,.nt-fim .fim-cred{opacity:0;transform:translateY(10px)}
+.nt-fim .nt-assina{clip-path:inset(-20% 100% -20% 0)}
+.nt-fim.fim-on .fim-orn{animation:fimSobe .9s cubic-bezier(.2,.8,.3,1) .2s forwards}
+.nt-fim.fim-on .nt-comamor{animation:fimSobe .9s cubic-bezier(.2,.8,.3,1) .6s forwards}
+.nt-fim.fim-on .nt-assina{animation:fimEscreve 1.9s cubic-bezier(.45,.1,.3,1) 1.1s forwards,goldShine 7s linear 3s infinite}
+.nt-fim.fim-on .fim-denovo{animation:fimSobe .9s cubic-bezier(.2,.8,.3,1) 3.4s forwards}
+.nt-fim.fim-on .fim-cred{animation:fimSobe .9s cubic-bezier(.2,.8,.3,1) 3.8s forwards}
+@keyframes fimSobe{to{opacity:1;transform:none}}
+@keyframes fimEscreve{to{clip-path:inset(-20% -10% -20% 0)}}
+.fim-faisca{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:linear-gradient(135deg,#FFFBEA,#FFC93A);clip-path:var(--star);pointer-events:none;animation:fimFaisca 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fimFaisca{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.fim-chuva{position:absolute!important;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.fim-chuva i{position:absolute;top:-30px;left:var(--x);width:var(--s);height:var(--s);background:var(--c);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.2s-8.6-5.3-8.6-11.3A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.6 3.3c0 6-8.6 11.3-8.6 11.3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.2s-8.6-5.3-8.6-11.3A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.6 3.3c0 6-8.6 11.3-8.6 11.3z'/%3E%3C/svg%3E") center/contain no-repeat;animation:fimCai var(--du) linear var(--dl) both}
+.fim-chuva i.st{-webkit-mask:none;mask:none;clip-path:var(--star)}
+@keyframes fimCai{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),105svh) rotate(var(--r));opacity:.2}}
+@media (prefers-reduced-motion:reduce){.fim-bokeh i,.fim-neve i,.fim-luzes .lz{animation:none!important}.fim-neve,.fim-chuva{display:none}.nt-fim .fim-orn,.nt-fim .nt-comamor,.nt-fim .fim-denovo,.nt-fim .fim-cred{opacity:1;transform:none}.nt-fim .nt-assina{clip-path:none}}
 .nt-assina{margin:0;padding:0 .3em;font:400 clamp(64px,20cqw,96px)/1.1 var(--f-script);filter:drop-shadow(0 0 18px rgba(255,200,60,.55))}
 .nt-feliz{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:#FFE680;text-shadow:0 0 14px rgba(255,200,60,.8)}
 .nt-chuva{position:absolute;inset:0;pointer-events:none}
@@ -2684,9 +2723,17 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 
   <!-- 6. despedida -->
   <section class="nt-sec nt-fim" id="fim">
+    <div class="fim-fundo" aria-hidden="true"><div class="fim-bokeh" id="fimBokeh"></div><svg class="fim-pinheiros" viewBox="0 0 400 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q100 138 200 146T400 144V160H0Z" fill="#F4F1EA" fill-opacity=".9"/><path d="M30 55L49 95L11 95ZM30 81L57 121L3 121ZM30 106L65 146L-5 146Z" fill="#0C2E1C"/><rect x="27" y="133" width="6" height="19" fill="#1A0D08"/><path d="M30 55l8 12q-8 4 -17 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M95 22L120 77L70 77ZM95 57L130 112L60 112ZM95 92L141 147L49 147Z" fill="#0A2717"/><rect x="92" y="129" width="6" height="26" fill="#1A0D08"/><path d="M95 22l11 17q-11 4 -22 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M345 30L369 80L321 80ZM345 62L378 113L312 113ZM345 95L388 145L302 145Z" fill="#0A2717"/><rect x="342" y="128" width="6" height="24" fill="#1A0D08"/><path d="M345 30l10 16q-10 4 -21 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M395 64L413 101L377 101ZM395 88L420 125L370 125ZM395 112L427 148L363 148Z" fill="#0C2E1C"/><rect x="392" y="136" width="6" height="18" fill="#1A0D08"/><path d="M395 64l8 11q-8 4 -15 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M-10 82L4 111L-24 111ZM-10 101L9 130L-29 130ZM-10 120L15 149L-35 149Z" fill="#08200F"/><rect x="-13" y="139" width="6" height="14" fill="#1A0D08"/><path d="M-10 82l6 9q-6 4 -12 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M160 94L173 120L147 120ZM160 111L178 137L142 137ZM160 127L183 154L137 154Z" fill="#08200F"/><rect x="157" y="145" width="6" height="12" fill="#1A0D08"/><path d="M160 94l6 8q-6 4 -11 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M262 86L276 115L248 115ZM262 105L282 134L242 134ZM262 124L288 153L236 153Z" fill="#08200F"/><rect x="259" y="143" width="6" height="14" fill="#1A0D08"/><path d="M262 86l6 9q-6 4 -12 0Z" fill="#F4F1EA" fill-opacity=".85"/><path d="M0 154Q110 144 210 151T400 149V160H0Z" fill="#FFFFFF"/></svg><div class="fim-neve" id="fimNeve"></div></div>
+    <svg class="fim-luzes" id="fimLuzes" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="fim-azev e" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span><span class="fim-azev d" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span>
     <div class="nt-chuva" id="chuva" aria-hidden="true"></div>
-    <p class="nt-comamor">Com amor,</p>
-    <p class="nt-assina gold-t shine">Gabriel</p>
+    <div class="fim-conteudo">
+      <div class="orn fim-orn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M6.5 9h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <p class="nt-comamor">Com amor,</p>
+      <p class="nt-assina gold-t shine" id="fimNome">Gabriel</p>
+      <button type="button" class="nt-btn sec fim-denovo" id="fimDeNovo">Ler de novo</button>
+      <p class="fim-cred">Feito com Carta com Propósito<span>cartacomproposito.com.br</span></p>
+    </div>
   </section>
 
 
@@ -3372,6 +3419,8 @@ const Som = (() => {
     pote() { if (!pronto()) return; for (let i = 0; i < 7; i++) { const q = i * .07 + Math.random() * .03; vento(.09, 7000, 9000, .07, q); sino(2800 + Math.random() * 900, q, .035, .35); } },
     bilhete() { if (!pronto()) return; vento(.5, 1200, 3800, .06); sino(1568, .12, .07, 1.4); sino(2093, .26, .06, 1.6); },
     guarda() { if (!pronto()) return; [1046.5, 1318.5, 1568].forEach((f, i) => sino(f, i * .02, .045, 1.8)); },
+    /* 17/12: despedida: guizos de Natal e sinos subindo quando o nome aparece */
+    dedicatoria() { if (!pronto()) return; vento(1.4, 700, 4800, .06); for (let i = 0; i < 9; i++) { const q = .05 + i * .06 + Math.random() * .03; vento(.08, 7000, 9000, .06, q); sino(2800 + Math.random() * 900, q, .03, .35); } [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => sino(f, .6 + i * .12, .06, 2.2)); [1046.5, 1568, 2093].forEach(f => sino(f, 1.45, .05, 3)); },
     festa() { if (!pronto()) return; vento(1.2, 900, 5000, .05); [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((f, i) => sino(f, i * .1, .07, 1.8)); [1046.5, 1568, 2093].forEach(f => sino(f, .75, .06, 2.6)); },
   };
 })();
@@ -3869,6 +3918,59 @@ const Som = (() => {
 })();
 </script>
 
+<script>
+/* 17/12: despedida com fundo de Natal e os efeitos das cartas do site (pedido do dono) */
+(() => {
+  const s = document.getElementById('fim'); if (!s) return;
+  const $ = id => document.getElementById(id), r = (a, b) => a + Math.random() * (b - a), reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* luzes desfocadas */
+  const cores = ['rgba(255,70,80,.9)', 'rgba(70,200,110,.8)', 'rgba(255,205,90,.95)', 'rgba(255,240,210,.8)'];
+  let b = ''; for (let i = 0; i < 16; i++) b += `<i style="--x:${r(0, 100).toFixed(1)}%;--y:${r(8, 80).toFixed(1)}%;--s:${r(30, 90).toFixed(0)}px;--c:${cores[i % 4]};--du:${r(2.5, 5).toFixed(1)}s;--dl:-${r(0, 5).toFixed(1)}s"></i>`;
+  $('fimBokeh').innerHTML = b;
+  /* neve */
+  let n = ''; for (let i = 0; i < 46; i++) n += `<i style="--x:${r(0, 100).toFixed(1)}%;--s:${r(2, 6).toFixed(1)}px;--o:${r(.5, .95).toFixed(2)};--du:${r(7, 14).toFixed(1)}s;--dl:-${r(0, 14).toFixed(1)}s;--dx:${r(-40, 40).toFixed(0)}px"></i>`;
+  $('fimNeve').innerHTML = n;
+  /* pisca-pisca: fio caído em ondas e lâmpadas vermelhas, douradas, verdes e brancas */
+  const L = $('fimLuzes'), NS = 'http://www.w3.org/2000/svg', ond = 4, W = 400;
+  const y = x => 10 + 22 * Math.abs(Math.sin(x / W * Math.PI * ond));
+  let d = 'M0 ' + y(0).toFixed(1); for (let x = 4; x <= W; x += 4) d += 'L' + x + ' ' + y(x).toFixed(1);
+  const fio = document.createElementNS(NS, 'path'); fio.setAttribute('d', d); fio.setAttribute('fill', 'none'); fio.setAttribute('stroke', '#1C3A22'); fio.setAttribute('stroke-width', '1.6'); L.appendChild(fio);
+  const cl = ['#FF3B4A', '#FFD34D', '#33D17A', '#FFF4D6'];
+  for (let i = 0; i < 22; i++) {
+    const x = 9 + i * (W - 18) / 21, yy = y(x), c = cl[i % 4], g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'lz'); g.style.setProperty('--dl', (i % 2 ? .7 : 0) + 's');
+    g.innerHTML = `<ellipse cx="${x.toFixed(1)}" cy="${(yy + 9).toFixed(1)}" rx="9" ry="10" fill="${c}" opacity=".28"/><rect x="${(x - 2).toFixed(1)}" y="${(yy - 1).toFixed(1)}" width="4" height="4" rx="1" fill="#2F2A1E"/><ellipse cx="${x.toFixed(1)}" cy="${(yy + 8).toFixed(1)}" rx="3.6" ry="5.4" fill="${c}"/><ellipse cx="${(x - 1).toFixed(1)}" cy="${(yy + 6.5).toFixed(1)}" rx="1" ry="1.8" fill="#fff" opacity=".7"/>`;
+    L.appendChild(g);
+  }
+  const nome = $('fimNome');
+  /* chuva de corações e estrelas (igual à do site), em cores de Natal */
+  function chuva() {
+    if (reduz) return;
+    const c = document.createElement('div'), cs = ['#F3D58A', '#FFE7A3', '#FF5A6E', '#E9BC5C', '#5FD68C', '#FFFFFF'];
+    c.className = 'fim-chuva'; c.setAttribute('aria-hidden', 'true');
+    let h = ''; for (let i = 0; i < 34; i++) h += `<i class="${i % 3 ? '' : 'st'}" style="--x:${r(0, 100).toFixed(1)}%;--s:${r(9, 21).toFixed(0)}px;--c:${cs[i % cs.length]};--du:${r(3.2, 5.8).toFixed(2)}s;--dl:${r(0, 1.8).toFixed(2)}s;--dx:${r(-60, 60).toFixed(0)}px;--r:${r(-360, 360).toFixed(0)}deg"></i>`;
+    c.innerHTML = h; s.appendChild(c); setTimeout(() => c.remove(), 7800);
+  }
+  function faiscas() {
+    if (reduz) return;
+    for (let i = 0; i < 22; i++) { const f = document.createElement('i'), a = i / 22 * Math.PI * 2, dd = r(60, 150); f.className = 'fim-faisca';
+      f.style.cssText = `--s:${r(5, 12).toFixed(0)}px;--dx:${(Math.cos(a) * dd).toFixed(0)}px;--dy:${(Math.sin(a) * dd * .6).toFixed(0)}px`; nome.appendChild(f); setTimeout(() => f.remove(), 1400); }
+  }
+  let foi = false;
+  function entra() {
+    if (foi) return; foi = true;
+    s.classList.add('fim-on');
+    setTimeout(chuva, 700);
+    setTimeout(() => { try { Som.dedicatoria(); } catch (e) {} }, 1000);
+    setTimeout(() => { faiscas(); try { Som.chegou(); } catch (e) {} }, 2900);
+  }
+  /* entra quando a parte aparece (carta por partes) ou quando chega na tela */
+  const visivel = () => !s.classList.contains('np-espera') && s.getBoundingClientRect().top < innerHeight * .7 && s.getBoundingClientRect().bottom > 0;
+  new MutationObserver(() => { if (!s.classList.contains('np-espera')) setTimeout(() => { if (visivel()) entra(); }, 500); }).observe(s, { attributes: true, attributeFilter: ['class'] });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !s.classList.contains('np-espera')) { io.disconnect(); entra(); } }, { threshold: .35 }); io.observe(s); } else entra();
+  $('fimDeNovo').addEventListener('click', () => { try { scrollTo(0, 0); } catch (e) {} location.reload(); });
+})();
+</script>
 <script>
 /* 17/12: "Agora é a sua vez" leva o nome de quem recebe; na prévia, um aviso diz que essa parte é para ela (pedido do dono) */
 (() => {
