@@ -318,6 +318,10 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(23.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 /* 17/12: Carta Natalina (um pacote só). Só o texto; o cobrado de verdade é PRECO_NATAL, VIT_NATAL e AUDIO_NATAL em netlify/lib/comum.mjs */
 const PRICE_NATAL = 25.99, VIT_NATAL = 2.99, AUDIO_NATAL = 3.99;
+/* 17/12 (pedido do dono): Carta Natalina fora de venda enquanto é arrumada. false = some o destaque da 1ª tela e o botão na oferta da Premium,
+   e quem estava montando uma Natalina (sem pagamento começado) volta para a carta comum. Cartas Natalinas já pagas continuam abrindo e editando.
+   Para colocar de volta: true. */
+const NATAL_VENDA = false;
 const precoDe = plano => plano === 'natal' ? PRICE_NATAL : plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
@@ -3023,11 +3027,12 @@ document.addEventListener('click', e => {
 }, true);
 
 /* 17/12: Carta Natalina em destaque no começo do site (pedido do dono) */
-const natalDestaque = () => `<div class="nc-wrap"><div class="nc-card"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
+const natalDestaque = () => !NATAL_VENDA ? '' : `<div class="nc-wrap"><div class="nc-card"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎄</span>Carta Natalina</span>
   <span class="nc-s">Árvore de Natal com foto de vocês, estrela dos desejos, mini filme, pote de motivos especiais, música, oração</span>
   <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div></div>`; /* 17/12: saiu o botão "Ver prévia Presente de Natal" (o "Ver como é essa carta" do cartão faz o mesmo) */
 function iniciarNatal() {
+  if (!NATAL_VENDA) return;
   if (editavel()) { toast('Esta carta já foi paga. Para fazer uma Carta Natalina, comece uma carta nova.'); return; }
   if (S.recipient !== 'amor') { S.recipient = 'amor'; S.verses = []; S.reasons = []; S.message = ''; }
   if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
@@ -3038,7 +3043,7 @@ function iniciarNatal() {
 /* 17/12: da oferta da Premium, "Quero mudar para a Carta Natalina": a carta vira Natalina sem perder o que já foi feito
    (nomes, fotos, motivos e mensagem continuam) e a pessoa segue pelos passos da Natalina, a partir das fotos */
 function mudarParaNatal() {
-  if (editavel()) return;
+  if (!NATAL_VENDA || editavel()) return;
   if (S.recipient !== 'amor') { S.recipient = 'amor'; S.occasion = 'te_amo'; }
   if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
   S.plano = 'natal'; S.extras = []; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; S.semFotosOk = false;
@@ -3115,7 +3120,7 @@ const VIEWS = {
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
       </ul>
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
-      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button><button class="btn w nt-mudar" id="mudarNatal"><span class="nc-novo">Novidade</span><span>🎄 Quero mudar para a Carta Natalina</span></button></div>`;
+      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${NATAL_VENDA ? `<button class="btn w nt-mudar" id="mudarNatal"><span class="nc-novo">Novidade</span><span>🎄 Quero mudar para a Carta Natalina</span></button>` : ''}</div>`;
   },
   adicionais() {
     return `<p class="eyebrow">Adicionais ✨</p>
@@ -3370,7 +3375,7 @@ const BIND = {
   premium(el) {
     bindBumps(el);
     $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
-    $('#mudarNatal', el).addEventListener('click', mudarParaNatal);
+    const mn = $('#mudarNatal', el); if (mn) mn.addEventListener('click', mudarParaNatal);
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
   extras(el) {
@@ -4671,6 +4676,8 @@ function telaEspera(j) {
 
 /* ----- Início ----- */
 function iniciarCriador() {
+  /* 17/12: Carta Natalina fora de venda (NATAL_VENDA): rascunho de Natalina ainda sem pagamento volta para a carta comum, no começo (nomes e fotos ficam) */
+  if (!NATAL_VENDA && S.plano === 'natal' && !editavel() && !(pedido && !pedido.pago)) { S.plano = 'padrao'; S.extras = []; S.view = 'step'; S.step = 0; save(); }
   $('#backBtn').innerHTML = ICON.back;
   $('#eyeBtn').innerHTML = ICON.eye;
   $('#nextBtn').addEventListener('click', next);
