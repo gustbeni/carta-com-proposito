@@ -1931,7 +1931,7 @@ body::before{background:#2A0309}
 .ed-desejo[hidden],.ed-pedido[hidden],.ed-fim[hidden]{display:none}
 @keyframes edEntra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .ed-k{margin:0 0 8px;font:700 11px/1 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:#E9C468}
-.ed-txt{margin:0;font:700 26px/1.45 var(--f-ink);text-wrap:balance}
+.ed-txt{margin:0;font:italic 400 clamp(26px,7.6vw,32px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))} /* 17/12: mesma fonte dos versículos */
 .ed-txt .wd{display:inline-block;white-space:nowrap}
 .ed-txt .ch{animation-name:edLetra;animation-duration:.7s}
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
@@ -2200,8 +2200,12 @@ body::before{background:#2A0309}
 /* a caixa chega mais perto e clareia, depois a tampa sobe */
 .gx.perto .gx-cena{transform:scale(1.1);filter:brightness(1.18) saturate(1.05)}
 .gx.abre .gx-tampa{z-index:4;animation:gxTampa 2.3s cubic-bezier(.45,0,.3,1) forwards}
-@keyframes gxTampa{0%{transform:translate3d(0,0,0) rotateX(0);opacity:1}28%{transform:translate3d(0,-3%,80px) rotateX(8deg);opacity:1}78%{transform:translate3d(0,-82%,110px) rotateX(30deg);opacity:1}100%{transform:translate3d(0,-120%,120px) rotateX(36deg);opacity:0}}
+@keyframes gxTampa{0%{transform:translate3d(0,0,4px) rotateX(0);opacity:1}28%{transform:translate3d(0,-3%,80px) rotateX(8deg);opacity:1}78%{transform:translate3d(0,-82%,110px) rotateX(30deg);opacity:1}100%{transform:translate3d(0,-120%,120px) rotateX(36deg);opacity:0}}
 .gx.abre .gx-foto img{animation:gxRevela 2.6s ease .5s forwards}
+/* 17/12: a foto só aparece quando a caixa abre; a tampa fica um pouco à frente (no iPhone ela sumia atrás da foto) */
+.gx:not(.abre):not(.aberta) .gx-foto img,.gx:not(.abre):not(.aberta) .gx-neve{visibility:hidden}
+.gx-tampa{transform:translateZ(4px)}
+.gx-base{transform:translateZ(0)}
 @keyframes gxRevela{0%{filter:brightness(.25)}45%{filter:brightness(1.5) saturate(.6)}100%{filter:none}}
 .gx.abre .gx-neve{opacity:1;transition:opacity 1.2s ease .9s}
 .gx.aberta .gx-cena{transform:scale(1.04);filter:none}
@@ -2238,7 +2242,7 @@ body::before{background:#2A0309}
 @media (prefers-reduced-motion:reduce){.nt-star,.cv-motes,.twinkle{animation:none!important}.cv-motes{display:none}}
 
 /* 17/12: carta por partes, igual à carta do site: uma parte por vez, entrando com brilho, e o "Continuar" */
-html.por-partes .nt-dentro{overflow:hidden;overflow:clip}
+html.por-partes .nt-dentro > .nt-sec.np-espera{display:none}
 html.por-partes .nt-desce{display:none}
 .np-folga{height:24px}
 html.com-barra .np-folga{height:120px}
@@ -2605,7 +2609,6 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       </div>
       <audio id="nvAudio" preload="none" src=""></audio>
     </div>
-    <button class="nt-btn sec ng-guardado" id="pena">Ver a pena escrevendo</button>
   </section>
 
   <!-- 5. caixa de presente (23/11, igual ao vídeo do dono): vista de cima, o laço se desfaz, a tampa sobe e a foto está dentro -->
@@ -3192,7 +3195,7 @@ const NL = (() => {
     };
     passo();
   };
-  $('pena').addEventListener('click', escrever);
+  /* 17/12: saiu o botão "Ver a pena escrevendo" (pedido do dono) */
   /* 17/12: presente com a carta: toque, a caixa treme, a tampa voa com luz, o pergaminho sobe e desenrola, e a pena escreve */
   (() => {
     const ng = $('ng'), bt = $('ngCaixa'), rolo = $('rolo'); let foi = false;
@@ -3213,7 +3216,7 @@ const NL = (() => {
         tinta.innerHTML = [...txt].map(ch => `<span class="ltr">${ch}</span>`).join('');
         rolo.classList.add('chega', 'desenrola'); Som.desenrola();
         window.scrollBy(0, rolo.getBoundingClientRect().top - y0); /* o pergaminho nasce onde estava o rolinho, sem pulo na tela */
-        vez(() => { $('pena').classList.remove('ng-guardado'); escrever(); }, 1900);
+        vez(() => escrever(), 1900);
       }, 2700);
     });
   })();
@@ -3810,9 +3813,7 @@ const Som = (() => {
   H.classList.add('por-partes');
   const folga = document.createElement('div'); folga.className = 'np-folga'; folga.setAttribute('aria-hidden', 'true'); box.after(folga); /* espaço para o botão de baixo da prévia */
   let cur = -1, ultimo = 0;
-  const altura = () => { const s = secs[cur]; box.style.height = cur < 0 ? '0px' : Math.ceil(s.getBoundingClientRect().bottom - box.getBoundingClientRect().top) + 'px'; };
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(altura) : null;
-  addEventListener('resize', altura); altura();
+  secs.forEach(x => x.classList.add('np-espera'));
   const topo = rapido ? 70 : 12;
   const irPara = el => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo), behavior: reduz ? 'auto' : 'smooth' });
   const verBotao = b => { const r = b.getBoundingClientRect(), lim = innerHeight - (rapido ? 130 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: reduz ? 'auto' : 'smooth' }); };
@@ -3828,9 +3829,9 @@ const Som = (() => {
     const s = secs[i];
     s.classList.remove('np-entra'); void s.offsetWidth; s.classList.add('np-entra');
     if (!reduz) { const g = document.createElement('i'); g.className = 'np-brilho'; g.setAttribute('aria-hidden', 'true'); s.appendChild(g); setTimeout(() => g.remove(), 2400); }
-    altura(); if (ro) { ro.disconnect(); ro.observe(s); }
+    s.classList.remove('np-espera'); dispatchEvent(new Event('resize')); /* o que mede tamanho dentro da parte refaz a conta agora que ela aparece */
     setTimeout(() => irPara(s), 60);
-    if (s.dataset.feito && cur + 1 < secs.length) setTimeout(() => { if (secs[cur] === s && !s.querySelector(':scope > .l-next-wrap')) { const w = botao(s, () => mostrar(cur + 1)); altura(); setTimeout(() => verBotao(w), 80); } }, reduz ? 0 : 1600); /* já tinha terminado esta parte */
+    if (s.dataset.feito && cur + 1 < secs.length) setTimeout(() => { if (secs[cur] === s && !s.querySelector(':scope > .l-next-wrap')) { const w = botao(s, () => mostrar(cur + 1)); setTimeout(() => verBotao(w), 80); } }, reduz ? 0 : 1600); /* já tinha terminado esta parte */
     if (s.querySelector('#ar3')) feito(s, 3600);
     if (s.classList.contains('nf-sec')) setTimeout(() => feito(s, 0), 12000); /* o filme é opcional: o Continuar aparece também sem assistir */
     if (rapido && s.classList.contains('rl-sec')) setTimeout(() => { const b = document.getElementById('rlBtn'); if (secs[cur] === s && !s.dataset.feito && b) b.click(); }, 1200);
@@ -3838,7 +3839,7 @@ const Som = (() => {
   function feito(s, ms) {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
-    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); altura(); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
+    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
   window.ntFeito = k => { const s = achar(k); if (s) feito(s, k === 'rl' ? 1600 : k === 'perg' ? 1400 : k === 'ed' ? 1800 : k === 'caixa' ? 2200 : 700); };

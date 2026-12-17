@@ -499,3 +499,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: PUBLICADO a pedido do dono: voltaram os botões "Ver prévia carta Premium" e "Ver prévia carta Padrão" na 1ª tela (aparecem enquanto `NATAL_VENDA = false`).
 - 17/12: PUBLICADO a pedido do dono: voltou o aviso "Para melhor experiência, tire o seu celular do silencioso" no topo da 1ª tela.
 - 17/12: PUBLICADO a pedido do dono: na 1ª tela, os textos de baixo (Meu acesso, Dúvidas, Site oficial) mais para baixo, longe dos botões de prévia.
+- 17/12: Carta Natalina: partes escondidas igual à carta do site (display:none até a vez, sem corte no iPhone), saiu o botão "Ver a pena escrevendo", a 2ª caixa fica fechada sem mostrar a foto (tampa na frente no iPhone), desejo da estrela na fonte dos versículos. [guardado, sem publicar; Natalina segue fora de venda]
