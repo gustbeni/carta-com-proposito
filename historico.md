@@ -516,4 +516,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: Carta Natalina: depois do giro a roleta fica do tamanho grande; só o versículo se ajusta embaixo dela (pedido do dono). [publicado]
 - 17/12: Carta Natalina: neve caindo na página do presente e do pergaminho de Feliz Natal, por cima da carta e do recado de voz (pedido do dono). [publicado]
 - 17/12: Carta Natalina: quem presenteia escolhe a música num passo novo da edição (Música de Natal, uma música de vocês pelo YouTube ou Spotify, ou sem música); a escolhida toca na carta a partir do selo. Cartas já salvas continuam com a Música de Natal. Também corrigido um erro da carta sem fotos (pedido do dono). [publicado]
-- 17/12: Carta Natalina: só o botão Continuar passa de parte; deslizar ou rolar a tela não pula mais as partes, para não atropelar os efeitos (pedido do dono). [guardado, sem publicar]
+- 17/12: Carta Natalina: só o botão Continuar passa de parte; deslizar ou rolar a tela não pula mais as partes, para não atropelar os efeitos (pedido do dono). [publicado]
