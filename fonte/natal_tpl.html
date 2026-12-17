@@ -3750,7 +3750,7 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; window.ntFeito && ntFeito('ed'); }, t); }, 700);
+    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); if (!document.documentElement.classList.contains('com-barra')) $('edPedido').hidden = false; /* 17/12: "Agora é a sua vez" só na carta de quem recebe, não nas prévias (pedido do dono) */ window.ntFeito && ntFeito('ed'); }, t); }, 700);
   });
   const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu'), oras = $('edOras');
   /* orações prontas: tocar em uma coloca ela no campo (dá para mudar depois) */
