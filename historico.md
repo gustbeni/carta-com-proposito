@@ -485,3 +485,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: 1ª tela: saiu o aviso escrito "tire o seu celular do silencioso" do topo (fica só a janelinha no 1º toque); saiu o envelope que balançava; no cartão da Carta Natalina o botão virou "Ver como é essa carta" (abre o exemplo; de lá, "Criar a minha Carta Natalina"), com "Por R$ 25,99" acima. [skip netlify]
 - 17/12: Carta Natalina só começa depois da prévia: botão embaixo do exemplo "🎄 Fazer o meu presente natalino" (aparece uns segundos depois de abrir o envelope); na prévia o "Deslize para ver a sua carta" subiu para não ficar atrás do botão. [skip netlify]
 - 17/12: 1ª tela: saiu o botão piscando "Ver prévia Presente de Natal" (fica só o "Ver como é essa carta" no cartão da Natalina). [skip netlify]
+- 17/12: cartão da Natalina na 1ª tela com o texto "Árvore de Natal com foto de vocês, estrela dos desejos, mini filme, pote de motivos especiais, música, oração". [skip netlify]
