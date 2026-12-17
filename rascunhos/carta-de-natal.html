@@ -1887,12 +1887,12 @@ body::before{background:#2A0309}
 @keyframes edCai{0%{opacity:0;transform:translate(0,0) rotate(-25deg)}2%{opacity:1}12%{opacity:0;transform:translate(-200px,95px) rotate(-25deg)}100%{opacity:0;transform:translate(-200px,95px) rotate(-25deg)}}
 .ed-estrela{all:unset;position:relative;display:grid;place-items:center;width:180px;height:200px;margin-top:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ed-estrela:focus-visible{outline:2px solid #FFF3B8;outline-offset:4px;border-radius:20px}
-.ed-corpo{position:relative;z-index:2;width:150px;animation:edFlutua 4s ease-in-out infinite;will-change:transform}
+.ed-corpo{position:relative;z-index:2;width:150px;animation:edPulsa 2.2s ease-in-out infinite;will-change:transform}
 .ed-corpo svg{display:block;width:100%;filter:drop-shadow(0 0 10px rgba(255,220,120,.9)) drop-shadow(0 0 26px rgba(255,190,80,.55))}
-@keyframes edFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.ed-halo{position:absolute;left:50%;top:46%;width:240px;height:240px;margin:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.6),rgba(255,200,90,.18) 55%,transparent);animation:glowPulse 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes edPulsa{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.14)}}
+.ed-halo{position:absolute;left:50%;top:46%;width:290px;height:290px;margin:-145px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,248,215,.85),rgba(255,222,140,.42) 30%,rgba(255,190,80,.16) 60%,transparent);animation:glowPulse 2.2s ease-in-out infinite;pointer-events:none}
 .ed-raios{position:absolute;left:50%;top:46%;width:380px;height:380px;margin:-190px;border-radius:50%;background:repeating-conic-gradient(rgba(255,230,150,.2) 0 5deg,transparent 5deg 22deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 66%);mask:radial-gradient(circle,#000 12%,transparent 66%);animation:ar3Gira 30s linear infinite;pointer-events:none;will-change:transform}
-.ed-estrela.acesa .ed-corpo{animation:edAcende 1.3s cubic-bezier(.2,.8,.3,1),edFlutua 4s ease-in-out 1.3s infinite}
+.ed-estrela.acesa .ed-corpo{animation:edAcende 1.3s cubic-bezier(.2,.8,.3,1),edPulsa 2.2s ease-in-out 1.3s infinite}
 @keyframes edAcende{0%{transform:none}35%{transform:scale(1.35) rotate(200deg)}100%{transform:rotate(360deg)}}
 .ed-estrela.acesa .ed-halo{animation:edFlash 1.3s ease-out,glowPulse 2.8s ease-in-out 1.3s infinite}
 @keyframes edFlash{0%{transform:scale(.8);opacity:.6}30%{transform:scale(1.6);opacity:1}100%{transform:scale(1);opacity:.8}}
@@ -1920,6 +1920,32 @@ body::before{background:#2A0309}
 .ed-fim{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
 .ed-ok{margin:0;font:italic 500 18px/1.4 var(--f-text);color:#FFF1CE}
 @media (prefers-reduced-motion:reduce){.ed-ceu i,.ed-cadente,.ed-corpo,.ed-halo,.ed-raios{animation:none!important}}
+/* 17/12: a estrela chega como estrela cadente, para no lugar com um clarão e fica pulsando (só transform/opacity) */
+.ed-cruz{position:absolute;left:50%;top:46%;width:0;height:0;z-index:3;pointer-events:none;animation:edCruz 2.2s ease-in-out infinite}
+.ed-cruz::before,.ed-cruz::after{content:"";position:absolute;left:-150px;top:-1.5px;width:300px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,250,225,.95) 50%,transparent)}
+.ed-cruz::after{transform:rotate(90deg) scaleX(.75)}
+@keyframes edCruz{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.08)}}
+.ed-rastro{position:absolute;left:50%;top:46%;width:300px;height:4px;margin-top:-2px;z-index:1;border-radius:4px;background:linear-gradient(90deg,#FFFBEA,rgba(255,220,130,.55) 25%,rgba(255,220,130,0));transform-origin:0 50%;transform:rotate(-57deg);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.ed-estrela.voando .ed-rastro{opacity:1}
+.ed-estrela.espera{opacity:0;pointer-events:none}
+.ed-estrela:not(.fixa){pointer-events:none}
+.ed-estrela:not(.fixa) .ed-raios,.ed-estrela:not(.fixa) .ed-halo,.ed-estrela:not(.fixa) .ed-cruz{animation:none;opacity:0}
+.ed-estrela.pousa .ed-halo{animation:edFlash 1.2s ease-out,glowPulse 2.2s ease-in-out 1.2s infinite}
+.ed-estrela.pousa .ed-raios{animation:edAparece 1.2s ease-out,ar3Gira 30s linear infinite}
+@keyframes edAparece{from{opacity:0}}
+.ed-dica{transition:opacity .8s ease}
+.ed-sec.antes .ed-dica{opacity:0}
+.ed-ou{margin:2px 0 -2px;font:700 10.5px/1 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:rgba(233,196,104,.85)}
+.ed-oras{display:flex;flex-direction:column;gap:8px;width:100%}
+.ed-ora{all:unset;box-sizing:border-box;position:relative;width:100%;padding:11px 14px 11px 36px;border-radius:14px;border:1px solid rgba(239,200,106,.32);background:rgba(20,8,42,.5);color:#FFEFD0;font:italic 500 15px/1.4 var(--f-text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .25s,background-color .25s,box-shadow .25s}
+.ed-ora::before{content:"✦";position:absolute;left:14px;top:11px;color:#E9C468}
+.ed-ora:focus-visible{outline:2px solid #FFF3B8;outline-offset:2px}
+.ed-ora[aria-pressed="true"]{border-color:#F3D27A;background:rgba(243,210,122,.17);box-shadow:0 0 0 2px rgba(243,210,122,.22),0 0 18px rgba(255,210,120,.18)}
+.ed-oras.lembra .ed-ora{animation:edLembra 1s ease}
+.ed-oras.lembra .ed-ora:nth-child(2){animation-delay:.08s}.ed-oras.lembra .ed-ora:nth-child(3){animation-delay:.16s}.ed-oras.lembra .ed-ora:nth-child(4){animation-delay:.24s}.ed-oras.lembra .ed-ora:nth-child(5){animation-delay:.32s}.ed-oras.lembra .ed-ora:nth-child(6){animation-delay:.4s}
+@keyframes edLembra{35%{border-color:#F3D27A;box-shadow:0 0 16px rgba(243,210,122,.5)}}
+@media (prefers-reduced-motion:reduce){.ed-cruz,.ed-oras.lembra .ed-ora{animation:none!important}}
+
 
 
 
@@ -2534,8 +2560,8 @@ body::before{background:#2A0309}
   <section class="nt-sec ed-sec" id="edSec">
     <div class="ed-ceu" id="edCeu" aria-hidden="true"><i style="left:33.1%;top:15.3%;--s:2.0px;--d:-0.29s;--du:3.4s"></i><i style="left:37.1%;top:6.5%;--s:3.5px;--d:-0.86s;--du:2.4s"></i><i style="left:42.1%;top:23.9%;--s:3.5px;--d:-1.70s;--du:4.1s"></i><i style="left:13.9%;top:22.2%;--s:3.5px;--d:-3.79s;--du:3.5s"></i><i style="left:40.1%;top:93.7%;--s:2.0px;--d:-2.23s;--du:2.5s"></i><i style="left:42.2%;top:52.4%;--s:3.5px;--d:-1.23s;--du:4.1s"></i><i style="left:19.3%;top:56.3%;--s:2.0px;--d:-1.49s;--du:3.5s"></i><i style="left:8.0%;top:6.7%;--s:2.0px;--d:-1.99s;--du:3.4s"></i><i style="left:76.6%;top:45.2%;--s:3.0px;--d:-1.45s;--du:2.8s"></i><i style="left:19.3%;top:75.1%;--s:2.0px;--d:-2.30s;--du:3.4s"></i><i style="left:86.0%;top:70.3%;--s:2.5px;--d:-2.44s;--du:2.4s"></i><i style="left:51.1%;top:16.7%;--s:2.5px;--d:-0.61s;--du:3.3s"></i><i style="left:5.8%;top:64.5%;--s:3.5px;--d:-2.29s;--du:4.2s"></i><i style="left:32.1%;top:67.1%;--s:3.5px;--d:-1.99s;--du:4.0s"></i><i style="left:8.6%;top:9.9%;--s:2.5px;--d:-1.90s;--du:3.7s"></i><i style="left:7.8%;top:67.6%;--s:3.5px;--d:-3.97s;--du:4.1s"></i><i style="left:29.3%;top:37.7%;--s:2.5px;--d:-0.09s;--du:3.3s"></i><i style="left:18.1%;top:12.1%;--s:2.0px;--d:-0.87s;--du:2.9s"></i><i style="left:72.9%;top:38.8%;--s:3.0px;--d:-0.32s;--du:3.2s"></i><i style="left:54.7%;top:84.9%;--s:3.0px;--d:-3.46s;--du:2.8s"></i><i style="left:41.9%;top:35.1%;--s:3.0px;--d:-3.83s;--du:2.5s"></i><i style="left:18.9%;top:23.0%;--s:2.0px;--d:-0.05s;--du:4.1s"></i><i style="left:19.5%;top:27.8%;--s:2.0px;--d:-1.68s;--du:3.0s"></i><i style="left:56.4%;top:91.5%;--s:3.5px;--d:-3.80s;--du:3.7s"></i><i style="left:73.0%;top:44.4%;--s:3.5px;--d:-1.57s;--du:3.1s"></i><i style="left:11.9%;top:61.3%;--s:2.0px;--d:-0.76s;--du:4.5s"></i><i style="left:44.3%;top:11.4%;--s:3.5px;--d:-0.21s;--du:2.2s"></i><i style="left:16.5%;top:10.6%;--s:2.5px;--d:-2.45s;--du:2.4s"></i><i style="left:22.0%;top:36.7%;--s:2.5px;--d:-3.82s;--du:3.6s"></i><i style="left:47.5%;top:12.0%;--s:3.0px;--d:-3.97s;--du:3.3s"></i><i style="left:48.4%;top:9.2%;--s:2.0px;--d:-3.00s;--du:3.9s"></i><i style="left:47.9%;top:66.7%;--s:3.5px;--d:-0.09s;--du:4.4s"></i><i style="left:52.7%;top:14.9%;--s:3.5px;--d:-3.66s;--du:3.9s"></i><i style="left:30.6%;top:62.1%;--s:2.0px;--d:-2.78s;--du:2.8s"></i><i style="left:37.2%;top:16.9%;--s:2.0px;--d:-2.13s;--du:4.0s"></i><i style="left:33.6%;top:22.2%;--s:2.0px;--d:-3.22s;--du:4.1s"></i><i style="left:73.0%;top:22.5%;--s:3.5px;--d:-1.97s;--du:3.9s"></i><i style="left:97.0%;top:76.1%;--s:3.0px;--d:-1.04s;--du:3.8s"></i><i style="left:93.8%;top:43.5%;--s:2.5px;--d:-3.82s;--du:3.0s"></i><i style="left:23.2%;top:22.6%;--s:2.0px;--d:-1.35s;--du:3.3s"></i><i style="left:96.6%;top:59.0%;--s:2.0px;--d:-1.92s;--du:3.7s"></i><i style="left:78.8%;top:9.1%;--s:2.0px;--d:-3.64s;--du:4.0s"></i><i style="left:74.0%;top:46.4%;--s:2.0px;--d:-1.74s;--du:3.7s"></i><i style="left:10.3%;top:90.9%;--s:3.0px;--d:-1.85s;--du:3.9s"></i><i style="left:10.2%;top:16.1%;--s:2.0px;--d:-0.11s;--du:3.6s"></i><i style="left:46.7%;top:63.3%;--s:3.5px;--d:-3.31s;--du:4.5s"></i><b class="ed-cadente"></b><b class="ed-cadente c2"></b></div>
     <p class="cv-kicker">A estrela dos desejos</p>
-    <p class="nt-sub" id="edDica">Toque na estrela para ver o meu desejo pra você.</p>
-    <button type="button" class="ed-estrela" id="edEstrela" aria-label="Tocar na estrela dos desejos"><i class="ed-raios"></i><i class="ed-halo"></i><span class="ed-corpo"><svg viewBox="-70 -70 140 140" aria-hidden="true"><defs>
+    <p class="nt-sub ed-dica" id="edDica">Uma estrela de oração pelo nosso amor. Toque nela para ver o meu desejo pra você.</p>
+    <button type="button" class="ed-estrela" id="edEstrela" aria-label="Tocar na estrela dos desejos"><i class="ed-rastro"></i><i class="ed-raios"></i><i class="ed-halo"></i><i class="ed-cruz"></i><span class="ed-corpo"><svg viewBox="-70 -70 140 140" aria-hidden="true"><defs>
 <radialGradient id="edG" cx="0" cy="0" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#FFF4C4"/><stop offset=".6" stop-color="#F3C444"/><stop offset="1" stop-color="#B07A0E"/></radialGradient></defs>
 <path d="M0.0 -44.0L3.1 -7.4L14.1 -14.1L7.4 -3.1L32.0 -0.0L7.4 3.1L14.1 14.1L3.1 7.4L0.0 62.0L-3.1 7.4L-14.1 14.1L-7.4 3.1L-32.0 0.0L-7.4 -3.1L-14.1 -14.1L-3.1 -7.4Z" fill="url(#edG)" stroke="#FFF0B0" stroke-width=".8"/><g fill="#fff" fill-opacity=".35"><path d="M0 0L0.0 -44.0L3.1 -7.4Z"/><path d="M0 0L14.1 -14.1L7.4 -3.1Z"/><path d="M0 0L32.0 -0.0L7.4 3.1Z"/><path d="M0 0L14.1 14.1L3.1 7.4Z"/><path d="M0 0L0.0 62.0L-3.1 7.4Z"/><path d="M0 0L-14.1 14.1L-7.4 3.1Z"/><path d="M0 0L-32.0 0.0L-7.4 -3.1Z"/><path d="M0 0L-14.1 -14.1L-3.1 -7.4Z"/></g><circle r="7" fill="#fff"/></svg></span></button>
     <span class="ed-faiscas" id="edFaiscas" aria-hidden="true"></span>
@@ -2546,12 +2572,14 @@ body::before{background:#2A0309}
     </div>
     <div class="ed-pedido" id="edPedido" hidden>
       <p class="ed-k">Agora é a sua vez</p>
-      <p class="nt-sub">Escreva o seu desejo e mande para o céu.</p>
+      <p class="nt-sub">Faça a sua oração pelo casal: escreva o seu desejo ou escolha uma oração pronta.</p>
       <textarea id="edCampo" maxlength="120" rows="2" placeholder="Eu desejo…" aria-label="O seu desejo"></textarea>
+      <p class="ed-ou" id="edOu">ou escolha uma oração</p>
+      <div class="ed-oras" id="edOras"><button type="button" class="ed-ora" aria-pressed="false">Que Deus abençoe o nosso amor e nos guarde juntos todos os dias.</button><button type="button" class="ed-ora" aria-pressed="false">Senhor, que o nosso lar seja sempre cheio da Tua paz.</button><button type="button" class="ed-ora" aria-pressed="false">Que Deus seja o centro da nossa história, hoje e sempre.</button><button type="button" class="ed-ora" aria-pressed="false">Que nunca falte entre nós paciência, perdão e carinho.</button><button type="button" class="ed-ora" aria-pressed="false">Senhor, realiza os sonhos que sonhamos juntos, no Teu tempo.</button><button type="button" class="ed-ora" aria-pressed="false">Que o nosso amor cresça a cada ano e seja reflexo do amor de Deus.</button></div>
       <button type="button" class="nt-btn" id="edManda">✦ Mandar para o céu</button>
     </div>
     <div class="ed-fim" id="edFim" hidden aria-live="polite">
-      <p class="ed-ok">O seu desejo subiu até o céu ✨</p>
+      <p class="ed-ok">A sua oração subiu até o céu ✨</p>
       <blockquote class="l-verse"><p class="chars" id="edVerso"></p><cite>Salmos 37:4</cite></blockquote>
       <button type="button" class="nt-btn sec" id="edOutro">Fazer outro desejo</button>
     </div>
@@ -3084,6 +3112,7 @@ const Som = (() => {
     fimFilme() { if (!pronto()) return; [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((f, i) => sino(f, i * .1, .065, 2.2)); [1046.5, 1568, 2093].forEach(f => sino(f, .8, .05, 2.6)); },
     /* estrela dos desejos: tocar na estrela (sinos subindo), mandar o desejo (sopro subindo) e ele chegar ao céu (brilhinho) */
     estrela() { if (!pronto()) return; vento(.9, 700, 5200, .07); [1318.5, 1568, 1760, 2093, 2637, 3136].forEach((f, i) => sino(f, i * .07, .06, 1.8)); sino(523.3, 0, .05, 2.6); },
+    cadente() { if (!pronto()) return; vento(1.3, 7000, 1600, .12); [3136, 2637, 2349, 2093, 1760].forEach((f, i) => sino(f, i * .2, .035, 1)); [1046.5, 1568, 2093, 2637, 3136].forEach((f, i) => sino(f, 1.25 + i * .05, .065, 2.6)); },
     desejo() { if (!pronto()) return; vento(1.6, 400, 6400, .16); [1568, 2093, 2637].forEach((f, i) => sino(f, .2 + i * .25, .07, 1.4)); },
     chegou() { if (!pronto()) return; [2637, 3136, 3520, 4186].forEach((f, i) => sino(f, i * .06, .05, 1.6)); sino(1046.5, .05, .05, 2.4); },
     fimCarta() { if (!pronto()) return; [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, i * .05, .05, 2.2)); },
@@ -3448,17 +3477,37 @@ const Som = (() => {
     el.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
     return Math.min(4200, txt.length * passo) + 1100; };
   const faiscas = (n, raio) => { const fx = $('edFaiscas'); for (let i = 0; i < n; i++) { const f = document.createElement('i'), a = i / n * Math.PI * 2, d = raio * (.6 + Math.random() * .6); f.style.cssText = `--s:${4 + Math.random() * 7}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px`; fx.appendChild(f); setTimeout(() => f.remove(), 1300); } };
+  /* a estrela chega como estrela cadente quando a pessoa chega nesta parte */
+  const secE = $('edSec'); let chegou = false;
+  const fixar = () => { est.classList.remove('voando', 'espera'); est.classList.add('fixa', 'pousa'); secE.classList.remove('antes'); };
+  const chegar = () => {
+    if (chegou) return; chegou = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !est.animate) { fixar(); return; }
+    est.classList.remove('espera'); est.classList.add('voando'); Som.cadente();
+    const a = est.animate([{ transform: 'translate(190px,-290px) scale(.4)', opacity: 0 }, { opacity: 1, offset: .12 }, { transform: 'none', opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(.3,.15,.25,1)' });
+    a.onfinish = () => { fixar(); faiscas(24, 130); try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {} };
+  };
+  if ('IntersectionObserver' in window) {
+    est.classList.add('espera'); secE.classList.add('antes');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(chegar, 250); } }, { threshold: .6 });
+    io.observe(est);
+  } else fixar();
   let aberta = false;
   est.addEventListener('click', () => {
+    if (!est.classList.contains('fixa')) return;
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
     setTimeout(() => { const d = $('edDesejo'); d.hidden = false; const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; }, t); }, 700);
   });
-  const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu');
+  const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu'), oras = $('edOras');
+  /* orações prontas: tocar em uma coloca ela no campo (dá para mudar depois) */
+  const marca = b => oras.querySelectorAll('.ed-ora').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  oras.addEventListener('click', e => { const b = e.target.closest('.ed-ora'); if (!b) return; campo.value = b.textContent; marca(b); try { if (navigator.vibrate) navigator.vibrate(10); } catch (er) {} });
+  campo.addEventListener('input', () => { const b = [...oras.children].find(x => x.textContent === campo.value); marca(b || null); });
   $('edManda').addEventListener('click', () => {
     const txt = campo.value.trim();
-    if (!txt) { campo.classList.remove('treme'); void campo.offsetWidth; campo.classList.add('treme'); campo.focus(); return; }
+    if (!txt) { [campo, oras].forEach(el => el.classList.remove('treme', 'lembra')); void campo.offsetWidth; campo.classList.add('treme'); oras.classList.add('lembra'); $('edOu').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     campo.blur();
     /* o desejo vira uma estrelinha e voa até um lugar do céu, onde fica brilhando */
     const rc = campo.getBoundingClientRect(), rs = sec.getBoundingClientRect();
@@ -3480,6 +3529,6 @@ const Som = (() => {
       f.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
   });
-  $('edOutro').addEventListener('click', () => { $('edFim').hidden = true; campo.value = ''; campo.getAnimations().forEach(a => a.cancel()); $('edPedido').hidden = false; campo.focus(); });
+  $('edOutro').addEventListener('click', () => { $('edFim').hidden = true; campo.value = ''; marca(null); campo.getAnimations().forEach(a => a.cancel()); $('edPedido').hidden = false; campo.focus(); });
 })();
 </script>
