@@ -1483,6 +1483,36 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .ar3-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16px}
 .ar3-card p{position:absolute;left:5px;right:5px;bottom:5px;margin:0;padding:46px 18px 18px;border-radius:0 0 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font:500 22px/1.2 var(--f-ink,serif);text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .ar3-card button{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:18px;line-height:34px;cursor:pointer}
+
+/* 17/12: pote dos motivos de Natal: vidro com neve dentro, tampa de tecido xadrez com laço de ouro e azevinho, cordão de luzinhas e bilhetes enrolados */
+.np{position:relative;width:min(86vw,330px);margin:6px auto 0}
+.np-pote{all:unset;position:relative;display:block;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.np-pote:focus-visible{outline:2px solid #FFF3B8;outline-offset:6px;border-radius:24px}
+.np-pote svg{display:block;width:100%;height:auto;overflow:visible}
+.np-corpo{transform-box:view-box;transform-origin:130px 318px} /* parado (leve); só sacode no toque */
+@keyframes npBalanca{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes npSacode{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}}
+.np-tampa{transform-box:view-box;transform-origin:130px 100px}
+.np-pote.sacode .np-tampa{animation:npTampa .6s ease}
+@keyframes npTampa{35%{transform:translateY(-14px) rotate(-6deg)}65%{transform:translateY(2px) rotate(2deg)}}
+.np-glow{position:absolute;left:50%;top:60%;width:118%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,210,122,.55),rgba(255,74,94,.18) 45%,transparent 70%);will-change:transform,opacity;animation:npGlow 3s ease-in-out infinite} /* brilho fora do SVG: anima sem redesenhar o pote */
+@keyframes npGlow{0%,100%{opacity:.6;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.np.todos .np-glow{animation-duration:1.2s}
+@keyframes npPisca{50%{opacity:.25}}
+.np-mexe{position:relative;transform-origin:50% 94%}
+.np-pote.sacode .np-mexe{animation:npSacode .6s ease}
+.np-vidro{position:absolute;left:19.2%;top:33%;width:61.5%;height:58.8%;border-radius:26% 26% 12% 12%/16% 16% 6% 6%;overflow:hidden;pointer-events:none}
+.np-vidro i{position:absolute;top:-3%;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.9;will-change:transform;animation:npNeve var(--t) linear var(--d) infinite}
+@keyframes npNeve{to{transform:translateY(270px)}}
+.np-l{position:absolute;left:var(--x);top:var(--y);width:8%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9) 0 8%,var(--c) 18%,transparent 62%);opacity:.85;will-change:opacity;animation:npPisca 1.8s ease-in-out var(--d,0s) infinite}
+.np-b{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:#FFE7A3;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);will-change:transform,opacity;animation:npBrilho 2.6s ease-in-out var(--d,0s) infinite}
+
+.np-papel{transform-box:fill-box;transform-origin:center}
+@keyframes npBoia{50%{transform:translateY(-4px) rotate(7deg)}}
+.np-papel.saiu{animation:npSai .7s ease forwards}
+@keyframes npSai{to{opacity:0;transform:translateY(-140px) scale(.5) rotate(50deg)}}
+@keyframes npBrilho{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.np-glow,.np-l,.np-b,.np-vidro i{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.ar3-halo,.ar3-raios,.ar3-estrela,.ar3-astro,.ar3-flare,.ar3-q .f::after{animation:none!important}.ar3-sobe{display:none}}
 .ar3{perspective:1000px}
 </style>
@@ -2057,40 +2087,13 @@ body::before{background:#2A0309}
     <p class="ar3-dica">Toque numa foto para ver de perto · arraste para girar a árvore</p>
   </section>
 
-  <!-- 3. árvore dos motivos: cada enfeite guarda um bilhete -->
+  <!-- 3. pote dos motivos de Natal (17/12: no lugar da árvore dos motivos, para não ficarem duas árvores seguidas) -->
   <section class="nt-sec">
-    <p class="cv-kicker">Árvore dos motivos</p>
-    <p class="nt-sub">Toque em cada presente para ler por que eu te amo.</p>
+    <p class="cv-kicker">Pote dos motivos</p>
+    <p class="nt-sub">Toque no pote para tirar um bilhete e ler por que eu te amo.</p>
     <div class="nt-bokeh" id="bokeh" aria-hidden="true"></div>
     <div class="nt-passam" id="passam" aria-hidden="true"></div>
-    <div class="nt-arvore">
-      <svg viewBox="0 0 220 290" aria-hidden="true">
-        <defs>
-          <linearGradient id="galho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8A4E"/><stop offset=".6" stop-color="#17572F"/><stop offset="1" stop-color="#0B3519"/></linearGradient>
-          <radialGradient id="brilhoArv" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#FFD54F" stop-opacity=".35"/><stop offset="1" stop-color="#FFD54F" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="110" cy="140" rx="120" ry="130" fill="url(#brilhoArv)"/>
-        <path d="M110 22L88 54L96 54L60 92H76L68 102L82 102L40 152H58L50 162L66 162L22 222H198L154 162L170 162L162 152H180L138 102L152 102L144 92H160L124 54L132 54Z" fill="url(#galho)" stroke="url(#ouro)" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M84 62Q110 76 136 62M70 96Q110 118 150 96M56 132Q110 158 164 132M44 172Q110 200 176 172M34 206Q110 236 186 206" fill="none" stroke="url(#ouro)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" class="guirlanda"/>
-        <g id="enfeites"></g>
-        <g id="luzesArv"></g>
-        <rect x="99" y="222" width="22" height="22" rx="3" fill="#6A3A08" stroke="url(#ouro)" stroke-width="1.5"/>
-        <g class="presentes">
-          <g transform="translate(30 236)"><rect width="40" height="34" rx="2" fill="#C8102E" stroke="#FFD54F" stroke-width="1"/><rect x="17" width="6" height="34" fill="#FFD54F"/><rect y="13" width="40" height="6" fill="#FFD54F"/><path d="M20 0C12 -10 4 -4 10 0M20 0C28 -10 36 -4 30 0" fill="none" stroke="#FFE680" stroke-width="3" stroke-linecap="round"/></g>
-          <g transform="translate(72 248)"><rect width="28" height="22" rx="2" fill="#FFF6D5" stroke="#E0A21E" stroke-width="1"/><rect x="11.5" width="5" height="22" fill="#C8102E"/><path d="M14 0C9 -7 3 -3 7 0M14 0C19 -7 25 -3 21 0" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round"/></g>
-          <g transform="translate(124 244)"><rect width="34" height="26" rx="2" fill="#1F6B3A" stroke="#FFD54F" stroke-width="1"/><rect x="14" width="6" height="26" fill="#FFD54F"/><path d="M17 0C11 -8 4 -4 9 0M17 0C23 -8 30 -4 25 0" fill="none" stroke="#FFE680" stroke-width="2.8" stroke-linecap="round"/></g>
-          <g transform="translate(160 232)"><rect width="36" height="38" rx="2" fill="#FFCB2E" stroke="#B97A04" stroke-width="1"/><rect x="15" width="6" height="38" fill="#C8102E"/><rect y="16" width="36" height="6" fill="#C8102E"/><path d="M18 0C11 -9 4 -4 9 0M18 0C25 -9 32 -4 27 0" fill="none" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/></g>
-          <g transform="translate(6 258)"><rect width="24" height="16" rx="2" fill="#FFF6D5" stroke="#E0A21E" stroke-width="1"/><rect x="10" width="4" height="16" fill="#1F6B3A"/></g>
-          <g transform="translate(196 254)"><rect width="22" height="18" rx="2" fill="#C8102E" stroke="#FFD54F" stroke-width="1"/><rect x="9" width="4" height="18" fill="#FFD54F"/></g>
-        </g>
-        <path d="M110 0L114 14L128 14L117 22L121 36L110 28L99 36L103 22L92 14L106 14Z" fill="url(#ouro)" class="topo"/>
-      </svg>
-      <button class="nt-bola" style="--x:50%;--y:26%;--c:#FF0F3B" data-i="0" aria-label="Motivo 1"></button>
-      <button class="nt-bola" style="--x:37%;--y:44%;--c:#FFC400" data-i="1" aria-label="Motivo 2"></button>
-      <button class="nt-bola" style="--x:64%;--y:43%;--c:#1E9BFF" data-i="2" aria-label="Motivo 3"></button>
-      <button class="nt-bola" style="--x:28%;--y:64%;--c:#B44DFF" data-i="3" aria-label="Motivo 4"></button>
-      <button class="nt-bola" style="--x:72%;--y:64%;--c:#00D45A" data-i="4" aria-label="Motivo 5"></button>
-    </div>
+    <div class="np" id="np"><i class="np-glow" aria-hidden="true"></i><button type="button" class="np-pote" id="npPote" aria-label="Tirar um bilhete do pote dos motivos"></button></div>
     <p class="nt-conta" id="conta">0 de 6 bilhetes lidos</p>
   </section>
 
@@ -2332,24 +2335,105 @@ body::before{background:#2A0309}
 
   /* árvore dos motivos */
   const motivos = ['Porque você sorri como criança quando monta a árvore.', 'Porque você ora por mim, mesmo quando eu não peço.', 'Porque o seu abraço é o meu lugar favorito.', 'Porque com você até os dias difíceis ficam leves.', 'Porque Deus me deu você, e você é o meu presente.', 'Porque ao seu lado todo dia parece Natal.'];
-  const lidos = new Set();
-  let atual = null;
-  document.querySelectorAll('.nt-bola').forEach(b => { b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); });
-  const abreBilhete = (i, el) => { atual = el;
-    $('ovTxt').textContent = motivos[i]; $('ovN').textContent = `Bilhete ${i + 1} de ${motivos.length}`;
-    $('ov').hidden = false; setTimeout(() => $('ovOk').focus({ preventScroll: true }), 300);
+  /* 17/12: pote dos motivos de Natal: cada toque sacode o pote, um bilhete sai e abre na tela */
+  const pote = $('npPote');
+  pote.innerHTML = (() => {
+    const BODY = 'M78 112C60 122 50 140 50 164V284C50 302 62 312 82 312H178C198 312 210 302 210 284V164C210 140 200 122 182 112Z';
+    const PAPEL = ['#FFF4DC', '#FFD6DC', '#DDF1DF', '#FFE7A6'], FITA = ['#C8102E', '#1F6B3A', '#D9A520', '#C8102E'];
+    const lugares = [[82,272,-14],[112,276,8],[146,273,-6],[178,270,16],[96,254,22],[130,256,-18],[164,252,6],[80,236,-4],[114,234,14],[148,236,-22],[180,232,4],[98,216,-10],[134,214,18],[166,214,-8]];
+    const papeis = lugares.map(([x, y, a], i) => `<g transform="translate(${x} ${y}) rotate(${a})"><g class="np-papel" style="--d:-${(i * .41 % 3.6).toFixed(2)}s;--t:${(3 + (i % 4) * .4).toFixed(1)}s"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="${PAPEL[i % 4]}" stroke="rgba(0,0,0,.18)" stroke-width=".7"/><ellipse cx="-13" cy="0" rx="3.2" ry="6" fill="${PAPEL[i % 4]}" stroke="rgba(0,0,0,.2)" stroke-width=".7"/><rect x="-2" y="-6.6" width="4.6" height="13.2" rx="1.2" fill="${FITA[i % 4]}"/><path d="M.3 6 -3 12M.3 6 3.6 11.6" stroke="${FITA[i % 4]}" stroke-width="1.6" stroke-linecap="round"/></g></g>`).join('');
+    const neve = Array.from({ length: 10 }, (_, i) => `<i style="--x:${(4 + (i * 37) % 90)}%;--s:${(3 + (i % 3) * 1.5).toFixed(1)}px;--t:${(5 + (i % 4)).toFixed(0)}s;--d:-${(i * .9).toFixed(1)}s"></i>`).join(''); /* neve caindo dentro do vidro (HTML: anima sem redesenhar o pote) */
+    /* cordão de luzinhas enrolado no pote */
+    const cub = (p, t) => p.map((_, k) => k).filter(k => k % 2 === 0).map(k => (1 - t) ** 3 * p[k] + 3 * (1 - t) ** 2 * t * p[k + 2] + 3 * (1 - t) * t * t * p[k + 4] + t ** 3 * p[k + 6]);
+    const fios = [[48, 160, 100, 196, 160, 140, 212, 176], [48, 232, 106, 270, 156, 214, 212, 250]];
+    const CORES = ['#FF3B55', '#FFD54F', '#FFF6DA', '#43D17A'];
+    let luzes = '', brilhoLuz = '', n = 0;
+    fios.forEach(f => {
+      luzes += `<path d="M${f[0]} ${f[1]}C${f[2]} ${f[3]} ${f[4]} ${f[5]} ${f[6]} ${f[7]}" fill="none" stroke="#1B3A22" stroke-width="1.6"/>`;
+      for (let k = 1; k < 9; k++) { const t = k / 9, x = (1 - t) ** 3 * f[0] + 3 * (1 - t) ** 2 * t * f[2] + 3 * (1 - t) * t * t * f[4] + t ** 3 * f[6], y = (1 - t) ** 3 * f[1] + 3 * (1 - t) ** 2 * t * f[3] + 3 * (1 - t) * t * t * f[5] + t ** 3 * f[7], c = CORES[n % 4];
+        luzes += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-1.8" y="-3" width="3.6" height="3.4" rx=".8" fill="#2A4A30"/><ellipse cy="4" rx="2.8" ry="3.8" fill="${c}"/><ellipse cx="-.8" cy="2.6" rx=".9" ry="1.3" fill="#fff" fill-opacity=".8"/></g>`; brilhoLuz += `<i class="np-l" style="--x:${(x / 2.6).toFixed(1)}%;--y:${((y + 4) / 3.4).toFixed(1)}%;--c:${c};--d:-${(n * .45 % 1.8).toFixed(2)}s"></i>`; n++; }
+    });
+    const brilhos = [[24, 140, 1], [236, 108, .8], [30, 262, .7], [234, 232, 1], [130, 14, .7], [16, 200, .6]].map(([x, y, e], i) => `<i class="np-b" style="--x:${(x / 2.6).toFixed(1)}%;--y:${(y / 3.4).toFixed(1)}%;--s:${(24 * e).toFixed(0)}px;--d:-${(i * .5).toFixed(1)}s"></i>`).join('');
+    /* barra do tecido com bico (festonê) */
+    let barra = 'M206 102'; for (let i = 0; i < 8; i++) { const x0 = 206 - i * 19; barra += `Q${x0 - 9.5} ${116 + (i % 2) * 3} ${x0 - 19} 102`; }
+    return `<div class="np-mexe"><svg viewBox="0 0 260 340" aria-hidden="true"><defs>
+      <linearGradient id="npV" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset=".85" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+      <radialGradient id="npG"><stop offset="0" stop-color="#FFD27A" stop-opacity=".62"/><stop offset=".55" stop-color="#FF4A5E" stop-opacity=".2"/><stop offset="1" stop-color="#FF4A5E" stop-opacity="0"/></radialGradient>
+      <radialGradient id="npI" cx=".5" cy=".85" r=".75"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".45"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="npNeveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6E6F5"/></linearGradient>
+      <linearGradient id="npTec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0233F"/><stop offset=".6" stop-color="#B0102A"/><stop offset="1" stop-color="#7A0A1E"/></linearGradient>
+      <pattern id="npXadrez" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="6" height="18" fill="#0E3D22" fill-opacity=".38"/><rect width="18" height="6" fill="#0E3D22" fill-opacity=".38"/><rect x="11" width=".9" height="18" fill="#FFD54F" fill-opacity=".55"/><rect y="11" width="18" height=".9" fill="#FFD54F" fill-opacity=".55"/></pattern>
+      <linearGradient id="npOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".45" stop-color="#F3C444"/><stop offset="1" stop-color="#A87406"/></linearGradient>
+      <radialGradient id="npFolha" cx=".4" cy=".3"><stop offset="0" stop-color="#4FB06A"/><stop offset="1" stop-color="#145A2C"/></radialGradient>
+      ${CORES.map((c, i) => `<radialGradient id="npL${i}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}
+      <clipPath id="npC"><path d="${BODY}"/></clipPath></defs>
+      
+      <ellipse cx="130" cy="322" rx="90" ry="9" fill="rgba(0,0,0,.4)"/>
+      <g class="np-corpo">
+        <path d="${BODY}" fill="url(#npI)"/>
+        <g clip-path="url(#npC)">
+          ${papeis}
+          <path d="M44 290Q66 278 90 286Q112 294 134 284Q158 274 180 286Q198 294 216 284V320H44Z" fill="url(#npNeveG)"/>
+          <circle cx="78" cy="296" r="1.2" fill="#FFE27A"/><circle cx="122" cy="300" r="1" fill="#fff"/><circle cx="160" cy="294" r="1.3" fill="#FFE27A"/><circle cx="190" cy="301" r="1" fill="#fff"/>
+        </g>
+        <path d="${BODY}" fill="url(#npV)" stroke="rgba(255,255,255,.72)" stroke-width="2.5"/>
+        <path d="M62 146C56 176 56 252 64 286" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M200 156C204 186 204 236 198 266" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round" fill="none"/>
+        ${luzes}
+        <g class="np-tampa">
+          <rect x="70" y="80" width="120" height="30" rx="8" fill="url(#npV)" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+          <path d="M60 66Q60 40 130 38Q200 40 200 66L206 102${barra.slice(8)}L54 102Z" fill="url(#npTec)"/>
+          <path d="M60 66Q60 40 130 38Q200 40 200 66L206 102${barra.slice(8)}L54 102Z" fill="url(#npXadrez)"/>
+          <path d="M66 50Q100 40 150 42" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M58 88Q130 98 202 88V97Q130 107 58 97Z" fill="url(#npOuro)" stroke="#8A5A10" stroke-width=".8"/>
+          <path d="M60 91Q130 100 200 91" fill="none" stroke="#FFF6CC" stroke-opacity=".8" stroke-width="1"/>
+          <g transform="translate(176 96)">
+            <path d="M0 0C-6-16-26-20-28-8-30 2-12 6 0 0Z" fill="url(#npOuro)" stroke="#8A5A10" stroke-width="1"/>
+            <path d="M0 0C6-16 26-20 28-8 30 2 12 6 0 0Z" fill="url(#npOuro)" stroke="#8A5A10" stroke-width="1"/>
+            <path d="M-2 2C-8 16-14 26-20 34H-12C-6 24-2 14 2 4Z" fill="url(#npOuro)" stroke="#8A5A10" stroke-width=".8"/>
+            <path d="M2 2C6 16 10 26 16 36L22 32C16 22 8 12 4 2Z" fill="url(#npOuro)" stroke="#8A5A10" stroke-width=".8"/>
+            <circle r="5.5" fill="#FFE27A" stroke="#8A5A10" stroke-width=".8"/>
+          </g>
+          <g transform="translate(130 40)">
+            <path d="M0 0C-8-10-24-12-30-6-24-6-22 0-16 0-20 4-18 8-12 8-6 8-4 4 0 0Z" fill="url(#npFolha)" stroke="#0B3A1A" stroke-width=".7"/>
+            <path d="M0 0C8-10 24-12 30-6 24-6 22 0 16 0 20 4 18 8 12 8 6 8 4 4 0 0Z" fill="url(#npFolha)" stroke="#0B3A1A" stroke-width=".7"/>
+            <path d="M-26-5Q-12-3 0 0M26-5Q12-3 0 0" stroke="#0B3A1A" stroke-width=".6" fill="none"/>
+            <circle cx="-4" cy="-4" r="4.6" fill="#D3122F"/><circle cx="4.5" cy="-3.5" r="4.6" fill="#B30E28"/><circle cx="0" cy="-10" r="4.6" fill="#E01A3A"/>
+            <circle cx="-5.5" cy="-5.5" r="1.2" fill="#fff" fill-opacity=".8"/><circle cx="-1.5" cy="-11.5" r="1.2" fill="#fff" fill-opacity=".8"/>
+          </g>
+        </g>
+        <g transform="translate(64 112) rotate(-8)">
+          <path d="M2-14C-4-6-6 0-6 4" stroke="#E9BF62" stroke-width="1.2" fill="none"/>
+          <path d="M-22 4H10L18 16 10 28H-22Z" fill="#FFF6DA" stroke="#C99A2E" stroke-width="1.2"/>
+          <circle cx="11" cy="16" r="2" fill="none" stroke="#C99A2E" stroke-width="1"/>
+          <text x="-6" y="21" text-anchor="middle" style="font:700 11px var(--f-ink);fill:#9A1028">Te amo</text>
+        </g>
+      </g>
+    </svg><div class="np-vidro" aria-hidden="true">${neve}</div>${brilhoLuz}${brilhos}</div>`; /* 17/12: o pote é um desenho parado; luzes piscando, neve e brilhos são HTML por cima (só opacity/transform: leve) */
+  })();
+  const papeis = [...pote.querySelectorAll('.np-papel')], lidos = new Set();
+  let ordem = [...motivos.keys()].sort(() => Math.random() - .5), k = 0, ocupado = false, atualI = -1;
+  const abreBilhete = i => {
+    atualI = i; $('ovTxt').textContent = motivos[i]; $('ovN').textContent = `Bilhete ${lidos.size + (lidos.has(i) ? 0 : 1)} de ${motivos.length}`;
+    $('ov').hidden = false; Som.bilhete(); setTimeout(() => $('ovOk').focus({ preventScroll: true }), 300);
   };
   const fecha = () => {
-    $('ov').hidden = true;
-    if (atual) { lidos.add(atual.dataset.i); atual.classList.add('lido'); atual.focus({ preventScroll: true }); }
-    $('conta').textContent = lidos.size === motivos.length ? 'Todos os bilhetes guardados no coração ♥' : `${lidos.size} de ${motivos.length} bilhetes lidos`;
+    if ($('ov').hidden) return;
+    $('ov').hidden = true; ocupado = false; Som.guarda();
+    if (atualI >= 0) lidos.add(atualI);
+    const todos = lidos.size === motivos.length;
+    $('conta').textContent = todos ? 'Todos os bilhetes guardados no coração ♥' : `${lidos.size} de ${motivos.length} bilhetes lidos`;
+    if (todos && !$('np').classList.contains('todos')) { $('np').classList.add('todos'); setTimeout(() => Som.festa(), 250); setTimeout(() => papeis.forEach(x => x.classList.remove('saiu')), 700); } /* leu todos: o pote se enche de novo */
+    pote.focus({ preventScroll: true });
   };
-  /* tocar num presente embaixo da árvore abre o próximo bilhete que falta ler */
-  document.querySelectorAll('.nt-arvore .presentes > g').forEach((g, i) => {
-    g.dataset.i = i; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `Abrir o bilhete ${i + 1}`);
-    const abre = () => abreBilhete(i, g);
-    g.addEventListener('click', abre);
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+  pote.addEventListener('click', () => {
+    if (ocupado) return; ocupado = true;
+    if (k >= motivos.length) { k = 0; ordem = ordem.sort(() => Math.random() - .5); papeis.forEach(x => x.classList.remove('saiu')); }
+    const i = ordem[k++];
+    pote.classList.remove('sacode'); void pote.offsetWidth; pote.classList.add('sacode'); Som.pote();
+    const fica = papeis.length - Math.ceil(k * papeis.length / motivos.length); papeis.forEach((x, j) => x.classList.toggle('saiu', j >= fica));
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+    setTimeout(() => abreBilhete(i), 560);
   });
   $('ovOk').addEventListener('click', fecha);
   $('ov').addEventListener('click', e => { if (e.target === $('ov')) fecha(); });
@@ -2361,14 +2445,14 @@ body::before{background:#2A0309}
   const coresL = ['#FFE680','#FF3B55','#FFFFFF','#7CFF9E','#FFC93A','#5AC8FF'];
   let la = '', n = 0;
   guir.forEach(([x0,y0,cx,cy,x1,y1], gi) => { const q = 9 + gi * 3; for (let k = 0; k <= q; k++) { const t = k / q, x = qb(x0,cx,x1,t), y = qb(y0,cy,y1,t) + 2, c = coresL[n++ % coresL.length]; la += `<circle class="luz" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${c}" style="filter:drop-shadow(0 0 4px ${c});animation-delay:-${(n * .29 % 1.3).toFixed(2)}s"/>`; } });
-  document.getElementById('luzesArv').innerHTML = la;
+  const luzesArv = document.getElementById('luzesArv'); if (luzesArv) luzesArv.innerHTML = la;
   const enf = [[96,84,'#C8102E'],[124,86,'#FFF6D5'],[80,120,'#1E90FF'],[140,122,'#C8102E'],[110,140,'#FFD54F'],[66,150,'#FFF6D5'],[154,152,'#FFD54F'],[90,184,'#C8102E'],[132,186,'#1E90FF'],[56,196,'#FFD54F'],[164,198,'#FFF6D5'],[110,210,'#C8102E']];
   let en = '';
   enf.forEach(([x,y,c]) => { en += `<circle cx="${x}" cy="${y}" r="4.6" fill="${c}" stroke="#FFD54F" stroke-width=".8"/><circle cx="${x-1.4}" cy="${y-1.6}" r="1.3" fill="#fff" opacity=".8"/>`; });
   en += '<path d="M72 168l0 -10a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M72 168l0 -10a4 4 0 0 1 8 0" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="round"/>';
   en += '<path d="M146 112l0 -10a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M146 112l0 -10a4 4 0 0 1 8 0" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="2 3" stroke-linecap="round"/>';
   en += '<path d="M104 54l6 4 6-4v8l-6-4-6 4z" fill="#C8102E" stroke="#FFD54F" stroke-width=".6"/>';
-  document.getElementById('enfeites').innerHTML = en;
+  const enfeites = document.getElementById('enfeites'); if (enfeites) enfeites.innerHTML = en;
   /* árvore mais cheia: festão de ouro, neve nas pontas, laços, muitas bolinhas e luzes de fundo piscando */
   const naArv = (x, y) => y > 40 && y < 214 && Math.abs(x - 110) < (y - 22) / 200 * 84 - 6;
   const coresB = ['#C8102E','#FFD54F','#FFF6D5','#1E90FF','#FF8A1F','#E8203E','#B05CFF'];
@@ -2382,7 +2466,7 @@ body::before{background:#2A0309}
   [[60,94],[160,94],[40,154],[180,154]].forEach(([x,y]) => { mais += `<path d="M${x} ${y}c-5-5-10-2-8 2 1 3 5 2 8-2zM${x} ${y}c5-5 10-2 8 2-1 3-5 2-8-2z" fill="#C8102E" stroke="#FFD54F" stroke-width=".6"/><path d="M${x - 1} ${y + 1}l-3 7M${x + 1} ${y + 1}l3 7" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round"/>`; });
   /* estrelinhas brilhando na árvore */
   for (let i = 0; i < 8; i++) { let x, y; do { x = 40 + Math.random() * 140; y = 50 + Math.random() * 160; } while (!naArv(x, y)); mais += `<path class="brilho" style="animation-delay:-${(i * .37).toFixed(2)}s" d="M${x} ${y - 5}L${x + 1.2} ${y - 1.2}L${x + 5} ${y}L${x + 1.2} ${y + 1.2}L${x} ${y + 5}L${x - 1.2} ${y + 1.2}L${x - 5} ${y}L${x - 1.2} ${y - 1.2}Z" fill="#FFFBEA"/>`; }
-  document.getElementById('enfeites').insertAdjacentHTML('afterbegin', mais);
+  if (enfeites) enfeites.insertAdjacentHTML('afterbegin', mais);
   /* fundo cheio de luzes coloridas desfocadas piscando */
   const cBok = ['#FFD54F','#FF2E4D','#3DFF7A','#3AB8FF','#FFFFFF','#FF8A1F','#B05CFF'];
   let bk = '';
@@ -2532,6 +2616,11 @@ const Som = (() => {
     gira(forca) { if (!pronto()) return; vento(.55 + .3 * forca, 600, 2600, .06 + .05 * forca); sino(NOTAS[Math.floor(Math.random() * 4) + 2], .15, .05, 1); },
     abre() { if (!pronto()) return; vento(1.2, 500, 4000, .09); [0, .14, .3, .48, .7, .95].forEach((q, i) => sino(NOTAS[5 - i], q, .08, 1.2)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, 1.08 + i * .03, .07, 2.4)); },
     fecha() { if (!pronto()) return; vento(.45, 3000, 700, .06); sino(1046.5, .05, .05, 1); },
+    /* pote dos motivos: guizos de Natal ao sacudir, papel abrindo com sino, guardar no coração e festa no fim */
+    pote() { if (!pronto()) return; for (let i = 0; i < 7; i++) { const q = i * .07 + Math.random() * .03; vento(.09, 7000, 9000, .07, q); sino(2800 + Math.random() * 900, q, .035, .35); } },
+    bilhete() { if (!pronto()) return; vento(.5, 1200, 3800, .06); sino(1568, .12, .07, 1.4); sino(2093, .26, .06, 1.6); },
+    guarda() { if (!pronto()) return; [1046.5, 1318.5, 1568].forEach((f, i) => sino(f, i * .02, .045, 1.8)); },
+    festa() { if (!pronto()) return; vento(1.2, 900, 5000, .05); [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((f, i) => sino(f, i * .1, .07, 1.8)); [1046.5, 1568, 2093].forEach(f => sino(f, .75, .06, 2.6)); },
   };
 })();
 (function () {
