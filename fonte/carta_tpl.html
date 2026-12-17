@@ -3141,7 +3141,7 @@ const VIEWS = {
         <div class="vr-box" id="vrBox"></div></div>` : ''}
       ${texto ? `${voz ? '<p class="group-label">E a mensagem escrita</p>' : ''}<div class="sugrow">${opts.map((m, i) => `<button class="chip" data-tpl="${i}">${ICON.sparkle}${esc(m.label)}</button>`).join('')}</div>
       <div class="paper"><textarea id="fMsg" aria-label="Sua mensagem" maxlength="600" placeholder="Escreva aqui a sua mensagem…">${esc(S.message)}</textarea><span class="count" id="msgCount">${S.message.length}/600</span></div>
-      <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>Se preferir pular, a carta usa a primeira sugestão.</p>` : ''}`;
+      <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>${S.plano === 'natal' ? 'Se preferir pular, a carta usa uma mensagem pronta.' : 'Se preferir pular, a carta usa a primeira sugestão.'}</p>` : ''}`;
   },
   motivos() {
     const C = copyFor(S.recipient, curOcc()), sugs = REASONS[S.recipient].filter(x => !S.reasons.includes(x));

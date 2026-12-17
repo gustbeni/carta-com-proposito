@@ -487,3 +487,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: 1ª tela: saiu o botão piscando "Ver prévia Presente de Natal" (fica só o "Ver como é essa carta" no cartão da Natalina). [skip netlify]
 - 17/12: cartão da Natalina na 1ª tela com o texto "Árvore de Natal com foto de vocês, estrela dos desejos, mini filme, pote de motivos especiais, música, oração". [skip netlify]
 - 17/12: cartão da Natalina na 1ª tela sem o preço (o valor aparece na carta pronta e no pagamento). [skip netlify]
+- 17/12: Natalina: no passo da mensagem, o aviso de pular diz "a carta usa uma mensagem pronta" (na Natalina a mensagem pronta é a da carta de Natal, não a 1ª sugestão). [skip netlify]
