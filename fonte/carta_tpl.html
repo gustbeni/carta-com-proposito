@@ -2896,7 +2896,7 @@ function abrirNatal(L, opt = {}) {
   window.__natalL = L ? { to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, au: L.au, preview: mode !== 'recipient' } : null;
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
-  if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">Criar a minha Carta Natalina</button></div></div>`;
+  if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">🎄 Fazer o meu presente natalino</button></div></div>`;
   v.dataset.theme = 'rosa';
   v.innerHTML = `<iframe class="nt-frame" src="/natal/carta.html" title="Carta Natalina" allow="autoplay"></iframe>
     ${mode === 'recipient' ? '' : `<div class="vw-top nt-vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span></div>`}${bottom}`;

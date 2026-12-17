@@ -1542,6 +1542,8 @@ html .nt .cv{min-height:100vh;min-height:100svh;box-sizing:border-box}
 .glory.on .g-ceu{animation:ceuDesce 2.2s ease-out forwards}
 @keyframes ceuDesce{0%{opacity:0;transform:scaleX(.15)}25%{opacity:1;transform:scaleX(1)}70%{opacity:.85}100%{opacity:0;transform:scaleX(1.6)}}
 @media (prefers-reduced-motion:reduce){.ab-cometa,.ab-bate,.g-ceu{display:none}}
+
+html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 </style>
 <style>
 /* Rascunho "Carta que só abre no Natal": o mesmo envelope de ouro do site, no tema Noite de Natal
@@ -2851,6 +2853,7 @@ const NL = (() => {
 })();
 (() => {
   const $ = id => document.getElementById(id), N = NL;
+  if (N.exemplo || N.preview) document.documentElement.classList.add('com-barra');
   const troca = (el, de, por) => { if (el) el.innerHTML = el.innerHTML.split(de).join(por); };
   document.querySelectorAll('.cv-name, .nt-feliz-tit .nome').forEach(el => el.textContent = N.para);
   const etq = $('ngEtiq'); if (etq) etq.textContent = 'Para ' + (N.para.length > 12 ? N.para.slice(0, 11) + '…' : N.para);
