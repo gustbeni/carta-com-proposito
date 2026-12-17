@@ -2530,6 +2530,11 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .prem-lista small{display:none} /* 17/12: só os títulos, para caber o botão da Natalina */
 /* 17/12: estrela dos desejos no estilo do pote dos motivos */
 .dj-escreve{display:grid;gap:10px;margin-top:22px}
+/* 17/12: Natalina que veio de outra carta: aviso de que nada se perdeu e atalho para ver ou mudar */
+.nt-trouxe-link{display:block;width:100%;margin:14px 0 0;padding:11px 14px;border:1px solid rgba(236,193,107,.45);border-radius:12px;background:rgba(236,193,107,.1);color:inherit;font:500 13.5px/1.4 var(--f-ui);text-align:left;cursor:pointer}
+.nt-trouxe-link u{color:#F3D58A;text-underline-offset:3px}
+.nt-trouxe-sub{margin-top:6px}
+.nt-trouxe-ok{margin-top:18px}
 .dj-escreve .btn{height:50px}
 .dj-guardado{position:relative;margin-top:16px;padding:14px 44px 14px 16px;border-radius:12px;background:linear-gradient(135deg,#FFF4CF,#F6D88A);color:#3B1A10;box-shadow:0 10px 22px -12px rgba(0,0,0,.7),0 0 18px -4px rgba(255,210,122,.55);animation:pop .4s var(--ease)}
 .dj-g-t{display:block;font:700 10.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#8A5A10;margin-bottom:6px}

@@ -3049,10 +3049,28 @@ function mudarParaNatal() {
   if (!NATAL_VENDA || editavel()) return;
   if (S.recipient !== 'amor') { S.recipient = 'amor'; S.occasion = 'te_amo'; }
   if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
-  S.plano = 'natal'; S.extras = []; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; S.semFotosOk = false;
+  /* 17/12 (pedido do dono): reaproveita tudo o que já foi feito e abre direto no que é novo da Natalina (o desejo),
+     com a lista do que veio da carta para a pessoa só mudar o que quiser, sem refazer os passos */
+  const ex = (S.extras || []).filter(k => k === 'vit' || k === 'audio');
+  S.plano = 'natal'; S.extras = ex; S.vozDaLista = false; S.semFotosOk = false;
+  if (!ex.includes('audio')) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; }
+  if (S.prayer === 3 && (S.prayerCustom || '').trim() && !(S.oraNPropria || '').trim()) { S.oraN = 6; S.oraNPropria = S.prayerCustom.trim().slice(0, 420); }
+  S.veioDaCarta = true;
   save(); etapa('mudou-para-natal'); track('escolheu_natal');
-  toast('Agora é Carta Natalina 🎄 Confira as fotos, os motivos, a mensagem, o desejo e a oração.');
-  go(idxPasso('fotos'), 'fwd');
+  go(idxPasso('desejo'), 'fwd');
+  setTimeout(natalTrouxe, 380);
+}
+/* o que veio da carta: toque num item para mudar, e o "Pronto" volta para onde a pessoa estava */
+const NATAL_TROUXE = ['nomes', 'fotos', 'motivos', 'mensagem'];
+function natalTrouxe() {
+  if (S.plano !== 'natal' || editavel()) return;
+  const card = openSheet(`<p class="eyebrow">Carta Natalina 🎄</p><h2 class="h2">Já trouxemos o que você fez</h2>
+    <p class="sub nt-trouxe-sub">Nada se perdeu. Toque no que quiser mudar, ou siga para o que é novo: o desejo da estrela, a música e a oração.</p>
+    <ul class="edit-list">${NATAL_TROUXE.map(id => { const i = idxPasso(id), st = STEPS[i]; return `<li><button data-go="${i}"><span style="min-width:0"><b>✓ ${st.label}</b><small>${esc(st.summary())}</small></span>${ICON.next}</button></li>`; }).join('')}</ul>
+    <button class="btn btn-primary w nt-trouxe-ok" id="ntTrouxeOk">Seguir para o desejo ✨</button>`);
+  const volta = S.step;
+  card.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { closeSheet(); ui.editando = true; ui.voltaNatal = volta; go(+b.dataset.go, 'back'); }));
+  card.querySelector('#ntTrouxeOk').addEventListener('click', closeSheet);
 }
 const VIEWS = {
   quem() {
@@ -3121,6 +3139,7 @@ const VIEWS = {
     const d = (S.desejo || '').trim(), sugs = DESEJOS_NATAL.map((t, i) => [t, i]).filter(([t]) => t !== d);
     return `<p class="eyebrow">Estrela dos desejos ✨</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> para ${esc(toName())}</h1>
       <p class="sub">Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.</p>
+      ${S.veioDaCarta && !editavel() ? `<button type="button" class="nt-trouxe-link" id="ntTrouxe">✓ Nomes, fotos, motivos e mensagem já vieram da sua carta · <u>ver ou mudar</u></button>` : ''}
       <div class="dj-escreve"><textarea class="input" id="fDesejo" maxlength="300" rows="2" placeholder="Escreva o seu desejo…"></textarea><button class="btn btn-dark" id="djAdd">Colocar na estrela ✨</button></div>
       ${d ? `<div class="dj-guardado"><span class="dj-g-t">✨ Desejo na estrela</span><p>${esc(d)}</p><button type="button" data-djx aria-label="Tirar o desejo da estrela">${ICON.x}</button></div>` : ''}
       <p class="group-label">${d ? 'Trocar por outro desejo' : 'Toque para colocar na estrela'}</p>
@@ -3419,6 +3438,7 @@ const BIND = {
     bindBumps(el);
     $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
     const mn = $('#mudarNatal', el); if (mn) mn.addEventListener('click', mudarParaNatal);
+    const ntt = $('#ntTrouxe', el); if (ntt) ntt.addEventListener('click', natalTrouxe);
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
   },
   extras(el) {
@@ -4438,6 +4458,7 @@ function next() {
     if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } if (!(S.extras || []).includes('audio') && !editavel()) return vozPremiumSheet(); return go(idxPasso('extras'), 'fwd'); } /* 16/12: a voz saiu da tela da Premium; depois do "Quero a Premium" abre a janela vozPremiumSheet */ // o botão de baixo é o "Quero a versão Premium"
     if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
     if (st.id === 'adicionais') { ui.editando = false; return verCartaFinal(); }
+    if (ui.voltaNatal != null) { const v = ui.voltaNatal; ui.voltaNatal = null; ui.editando = false; return go(v, 'fwd'); } /* 17/12: mudou um item do que veio da carta: volta para a Natalina */
     if (ui.editando) return voltarParaPronta();
     const prox = passosValidos().find(i => i > S.step);
     if (prox != null) return go(prox, 'fwd');

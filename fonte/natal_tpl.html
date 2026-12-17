@@ -2660,7 +2660,7 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
         <svg class="fili f3" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
         <svg class="fili f4" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>
         <svg class="nt-estrela-t" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-12C1-3 3-1 12 0 3 1 1 3 0 12-1 3-3 1-12 0-3-1-1-3 0-12Z" fill="#F3C444"/><path d="M0-7C.6-1.8 1.8-.6 7 0 1.8.6.6 1.8 0 7-.6 1.8-1.8.6-7 0-1.8-.6-.6-1.8 0-7Z" fill="#FFF8D6" transform="rotate(45)"/></svg>
-        <p class="nt-perg-tit"><svg viewBox="0 0 60 50" aria-hidden="true"><use href="#azevinho"/></svg>Feliz Natal<svg viewBox="0 0 60 50" aria-hidden="true" style="transform:scaleX(-1)"><use href="#azevinho"/></svg></p>
+        <!-- 17/12: saiu o "Feliz Natal" do começo do pergaminho (pedido do dono) -->
         <svg class="nt-floreio" viewBox="0 0 240 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 14C40 14 56 3 80 8c16 4 22 13 34 6"/><path d="M232 14c-32 0-48-11-72-6-16 4-22 13-34 6"/><path d="M80 8c-6 4-2 10 4 7M160 8c6 4 2 10-4 7"/><path d="M120 5l6 9-6 9-6-9z" fill="currentColor" stroke="none"/><circle cx="104" cy="14" r="1.8" fill="currentColor" stroke="none"/><circle cx="136" cy="14" r="1.8" fill="currentColor" stroke="none"/></svg>
         <p class="nt-tinta" id="tinta">Ana, eu agradeço a Deus todos os dias por você. Foi o Senhor quem guiou o meu caminho até o seu, e cada dia ao seu lado é prova do cuidado d'Ele. Que este dia nos lembre do maior presente que já recebemos, e que o nosso amor seja sempre um reflexo do amor d'Ele.</p>
         <p class="nt-perg-ass">Com amor, Gabriel</p>
@@ -4076,7 +4076,7 @@ const Som = (() => {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
     if (s.classList.contains('rl-sec')) setTimeout(() => { if (secs[cur] === s) { caberVerso(s); irPara(s); } }, 60); /* 17/12: com o versículo aberto, só ele se ajusta; a roleta fica do tamanho grande */
-    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); if (!s.classList.contains('ed-sec')) setTimeout(() => verBotao(w), 80); /* na estrela a tela fica no desejo; o Continuar espera lá embaixo */ }, reduz ? 0 : ms);
+    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), s.classList.contains('ed-sec') ? 700 : 80); /* 17/12: depois da oração final a tela desce até o Continuar, que abre a assinatura (pedido do dono) */ }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
   window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };
