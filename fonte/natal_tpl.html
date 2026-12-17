@@ -2712,7 +2712,6 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
     </div>
     <div class="ed-fim" id="edFim" hidden aria-live="polite">
       <p class="ed-ok">A nossa oração subiu até o céu ✨</p>
-      <blockquote class="l-verse"><p class="chars" id="edVerso"></p><cite>Salmos 37:4</cite></blockquote>
     </div>
   </section>
 
@@ -3770,7 +3769,7 @@ const Som = (() => {
   const $ = id => document.getElementById(id);
   const est = $('edEstrela'); if (!est) return;
   const DESEJO = NL.desejo;
-  const VERSO = 'Deleita-te também no Senhor, e te concederá os desejos do teu coração.';
+  /* 17/12: tirado o versículo depois da oração (parecia uma 2ª oração; pedido do dono) */
   const letras = (el, txt, passoMax) => { const passo = Math.min(passoMax, 4200 / Math.max(txt.length, 1)); let k = 0;
     el.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch${ch === 'Q' ? ' q' : ''}" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
     return Math.min(4200, txt.length * passo) + 1100; };
@@ -3811,7 +3810,6 @@ const Som = (() => {
   function subir() {
     const fim = () => {
       ora.classList.add('subiu'); const f = $('edFim'); f.hidden = false;
-      const p = $('edVerso'); p.classList.remove('lit'); const t = letras(p, VERSO, 34); setTimeout(() => p.classList.add('lit'), t);
       setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
       window.ntFeito && ntFeito('ed');
     };
