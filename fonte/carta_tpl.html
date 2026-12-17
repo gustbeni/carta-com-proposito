@@ -618,7 +618,7 @@ const EXAMPLE = {
   prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', theme: 'rosa'
 };
 /* fotos das prévias (casal no pôr do sol, desde 17/12; antes casal1-7.jpg, no git); a 4 é a foto final, revelada na câmera */
-const EXEMPLO_FOTOS = n => '/img/exemplo/por-do-sol' + n + '.jpg';
+const EXEMPLO_FOTOS = n => '/img/exemplo/por-do-sol' + n + '.jpg?v=2'; /* ?v=2: celulares que guardaram as fotos de antes baixam as novas */
 function fotosExemplo(plano) {
   const f = [1, 2, 3, 4].map(EXEMPLO_FOTOS);
   if (plano !== 'premium') return f;
