@@ -611,7 +611,7 @@ const FAQ = [
 
 const EXAMPLE = {
   recipient: 'amor', occasion: 'aniv_namoro', to: 'Ana', from: 'Gustavo', date: '2025-06-10',
-  captions: ['Nosso cantinho', 'Nosso primeiro pôr do sol', 'Seu abraço é meu lugar', 'Pra sempre nós', 'Testa com testa', 'Abraço de fim de tarde', 'Nossa viagem dos sonhos'],
+  captions: ['Nos seus braços eu flutuo', 'Eu seguiria você pra sempre', 'Seu abraço é meu lar', 'Todo pôr do sol com você', 'Guardada no seu coração', 'De mãos dadas até o fim', 'Amor que Deus escreveu'], /* 17/12: legendas românticas, uma para cada foto */
   verses: ['ec4_12', 'co13_4', 'ct8_7'],
   message: 'Ana, quando eu olho para a nossa história, vejo o cuidado de Deus em cada detalhe. Você chegou como resposta de oração e transformou os meus dias comuns em dias felizes.\n\nAgradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu lado, inclusive nos dias difíceis. Eu te amo, e quero seguir aprendendo a te amar do jeito que Cristo ensina.',
   reasons: ['Seu sorriso logo cedo', 'O jeito que você ora por nós', 'Seu abraço que acalma', 'Como você me faz rir', 'Sua fé que me inspira', 'Você me faz querer ser melhor'],
@@ -2284,7 +2284,7 @@ function rodarAlbum(box, onFim, timers = []) {
 /* prévia do adicional "álbum de ouro" (com as fotos de exemplo) */
 function previaAlbum() {
   etapa('previa-album');
-  const pics = fotosExemplo('padrao').slice(0, 3).map((src, i) => ({ src, cap: ['Nosso cantinho', 'Meu lugar favorito', 'Te amo pra sempre'][i] }));
+  const pics = fotosExemplo('padrao').slice(0, 3).map((src, i) => ({ src, cap: ['Nos seus braços eu flutuo', 'Eu seguiria você pra sempre', 'Seu abraço é meu lar'][i] }));
   const card = openSheet(`<p class="eyebrow">Novidade ✨</p><h2 class="h2">Álbum de <em>ouro</em></h2>
     <p class="sub">Assim as fotos da sua carta aparecem para quem recebe. Depois, elas ficam todas juntas no varal.</p>
     <div class="ab-previa">${slidesHTML(pics, { to: 'Ana', from: 'Gustavo' })}</div>
