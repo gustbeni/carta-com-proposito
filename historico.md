@@ -460,3 +460,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12 15h: legendas românticas nos polaroides das prévias (e na prévia do álbum; a da foto final: "Você é meu maior presente"). Guardado sem publicar.
 - 17/12 15h20: foto 1 das prévias recortada com mais céu em cima (cabeça não corta no polaroide da Padrão) e fotos de exemplo com ?v=2 (celulares baixam as novas). Guardado sem publicar.
 - 17/12 15h30: Publicado: legendas românticas, fotos das prévias sem cortar cabeça (Padrão e Premium).
+- 17/12 15h40: decisão do dono: a Carta de Natal terá um pacote só (sem Padrão/Premium), com um preço único.
