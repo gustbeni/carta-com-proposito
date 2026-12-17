@@ -1565,7 +1565,7 @@ function cartaParaServidor(fotos) {
   if (L.music === 'instrumental') P.mu = 1; else if (L.ml) { P.ml = L.ml; if (L.mt) P.mt = L.mt; }
   const pol = polIdx(S).filter(i => S.photos[i] && fotos[i]);
   if (pol.length) { P.fu = pol.map(i => fotos[i]); if (pol.some(i => (S.captions[i] || '').trim())) P.fc = pol.map(i => (S.captions[i] || '').trim()); }
-  if (L.natal) { delete P.ora; delete P.mu; delete P.ml; delete P.mt; if (L.desejo) P.dj = L.desejo; if (L.oracaoNatal) P.ora = L.oracaoNatal; } /* 17/12: Carta Natalina: 7 fotos em fu/fc e o desejo da estrela */
+  if (L.natal) { delete P.ora; if (L.music === 'none') P.mu = 0; /* 17/12: na Natalina, sem mu é a Música de Natal (cartas já salvas) */ if (L.desejo) P.dj = L.desejo; if (L.oracaoNatal) P.ora = L.oracaoNatal; } /* 17/12: Carta Natalina: 7 fotos em fu/fc e o desejo da estrela */
   else if (S.photos[3] && fotos[3]) { P.ffu = fotos[3]; if ((S.captions[3] || '').trim()) P.ffc = S.captions[3].trim(); }
   if (temRec(S, 'filme')) { const mf = (S.plano === 'premium' ? [7, 8, 9, 10, 11, 12, 13] : [7, 8, 9]).filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (mf.length) P.mf = mf; }
   if (temRec(S, 'cabine')) { const cb = CAB.filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (cb.length) P.cb = cb; }
@@ -1590,7 +1590,7 @@ function cartaDoServidor(P) {
     music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1,
     au: audioOk(P.au) ? P.au : '', auSo: !!P.sa
   };
-  if (natalP) Object.assign(base, { plano: 'natal', extras: (Array.isArray(P.ex) ? P.ex : []).filter(k => k === 'vit' || k === 'audio'), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)),
+  if (natalP) Object.assign(base, { plano: 'natal', extras: (Array.isArray(P.ex) ? P.ex : []).filter(k => k === 'vit' || k === 'audio'), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), music: infoMusica(P.ml) ? 'link' : P.mu === 0 ? 'none' : 'instrumental',
     photos: fu.concat(Array(NFOTOS).fill(null)).slice(0, NFOTOS), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)) });
   let L;
   if (P.x === 2) {
@@ -2897,12 +2897,12 @@ function openViewer(L, opt = {}) {
 function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
-  window.__natalL = L ? { to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, au: L.au, preview: mode !== 'recipient' } : null;
+  window.__natalL = L ? { to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">🎄 Fazer o meu presente natalino</button></div></div>`;
   v.dataset.theme = 'rosa';
-  v.innerHTML = `<iframe class="nt-frame" src="/natal/carta.html" title="Carta Natalina" allow="autoplay"></iframe>
+  v.innerHTML = `<iframe class="nt-frame" src="/natal/carta.html" title="Carta Natalina" allow="autoplay; encrypted-media"></iframe>
     ${mode === 'recipient' ? '' : `<div class="vw-top nt-vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span></div>`}${bottom}`;
   v.hidden = false; document.documentElement.classList.add('noscroll'); $('#app').classList.add('pausa');
   const fr = v.querySelector('.nt-frame');
@@ -2991,12 +2991,14 @@ const STEPS = [
   { id: 'adicionais', label: 'Adicionais', sec: 's-cover', so: () => S.plano === 'padrao' && !editavel(), ok: () => true, summary: () => { const ex = extrasValidos(S.plano, S.extras); return ex.length ? EXTRAS.filter(e => ex.includes(e.id)).map(e => e.t).join(', ') : 'Nenhum'; } },
   /* 17/12: Carta Natalina: o desejo que a estrela cadente revela */
   { id: 'desejo', label: 'Desejo da estrela', sec: 's-cover', so: () => S.plano === 'natal', optional: true, empty: () => !(S.desejo || '').trim(), ok: () => true, summary: () => (S.desejo || '').trim() ? S.desejo.trim().slice(0, 60) + '…' : 'Desejo pronto' },
+  /* 17/12: Carta Natalina: música de Natal, uma música de vocês ou sem música (pedido do dono) */
+  { id: 'musicaNatal', label: 'Música', sec: 's-cover', so: () => S.plano === 'natal', ok: () => S.music !== 'link' || !!lerMusica(S.musicLink), summary: () => S.music === 'none' ? 'Sem música' : S.music === 'link' ? (S.musicNome || 'Música de vocês') : 'Música de Natal' },
   { id: 'oracaoNatal', label: 'Oração', sec: 's-cover', so: () => S.plano === 'natal', ok: () => S.oraN !== 6 || !!(S.oraNPropria || '').trim(), summary: () => S.oraN === 6 ? 'Oração própria' : `Oração ${(S.oraN || 0) + 1}` },
   { id: 'extras', label: 'Fotos a mais', sec: 's-photos', so: () => temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'), optional: true, empty: () => ![4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].some(i => S.photos[i]), ok: () => true, summary: () => { const n = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].filter(i => S.photos[i]).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos a mais'; } }
 ];
 /* nem toda etapa vale para toda carta (Premium, carta já paga) */
 /* 17/12: a Carta Natalina tem só estes passos (um pacote só, sem Premium nem adicionais) */
-const NATAL_PASSOS = ['nomes', 'fotos', 'motivos', 'mensagem', 'desejo', 'oracaoNatal'];
+const NATAL_PASSOS = ['nomes', 'fotos', 'motivos', 'mensagem', 'desejo', 'oracaoNatal', 'musicaNatal'];
 const passoValido = i => !!STEPS[i] && (S.plano === 'natal' ? NATAL_PASSOS.includes(STEPS[i].id) : (!STEPS[i].so || STEPS[i].so()));
 const passosValidos = () => STEPS.map((_, i) => i).filter(passoValido);
 const ultimoPasso = () => passosValidos().pop();
@@ -3101,6 +3103,18 @@ const VIEWS = {
         ${ORACOES_NATAL.map((p, i) => `<button class="pcard" data-on="${i}" aria-pressed="${k === i}"><span class="radio"></span><span>${esc(p)}</span></button>`).join('')}
         <button class="pcard plain" data-on="6" aria-pressed="${k === 6}"><span class="radio"></span><span><b>Escrever a minha</b></span></button>
         ${k === 6 ? `<div class="paper sm"><textarea id="fOraN" maxlength="420" placeholder="Senhor, …">${esc(S.oraNPropria || '')}</textarea></div>` : ''}
+      </div>`;
+  },
+  musicaNatal() { /* 17/12: a música que toca na Carta Natalina (pedido do dono) */
+    return `<p class="eyebrow">Música 🎶</p><h1 class="h1" tabindex="-1">A <em>música</em> da carta</h1>
+      <p class="sub">Ela toca enquanto ${esc(toName())} vê a carta.</p>
+      <div class="stack tight">
+        <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span><b>Música de Natal</b><small>Melodia natalina com sinos, violão e coral</small></span></button></div>
+        <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>${buscaMusica.limite ? 'Cole o link do YouTube ou do Spotify' : 'Busque pelo nome ou cole o link do YouTube'}</small></span></button></div>
+        ${S.music === 'link' ? `${buscaMusica.limite ? '' : `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
+        <p class="hint busca-ou">ou cole o link:</p>`}
+        <input class="input" id="fLink" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="${esc(S.musicLink)}"><p class="hint" id="linkHint">${linkHint()}</p>` : ''}
+        <div class="mrow${S.music === 'none' ? ' on' : ''}"><button class="mpick" data-m="none" aria-pressed="${S.music === 'none'}"><span class="radio"></span><span><b>Sem música</b></span></button></div>
       </div>`;
   },
   desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
@@ -3391,6 +3405,7 @@ const BIND = {
     el.querySelectorAll('[data-sug]').forEach(b => b.addEventListener('click', () => add(b.dataset.sug, b)));
     el.querySelectorAll('[data-rmr]').forEach(b => b.addEventListener('click', () => { S.reasons.splice(+b.dataset.rmr, 1); save(); rerender(); }));
   },
+  musicaNatal(el) { BIND.final(el); },
   oracaoNatal(el) {
     el.querySelectorAll('[data-on]').forEach(b => b.addEventListener('click', () => { S.oraN = +b.dataset.on; save(); rerender(); if (S.oraN === 6) setTimeout(() => { const t = $('#fOraN'); if (t) t.focus(); }, 60); }));
     const ta = $('#fOraN', el); if (ta) { autoGrow(ta, 160); ta.addEventListener('input', () => { S.oraNPropria = ta.value; autoGrow(ta, 160); changed(); }); }
@@ -3811,7 +3826,7 @@ function rascunhoDoServidor(P, plano, extras) {
   };
   if (plano === 'natal') { /* 17/12: Carta Natalina: as 7 fotos ficam nas posições 0 a 6 */
     caminhos.fill(null); fu.slice(0, 7).forEach((u, j) => { caminhos[j] = ok(u); });
-    Object.assign(campos, { plano: 'natal', extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio'), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1 });
+    Object.assign(campos, { plano: 'natal', extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio'), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1, music: mus ? 'link' : P.mu === 0 ? 'none' : 'instrumental' });
   }
   return { campos, caminhos, fotos: caminhos.map(u => u ? `https://res.cloudinary.com/${CLOUD.nome}/image/upload/${u}` : null) };
 }

@@ -1535,6 +1535,7 @@ html .nt .cv{min-height:100vh;min-height:100svh;box-sizing:border-box}
 
 .nt-mus{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:60;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid rgba(243,210,122,.6);background:rgba(46,4,12,.72);color:#F3D27A;box-shadow:0 6px 16px -8px rgba(0,0,0,.8);cursor:pointer}
 .nt-mus[hidden]{display:none}
+.nt-mdock{position:fixed;left:0;bottom:0;width:200px;height:152px;opacity:.01;pointer-events:none;z-index:0;overflow:hidden}.nt-mdock iframe{width:200px;height:152px;border:0}
 .nt-mus svg{width:20px;height:20px}.nt-mus .corte{opacity:0}.nt-mus.off .corte{opacity:1}
 
 /* 17/12: estrela cadente que bate no selo + coluna de luz do céu na abertura */
@@ -2933,9 +2934,86 @@ const NL = (() => {
     motivos: motivos.length ? motivos : MOTIVOS,
     desejo: t(L.desejo, 300) || DESEJO_PADRAO,
     oracao: t(L.oracao, 420) || ORACAO_PADRAO,
-    voz
+    voz,
+    /* 17/12: música escolhida por quem deu a carta: de Natal (padrão), uma música de vocês (YouTube ou Spotify) ou sem música */
+    musica: L.musica === 'none' ? 'none' : L.musica === 'link' && typeof L.ml === 'string' && (/^y:[A-Za-z0-9_-]{11}$/.test(L.ml) || /^s:(track|album|playlist|episode)\/[A-Za-z0-9]{10,40}$/.test(L.ml)) ? 'link' : 'natal',
+    ml: typeof L.ml === 'string' ? L.ml : ''
   };
 })();
+/* 17/12: a trilha da carta: a música de Natal da página, a música de vocês (player do YouTube ou do Spotify escondido) ou nenhuma */
+const Trilha = (() => {
+  const modo = NL.musica;
+  let yt = null, sp = null, pronto = false, quer = false, tocando = false, baixa = false, pega = null;
+  const bt = () => document.getElementById('ntMus');
+  const pinta = on => { const b = bt(); if (b) { b.classList.toggle('off', !on); b.setAttribute('aria-label', on ? 'Pausar a música' : 'Tocar a música'); } };
+  function script(src, cb) { const s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s); }
+  function montar() {
+    if (modo !== 'link') return;
+    const i = NL.ml.indexOf(':'), tipo = NL.ml.slice(0, i), id = NL.ml.slice(i + 1);
+    const dock = document.createElement('div'); dock.className = 'nt-mdock'; dock.setAttribute('aria-hidden', 'true');
+    const alvo = document.createElement('div'); dock.appendChild(alvo); document.body.appendChild(dock);
+    if (tipo === 'y') {
+      window.onYouTubeIframeAPIReady = () => {
+        try {
+          yt = new YT.Player(alvo, { videoId: id, host: 'https://www.youtube-nocookie.com', width: 200, height: 113,
+            playerVars: { autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1, controls: 0, loop: 1, playlist: id },
+            events: {
+              onReady: () => { pronto = true; if (quer) tocar(); },
+              onStateChange: e => { tocando = e.data === 1; pinta(tocando); }
+            } });
+          const f = dock.querySelector('iframe'); if (f) f.setAttribute('allow', 'autoplay; encrypted-media');
+        } catch (e) {}
+      };
+      script('https://www.youtube.com/iframe_api');
+    } else {
+      window.onSpotifyIframeApiReady = api => {
+        try {
+          api.createController(alvo, { uri: 'spotify:' + id.replace('/', ':'), width: 200, height: 152 }, c => {
+            sp = c;
+            c.addListener('ready', () => { pronto = true; if (quer) tocar(); });
+            c.addListener('playback_update', e => { tocando = !!(e && e.data && !e.data.isPaused); pinta(tocando); });
+          });
+        } catch (e) {}
+      };
+      script('https://open.spotify.com/embed/iframe-api/v1');
+    }
+  }
+  function tocar() {
+    try {
+      if (yt) { yt.unMute(); yt.setVolume(baixa ? 20 : 100); yt.playVideo(); }
+      else if (sp) { sp.resume ? sp.resume() : sp.play(); }
+    } catch (e) {}
+  }
+  function pausar() { try { if (yt) yt.pauseVideo(); else if (sp) sp.pause(); } catch (e) {} }
+  /* se o celular segurou o som, o próximo toque em qualquer lugar da carta liga a música */
+  function conferir() {
+    const mudo = yt && yt.isMuted && yt.isMuted();
+    if (tocando && !mudo) return;
+    if (!pega) { pega = () => { const m = yt && yt.isMuted && yt.isMuted(); if (!tocando || m) tocar(); else { document.removeEventListener('pointerup', pega, true); pega = null; } }; document.addEventListener('pointerup', pega, true); }
+  }
+  document.addEventListener('visibilitychange', () => { if (modo === 'link' && document.hidden) pausar(); });
+  return {
+    modo, montar,
+    /* no toque do selo (o toque libera o som no celular) */
+    comecar() {
+      const b = bt();
+      if (modo === 'none') return;
+      if (modo === 'natal') { Musica.baixo(true); Musica.tocar(); if (b) { b.hidden = false; b.onclick = () => Musica.alternar(); } setTimeout(() => Musica.baixo(false), 5200); return; }
+      quer = true; if (b) { b.hidden = false; b.onclick = () => { if (tocando) pausar(); else tocar(); }; }
+      if (pronto) tocar();
+      setTimeout(conferir, 1800);
+    },
+    /* abaixa enquanto toca a voz gravada */
+    baixo(on) {
+      if (modo === 'natal') return Musica.baixo(on);
+      if (modo !== 'link') return;
+      baixa = on;
+      if (yt) { try { yt.setVolume(on ? 20 : 100); } catch (e) {} }
+      else if (sp) { if (on && tocando) { Trilha._voltar = true; pausar(); } else if (!on && Trilha._voltar) { Trilha._voltar = false; tocar(); } }
+    }
+  };
+})();
+Trilha.montar();
 (() => {
   const $ = id => document.getElementById(id), N = NL;
   if (N.exemplo || N.preview) document.documentElement.classList.add('com-barra');
@@ -3018,7 +3096,7 @@ const NL = (() => {
   seal.addEventListener('click', () => {
     if (env.dataset.state !== 'closed') return;
     env.dataset.state = 'opening'; hint.style.opacity = '0';
-    try { Musica.baixo(true); Musica.tocar(); const mb = document.getElementById('ntMus'); mb.hidden = false; mb.onclick = () => Musica.alternar(); setTimeout(() => Musica.baixo(false), 5200); } catch (e) {} try { parent.postMessage({ natal: 'abriu' }, '*'); } catch (e) {}
+    try { Trilha.comecar(); } catch (e) {} try { parent.postMessage({ natal: 'abriu' }, '*'); } catch (e) {}
     if (ANJOS) { try { ANJOS.currentTime = 0; const p = ANJOS.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
     const abrirTudo = () => {
     seal.classList.add('break'); cv.classList.add('opening');
@@ -3335,32 +3413,35 @@ const NL = (() => {
     for (let k = 0; k < 5; k++) extra += fruta(rr(10, 390), rr(40, 150));
     return `<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMin slice"><g opacity=".95">${g}</g>${extra}</svg>`;
   };
-  $('pinhoTopo').innerHTML = pinho(7); $('pinhoBaixo').innerHTML = pinho(31);
+  /* 17/12: sem fotos a caixa de presente não existe; não quebra o resto */
+  if ($('pinhoTopo')) { $('pinhoTopo').innerHTML = pinho(7); $('pinhoBaixo').innerHTML = pinho(31); }
   let nf = '';
   for (let i = 0; i < 34; i++) nf += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 3.4).toFixed(1)}px;--du:${rnd(7, 13).toFixed(1)}s;--dl:-${rnd(0, 13).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
-  $('neveFundo').innerHTML = nf;
+  if ($('neveFundo')) $('neveFundo').innerHTML = nf;
   let pi = '';
   for (let i = 0; i < 7; i++) pi += `<i class="gx-pisca" style="--x:${rnd(30, 70).toFixed(0)}%;--y:${rnd(28, 72).toFixed(0)}%;--du:${rnd(1.4, 2.6).toFixed(1)}s;--dl:-${rnd(0, 2.6).toFixed(1)}s"></i>`;
-  $('gxPisca').innerHTML = pi;
+  if ($('gxPisca')) $('gxPisca').innerHTML = pi;
   let nv = '';
   for (let i = 0; i < 30; i++) nv += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(2, 4.5).toFixed(1)}px;--du:${rnd(3.5, 6.5).toFixed(1)}s;--dl:-${rnd(0, 6).toFixed(1)}s;--dx:${rnd(-24, 24).toFixed(0)}px"></i>`;
-  $('gxNeve').innerHTML = nv;
+  if ($('gxNeve')) $('gxNeve').innerHTML = nv;
   let abrindo = false; const tempos = [];
   const abreCaixa = () => {
     if (abrindo) return;
     abrindo = true;
     let fa = '';
     for (let i = 0; i < 40; i++) { const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 120; fa += `<i class="${i % 4 ? '' : 'e'}" style="--z:${rnd(4, 11).toFixed(0)}px;--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--r:${rnd(-120, 120).toFixed(0)}deg;--du:${rnd(1.2, 2.2).toFixed(2)}s;--dl:${rnd(0, .5).toFixed(2)}s"></i>`; }
-    $('gxFaiscas').innerHTML = fa;
+    if ($('gxFaiscas')) $('gxFaiscas').innerHTML = fa;
     try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {}
     tempos.push(setTimeout(() => caixa.classList.add('desata'), 550));
     tempos.push(setTimeout(() => caixa.classList.add('perto'), 2000));
     tempos.push(setTimeout(() => { caixa.classList.add('abre'); $('cxDica').textContent = 'Feliz Natal!'; try { if (navigator.vibrate) navigator.vibrate([25, 40, 25]); } catch (e) {} }, 2900));
     tempos.push(setTimeout(() => { caixa.classList.add('aberta'); $('gxLeg').classList.add('on'); cxF.hidden = false; window.ntFeito && ntFeito('caixa'); }, 4700));
   };
+  if (caixa) {
   caixa.addEventListener('click', abreCaixa);
   caixa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreCaixa(); } });
-  cxF.addEventListener('click', () => { tempos.splice(0).forEach(clearTimeout); abrindo = false; caixa.classList.remove('desata', 'perto', 'abre', 'aberta'); $('gxFaiscas').innerHTML = ''; $('gxLeg').classList.remove('on'); cxF.hidden = true; $('cxDica').textContent = 'Toque na caixa para abrir'; });
+  cxF.addEventListener('click', () => { tempos.splice(0).forEach(clearTimeout); abrindo = false; caixa.classList.remove('desata', 'perto', 'abre', 'aberta'); if ($('gxFaiscas')) $('gxFaiscas').innerHTML = ''; $('gxLeg').classList.remove('on'); cxF.hidden = true; $('cxDica').textContent = 'Toque na caixa para abrir'; });
+  }
   /* chuva de estrelas na despedida */
   let ch = '';
   for (let i = 0; i < 26; i++) ch += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(8, 18).toFixed(0)}px;--du:${rnd(4, 8).toFixed(1)}s;--dl:-${rnd(0, 8).toFixed(1)}s;--dx:${rnd(-60, 60).toFixed(0)}px;--r:${rnd(-360, 360).toFixed(0)}deg"></i>`;
@@ -3856,8 +3937,8 @@ const Som = (() => {
   const mmss = x => { x = Math.max(0, Math.round(x || 0)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
   const pinta = () => { const d = a.duration && isFinite(a.duration) ? a.duration : 0; box.style.setProperty('--p', d ? (a.currentTime / d * 100).toFixed(1) + '%' : '0%'); t.textContent = d ? mmss(a.currentTime) + ' / ' + mmss(d) : mmss(a.currentTime); };
   a.addEventListener('timeupdate', pinta);
-  a.addEventListener('play', () => { try { Musica.baixo(true); } catch (e) {} box.classList.add('tocando'); b.setAttribute('aria-label', 'Pausar'); });
-  a.addEventListener('pause', () => { try { Musica.baixo(false); } catch (e) {} box.classList.remove('tocando'); b.setAttribute('aria-label', 'Ouvir a voz de ' + NL.de); });
+  a.addEventListener('play', () => { try { Trilha.baixo(true); } catch (e) {} box.classList.add('tocando'); b.setAttribute('aria-label', 'Pausar'); });
+  a.addEventListener('pause', () => { try { Trilha.baixo(false); } catch (e) {} box.classList.remove('tocando'); b.setAttribute('aria-label', 'Ouvir a voz de ' + NL.de); });
   a.addEventListener('ended', () => { box.classList.add('ouviu'); box.style.setProperty('--p', '100%'); t.textContent = 'Toque para ouvir de novo'; });
   a.addEventListener('error', () => { t.textContent = 'Não deu para tocar agora. Tente de novo.'; });
   b.addEventListener('click', () => { if (!a.paused) { a.pause(); return; } t.textContent = 'Carregando…'; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { t.textContent = 'Toque de novo para ouvir'; }); });
