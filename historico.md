@@ -469,3 +469,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12 17h50: rascunho Natal: letra inicial do pergaminho volta à letra cursiva dourada, sem o quadrado vermelho (a pedido do dono). Guardado sem publicar.
 - 17/12: Natal (rascunho): o pergaminho agora vem dentro de um presente grande (veludo vinho, fita e laço de ouro, etiqueta "Para Ana"). Toque: a caixa treme, a tampa voa com luz e faíscas, o pergaminho enrolado sobe, desenrola na tela e a pena escreve sozinha. Sons novos em cada passo (fita, tampa, subida, desenrolar, pena, fim). [skip netlify]
 - 17/12: Natal (rascunho): texto do pergaminho sem "Feliz Natal, meu amor" no fim e "Que esta noite" virou "Que este dia". [skip netlify]
+- 17/12: Natal (rascunho): textos escritos sem falar de Natal (pergaminho, bilhetes do pote, legendas da árvore, legenda do presente), para poder vender antes do Natal. [skip netlify]
