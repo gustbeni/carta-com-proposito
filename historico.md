@@ -463,3 +463,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12 15h40: decisão do dono: a Carta de Natal terá um pacote só (sem Padrão/Premium), com um preço único.
 - 17/12 15h50: Natal: preço único R$ 25,99; adicionais voz R$ 2,99 e para sempre R$ 1,99; árvore do rascunho com 7 fotos. Guardado sem publicar (rascunho, fora do site).
 - 17/12 16h10: rascunho Natal: árvore mais iluminada (luzes somando brilho), estrela pulsando com brilho em cruz, LED em volta da base, presentes elegantes (cetim, tampa, fita e laço dourados), foto abre girando como carta (verso "Feliz Natal") com faíscas, e sons em tudo (Web Audio, sem arquivos). Medido 4x CPU: ~43 fps só a árvore. Guardado sem publicar.
+- 17/12 16h30: rascunho Natal: tirado o som da estrela pulsando (a pedido do dono); a estrela continua pulsando. Guardado sem publicar.

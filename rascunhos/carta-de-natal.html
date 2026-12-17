@@ -2527,9 +2527,7 @@ const Som = (() => {
     src.connect(bp); bp.connect(g); g.connect(saida); src.start(t); src.stop(t + dur + .05);
   }
   const NOTAS = [1318.5, 1568, 1760, 2093, 2349.3, 2637]; /* pentatônica aguda (mi, sol, lá, dó, ré, mi) */
-  let ultEstrela = 0;
   return {
-    estrela() { if (!pronto()) return; const n = ultEstrela++ % 2; sino(n ? 2637 : 2349.3, 0, .05, 1.4); sino(n ? 3520 : 3136, .05, .025, 1); },
     acende() { if (!pronto()) return; vento(1.1, 900, 5200, .05); NOTAS.forEach((f, i) => sino(f, .25 + i * .09, .07, 1.6)); sino(1046.5, .25, .05, 2.2); },
     gira(forca) { if (!pronto()) return; vento(.55 + .3 * forca, 600, 2600, .06 + .05 * forca); sino(NOTAS[Math.floor(Math.random() * 4) + 2], .15, .05, 1); },
     abre() { if (!pronto()) return; vento(1.2, 500, 4000, .09); [0, .14, .3, .48, .7, .95].forEach((q, i) => sino(NOTAS[5 - i], q, .08, 1.2)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, 1.08 + i * .03, .07, 2.4)); },
@@ -2657,7 +2655,7 @@ const Som = (() => {
   const pts2 = pontas.map(q => { const [a1, b1] = q.split(' ').map(Number); return (a1 - CX).toFixed(1) + ' ' + (b1 - 38).toFixed(1); });
   astro.innerHTML = `<svg viewBox="-31.5 -31.5 63 63"><defs><linearGradient id="a3est" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".45" stop-color="#FFD54F"/><stop offset="1" stop-color="#D08A0A"/></linearGradient></defs><path d="M${pts2.join('L')}Z" fill="url(#a3est)" stroke="#FFF6CC" stroke-width="1.2"/><circle r="4.5" fill="#FFFFFF" fill-opacity=".9"/></svg>`;
   box.appendChild(astro);
-  const t0Estrela = performance.now(); let faseAnt = 0;
+
 
   /* luzinhas subindo */
   const sobe = document.createElement('div'); sobe.className = 'ar3-sobe'; sobe.setAttribute('aria-hidden', 'true');
@@ -2717,7 +2715,6 @@ const Som = (() => {
     const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t;
     if (!arrastando) { rot += vel * dt; vel += ((Math.PI * 2) / 26 - vel) * Math.min(1, dt * 1.5); }
     desenha(t);
-    const fase = (t - t0Estrela) % 2600; if (faseAnt < 1300 && fase >= 1300) Som.estrela(); faseAnt = fase;
     if (rodando) requestAnimationFrame(quadro);
   }
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
