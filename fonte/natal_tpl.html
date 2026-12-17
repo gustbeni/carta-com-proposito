@@ -1930,6 +1930,8 @@ body::before{background:#2A0309}
 .ed-desejo,.ed-pedido,.ed-fim{max-width:340px;text-align:center;animation:edEntra .8s cubic-bezier(.2,.8,.3,1) both}
 .ed-desejo[hidden],.ed-pedido[hidden],.ed-fim[hidden]{display:none}
 @keyframes edEntra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ed-aviso{margin:0 auto 14px;max-width:320px;padding:9px 14px;border:1px dashed rgba(233,196,104,.6);border-radius:12px;background:rgba(233,196,104,.08);font:500 13px/1.4 var(--f-ui);color:#F6E3B8}
+.ed-aviso[hidden]{display:none}
 .ed-k{margin:0 0 8px;font:700 11px/1 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:#E9C468}
 .ed-txt{margin:0;font:italic 400 clamp(26px,7.6vw,32px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))} /* 17/12: mesma fonte dos versículos */
 .ed-txt .wd{display:inline-block;white-space:nowrap}
@@ -2667,7 +2669,7 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       <p class="ed-ass" id="edAss">Gabriel</p>
     </div>
     <div class="ed-pedido" id="edPedido" hidden>
-      <p class="ed-k">Agora é a sua vez</p>
+      <p class="ed-aviso" id="edAviso" hidden></p><p class="ed-k" id="edVez">Agora é a sua vez</p>
       <p class="nt-sub">Faça a sua oração pelo casal: escreva o seu desejo ou escolha uma oração pronta.</p>
       <textarea id="edCampo" maxlength="200" rows="2" placeholder="Eu desejo…" aria-label="O seu desejo"></textarea>
       <p class="ed-ou" id="edOu">ou escolha uma oração</p>
@@ -3750,7 +3752,7 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); if (!document.documentElement.classList.contains('com-barra')) $('edPedido').hidden = false; /* 17/12: "Agora é a sua vez" só na carta de quem recebe, não nas prévias (pedido do dono) */ window.ntFeito && ntFeito('ed'); }, t); }, 700);
+    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; window.ntFeito && ntFeito('ed'); }, t); }, 700);
   });
   const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu'), oras = $('edOras');
   /* orações prontas: tocar em uma coloca ela no campo (dá para mudar depois) */
@@ -3866,5 +3868,14 @@ const Som = (() => {
     addEventListener('touchmove', e => { if (y0 != null && y0 - e.touches[0].clientY > 50 && noFim()) { y0 = null; pular(); } }, { passive: true });
     addEventListener('touchend', () => { y0 = null; }, { passive: true });
   }
+})();
+</script>
+
+<script>
+/* 17/12: "Agora é a sua vez" leva o nome de quem recebe; na prévia, um aviso diz que essa parte é para ela (pedido do dono) */
+(() => {
+  const nome = (typeof NL !== 'undefined' && NL.para) || '', vez = document.getElementById('edVez'), av = document.getElementById('edAviso');
+  if (vez && nome) vez.textContent = 'Agora é a sua vez, ' + nome;
+  if (av && document.documentElement.classList.contains('com-barra')) { av.textContent = nome ? '✦ Esta parte é para ' + nome + ': quando receber a carta, ' + nome + ' escreve aqui o próprio desejo e manda para o céu.' : '✦ Esta parte é para quem recebe: quando receber a carta, a pessoa escreve aqui o próprio desejo e manda para o céu.'; av.hidden = false; }
 })();
 </script>

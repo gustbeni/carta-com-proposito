@@ -503,3 +503,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: PUBLICADO a pedido do dono: correções da Carta Natalina (sem corte, sem botão da pena, caixa fechada, desejo na fonte dos versículos). Natalina segue fora de venda.
 - 17/12: Carta Natalina: na estrela dos desejos a tela acompanha o desejo enquanto ele aparece (antes descia sozinha até o Continuar e passava por cima). [guardado, sem publicar]
 - 17/12: Carta Natalina: "Agora é a sua vez" (quem recebe escreve o próprio desejo) não aparece mais nas prévias, só na carta de quem recebe. [guardado, sem publicar]
+- 17/12: Carta Natalina: "Agora é a sua vez" volta na prévia com o nome de quem recebe ("Agora é a sua vez, Ana") e um aviso só na prévia: "Esta parte é para Ana: quando receber a carta, Ana escreve aqui o próprio desejo e manda para o céu". [guardado, sem publicar]
