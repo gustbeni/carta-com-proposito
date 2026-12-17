@@ -1743,6 +1743,44 @@ body::before{background:#2A0309}
   box-shadow:inset 0 14px 18px -12px rgba(120,70,0,.55),inset 0 -14px 18px -12px rgba(120,70,0,.55),inset 0 0 0 1px rgba(184,116,0,.55);
   animation:folha 5s ease-in-out infinite,papel 4.2s ease-in-out infinite}
 @keyframes papel{0%,100%{transform:perspective(900px) rotateX(0) skewX(0)}50%{transform:perspective(900px) rotateX(2.4deg) skewX(-.5deg)}}
+/* 17/12: presente com a carta dentro (só transform/opacity; desenhos parados) */
+.ng{position:relative;width:min(90vw,340px);height:440px;margin:4px auto 0}
+.ng.fim{display:none}
+.ng-guardado{display:none!important}
+.ng-dica.fim{display:none}
+.ng-raios{position:absolute;left:50%;bottom:110px;width:420px;height:420px;translate:-50% 50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,226,140,.22) 0 6deg,transparent 6deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);animation:ar3Gira 26s linear infinite;will-change:transform}
+.ng-luz{position:absolute;left:50%;bottom:200px;width:360px;height:360px;translate:-50% 50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,246,210,.98),rgba(255,206,90,.5) 28%,transparent 66%);opacity:0;transform:scale(.25);will-change:transform,opacity}
+.ng-caixa{all:unset;position:absolute;left:50%;bottom:28px;width:250px;margin-left:-125px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:ngRespira 2.8s ease-in-out infinite;will-change:transform}
+.ng-caixa:focus-visible{outline:2px solid #FFF3B8;outline-offset:8px;border-radius:12px}
+@keyframes ngRespira{0%,100%{transform:none}50%{transform:translateY(-4px) scale(1.025)}}
+.ng-caixa svg{display:block;width:100%;height:auto;overflow:visible}
+.ng-tampa{display:block;position:relative;z-index:2;margin:0 -13px -9px;transform-origin:50% 100%;will-change:transform}
+.ng-corpo{display:block;position:relative;z-index:1;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.ng-rolinho{position:absolute;left:50%;bottom:150px;width:190px;height:40px;margin-left:-95px;z-index:2;opacity:0;will-change:transform,opacity;border-radius:20px;
+  background:linear-gradient(180deg,#B08A4E 0%,#F6E7C2 22%,#FFF8E6 40%,#EED9A6 70%,#9C7638 100%);box-shadow:0 10px 18px -6px rgba(0,0,0,.6)}
+.ng-rolinho i{position:absolute;top:-5px;width:22px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF8D6,#F3C444 30%,#A87406 70%,#5A3A04)}
+.ng-rolinho i.a{left:-12px}.ng-rolinho i.b{right:-12px}
+.ng-rolinho b{position:absolute;left:50%;top:-2px;width:16px;height:44px;margin-left:-8px;background:linear-gradient(90deg,#7A0A1E,#D3122F 50%,#7A0A1E);box-shadow:0 0 0 1px rgba(233,191,98,.7)}
+.ng-rolinho b::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E0466A,#9A1030 60%,#5A0418);box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,200,200,.15)}
+.ng.abre .ng-caixa{animation:ngTreme .55s ease}
+@keyframes ngTreme{20%{transform:rotate(-3deg) scale(1.04)}40%{transform:rotate(3deg) scale(1.04)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+.ng.tampa .ng-tampa{transition:transform 1s cubic-bezier(.2,.8,.3,1),opacity 1s ease;transform:translate(90px,-260px) rotate(32deg);opacity:0}
+.ng.tampa .ng-luz{transition:transform .9s ease,opacity .6s ease;opacity:1;transform:scale(1)}
+.ng.sobe .ng-rolinho{transition:transform 1.2s cubic-bezier(.2,.8,.3,1),opacity .3s ease;opacity:1;transform:translateY(-200px) scale(1.4)}
+.ng.sai .ng-caixa{transition:transform .8s ease-in,opacity .8s ease-in;transform:translateY(90px) scale(.85);opacity:0;animation:none}
+.ng.sai .ng-luz{transition:opacity 1s ease;opacity:.4}
+.ng-faiscas{position:absolute;left:50%;bottom:200px;width:0;height:0;z-index:4}
+.ng-faiscas i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#FFFDF0,#FFD54F 40%,transparent 70%);animation:ar3Faisca 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+.nt-rolo.desenrola{--h:600px}
+.nt-rolo.desenrola .nt-perg{animation:ngDesenrola 1.6s cubic-bezier(.35,.6,.3,1) both,papel 4.2s ease-in-out 1.6s infinite}
+@keyframes ngDesenrola{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.nt-rolo.desenrola .rolo.baixo,.nt-rolo.desenrola .nt-perg-selo,.nt-rolo.desenrola .nt-fita{animation-name:ngDesce;animation-duration:1.6s;animation-timing-function:cubic-bezier(.35,.6,.3,1);animation-fill-mode:both}
+.nt-rolo.desenrola .nt-perg-selo{animation:ngDesce 1.6s cubic-bezier(.35,.6,.3,1) both,seloPulsa 2.8s ease-in-out 1.6s infinite}
+@keyframes ngDesce{from{translate:0 calc(var(--h) * -1)}to{translate:0 0}}
+.nt-rolo.chega{animation:ngChega .7s cubic-bezier(.2,.8,.3,1) both,flutua 5.5s ease-in-out .7s infinite}
+@keyframes ngChega{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ng-raios,.ng-caixa{animation:none!important}}
+
 /* 17/12: pergaminho de Natal mais bonito: papel envelhecido com fibras e bordas tostadas, moldura dupla de ouro com fio vermelho,
    ramos de pinheiro e azevinho no rolo de cima com neve, laço vermelho, capitular iluminada e título em folha de ouro.
    Tudo parado (desenhado uma vez): só o brilho que passa e o papel balançando, com transform (leve). */
@@ -2012,6 +2050,37 @@ body::before{background:#2A0309}
           <circle cx="16" cy="16" r="3" fill="#E0A21E"/><circle cx="16" cy="16" r="1.2" fill="#FFF3C4"/>
           <path d="M52 10c4-3 8-3 12 0M10 52c-3 4-3 8 0 12" fill="none" stroke="#C98806" stroke-width="1" stroke-linecap="round"/>
         </symbol>
+        <symbol id="ngCorpo" viewBox="0 0 240 170">
+          <defs>
+            <linearGradient id="ngVel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3122F"/><stop offset=".55" stop-color="#7E0A20"/><stop offset="1" stop-color="#4A0412"/></linearGradient>
+            <linearGradient id="ngOuroV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A08"/><stop offset=".3" stop-color="#F3C444"/><stop offset=".5" stop-color="#FFF6CC"/><stop offset=".7" stop-color="#E3AE2C"/><stop offset="1" stop-color="#8A5A08"/></linearGradient>
+            <pattern id="ngDam" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 4l2.2 6.8L22 13l-6.8 2.2L13 22l-2.2-6.8L4 13l6.8-2.2Z" fill="#F3C444" fill-opacity=".14"/><circle cx="0" cy="0" r="1.4" fill="#F3C444" fill-opacity=".18"/><circle cx="26" cy="26" r="1.4" fill="#F3C444" fill-opacity=".18"/></pattern>
+          </defs>
+          <rect x="6" y="0" width="228" height="166" rx="5" fill="url(#ngVel)"/>
+          <rect x="6" y="0" width="228" height="166" rx="5" fill="url(#ngDam)"/>
+          <rect x="176" y="0" width="58" height="166" rx="5" fill="#000" fill-opacity=".2"/>
+          <rect x="6" y="0" width="228" height="14" fill="#000" fill-opacity=".28"/>
+          <rect x="104" y="0" width="32" height="166" fill="url(#ngOuroV)"/>
+          <rect x="110" y="0" width="2" height="166" fill="#fff" fill-opacity=".5"/>
+          <rect x="6" y="0" width="228" height="166" rx="5" fill="none" stroke="#E3AE2C" stroke-width="2"/>
+          <g transform="translate(36 70) rotate(-6)"><path d="M-2-24C-1-16 0-10 0-6" stroke="#E9BF62" stroke-width="1.2" fill="none"/><path d="M-26-6H18L28 10 18 26H-26Z" fill="#FFF6DA" stroke="#C99A2E" stroke-width="1.4"/><circle cx="19" cy="10" r="2.4" fill="none" stroke="#C99A2E" stroke-width="1.2"/><text x="-4" y="15" text-anchor="middle" style="font:700 13px var(--f-ink);fill:#9A1028">Para Ana</text></g>
+        </symbol>
+        <symbol id="ngTampa" viewBox="0 0 270 120">
+          <defs><linearGradient id="ngVel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8183A"/><stop offset="1" stop-color="#7A0A1E"/></linearGradient>
+          <linearGradient id="ngOuroL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".45" stop-color="#F3C444"/><stop offset="1" stop-color="#A87406"/></linearGradient></defs>
+          <rect x="4" y="72" width="262" height="44" rx="6" fill="url(#ngVel2)" stroke="#E3AE2C" stroke-width="2"/>
+          <rect x="4" y="72" width="262" height="44" rx="6" fill="url(#ngDam)"/>
+          <rect x="6" y="74" width="258" height="8" rx="4" fill="#fff" fill-opacity=".16"/>
+          <rect x="118" y="72" width="34" height="44" fill="url(#ngOuroV)"/>
+          <g transform="translate(135 74)">
+            <path d="M0 0C-14-30-58-44-66-20-72-2-34 8 0 0Z" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
+            <path d="M0 0C14-30 58-44 66-20 72-2 34 8 0 0Z" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
+            <path d="M-4-4C-16-22-44-30-52-18M4-4C16-22 44-30 52-18" stroke="#8A5A08" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
+            <path d="M-50-22C-40-30-26-28-14-16M50-22C40-30 26-28 14-16" stroke="#FFF8DC" stroke-opacity=".8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse rx="13" ry="11" fill="url(#ngOuroL)" stroke="#8A5A08" stroke-width="1.2"/>
+            <ellipse cx="-3" cy="-4" rx="5" ry="3" fill="#FFF8DC" fill-opacity=".8"/>
+          </g>
+        </symbol>
         <symbol id="ramoNatal" viewBox="0 0 78 62"><g stroke-linecap="round" fill="none"><path d="M4 6C24 12 40 22 56 42" stroke="#5A3A12" stroke-width="2"/><g stroke="#1F6B3A" stroke-width="1.6"><path d="M10 8l-4 8M16 10l-3 9M22 13l-2 9M28 16l-1 9M34 20l0 9M40 25l1 8M46 30l2 8M10 8l6-6M16 10l7-6M22 13l8-5M28 16l8-4M34 20l8-3M40 25l8-2M46 30l8-1"/></g><g stroke="#2E8A4E" stroke-width="1.1"><path d="M13 9l-5 6M19 11l-4 8M25 15l-3 8M31 18l-2 8M37 22l-1 8M13 9l7-5M19 11l8-4M25 15l8-3M31 18l8-2M37 22l8-1"/></g></g><g transform="translate(46 40)"><path d="M0 0C-6-8-18-9-22-4-18-4-16 1-12 1-15 4-13 7-9 7-4 7-3 3 0 0Z" fill="#1F6B3A"/><path d="M0 0C6-8 18-9 22-4 18-4 16 1 12 1 15 4 13 7 9 7 4 7 3 3 0 0Z" fill="#2E8A4E"/><circle cx="-3" cy="-3" r="3.6" fill="#D3122F"/><circle cx="3.5" cy="-2.5" r="3.6" fill="#B30E28"/><circle cx="0" cy="-8" r="3.6" fill="#E01A3A"/><circle cx="-4.2" cy="-4.2" r="1" fill="#fff" fill-opacity=".8"/><circle cx="-1.2" cy="-9.2" r="1" fill="#fff" fill-opacity=".8"/></g></symbol>
         <symbol id="azevinho" viewBox="0 0 60 50">
           <path d="M30 26C24 18 14 12 3 14C7 17 6 21 2 23C8 24 9 28 7 32C13 30 18 32 21 36C21 31 25 28 30 26Z" fill="#1F6B3A" stroke="#FFD54F" stroke-width=".8"/>
@@ -2132,7 +2201,19 @@ body::before{background:#2A0309}
 
   <!-- 4. pergaminho de ouro: rolos nas pontas, moldura de filigrana, selo de cera e pó de ouro -->
   <section class="nt-sec">
-    <div class="nt-rolo">
+    <!-- 17/12: a carta chega dentro de um presente: toque na caixa, a tampa voa, o pergaminho sobe e desenrola na tela -->
+    <div class="ng" id="ng">
+      <div class="ng-raios" aria-hidden="true"></div>
+      <div class="ng-luz" aria-hidden="true"></div>
+      <div class="ng-rolinho" aria-hidden="true"><i class="a"></i><i class="b"></i><b></b></div>
+      <button type="button" class="ng-caixa" id="ngCaixa" aria-label="Abrir o presente com a sua carta">
+        <span class="ng-tampa"><svg viewBox="0 0 270 120" aria-hidden="true"><use href="#ngTampa"/></svg></span>
+        <span class="ng-corpo"><svg viewBox="0 0 240 170" aria-hidden="true"><use href="#ngCorpo"/></svg></span>
+      </button>
+      <div class="ng-faiscas" id="ngFaiscas" aria-hidden="true"></div>
+    </div>
+    <p class="nt-sub ng-dica" id="ngDica">Toque no presente para abrir a sua carta</p>
+    <div class="nt-rolo ng-guardado" id="rolo">
       <div class="nt-aura" aria-hidden="true"></div>
       <div class="nt-po" id="po" aria-hidden="true"></div>
       <div class="rolo" aria-hidden="true"><i class="cap l"></i><i class="cap r"></i></div>
@@ -2154,7 +2235,7 @@ body::before{background:#2A0309}
       <span class="seal nt-perg-selo" aria-hidden="true"><span id="seloPerg"></span></span>
       <span class="nt-fita" aria-hidden="true"><i></i><i></i></span>
     </div>
-    <button class="nt-btn sec" id="pena">Ver a pena escrevendo</button>
+    <button class="nt-btn sec ng-guardado" id="pena">Ver a pena escrevendo</button>
   </section>
 
   <!-- 5. caixa de presente (23/11, igual ao vídeo do dono): vista de cima, o laço se desfaz, a tampa sobe e a foto está dentro -->
@@ -2531,17 +2612,43 @@ body::before{background:#2A0309}
 
   /* pena escrevendo: o texto fica visível em repouso; o botão mostra a pena passando letra por letra */
   const tinta = $('tinta'), txt = tinta.textContent, pena = $('penaSvg'), perg = tinta.closest('.nt-perg');
-  $('pena').addEventListener('click', () => {
+  const escrever = () => {
     tinta.innerHTML = [...txt].map(ch => `<span class="ltr">${ch}</span>`).join('');
     const ls = tinta.querySelectorAll('.ltr'); let k = 0; pena.classList.add('on');
     const passo = () => {
       for (let n = 0; n < 2 && k < ls.length; n++) ls[k++].classList.add('v');
+      if (k % 6 === 0) Som.pena();
       const r = ls[Math.max(0, k - 1)].getBoundingClientRect(), p = perg.getBoundingClientRect();
       pena.style.transform = `translate(${(r.right - p.left - 2).toFixed(0)}px,${(r.top - p.top - 26).toFixed(0)}px)`;
-      if (k < ls.length) setTimeout(passo, 32); else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; }, 500);
+      if (k < ls.length) setTimeout(passo, 32); else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; Som.fimCarta(); }, 500);
     };
     passo();
-  });
+  };
+  $('pena').addEventListener('click', escrever);
+  /* 17/12: presente com a carta: toque, a caixa treme, a tampa voa com luz, o pergaminho sobe e desenrola, e a pena escreve */
+  (() => {
+    const ng = $('ng'), bt = $('ngCaixa'), rolo = $('rolo'); let foi = false;
+    const vez = (f, ms) => setTimeout(f, ms);
+    bt.addEventListener('click', () => {
+      if (foi) return; foi = true; $('ngDica').classList.add('fim');
+      ng.classList.add('abre'); Som.laco();
+      try { if (navigator.vibrate) navigator.vibrate([15, 40, 25]); } catch (e) {}
+      vez(() => { ng.classList.add('tampa'); Som.tampa();
+        const fx = $('ngFaiscas'); for (let i = 0; i < 22; i++) { const f = document.createElement('i'), a = i / 22 * Math.PI * 2, d = 110 + Math.random() * 90; f.style.cssText = `--s:${5 + Math.random() * 8}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d * .8 - 40).toFixed(0)}px`; fx.appendChild(f); vez(() => f.remove(), 1200); }
+      }, 520);
+      vez(() => { ng.classList.add('sobe'); Som.sobe(); }, 1000);
+      vez(() => { ng.classList.add('sai'); }, 2100);
+      vez(() => {
+        const y0 = ng.querySelector('.ng-rolinho').getBoundingClientRect().top;
+        ng.classList.add('fim'); rolo.classList.remove('ng-guardado');
+        rolo.style.setProperty('--h', (perg.offsetHeight + 10) + 'px');
+        tinta.innerHTML = [...txt].map(ch => `<span class="ltr">${ch}</span>`).join('');
+        rolo.classList.add('chega', 'desenrola'); Som.desenrola();
+        window.scrollBy(0, rolo.getBoundingClientRect().top - y0); /* o pergaminho nasce onde estava o rolinho, sem pulo na tela */
+        vez(() => { $('pena').classList.remove('ng-guardado'); escrever(); }, 1900);
+      }, 2700);
+    });
+  })();
   $('seloPerg').innerHTML = document.getElementById('emblem').innerHTML;
   /* 17/12: guirlanda de pinheiro com neve, bolinhas e laço vermelho no rolo de cima do pergaminho (desenho parado: leve) */
   (() => {
@@ -2660,12 +2767,25 @@ const Som = (() => {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     src.connect(bp); bp.connect(g); g.connect(saida); src.start(t); src.stop(t + dur + .05);
   }
+  function baque(de, ate, dur, vol) { /* batida grave curta (tampa saindo) */
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(ate, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(saida); o.start(t); o.stop(t + dur + .05);
+  }
   const NOTAS = [1318.5, 1568, 1760, 2093, 2349.3, 2637]; /* pentatônica aguda (mi, sol, lá, dó, ré, mi) */
   return {
     acende() { if (!pronto()) return; vento(1.1, 900, 5200, .05); NOTAS.forEach((f, i) => sino(f, .25 + i * .09, .07, 1.6)); sino(1046.5, .25, .05, 2.2); },
     gira(forca) { if (!pronto()) return; vento(.55 + .3 * forca, 600, 2600, .06 + .05 * forca); sino(NOTAS[Math.floor(Math.random() * 4) + 2], .15, .05, 1); },
     abre() { if (!pronto()) return; vento(1.2, 500, 4000, .09); [0, .14, .3, .48, .7, .95].forEach((q, i) => sino(NOTAS[5 - i], q, .08, 1.2)); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, 1.08 + i * .03, .07, 2.4)); },
     fecha() { if (!pronto()) return; vento(.45, 3000, 700, .06); sino(1046.5, .05, .05, 1); },
+    /* 17/12: presente da carta: fita desatando, tampa saindo com luz, pergaminho subindo e desenrolando, pena escrevendo */
+    laco() { if (!pronto()) return; vento(.4, 2600, 900, .12); sino(1568, .32, .08, .9); sino(2093, .38, .05, .8); },
+    tampa() { if (!pronto()) return; baque(170, 70, .25, .22); vento(.9, 600, 4200, .09, .02); [2093, 2349.3, 2637, 3136].forEach((f, i) => sino(f, .1 + i * .06, .06, 1.6)); },
+    sobe() { if (!pronto()) return; vento(1.2, 500, 2800, .05); [1046.5, 1174.7, 1318.5, 1568, 1760, 2093, 2349.3].forEach((f, i) => sino(f, i * .13, .055, 1.4)); },
+    desenrola() { if (!pronto()) return; vento(1.5, 1400, 2400, .12); for (let i = 0; i < 10; i++) vento(.06, 3500, 6000, .09, .1 + i * .13 + Math.random() * .05); sino(1318.5, 1.5, .07, 1.6); },
+    pena() { if (!pronto()) return; vento(.07, 3200, 5200, .09); },
+    fimCarta() { if (!pronto()) return; [1046.5, 1318.5, 1568, 2093].forEach((f, i) => sino(f, i * .05, .05, 2.2)); },
     /* pote dos motivos: guizos de Natal ao sacudir, papel abrindo com sino, guardar no coração e festa no fim */
     pote() { if (!pronto()) return; for (let i = 0; i < 7; i++) { const q = i * .07 + Math.random() * .03; vento(.09, 7000, 9000, .07, q); sino(2800 + Math.random() * 900, q, .035, .35); } },
     bilhete() { if (!pronto()) return; vento(.5, 1200, 3800, .06); sino(1568, .12, .07, 1.4); sino(2093, .26, .06, 1.6); },
