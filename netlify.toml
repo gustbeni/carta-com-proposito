@@ -54,3 +54,13 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# 17/12: fotos de exemplo e sons da Carta Natalina guardados no celular por 7 dias (a página em si não, para atualizar)
+[[headers]]
+  for = "/natal/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/natal/*.mp3"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

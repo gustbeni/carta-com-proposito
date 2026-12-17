@@ -1,6 +1,6 @@
 // "Tornar ela para sempre": quem abre uma carta Padrão que passou do prazo pode pagar R$ 9,97 no Pix
 // e a carta volta a abrir, agora para sempre. POST cria o Pix; GET pergunta se já caiu.
-import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, PRECO_RENOVA, refRenova, confirmarRenovacao } from "../lib/comum.mjs";
+import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, PRECO_RENOVA, refRenova, confirmarRenovacao, temPrazo } from "../lib/comum.mjs";
 
 export default async (req) => {
   const u = new URL(req.url);
@@ -8,7 +8,7 @@ export default async (req) => {
   if (req.method === "POST") { const b = await req.json().catch(() => ({})); id = b.id || id; }
   if (!idValido(id)) return resposta({ erro: "id" }, 400);
   const reg = await loja().get("c/" + id, { type: "json" });
-  if (!reg || !reg.pago || !(reg.plano === "padrao" || (reg.plano === "premium" && reg.premiumExpira))) return resposta({ erro: "nao-pode" }, 404);
+  if (!reg || !reg.pago || !temPrazo(reg)) return resposta({ erro: "nao-pode" }, 404);
   if (req.method !== "POST") {
     try { return resposta({ pago: await confirmarRenovacao(id, reg) }); } catch { return resposta({ pago: false }); }
   }

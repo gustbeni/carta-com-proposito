@@ -37,3 +37,12 @@ else:
     print("AVISO: esbuild não encontrado; o site saiu sem compactar")
 open(os.path.join(raiz, "public", "index.html"), "w", encoding="utf-8").write(doc)
 print("public/index.html montado:", len(doc), "caracteres")
+
+# 17/12: carta de Natal (página própria, aberta pelo site por cima da tela; só carrega para quem abre uma carta de Natal)
+n = open(os.path.join(aqui, "natal_tpl.html"), encoding="utf-8").read()
+if esb:
+    n = re.sub(r"(<script>)(.*?)(</script>)", lambda x: x.group(1) + compactar(x.group(2), "js").replace("</script", "<\\/script") + x.group(3), n, flags=re.S)
+    n = re.sub(r"(<style>)(.*?)(</style>)", lambda x: x.group(1) + compactar(x.group(2), "css") + x.group(3), n, flags=re.S)
+os.makedirs(os.path.join(raiz, "public", "natal"), exist_ok=True)
+open(os.path.join(raiz, "public", "natal", "carta.html"), "w", encoding="utf-8").write(n)
+print("public/natal/carta.html montado:", len(n), "caracteres")

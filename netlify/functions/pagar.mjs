@@ -35,7 +35,7 @@ export default async (req, context) => {
 
   try {
     if (reserva) {
-      const nome = plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO;
+      const nome = plano === "premium" ? DESCRICAO + " Premium" : plano === "natal" ? DESCRICAO + " Natalina" : DESCRICAO;
       const centavos = Math.round(PRECO * 100);
       const vence = new Date(Date.now() + 7 * 60e3).toISOString().replace(/\.\d{3}Z$/, "Z"); // 7 minutos
       const base = {
@@ -63,9 +63,9 @@ export default async (req, context) => {
       const valor = PRECO.toFixed(2);
       const pedidoMP = {
         type: "online", processing_mode: "automatic", total_amount: valor, external_reference: id,
-        description: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO,
+        description: plano === "premium" ? DESCRICAO + " Premium" : plano === "natal" ? DESCRICAO + " Natalina" : DESCRICAO,
         payer: { email: emailMP },
-        items: [{ title: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO, unit_price: valor, quantity: 1, description: "Carta on-line com QR code" }],
+        items: [{ title: plano === "premium" ? DESCRICAO + " Premium" : plano === "natal" ? DESCRICAO + " Natalina" : DESCRICAO, unit_price: valor, quantity: 1, description: "Carta on-line com QR code" }],
         transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT10M" }] }, // 15/12: 10 minutos no Mercado Pago, mas o site mostra 5 no relógio (15/12, a pedido do dono) (folga: com PT7M o Mercado Pago às vezes cancelava com 2-3 min). Antes 7 (03/12: PT5M fazia o Mercado Pago cancelar o Pix na hora, "recebimento vencido";  28/11 a 03/12, 7; 27/11 a 28/11, 15; antes 30)
       };
       // O antifraude do Mercado Pago às vezes recusa o Pix (status "failed", sem QR code).
@@ -95,7 +95,7 @@ export default async (req, context) => {
     // Se o Mercado Pago não aceitar 7 min, tenta 30 min e, por último, sem prazo (como antes).
     const vence = m => new Date(Date.now() + m * 60e3).toISOString().replace("Z", "+00:00");
     const corpoPref = m => ({
-        items: [{ id: plano === "premium" ? "carta-premium" : "carta", title: plano === "premium" ? DESCRICAO + " Premium" : DESCRICAO, quantity: 1, unit_price: PRECO, currency_id: "BRL" }],
+        items: [{ id: plano === "premium" ? "carta-premium" : plano === "natal" ? "carta-natal" : "carta", title: plano === "premium" ? DESCRICAO + " Premium" : plano === "natal" ? DESCRICAO + " Natalina" : DESCRICAO, quantity: 1, unit_price: PRECO, currency_id: "BRL" }],
         payer: { email: emailMP }, external_reference: id,
         payment_methods: { excluded_payment_types: [{ id: "ticket" }], installments: 1, default_installments: 1 }, // sem boleto (demora dias); cartão só à vista, 1x (27/11: parcelado era muito recusado)
         back_urls: { success: site + "/?pedido=" + id, pending: site + "/?pedido=" + id, failure: site + "/?pedido=" + id },
