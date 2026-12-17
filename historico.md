@@ -455,3 +455,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12 13h30: fotos das prévias (Padrão e Premium) trocadas pelas do casal no pôr do sol (por-do-sol1-7.jpg; antes casal1-7.jpg). Guardado sem publicar.
 - 17/12 13h45: rascunho de Natal com as mesmas fotos novas na árvore (arquivo caiu de 1 MB para 0,5 MB). Guardado sem publicar.
 - 17/12 14h: 3ª foto do varal das prévias trocada (a do beijo na testa cortava as cabeças no quadro quadrado; agora o casal abraçado no pôr do sol, inteiro); o beijo na testa foi para o álbum da Premium (por-do-sol5). Guardado sem publicar.
+- 17/12 14h10: Publicado: fotos novas do casal no pôr do sol nas prévias.
