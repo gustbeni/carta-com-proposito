@@ -3085,12 +3085,15 @@ const VIEWS = {
       <div class="photos">${[0, 1, 2, 3].map(photoSlot).join('')}</div>
       ${S.plano === 'padrao' && temRec(S, 'fotos') ? `<p class="group-label">Mais ${temRec(S, 'cine') ? 4 : 3} polaroides ${BRINDES_FOTOS.includes(S.code) ? '' : '(adicional)'}</p>${BRINDES_FOTOS.includes(S.code) ? '<p class="brinde-fotos">🎁 Estas 3 fotos são um <b>presente nosso</b> para você. Obrigado pelo carinho!</p>' : ''}<div class="photos">${polIdx(S).slice(3).map(photoSlot).join('')}</div>` : ''}`;
   },
-  desejo() {
+  desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
+    const d = (S.desejo || '').trim(), sugs = DESEJOS_NATAL.map((t, i) => [t, i]).filter(([t]) => t !== d);
     return `<p class="eyebrow">Estrela dos desejos ✨</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> para ${esc(toName())}</h1>
-      <p class="sub">Na carta, uma estrela cadente chega, brilha e revela este desejo. Toque numa sugestão ou escreva do seu jeito.</p>
-      <div class="form"><div class="field"><label for="fDesejo">Seu desejo</label><textarea class="input" id="fDesejo" maxlength="300" rows="4" placeholder="Que Deus…">${esc(S.desejo || '')}</textarea><small class="cap-cont" id="djCount"></small></div></div>
-      <p class="group-label">Sugestões</p><div class="dj-sugs">${DESEJOS_NATAL.map((t, i) => `<button type="button" class="dj-sug${(S.desejo || '').trim() === t ? ' on' : ''}" data-dj="${i}">${esc(t)}</button>`).join('')}</div>
-      <p class="hint">Se deixar em branco, vai o primeiro desejo da lista.</p>`;
+      <p class="sub">Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.</p>
+      <div class="dj-escreve"><textarea class="input" id="fDesejo" maxlength="300" rows="2" placeholder="Escreva o seu desejo…"></textarea><button class="btn btn-dark" id="djAdd">Colocar na estrela ✨</button></div>
+      ${d ? `<div class="dj-guardado"><span class="dj-g-t">✨ Desejo na estrela</span><p>${esc(d)}</p><button type="button" data-djx aria-label="Tirar o desejo da estrela">${ICON.x}</button></div>` : ''}
+      <p class="group-label">${d ? 'Trocar por outro desejo' : 'Toque para colocar na estrela'}</p>
+      <div class="mot-area dj-area"><div class="sugs mot-sugs">${sugs.map(([t, i]) => `<button class="sug" data-dj="${i}">+ ${esc(t)}</button>`).join('')}</div>${estrelaPasso()}</div>
+      <p class="hint">${d ? 'Para trocar, toque em outro desejo ou escreva um novo.' : 'Se deixar em branco, vai o primeiro desejo da lista.'}</p>`;
   },
   versiculos() {
     const occ = curOcc(), ids = ui.moreVerses ? occ.verses : occ.verses.slice(0, 5), rest = occ.verses.length - 5;
@@ -3255,10 +3258,18 @@ const DESEJOS_NATAL = [
 ];
 const BIND = {
   desejo(el) {
-    const ta = $('#fDesejo', el), cc = $('#djCount', el);
-    const sync = () => { S.desejo = ta.value.normalize('NFC'); cc.textContent = ta.value.length ? `${ta.value.length}/300` : ''; autoGrow(ta, 200); changed(); el.querySelectorAll('[data-dj]').forEach(b => b.classList.toggle('on', DESEJOS_NATAL[+b.dataset.dj] === S.desejo.trim())); };
-    ta.addEventListener('input', sync); autoGrow(ta, 200);
-    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { ta.value = DESEJOS_NATAL[+b.dataset.dj]; sync(); }));
+    const ta = $('#fDesejo', el);
+    autoGrow(ta, 60); ta.addEventListener('input', () => autoGrow(ta, 60));
+    const por = (txt, de) => {
+      const t = (txt || '').normalize('NFC').trim().slice(0, 300); if (!t) { ta.focus(); return; }
+      if (de === ta || de === $('#djAdd', el)) ta.value = '';
+      voaProEstrela(de, t, () => { S.desejo = t; changed(); rerender(); estrelaRecebe(); });
+    };
+    $('#djAdd', el).addEventListener('click', e => por(ta.value, e.currentTarget));
+    /* se escreveu e seguiu sem tocar no botão, o desejo escrito vale do mesmo jeito */
+    ta.addEventListener('blur', () => { const t = ta.value.normalize('NFC').trim(); if (t) { S.desejo = t.slice(0, 300); changed(); } });
+    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { ta.value = ''; por(DESEJOS_NATAL[+b.dataset.dj], b); }));
+    const x = $('[data-djx]', el); if (x) x.addEventListener('click', () => { S.desejo = ''; changed(); rerender(); });
   },
   quem(el) {
     const nb = $('#natalBtn', el); if (nb) nb.addEventListener('click', iniciarNatal);
@@ -4422,6 +4433,39 @@ function voaProPote(de, txt, pronto) {
   ], { duration: 760, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
   let feito = false; const fim = () => { if (feito) return; feito = true; v.remove(); voando = false; pronto(); };
   an.onfinish = fim; setTimeout(fim, 1100);
+}
+/* 17/12: estrela dos desejos da Carta Natalina, no mesmo jeito do pote: o desejo voa até ela, ela brilha */
+function estrelaPasso() {
+  const d = (S.desejo || '').trim();
+  return `<div class="mot-pote dj-estrela${d ? ' cheia' : ''}" id="djEstrela" aria-hidden="true"><div class="dj-st"><svg viewBox="0 0 100 100"><defs><radialGradient id="djHalo"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient><linearGradient id="djOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#F6CF6E"/><stop offset="1" stop-color="#C98A1E"/></linearGradient></defs><circle class="dj-halo" cx="50" cy="52" r="48" fill="url(#djHalo)"/><path d="M50 10 L60.6 37.4 L89.9 39 L67.1 57.6 L74.7 86 L50 70 L25.3 86 L32.9 57.6 L10.1 39 L39.4 37.4Z" fill="url(#djOuro)" stroke="#FFF3CF" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 22 L56 38 L50 34 L44 38Z" fill="#FFFBEA" opacity=".7"/></svg></div><span class="mot-n">${d ? 'Desejo guardado ✨' : 'Estrela dos desejos'}</span></div>`;
+}
+function voaProEstrela(de, txt, pronto) {
+  const st = $('#djEstrela .dj-st');
+  if (!de || !st || reduced() || voando) { pronto(); return; }
+  voando = true;
+  const a = de.getBoundingClientRect(), b = st.getBoundingClientRect();
+  const v = document.createElement('div'); v.className = 'voa-bilhete voa-dj'; v.textContent = '✨ ' + txt;
+  document.body.appendChild(v);
+  const w = v.offsetWidth, h = v.offsetHeight;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + Math.min(a.height / 2, 30) - h / 2;
+  const x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height * .5 - h / 2;
+  const xm = (x0 + x1) / 2, ym = Math.min(y0, y1) - 80;
+  if (de.classList && de.classList.contains('sug')) de.style.visibility = 'hidden';
+  Sfx.papel(.3, .5);
+  const an = v.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(1) rotate(0)`, opacity: 1 },
+    { transform: `translate(${xm}px,${ym}px) scale(.7) rotate(-10deg)`, opacity: 1, offset: .5 },
+    { transform: `translate(${x1}px,${y1}px) scale(.2) rotate(12deg)`, opacity: .9, offset: .88 },
+    { transform: `translate(${x1}px,${y1}px) scale(.05) rotate(20deg)`, opacity: 0 }
+  ], { duration: 800, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' });
+  let feito = false; const fim = () => { if (feito) return; feito = true; v.remove(); voando = false; pronto(); };
+  an.onfinish = fim; setTimeout(fim, 1150);
+}
+function estrelaRecebe() {
+  const st = $('#djEstrela .dj-st'); if (!st) return;
+  st.classList.remove('recebe'); void st.offsetWidth; st.classList.add('recebe');
+  if (!reduced()) { for (let i = 0; i < 10; i++) { const f = document.createElement('i'); f.className = 'dj-faisca'; const ang = i / 10 * Math.PI * 2; f.style.setProperty('--dx', Math.cos(ang) * 62 + 'px'); f.style.setProperty('--dy', Math.sin(ang) * 62 + 'px'); st.appendChild(f); setTimeout(() => f.remove(), 900); } }
+  Sfx.brilho(); setTimeout(() => st.classList.remove('recebe'), 900);
 }
 function poteRecebe() {
   const j = $('#motPote .jar'); if (!j) return;

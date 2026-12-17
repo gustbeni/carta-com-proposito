@@ -2528,3 +2528,27 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .nt-mudar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .nt-mudar .nc-novo{font-size:10px;padding:3px 9px}
 .prem-lista small{display:none} /* 17/12: só os títulos, para caber o botão da Natalina */
+/* 17/12: estrela dos desejos no estilo do pote dos motivos */
+.dj-escreve{display:grid;gap:10px;margin-top:22px}
+.dj-escreve .btn{height:50px}
+.dj-guardado{position:relative;margin-top:16px;padding:14px 44px 14px 16px;border-radius:12px;background:linear-gradient(135deg,#FFF4CF,#F6D88A);color:#3B1A10;box-shadow:0 10px 22px -12px rgba(0,0,0,.7),0 0 18px -4px rgba(255,210,122,.55);animation:pop .4s var(--ease)}
+.dj-g-t{display:block;font:700 10.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#8A5A10;margin-bottom:6px}
+.dj-guardado p{margin:0;font:italic 500 16.5px/1.35 var(--f-display);overflow-wrap:anywhere}
+.dj-guardado button{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#7A5530}
+.dj-guardado button svg{width:13px;height:13px}
+.dj-area{grid-template-columns:minmax(0,1fr) 118px}
+.dj-area .sug{border-radius:14px;font-size:13.5px;line-height:1.35}
+.dj-estrela{position:sticky;top:90px}
+.dj-st{position:relative;width:110px;height:110px;margin:0 auto;animation:djFlutua 3.2s ease-in-out infinite}
+.dj-st svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,210,122,.55))}
+.dj-halo{transform-origin:50px 52px;animation:djHalo 2.4s ease-in-out infinite}
+.dj-estrela.cheia .dj-st svg{filter:drop-shadow(0 0 16px rgba(255,226,150,.95))}
+.dj-st.recebe svg{animation:djRecebe .8s var(--ease)}
+@keyframes djFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes djHalo{0%,100%{opacity:.65;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes djRecebe{0%,100%{transform:scale(1)}35%{transform:scale(1.22) rotate(8deg);filter:drop-shadow(0 0 26px #fff6d8) brightness(1.3)}}
+.dj-faisca{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 8px 2px #FFD27A;animation:djFaisca .85s ease-out forwards;pointer-events:none}
+@keyframes djFaisca{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.voa-dj{background:linear-gradient(135deg,#FFF4CF,#F6D88A);color:#3B1A10;box-shadow:0 0 16px rgba(255,210,122,.8),0 10px 18px -10px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){.dj-st,.dj-halo{animation:none}}
+.dj-escreve textarea.input{min-height:60px;resize:none}
