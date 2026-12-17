@@ -1936,6 +1936,7 @@ body::before{background:#2A0309}
 .ed-txt{margin:0;font:italic 400 clamp(26px,7.6vw,32px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))} /* 17/12: mesma fonte dos versículos */
 .ed-txt .wd{display:inline-block;white-space:nowrap}
 .ed-txt .ch{animation-name:edLetra;animation-duration:.7s}
+.ch.q{font-style:normal} /* 17/12: o "Q" itálico da Playfair parecia um "2"; fica em pé (pedido do dono) */
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
 .ed-ass{margin:10px 0 0;font:400 32px/1 var(--f-script);color:#F3D27A}
 .ed-ass{opacity:0;transform:translateY(6px);transition:opacity 1s ease,transform 1s ease}.ed-txt.lit+.ed-ass{opacity:1;transform:none}
@@ -3664,7 +3665,7 @@ const Som = (() => {
       /* versículo igual ao do site: letra por letra (charsHTML), cada uma acende e assenta; no fim fica em ouro espelhado com brilho passando */
       const txt = v[1], passo = Math.min(34, 4200 / Math.max(txt.length, 1)); let k = 0;
       const p = $('rlTxt'); p.classList.remove('lit');
-      p.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
+      p.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch${ch === 'Q' ? ' q' : ''}" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
       $('rlRef').textContent = v[0]; res.hidden = false; res.classList.remove('on'); void res.offsetWidth; res.classList.add('on'); window.ntFeito && ntFeito('rl');
       clearTimeout(girar.luz); girar.luz = setTimeout(() => p.classList.add('lit'), Math.min(4200, txt.length * 34) + 1100);
       btn.textContent = '✦ Girar de novo'; ocupado = false; btn.disabled = cubo.disabled = false;
@@ -3728,7 +3729,7 @@ const Som = (() => {
   const DESEJO = NL.desejo;
   const VERSO = 'Deleita-te também no Senhor, e te concederá os desejos do teu coração.';
   const letras = (el, txt, passoMax) => { const passo = Math.min(passoMax, 4200 / Math.max(txt.length, 1)); let k = 0;
-    el.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
+    el.innerHTML = txt.split(/\s+/).filter(Boolean).map(w => `<span class="wd">${[...w].map(ch => `<span class="ch${ch === 'Q' ? ' q' : ''}" style="--d:${Math.round(k++ * passo)}ms">${ch.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('')}</span>`).join(' ');
     return Math.min(4200, txt.length * passo) + 1100; };
   const faiscas = (n, raio) => { const fx = $('edFaiscas'); for (let i = 0; i < n; i++) { const f = document.createElement('i'), a = i / n * Math.PI * 2, d = raio * (.6 + Math.random() * .6); f.style.cssText = `--s:${4 + Math.random() * 7}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px`; fx.appendChild(f); setTimeout(() => f.remove(), 1300); } };
   /* a estrela chega como estrela cadente quando a pessoa chega nesta parte */
