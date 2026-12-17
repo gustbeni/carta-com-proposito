@@ -1739,6 +1739,7 @@ body::before{background:#2A0309}
 
 /* despedida */
 .nt-fim{padding-block:80px 90px}
+.nt-comamor{margin:0 0 6px;font:italic 400 22px/1.3 var(--f-text);color:var(--ink-l2,#F3E3C8)} /* 17/12: dedicatória no fim, igual às cartas do site (pedido do dono) */
 .nt-assina{margin:0;padding:0 .3em;font:400 clamp(64px,20cqw,96px)/1.1 var(--f-script);filter:drop-shadow(0 0 18px rgba(255,200,60,.55))}
 .nt-feliz{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:#FFE680;text-shadow:0 0 14px rgba(255,200,60,.8)}
 .nt-chuva{position:absolute;inset:0;pointer-events:none}
@@ -1938,8 +1939,6 @@ body::before{background:#2A0309}
 .ed-txt .ch{animation-name:edLetra;animation-duration:.7s}
 .ch.q{font-style:normal} /* 17/12: o "Q" itálico da Playfair parecia um "2"; fica em pé (pedido do dono) */
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
-.ed-ass{margin:10px 0 0;font:400 32px/1 var(--f-script);color:#F3D27A}
-.ed-ass{opacity:0;transform:translateY(6px);transition:opacity 1s ease,transform 1s ease}.ed-txt.lit+.ed-ass{opacity:1;transform:none}
 .ed-pedido{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
 .ed-pedido .nt-sub{margin:0}
 #edCampo{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:16px;border:1px solid rgba(239,200,106,.55);background:rgba(20,8,42,.55);color:#FFF1CE;font:600 20px/1.4 var(--f-ink);resize:none;outline:none;text-align:center;box-shadow:inset 0 0 18px rgba(255,210,120,.08)}
@@ -2667,7 +2666,6 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
     <div class="ed-desejo" id="edDesejo" hidden>
       <p class="ed-k">Meu desejo pra você</p>
       <p class="ed-txt" id="edTxt"></p>
-      <p class="ed-ass" id="edAss">Gabriel</p>
     </div>
     <div class="ed-pedido" id="edPedido" hidden>
       <p class="ed-aviso" id="edAviso" hidden></p><p class="ed-k" id="edVez">Agora é a sua vez</p>
@@ -2687,7 +2685,7 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
   <!-- 6. despedida -->
   <section class="nt-sec nt-fim" id="fim">
     <div class="nt-chuva" id="chuva" aria-hidden="true"></div>
-    <p class="cv-kicker">Com todo meu carinho</p>
+    <p class="nt-comamor">Com amor,</p>
     <p class="nt-assina gold-t shine">Gabriel</p>
   </section>
 
@@ -2892,7 +2890,6 @@ const NL = (() => {
   if (N.presente) $('gxImg').src = N.presente; else { const c = $('caixa'); if (c) c.closest('section').remove(); }
   if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' cenas' : ' cena') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
-  $('edAss').textContent = N.de;
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
   if (N.voz) { $('nvAudio').src = N.voz; troca(document.querySelector('.nv-info b'), 'Gabriel', N.deH); $('nvPlay').setAttribute('aria-label', 'Ouvir a voz de ' + N.de); }
   else { const v = $('nv'); if (v) v.remove(); }
