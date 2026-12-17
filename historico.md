@@ -501,3 +501,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12: PUBLICADO a pedido do dono: na 1ª tela, os textos de baixo (Meu acesso, Dúvidas, Site oficial) mais para baixo, longe dos botões de prévia.
 - 17/12: Carta Natalina: partes escondidas igual à carta do site (display:none até a vez, sem corte no iPhone), saiu o botão "Ver a pena escrevendo", a 2ª caixa fica fechada sem mostrar a foto (tampa na frente no iPhone), desejo da estrela na fonte dos versículos. [guardado, sem publicar; Natalina segue fora de venda]
 - 17/12: PUBLICADO a pedido do dono: correções da Carta Natalina (sem corte, sem botão da pena, caixa fechada, desejo na fonte dos versículos). Natalina segue fora de venda.
+- 17/12: Carta Natalina: na estrela dos desejos a tela acompanha o desejo enquanto ele aparece (antes descia sozinha até o Continuar e passava por cima). [guardado, sem publicar]

@@ -3750,7 +3750,7 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; window.ntFeito && ntFeito('ed'); }, t); }, 700);
+    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); $('edPedido').hidden = false; window.ntFeito && ntFeito('ed'); }, t); }, 700);
   });
   const campo = $('edCampo'), sec = $('edSec'), ceu = $('edCeu'), oras = $('edOras');
   /* orações prontas: tocar em uma coloca ela no campo (dá para mudar depois) */
@@ -3839,7 +3839,7 @@ const Som = (() => {
   function feito(s, ms) {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
-    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
+    setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); if (!s.classList.contains('ed-sec')) setTimeout(() => verBotao(w), 80); /* na estrela a tela fica no desejo; o Continuar espera lá embaixo */ }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
   window.ntFeito = k => { const s = achar(k); if (s) feito(s, k === 'rl' ? 1600 : k === 'perg' ? 1400 : k === 'ed' ? 1800 : k === 'caixa' ? 2200 : 700); };
