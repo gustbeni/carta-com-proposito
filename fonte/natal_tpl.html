@@ -1493,6 +1493,11 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .np-pote{all:unset;position:relative;display:block;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .np-pote:focus-visible{outline:2px solid #FFF3B8;outline-offset:6px;border-radius:24px}
 .np-pote svg{display:block;width:100%;height:auto;overflow:visible}
+/* 17/12: o pote sobe, desce e balança o tempo todo, igual ao pote da outra carta (pedido do dono). O pote inteiro gira, sem redesenhar */
+.np-pote{transform-origin:50% 92%;animation:npBob 3.8s ease-in-out infinite,npGira 5s ease-in-out infinite;will-change:transform}
+@keyframes npBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes npGira{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+@media (prefers-reduced-motion:reduce){.np-pote{animation:none}}
 .np-corpo{transform-box:view-box;transform-origin:130px 318px} /* parado (leve); só sacode no toque */
 @keyframes npBalanca{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 @keyframes npSacode{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}}
@@ -2292,6 +2297,7 @@ html.com-barra .np-folga{height:120px}
 html.por-partes .nt-dentro > .nt-sec{min-height:100vh;min-height:100svh;box-sizing:border-box;justify-content:center;border-bottom:0}
 html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:86px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
+@media (max-height:760px){html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:64px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}} /* 17/12: celular de tela pequena (pedido do dono) */
 .nt-sec.np-entra{animation:npEntra 1.1s var(--ease) both}
 @keyframes npEntra{0%{opacity:0;transform:translateY(30px) scale(.98);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
 .nt-sec > .np-brilho{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,rgba(255,226,150,0),rgba(255,226,150,.16),rgba(255,226,150,0));transform:translateX(-110%) skewX(-12deg);animation:npVarre 1.8s .35s var(--ease) forwards;pointer-events:none;z-index:9}
@@ -3866,12 +3872,28 @@ const Som = (() => {
   secs.forEach(x => x.classList.add('np-espera'));
   const topo = 0; /* 17/12: a parte começa no alto da tela (sem pedaço da parte de cima aparecendo) */
   const irPara = el => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo), behavior: reduz ? 'auto' : 'smooth' });
-  const verBotao = b => { const r = b.getBoundingClientRect(), lim = innerHeight - (rapido ? 130 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: reduz ? 'auto' : 'smooth' }); };
+  const verBotao = b => { const r = b.getBoundingClientRect(), lim = innerHeight - (rapido ? 84 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: reduz ? 'auto' : 'smooth' }); };
   function botao(host, ao, cls) {
     const w = document.createElement('div'); w.className = 'l-next-wrap' + (cls ? ' ' + cls : '');
     w.innerHTML = '<button type="button" class="l-next"><span>Continuar</span>' + SETA + '</button>';
     w.firstChild.addEventListener('click', () => { w.remove(); ao(); });
     host.appendChild(w); return w;
+  }
+  /* 17/12: em celular de tela pequena, o que aparece na parte diminui até caber inteiro na tela, sem cortar (pedido do dono).
+     Só mexe no que já está visível quando a parte entra; o que aparece depois (pergaminho, voz, resultado) fica no tamanho normal. */
+  function caber(s) {
+    const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.classList.contains('nt-fim') || s.querySelector(':scope > .l-next-wrap') ? 0 : 68); /* 68: lugar do Continuar, que aparece depois */
+    const kids = [...s.children].filter(c => { if (c.hidden || c.classList.contains('np-brilho')) return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
+    kids.forEach(c => { c.style.zoom = ''; c.style.width = ''; c.style.marginLeft = ''; c.style.marginRight = ''; });
+    let t = 1e9, b = -1e9;
+    kids.forEach(c => { const k = getComputedStyle(c); if (!c.offsetHeight) return; t = Math.min(t, c.offsetTop - parseFloat(k.marginTop || 0)); b = Math.max(b, c.offsetTop + c.offsetHeight + parseFloat(k.marginBottom || 0)); });
+    const h = b - t; if (!(h > 0) || h <= disp) return;
+    /* só os desenhos grandes (roleta e versículo, árvore, pote, presente, filme) diminuem; títulos e textos curtos ficam do tamanho de sempre */
+    const bigs = kids.filter(c => c.offsetHeight >= 120); if (!bigs.length) return;
+    const soma = bigs.reduce((a, c) => a + c.offsetHeight, 0), z = Math.max(.55, Math.floor((disp - (h - soma)) / soma * 100) / 100);
+    if (z >= 1) return;
+    /* a largura fica presa no tamanho de antes, para diminuir por igual (largura em % não encolheria com o zoom) */
+    bigs.forEach(c => { const w = c.offsetWidth; c.style.width = w + 'px'; c.style.marginLeft = c.style.marginRight = 'auto'; c.style.zoom = z; });
   }
   function mostrar(i) {
     if (i >= secs.length || i === cur) return;
@@ -3880,6 +3902,7 @@ const Som = (() => {
     s.classList.remove('np-entra'); void s.offsetWidth; s.classList.add('np-entra');
     if (!reduz) { const g = document.createElement('i'); g.className = 'np-brilho'; g.setAttribute('aria-hidden', 'true'); s.appendChild(g); setTimeout(() => g.remove(), 2400); }
     s.classList.remove('np-espera'); dispatchEvent(new Event('resize')); /* o que mede tamanho dentro da parte refaz a conta agora que ela aparece */
+    caber(s);
     setTimeout(() => irPara(s), 60);
     if (s.dataset.feito && cur + 1 < secs.length) setTimeout(() => { if (secs[cur] === s && !s.querySelector(':scope > .l-next-wrap')) { const w = botao(s, () => mostrar(cur + 1)); setTimeout(() => verBotao(w), 80); } }, reduz ? 0 : 1600); /* já tinha terminado esta parte */
     if (s.querySelector('#ar3')) feito(s, 3600);
@@ -3891,6 +3914,7 @@ const Som = (() => {
   function feito(s, ms) {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
+    if (s.classList.contains('rl-sec')) setTimeout(() => { if (secs[cur] === s) { caber(s); irPara(s); } }, 60); /* 17/12: com o versículo aberto, a roleta diminui para tudo caber na tela pequena */
     setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); if (!s.classList.contains('ed-sec')) setTimeout(() => verBotao(w), 80); /* na estrela a tela fica no desejo; o Continuar espera lá embaixo */ }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
