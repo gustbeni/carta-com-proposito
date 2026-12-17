@@ -3881,9 +3881,21 @@ const Som = (() => {
   }
   /* 17/12: em celular de tela pequena, o que aparece na parte diminui até caber inteiro na tela, sem cortar (pedido do dono).
      Só mexe no que já está visível quando a parte entra; o que aparece depois (pergaminho, voz, resultado) fica no tamanho normal. */
-  function caber(s) {
+  /* 17/12: na roleta, o versículo não conta para diminuir a roda (pedido do dono: a roleta fica grande); só o versículo se ajusta embaixo dela */
+  function caber(s) { caberParte(s); if (s.classList.contains('rl-sec')) caberVerso(s); }
+  function caberVerso(s) {
+    const res = s.querySelector('#rlRes'); if (!res || res.hidden) return;
+    res.style.zoom = ''; res.style.width = ''; res.style.marginLeft = ''; res.style.marginRight = '';
+    const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.querySelector(':scope > .l-next-wrap') ? 0 : 68);
+    let t = 1e9, b = -1e9;
+    [...s.children].forEach(c => { if (c.hidden || c.classList.contains('l-next-wrap')) return; const k = getComputedStyle(c); if (k.display === 'none' || k.position === 'absolute' || k.position === 'fixed') return; const r = c.getBoundingClientRect(); if (!r.height) return; t = Math.min(t, r.top - parseFloat(k.marginTop || 0)); b = Math.max(b, r.bottom + parseFloat(k.marginBottom || 0)); });
+    const over = (b - t) - disp, rh = res.offsetHeight; if (!(over > 0) || !rh) return;
+    const z = Math.max(.72, Math.floor((rh - over) / rh * 100) / 100); if (z >= 1) return;
+    const w = res.offsetWidth; res.style.width = w + 'px'; res.style.marginLeft = res.style.marginRight = 'auto'; res.style.zoom = z;
+  }
+  function caberParte(s) {
     const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.classList.contains('nt-fim') || s.querySelector(':scope > .l-next-wrap') ? 0 : 68); /* 68: lugar do Continuar, que aparece depois */
-    const kids = [...s.children].filter(c => { if (c.hidden || c.classList.contains('np-brilho')) return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
+    const kids = [...s.children].filter(c => { if (c.hidden || c.classList.contains('np-brilho') || c.id === 'rlRes') return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
     kids.forEach(c => { c.style.zoom = ''; c.style.width = ''; c.style.marginLeft = ''; c.style.marginRight = ''; });
     let t = 1e9, b = -1e9;
     kids.forEach(c => { const k = getComputedStyle(c); if (!c.offsetHeight) return; t = Math.min(t, c.offsetTop - parseFloat(k.marginTop || 0)); b = Math.max(b, c.offsetTop + c.offsetHeight + parseFloat(k.marginBottom || 0)); });
@@ -3914,7 +3926,7 @@ const Som = (() => {
   function feito(s, ms) {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
-    if (s.classList.contains('rl-sec')) setTimeout(() => { if (secs[cur] === s) { caber(s); irPara(s); } }, 60); /* 17/12: com o versículo aberto, a roleta diminui para tudo caber na tela pequena */
+    if (s.classList.contains('rl-sec')) setTimeout(() => { if (secs[cur] === s) { caberVerso(s); irPara(s); } }, 60); /* 17/12: com o versículo aberto, só ele se ajusta; a roleta fica do tamanho grande */
     setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); if (!s.classList.contains('ed-sec')) setTimeout(() => verBotao(w), 80); /* na estrela a tela fica no desejo; o Continuar espera lá embaixo */ }, reduz ? 0 : ms);
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
