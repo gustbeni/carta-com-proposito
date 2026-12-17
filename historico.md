@@ -457,4 +457,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 17/12 14h: 3ª foto do varal das prévias trocada (a do beijo na testa cortava as cabeças no quadro quadrado; agora o casal abraçado no pôr do sol, inteiro); o beijo na testa foi para o álbum da Premium (por-do-sol5). Guardado sem publicar.
 - 17/12 14h10: Publicado: fotos novas do casal no pôr do sol nas prévias.
 - 17/12 14h40: prévia Premium: fotos de exemplo cortam por baixo (object-position 50% 12% só em /img/exemplo/) e foto 7 recortada mais alta; cabeças aparecem no álbum e nos polaroides. Guardado sem publicar.
-- 17/12 15h: legendas românticas nos polaroides das prévias (e na prévia do álbum). Guardado sem publicar.
+- 17/12 15h: legendas românticas nos polaroides das prévias (e na prévia do álbum; a da foto final: "Você é meu maior presente"). Guardado sem publicar.
