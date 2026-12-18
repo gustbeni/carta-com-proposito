@@ -2501,8 +2501,8 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .ed-ov-anel{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:80px;height:80px;margin:-40px;border-radius:50%;border:1.5px solid rgba(255,226,150,.9);box-shadow:0 0 14px rgba(255,214,120,.6);pointer-events:none;will-change:transform,opacity;animation:edAnelAbre 1.2s cubic-bezier(.2,.7,.3,1) .1s both}
 @keyframes edAnelAbre{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(9)}}
 @media (prefers-reduced-motion:reduce){.ed-ov-anel,.ed-carta-fios{display:none}.ed-carta-topo,.ec-svg,.ec-halo,.ec-raios{animation:none!important}}
-html.ov-desejo .nt-dentro,html.ov-desejo .np-folga{visibility:hidden}
-html.ov-desejo .nt-dentro *{animation-play-state:paused!important}
+.tapada{visibility:hidden}
+.tapada *,.tapada *::before,.tapada *::after{animation-play-state:paused!important}
 /* 18/12: no cartão do desejo as letras são de ouro liso (sem ouro espelhado nem sombra filtrada): a escrita letra por letra fica leve */
 .ed-carta-txt{filter:none;text-shadow:0 0 18px rgba(255,200,100,.28)}
 .ed-carta-txt .ch{background:none!important;-webkit-text-fill-color:currentColor;color:#F5D98E}
@@ -4187,14 +4187,14 @@ const Som = (() => {
     ovD.style.setProperty('--sx', cx + 'px'); ovD.style.setProperty('--sy', cy + 'px');
     cartaD.style.setProperty('--fx', Math.round(cx - innerWidth / 2) + 'px'); cartaD.style.setProperty('--fy', Math.round(cy - innerHeight / 2) + 'px');
     cartaD.classList.remove('pronto'); $('edOvTxt').textContent = '';
-    document.documentElement.classList.add('ov-aberto'); ovD.hidden = false; desejoAberto = true; Som.desejo(); clearTimeout(ovD._esc); ovD._esc = setTimeout(() => { if (desejoAberto && !guardandoD) document.documentElement.classList.add('ov-desejo'); }, 700); /* 18/12: com a janela aberta a página de trás descansa (fica escondida sob o fundo escuro): leve em qualquer celular */
+    ovD.hidden = false; desejoAberto = true; Som.desejo(); clearTimeout(ovD._esc); ovD._esc = setTimeout(() => { if (desejoAberto && !guardandoD) [secE, secE.previousElementSibling].forEach(x => x && x.classList.add('tapada')); }, 600); /* a parte da estrela e a vizinha de cima (o mini filme, que aparece um pedaço) descansam */ /* 18/12: só a parte da estrela (a que fica atrás da janela) descansa; mexer na página inteira dava um tranco ao abrir */ /* 18/12: com a janela aberta a página de trás descansa (fica escondida sob o fundo escuro): leve em qualquer celular */
     setTimeout(() => { const t = letras($('edOvTxt'), DESEJO, 30); setTimeout(() => { $('edOvTxt').classList.add('lit'); cartaD.classList.add('pronto'); setTimeout(() => $('edOvOk').focus({ preventScroll: true }), 50); }, t); }, 750);
   }
   function guardarDesejo() {
     if (!desejoAberto || guardandoD) return;
-    guardandoD = true; clearTimeout(ovD._esc); document.documentElement.classList.remove('ov-desejo'); ovD.classList.add('guarda'); Som.chegou();
+    guardandoD = true; clearTimeout(ovD._esc); document.querySelectorAll('.tapada').forEach(x => x.classList.remove('tapada')); ovD.classList.add('guarda'); Som.chegou();
     setTimeout(() => {
-      ovD.hidden = true; ovD.classList.remove('guarda'); document.documentElement.classList.remove('ov-aberto'); guardandoD = false; desejoAberto = false;
+      ovD.hidden = true; ovD.classList.remove('guarda'); guardandoD = false; desejoAberto = false;
       est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); faiscas(18, 110);
       const d = $('edDesejo'), tx = $('edTxt'); tx.textContent = DESEJO; tx.classList.add('lit'); d.hidden = false; /* o desejo fica escrito na página, embaixo da estrela */
       setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
