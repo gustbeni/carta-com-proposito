@@ -2506,6 +2506,11 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 /* 18/12: no cartão do desejo as letras são de ouro liso (sem ouro espelhado nem sombra filtrada): a escrita letra por letra fica leve */
 .ed-carta-txt{filter:none;text-shadow:0 0 18px rgba(255,200,100,.28)}
 .ed-carta-txt .ch{background:none!important;-webkit-text-fill-color:currentColor;color:#F5D98E}
+/* 18/12 (pedido do dono): Jesus e roleta do mesmo tamanho da carta Premium (palco 88% da largura até 380px, Jesus 40,8%, roleta 68%) */
+.rl-palco{width:min(88vw,380px)}
+#rlRes .l-verse p{font-size:clamp(21px,6.4vw,28px)} .rl-justo>.cv-kicker,.rl-justo>.nt-sub{display:none} /* tela bem pequena: depois do giro, o título pequeno e a frase de baixo saem para o versículo caber */ /* 18/12: com a roleta do tamanho da Premium, o versículo é um pouco menor para a parte caber inteira na tela */
+.rl-jesus{width:40.8%;margin-right:-9%}
+.rl-roda{width:68%}
 </style>
 
 
@@ -4301,12 +4306,16 @@ const Som = (() => {
   function caberVerso(s) {
     const res = s.querySelector('#rlRes'); if (!res || res.hidden) return;
     res.style.zoom = ''; res.style.width = ''; res.style.marginLeft = ''; res.style.marginRight = '';
+    const pl = s.querySelector('#rlPalco'); if (pl) { pl.style.zoom = ''; pl.style.width = ''; } s.classList.remove('rl-justo');
     const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.querySelector(':scope > .l-next-wrap') ? 0 : 68);
     let t = 1e9, b = -1e9;
     [...s.children].forEach(c => { if (c.hidden || c.classList.contains('l-next-wrap')) return; const k = getComputedStyle(c); if (k.display === 'none' || k.position === 'absolute' || k.position === 'fixed') return; const r = c.getBoundingClientRect(); if (!r.height) return; t = Math.min(t, r.top - parseFloat(k.marginTop || 0)); b = Math.max(b, r.bottom + parseFloat(k.marginBottom || 0)); });
     const over = (b - t) - disp, rh = res.offsetHeight; if (!(over > 0) || !rh) return;
-    const z = Math.max(.72, Math.floor((rh - over) / rh * 100) / 100); if (z >= 1) return;
+    const z = Math.max(.6, Math.floor((rh - over) / rh * 100) / 100); if (z >= 1) return;
     const w = res.offsetWidth; res.style.width = w + 'px'; res.style.marginLeft = res.style.marginRight = 'auto'; res.style.zoom = z;
+    /* 18/12: a roleta tem o tamanho da Premium enquanto gira; se mesmo assim o versículo não couber, ela diminui só um pouco depois do giro, para nada ficar cortado */
+    const resto = over - rh * (1 - z), pal = s.querySelector('#rlPalco'), ph = pal && pal.offsetHeight;
+    if (resto > 0 && ph) { const zp = Math.max(.62, Math.floor((ph - resto) / ph * 100) / 100); pal.style.width = pal.offsetWidth + 'px'; pal.style.zoom = zp; if (ph * (1 - zp) < resto) s.classList.add('rl-justo'); }
   }
   function caberParte(s) {
     const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.classList.contains('nt-fim') || s.querySelector(':scope > .l-next-wrap') ? 0 : 68); /* 68: lugar do Continuar, que aparece depois */
