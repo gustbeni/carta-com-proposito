@@ -2377,6 +2377,21 @@ html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 .cv > .nt-comeca{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:7;margin:0}
 html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.nt-sec.np-entra,.l-next,.l-next::before,.l-next svg{animation:none}.nt-sec > .np-brilho{display:none}}
+/* 18/12: com música do YouTube/Spotify, o 1º Continuar vira o botão dourado "Começar a música", igual à carta Padrão (pedido do dono) */
+.l-next.l-next-musica{height:46px;padding:0 22px;gap:8px;background:linear-gradient(180deg,#fff1c4 0%,#f3d27e 38%,#d9a845 62%,#b98526 100%);border:1px solid #fff0bf;color:#3b2306;font:700 14px/1 var(--f-ui);letter-spacing:.05em;text-shadow:0 1px 0 rgba(255,244,210,.7);box-shadow:0 0 0 2px rgba(236,193,107,.2),0 0 18px rgba(244,205,120,.45),0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 6px rgba(120,70,10,.35)}
+.l-next.l-next-musica svg{width:17px;height:17px;position:relative;z-index:1;animation:lnmNota 1.8s ease-in-out infinite}
+.l-next.l-next-musica span{position:relative;z-index:1}
+.lnm-brilho{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.lnm-brilho i{position:absolute;top:-30%;bottom:-30%;left:0;width:14px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-60px) skewX(-22deg);animation:lnmFio 2.6s ease-in-out infinite}
+.lnm-brilho i:nth-child(2){width:5px;animation-delay:.22s;opacity:.85}
+.lnm-brilho i:nth-child(3){width:26px;background:linear-gradient(90deg,transparent,rgba(255,250,225,.55),transparent);animation-delay:1.3s;animation-duration:3.4s}
+@keyframes lnmFio{0%{transform:translateX(-60px) skewX(-22deg)}55%,100%{transform:translateX(320px) skewX(-22deg)}}
+@keyframes lnmNota{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg)}}
+/* se o celular segurou o som: "Toque para ouvir com som", igual à carta Padrão */
+.nt-somflut{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:65;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;background:rgba(46,4,12,.88);color:#F3D58A;border:1px solid rgba(236,193,107,.6);font:600 14.5px/1 var(--f-ui);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer}
+.nt-somflut[hidden]{display:none}
+.nt-somflut svg{width:19px;height:19px}
+@media (prefers-reduced-motion:reduce){.lnm-brilho i,.l-next.l-next-musica svg{animation:none}.lnm-brilho i{display:none}}
 </style>
 
 
@@ -2941,6 +2956,8 @@ const Musica = (() => {
   const rampa = (v, s) => { const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(v, now + s); };
   const api = {
     get tocando() { return playing; },
+    get mudo() { return !ac || ac.state !== 'running'; },
+    acordar() { try { if (!ac || ac.state === 'closed') { playing = false; clearInterval(timer); timer = null; api.tocar(); } else if (ac.state !== 'running') ac.resume(); } catch (e) {} },
     tocar() {
       if (playing) return;
       try { if (!ac || ac.state === 'closed') montar(); } catch (e) { return; }
@@ -3005,7 +3022,15 @@ const Trilha = (() => {
   const modo = NL.musica;
   let yt = null, sp = null, pronto = false, quer = false, tocando = false, baixa = false, pega = null;
   const bt = () => document.getElementById('ntMus');
-  const pinta = on => { const b = bt(); if (b) { b.classList.toggle('off', !on); b.setAttribute('aria-label', on ? 'Pausar a música' : 'Tocar a música'); } };
+  /* 18/12: com música do YouTube/Spotify ela começa no botão "Começar a música", e não no selo, igual à carta Padrão */
+  const depois = modo === 'link';
+  let aviso = null;
+  const NOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function avisar(on, ao) {
+    if (on && !aviso) { aviso = document.createElement('button'); aviso.type = 'button'; aviso.className = 'nt-somflut'; aviso.innerHTML = NOTA + 'Toque para ouvir com som'; document.body.appendChild(aviso); }
+    if (aviso) { aviso.hidden = !on; if (on) aviso.onclick = () => { aviso.hidden = true; ao(); }; }
+  }
+  const pinta = on => { if (on) avisar(false); const b = bt(); if (b) { b.classList.toggle('off', !on); b.setAttribute('aria-label', on ? 'Pausar a música' : 'Tocar a música'); } };
   function script(src, cb) { const s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s); }
   function montar() {
     if (modo !== 'link') return;
@@ -3049,16 +3074,30 @@ const Trilha = (() => {
   function conferir() {
     const mudo = yt && yt.isMuted && yt.isMuted();
     if (tocando && !mudo) return;
+    avisar(true, tocar);
     if (!pega) { pega = () => { const m = yt && yt.isMuted && yt.isMuted(); if (!tocando || m) tocar(); else { document.removeEventListener('pointerup', pega, true); pega = null; } }; document.addEventListener('pointerup', pega, true); }
   }
   document.addEventListener('visibilitychange', () => { if (modo === 'link' && document.hidden) pausar(); });
   return {
-    modo, montar,
+    modo, montar, depois, NOTA,
     /* no toque do selo (o toque libera o som no celular) */
     comecar() {
       const b = bt();
       if (modo === 'none') return;
-      if (modo === 'natal') { Musica.baixo(true); Musica.tocar(); if (b) { b.hidden = false; b.onclick = () => Musica.alternar(); } setTimeout(() => Musica.baixo(false), 5200); return; }
+      if (modo === 'natal') {
+        Musica.baixo(true); Musica.tocar(); if (b) { b.hidden = false; b.onclick = () => Musica.alternar(); } setTimeout(() => Musica.baixo(false), 5200);
+        /* se o celular não deixou o som começar, aparece "Toque para ouvir com som" */
+        const ver = () => { if (Musica.tocando && !Musica.mudo) avisar(false); else if (!document.hidden) avisar(true, () => { if (!Musica.tocando) Musica.tocar(); else Musica.acordar(); setTimeout(ver, 1500); }); };
+        setTimeout(ver, 1800);
+        return;
+      }
+      if (modo === 'natal') return;
+      if (!depois) this.iniciar();
+    },
+    /* no toque de "Começar a música" (ou no selo, se não for música de link) */
+    iniciar() {
+      if (quer) return;
+      const b = bt();
       quer = true; if (b) { b.hidden = false; b.onclick = () => { if (tocando) pausar(); else tocar(); }; }
       if (pronto) tocar();
       setTimeout(conferir, 1800);
@@ -4129,7 +4168,13 @@ const Som = (() => {
   new MutationObserver(() => {
     if (!cv.classList.contains('aberta') || comeca || cur >= 0) return;
     comeca = 1;
-    setTimeout(() => { if (cur < 0) comeca = botao(cv, () => mostrar(0), 'nt-comeca'); }, reduz ? 0 : 1400);
+    setTimeout(() => {
+      if (cur >= 0) return;
+      const ir = () => { if (Trilha.depois) { try { Trilha.iniciar(); } catch (e) {} } mostrar(0); };
+      comeca = botao(cv, ir, 'nt-comeca');
+      /* 18/12: com música do YouTube/Spotify, este Continuar vira o botão dourado "Começar a música", igual à carta Padrão (pedido do dono) */
+      if (Trilha.depois) { const b = comeca.querySelector('.l-next'); b.classList.add('l-next-musica'); b.innerHTML = '<b class="lnm-brilho" aria-hidden="true"><i></i><i></i><i></i></b>' + Trilha.NOTA + '<span>Começar a música</span>'; }
+    }, reduz ? 0 : 1400);
   }).observe(cv, { attributes: true, attributeFilter: ['class'] });
   /* 17/12: parte fora da tela fica com as animações paradas (leve como a carta Padrão); voltam quando aparece de novo */
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('nt-fora', !e.isIntersecting))); document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => io.observe(x)); }
