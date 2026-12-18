@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
 
-export const PRECO = Number(process.env.PRECO || "23.99"); // valor cobrado de verdade (carta Padrão); 23,99 desde 09/12 17h (24,99 de 08/12 18h a 09/12; 22,99 antes)
+export const PRECO = Number(process.env.PRECO || "24.99"); // valor cobrado de verdade (carta Padrão); 24,99 desde 18/12 noite (23,99 de 09/12 17h a 18/12; 24,99 de 08/12 18h a 09/12; 22,99 antes)
 export const PRECO_NATAL = Number(process.env.PRECO_NATAL || "25.99"); // 17/12: Carta Natalina (pacote único, 7 dias; voz 2,99 e para sempre 1,99)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "27.99"); // carta Premium; 27,99 desde 09/12 17h (era 29,99 e vitalícia)
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
