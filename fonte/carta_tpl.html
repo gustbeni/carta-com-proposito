@@ -1862,10 +1862,13 @@ function previaVoz() {
 }
 /* gravador do passo "Mensagem" (quem compra) */
 const Gravador = {
-  box: null, rec: null, stream: null, partes: [], t0: 0, timer: null, estado: 'parado', localUrl: '', erro: '',
+  box: null, rec: null, stream: null, partes: [], t0: 0, timer: null, estado: 'parado', localUrl: '', erro: '', semMic: false, prog: 0,
+  /* 18/12: dentro do Instagram/Facebook o microfone fica bloqueado para sites, mesmo com o celular permitindo.
+     Aí a pessoa grava pela câmera do celular (isso funciona dentro do app) e só o som vai para a carta (pedido do dono). */
+  app() { const u = navigator.userAgent; return /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /WhatsApp/i.test(u) ? 'WhatsApp' : /TikTok|musical_ly|Bytedance/i.test(u) ? 'TikTok' : ''; },
   pode() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
   tipo() { const ts = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']; try { return ts.find(t => MediaRecorder.isTypeSupported(t)) || ''; } catch (e) { return ''; } },
-  montar(box) { this.box = box; this.pintar(); },
+  montar(box) { this.box = box; if (!this.semMic && /iPhone|iPad|iPod/i.test(navigator.userAgent) && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) this.semMic = true; /* no iPhone, dentro do Instagram/Facebook, já mostra a câmera */ this.pintar(); },
   pintar() {
     const b = this.box; if (!b || !b.isConnected) return;
     const to = esc(toName());
@@ -1875,15 +1878,26 @@ const Gravador = {
       b.querySelector('#vrStop').addEventListener('click', () => this.parar());
       return;
     }
-    if (this.estado === 'salvando') { b.innerHTML = `<div class="vr-salva"><span class="spin"></span><span>Salvando o seu áudio…</span></div>`; return; }
+    if (this.estado === 'salvando') { b.innerHTML = `<div class="vr-salva"><span class="spin"></span><span>${this.prog > 0 && this.prog < 100 ? `Enviando a sua voz… ${this.prog}%` : 'Salvando o seu áudio…'}</span></div>`; return; }
     if (audioOk(S.au)) {
       b.innerHTML = `<div class="vr-pronto"><p class="vr-ok">${ICON.checkc}<span>Áudio gravado</span></p>
         <audio controls preload="metadata" src="${esc(this.localUrl || vozUrl(S.au))}"></audio>
         <button type="button" class="btn btn-primary w vr-ver" id="vrVer">${ICON.eye}Ver como fica na carta</button>
         <div class="vr-acoes"><button type="button" class="btn btn-ghost sm" id="vrDeNovo">${MIC}Gravar de novo</button><button type="button" class="link" id="vrTira">Tirar o áudio</button></div></div>`;
-      b.querySelector('#vrDeNovo').addEventListener('click', () => this.comecar());
+      b.querySelector('#vrDeNovo').addEventListener('click', () => { if (!this.semMic) return this.comecar(); const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.setAttribute('capture', 'user'); i.addEventListener('change', () => { const f = i.files && i.files[0]; if (f) this.usarArquivo(f); }); i.click(); }); /* 18/12: quem grava pela câmera grava de novo pela câmera */
       b.querySelector('#vrVer').addEventListener('click', () => { etapa('voz-previa'); try { b.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} previaVoz(); });
       b.querySelector('#vrTira').addEventListener('click', () => { S.au = ''; this.localUrl = ''; save(); etapa('audio-tirou'); this.pintar(); refreshBar(); });
+      return;
+    }
+    if (this.semMic) {
+      const app = this.app();
+      b.innerHTML = `<div class="vr-cam-box"><p class="vr-cam-t">${app ? `Aqui dentro do ${app} o microfone fica bloqueado para sites.` : 'O microfone não abriu neste navegador.'} <b>Sem problema:</b> grave pela câmera do celular. Só a sua voz vai para a carta.</p>
+        <label class="btn btn-primary w vr-cam"><span aria-hidden="true">🎥</span>Gravar minha voz pela câmera<input type="file" accept="video/*" capture="user" id="vrArq"></label>
+        <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
+        ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
+        <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button></div>`;
+      b.querySelector('#vrArq').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.usarArquivo(f); });
+      b.querySelector('#vrGo').addEventListener('click', () => this.comecar());
       return;
     }
     b.innerHTML = `<button type="button" class="vr-grava" id="vrGo"><span class="vr-mic">${MIC}</span><span><b>Toque para gravar</b><small>Fale com calma, como se ${to} estivesse do seu lado</small></span></button>
@@ -1892,9 +1906,13 @@ const Gravador = {
   },
   async comecar() {
     this.erro = '';
-    if (!this.pode()) { this.erro = 'Este navegador não deixa gravar. Se estiver no Instagram ou Facebook, toque nos <b>3 pontinhos</b> e escolha <b>Abrir no navegador</b>.'; etapa('audio-sem-suporte'); return this.pintar(); }
+    if (!this.pode()) { this.semMic = true; etapa('audio-sem-suporte' + (this.app() ? '-' + this.app().toLowerCase() : '')); return this.pintar(); }
+    let falha = null;
     try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-    catch (e) { this.erro = 'Não conseguimos usar o microfone. Toque em <b>Permitir</b> quando o celular perguntar. Se estiver no Instagram, abra o site no navegador pelos <b>3 pontinhos</b>.'; etapa('audio-sem-permissao'); return this.pintar(); }
+    catch (e) { falha = e; }
+    if (falha && falha.name !== 'NotAllowedError' && falha.name !== 'SecurityError') { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } } /* alguns celulares recusam os ajustes de som; tenta o pedido simples */
+    if (falha) { this.semMic = true; etapa('audio-sem-mic-' + String(falha.name || 'erro').slice(0, 24) + (this.app() ? '-' + this.app().toLowerCase() : '')); return this.pintar(); }
+    this.semMic = false;
     try { Music.stop(); } catch (e) {}
     const tipo = this.tipo();
     try { this.rec = new MediaRecorder(this.stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 64000 } : undefined); }
@@ -1917,6 +1935,47 @@ const Gravador = {
     if (descartar) { this.fechar(); this.estado = 'parado'; }
   },
   fechar() { try { (this.stream && this.stream.getTracks() || []).forEach(t => t.stop()); } catch (e) {} this.stream = null; },
+  /* vídeo gravado pela câmera: tira só o som (fica leve, até 1 minuto); se o celular não conseguir, manda o vídeo e o Cloudinary entrega só o som em mp3 */
+  async extrair(arq) {
+    const AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC || !OAC) return null;
+    const ab = await arq.arrayBuffer(); const ac = new AC();
+    try {
+      const buf = await new Promise((ok, nao) => { const p = ac.decodeAudioData(ab, ok, nao); if (p && p.then) p.then(ok, nao); });
+      const taxa = 22050, dur = Math.min(buf.duration, AUDIO_MAX), n = Math.max(1, Math.floor(dur * taxa));
+      const off = new OAC(1, n, taxa), src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start(0);
+      const r = await new Promise((ok, nao) => { off.oncomplete = e => ok(e.renderedBuffer); const p = off.startRendering(); if (p && p.then) p.then(ok, nao); });
+      const d = r.getChannelData(0), out = new DataView(new ArrayBuffer(44 + d.length * 2)), w = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+      let pico = 0; for (let i = 0; i < d.length; i++) pico = Math.max(pico, Math.abs(d[i]));
+      const ganho = pico > 0 && pico < .5 ? Math.min(3, .9 / pico) : 1; /* voz baixinha fica um pouco mais alta */
+      w(0, 'RIFF'); out.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true); out.setUint32(24, taxa, true); out.setUint32(28, taxa * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); w(36, 'data'); out.setUint32(40, d.length * 2, true);
+      for (let i = 0; i < d.length; i++) { const v = Math.max(-1, Math.min(1, d[i] * ganho)); out.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7FFF, true); }
+      return { blob: new Blob([out], { type: 'audio/wav' }), seg: dur };
+    } finally { try { ac.close(); } catch (e) {} }
+  },
+  enviar(blob, nome) {
+    return new Promise(ok => {
+      try {
+        const fd = new FormData(); fd.append('file', blob, nome); fd.append('upload_preset', CLOUD.preset); fd.append('folder', 'audios');
+        const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUD.nome)}/video/upload`);
+        x.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); if (p !== this.prog) { this.prog = p; this.pintar(); } } };
+        x.onload = () => { try { ok(x.status < 300 ? JSON.parse(x.responseText).secure_url || '' : ''); } catch (e) { ok(''); } };
+        x.onerror = x.ontimeout = () => ok(''); x.timeout = 180000; x.send(fd);
+      } catch (e) { ok(''); }
+    });
+  },
+  async usarArquivo(arq) {
+    this.erro = ''; this.estado = 'salvando'; this.prog = 0; this.pintar(); refreshBar(); etapa('audio-camera');
+    try { Music.stop(); } catch (e) {}
+    let ex = null; try { ex = await this.extrair(arq); } catch (e) { ex = null; }
+    if (ex && ex.seg < 1.5) { this.estado = 'parado'; this.erro = 'O áudio ficou curtinho demais. Toque e grave de novo.'; this.pintar(); return refreshBar(); }
+    const blob = ex ? ex.blob : arq, nome = ex ? 'voz.wav' : 'voz.' + ((arq.name || '').split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
+    let url = ''; for (let tent = 0; tent < 3 && !url; tent++) { url = await this.enviar(blob, nome); if (!url) await new Promise(r => setTimeout(r, 1200)); }
+    this.estado = 'parado'; this.prog = 0;
+    if (!audioOk(url)) { this.erro = 'Não conseguimos salvar a sua voz (internet fraca?). Toque e grave de novo.'; etapa('audio-erro-upload'); this.pintar(); return refreshBar(); }
+    try { if (this.localUrl) URL.revokeObjectURL(this.localUrl); this.localUrl = ex ? URL.createObjectURL(ex.blob) : ''; } catch (e) { this.localUrl = ''; }
+    S.au = url; save(); etapa(ex ? 'audio-gravou-camera' : 'audio-gravou-camera-video'); track('adicional_audio');
+    this.pintar(); refreshBar();
+  },
   async terminou() {
     this.fechar();
     const seg = (Date.now() - this.t0) / 1000;
