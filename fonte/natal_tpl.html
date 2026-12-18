@@ -4327,7 +4327,7 @@ const Som = (() => {
     if (s.classList.contains('nf-sec')) setTimeout(() => feito(s, 0), 1800); /* o filme é opcional: o Continuar aparece logo, sem precisar assistir (pedido do dono) */
     /* 17/12: na prévia o presente com o pergaminho abre sozinho se a pessoa não tocar (pedido do dono: o pergaminho e a voz têm que aparecer) */
     if (rapido && s.querySelector('#ng')) setTimeout(() => { const g = document.getElementById('ng'), b = document.getElementById('ngCaixa'); if (secs[cur] === s && g && b && !g.classList.contains('abre')) b.click(); }, 2600);
-    if (rapido && s.classList.contains('rl-sec')) setTimeout(() => { const b = document.getElementById('rlBtn'); if (secs[cur] === s && !s.dataset.feito && b) b.click(); }, 1200);
+    /* 18/12: a roleta não gira sozinha na prévia; espera a pessoa tocar em girar (pedido do dono) */
   }
   function feito(s, ms) {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;

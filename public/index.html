@@ -143,7 +143,7 @@ Agradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu la
   </div>`}function nomeBonito(e){return e=String(e||""),e.length<4||e!==e.toLocaleUpperCase("pt-BR")||e===e.toLocaleLowerCase("pt-BR")?e:e.toLocaleLowerCase("pt-BR").replace(/(^|[\s\-'])(\p{L})/gu,(a,t,o)=>t+o.toLocaleUpperCase("pt-BR")).replace(/\b(De|Da|Do|Das|Dos|E)\b/g,a=>a.toLowerCase()).replace(/^./,a=>a.toLocaleUpperCase("pt-BR"))}function coverHTML(e,a){const t=a!=="thumb",o=!!e.premium&&t;return`<section class="cv${o?" cv-prem":""}" id="s-cover">
     ${o?'<div class="cv-halo" aria-hidden="true"></div>':""}
     ${t?`<div class="cv-rays" aria-hidden="true"></div><div class="cv-motes" aria-hidden="true">${motes(a==="full"?26:12)}</div><div class="twinkle" aria-hidden="true">${sparkles(a==="full"?14:8)}</div>`:""}
-    <p class="cv-kicker">${o?'<i class="kk-l" aria-hidden="true"></i>':""}Uma carta para${o?'<i class="kk-r" aria-hidden="true"></i>':""}</p>
+    
     <h2 class="cv-name gold-t shine" style="--maior:${Math.max(4,...nomeBonito(e.to).split(/\s+/).map(s=>[...s].length))}">${esc(nomeBonito(e.to))}</h2>
     ${envHTML(e,{static:a==="thumb",prem:o})}
     <p class="cv-hint">Toque no selo para abrir</p>

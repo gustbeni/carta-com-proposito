@@ -1727,7 +1727,7 @@ function coverHTML(L, mode) {
   return `<section class="cv${prem ? ' cv-prem' : ''}" id="s-cover">
     ${prem ? '<div class="cv-halo" aria-hidden="true"></div>' : ''}
     ${fx ? `<div class="cv-rays" aria-hidden="true"></div><div class="cv-motes" aria-hidden="true">${motes(mode === 'full' ? 26 : 12)}</div><div class="twinkle" aria-hidden="true">${sparkles(mode === 'full' ? 14 : 8)}</div>` : ''}
-    <p class="cv-kicker">${prem ? '<i class="kk-l" aria-hidden="true"></i>' : ''}Uma carta para${prem ? '<i class="kk-r" aria-hidden="true"></i>' : ''}</p>
+    ${'' /* 18/12: sem o "Uma carta para" na capa, só o nome (pedido do dono) */}
     <h2 class="cv-name gold-t shine" style="--maior:${Math.max(4, ...nomeBonito(L.to).split(/\s+/).map(w => [...w].length))}">${esc(nomeBonito(L.to))}</h2>
     ${envHTML(L, { static: mode === 'thumb', prem })}
     <p class="cv-hint">Toque no selo para abrir</p>
