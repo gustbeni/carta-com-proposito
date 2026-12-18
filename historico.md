@@ -555,3 +555,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 18/12: Carta Natalina: sem o toque fino no fim das animações (estrela batendo no selo logo depois do coral, depois do som glorioso da despedida, fim da roleta, fim da pena, fim do mini filme, desejo chegando ao céu). Os sons das ações continuam. Pedido do dono. Guardado sem publicar.
 - 18/12: Publicado: caixinha da voz com o valor no Finalizar presente (todas as cartas) e Natalina sem o toque fino no fim das animações.
 - 18/12 (noite): Padrão de R$ 23,99 para R$ 24,99 (cobrado em comum.mjs e texto no site; com o desconto do remarketing fica 20,99). Pedido do dono. Guardado sem publicar.
+- 18/12: Publicado: Padrão a R$ 24,99.
