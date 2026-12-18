@@ -4875,13 +4875,72 @@ function telaNatalTrancada(j) {
   document.title = nome ? 'Uma carta de Natal para ' + nome : 'Uma carta de Natal para você';
   nttMontar($('#viewer'), j, false);
 }
+/* 18/12: presente trancado mais luxuoso (pedido do dono): caixa vinho de veludo com arabescos de ouro, fita de cetim dourada, laço grande,
+   cadeado de ouro, etiqueta com o nome; balança de um lado para o outro. Tudo em SVG e só transform/opacity animados (leve). */
+function nttPresente(nome) {
+  const n = esc(String(nome || '').slice(0, 12));
+  const estrela = (x, y, r, d) => `<path class="ntp-brilho" style="animation-delay:${d}s" d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="#FFF3C4"/>`;
+  return `<div class="ntt-pres" aria-hidden="true"><svg viewBox="0 0 220 230" width="220" height="230">
+    <defs>
+      <linearGradient id="ntpCx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E1230"/><stop offset=".55" stop-color="#5A0A21"/><stop offset="1" stop-color="#3A0515"/></linearGradient>
+      <linearGradient id="ntpLado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+      <linearGradient id="ntpTp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E1C40"/><stop offset=".5" stop-color="#7A102E"/><stop offset="1" stop-color="#55091F"/></linearGradient>
+      <linearGradient id="ntpOuroV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A0C"/><stop offset=".22" stop-color="#E3B54A"/><stop offset=".48" stop-color="#FFF4C8"/><stop offset=".7" stop-color="#F0C964"/><stop offset="1" stop-color="#7A4E08"/></linearGradient>
+      <linearGradient id="ntpOuroH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A0C"/><stop offset=".25" stop-color="#E9BE58"/><stop offset=".5" stop-color="#FFF4C8"/><stop offset=".75" stop-color="#E3B54A"/><stop offset="1" stop-color="#7A4E08"/></linearGradient>
+      <linearGradient id="ntpLaco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".3" stop-color="#F2CF6E"/><stop offset=".65" stop-color="#C8902A"/><stop offset="1" stop-color="#8A5A0C"/></linearGradient>
+      <linearGradient id="ntpCad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C8"/><stop offset=".45" stop-color="#E7B847"/><stop offset="1" stop-color="#94600C"/></linearGradient>
+      <linearGradient id="ntpLuz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="ntpHalo"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".55" stop-color="#E9A93A" stop-opacity=".16"/><stop offset="1" stop-color="#E9A93A" stop-opacity="0"/></radialGradient>
+      <pattern id="ntpArab" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" fill="none" stroke="#F3D27A" stroke-width=".6" stroke-opacity=".3"/><circle cx="8" cy="8" r=".9" fill="#F3D27A" fill-opacity=".45"/><circle cx="0" cy="0" r="1.3" fill="#F3D27A" fill-opacity=".4"/></pattern>
+      <clipPath id="ntpCorpo"><rect x="38" y="108" width="144" height="104" rx="5"/><rect x="30" y="90" width="160" height="26" rx="5"/></clipPath>
+    </defs>
+    <circle cx="110" cy="132" r="104" fill="url(#ntpHalo)" class="ntp-halo"/>
+    <ellipse cx="110" cy="218" rx="74" ry="7" fill="#000" fill-opacity=".42" class="ntp-sombra"/>
+    <g class="ntp-balanca">
+      <rect x="38" y="108" width="144" height="104" rx="5" fill="url(#ntpCx)"/>
+      <rect x="38" y="108" width="144" height="104" rx="5" fill="url(#ntpArab)"/>
+      <rect x="38" y="108" width="144" height="104" rx="5" fill="url(#ntpLado)"/>
+      <rect x="38.6" y="108.6" width="142.8" height="102.8" rx="4.6" fill="none" stroke="#F3D27A" stroke-opacity=".55" stroke-width="1.2"/>
+      <rect x="44" y="114" width="132" height="92" rx="3" fill="none" stroke="#F3D27A" stroke-opacity=".22" stroke-width=".8" stroke-dasharray="1.5 3"/>
+      <rect x="38" y="152" width="144" height="16" fill="url(#ntpOuroH)"/>
+      <rect x="38" y="152" width="144" height="1" fill="#5A3A06" fill-opacity=".5"/><rect x="38" y="167" width="144" height="1" fill="#5A3A06" fill-opacity=".5"/>
+      <rect x="101" y="108" width="18" height="104" fill="url(#ntpOuroV)"/>
+      <rect x="30" y="90" width="160" height="26" rx="5" fill="url(#ntpTp)"/>
+      <rect x="30" y="90" width="160" height="26" rx="5" fill="url(#ntpArab)"/>
+      <rect x="30.6" y="90.6" width="158.8" height="24.8" rx="4.6" fill="none" stroke="#F3D27A" stroke-opacity=".7" stroke-width="1.2"/>
+      <rect x="34" y="92" width="152" height="2" rx="1" fill="#fff" fill-opacity=".16"/>
+      <rect x="30" y="114" width="160" height="4" fill="#000" fill-opacity=".28"/>
+      <rect x="101" y="90" width="18" height="26" fill="url(#ntpOuroV)"/>
+      <g clip-path="url(#ntpCorpo)"><rect class="ntp-luz" x="-70" y="80" width="46" height="150" fill="url(#ntpLuz)" transform="skewX(-18)"/></g>
+      <path d="M106 92L84 134L92 130L95 140L112 96Z" fill="url(#ntpLaco)" stroke="#7A4E08" stroke-width=".6"/>
+      <path d="M114 92L136 134L128 130L125 140L108 96Z" fill="url(#ntpLaco)" stroke="#7A4E08" stroke-width=".6"/>
+      <path d="M110 90C92 56 50 50 52 74C54 96 92 98 110 90Z" fill="url(#ntpLaco)" stroke="#7A4E08" stroke-width=".7"/>
+      <path d="M110 90C128 56 170 50 168 74C166 96 128 98 110 90Z" fill="url(#ntpLaco)" stroke="#7A4E08" stroke-width=".7"/>
+      <path d="M106 88C92 68 68 64 66 76C65 86 88 90 106 88Z" fill="#8A5A0C" fill-opacity=".55"/>
+      <path d="M114 88C128 68 152 64 154 76C155 86 132 90 114 88Z" fill="#8A5A0C" fill-opacity=".55"/>
+      <path d="M62 70C66 62 80 62 92 70" fill="none" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M158 70C154 62 140 62 128 70" fill="none" stroke="#FFF8DC" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="101" y="80" width="18" height="18" rx="6" fill="url(#ntpCad)" stroke="#7A4E08" stroke-width=".7"/>
+      <rect x="104" y="83" width="5" height="3" rx="1.5" fill="#fff" fill-opacity=".7"/>
+      <path d="M102 158V150A8 8 0 0 1 118 150V158" fill="none" stroke="url(#ntpCad)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M102 158V150A8 8 0 0 1 118 150V158" fill="none" stroke="#6A4206" stroke-width="4.8" stroke-linecap="round" stroke-opacity=".35" transform="translate(.6 .8)"/>
+      <rect x="97" y="156" width="26" height="22" rx="5" fill="url(#ntpCad)" stroke="#6A4206" stroke-width=".8"/>
+      <rect x="99.5" y="158.5" width="21" height="17" rx="3.5" fill="none" stroke="#FFF4C8" stroke-opacity=".6" stroke-width=".8"/>
+      <circle cx="110" cy="165" r="2.8" fill="#3A2504"/><path d="M108.8 166.5L111.2 166.5L110.7 171L109.3 171Z" fill="#3A2504"/>
+      ${n ? `<g class="ntp-etiqueta"><path d="M118 96C132 104 140 112 146 120" fill="none" stroke="#E9C46A" stroke-width=".9"/>
+        <g transform="translate(146 120) rotate(14)"><path d="M-14 0L-8 -7H26V24H-8L-14 17Z" transform="translate(0 -5)" fill="#FBF3DF" stroke="#C99A3A" stroke-width="1.1"/><circle cx="-6" cy="3.5" r="1.8" fill="none" stroke="#C99A3A" stroke-width=".9"/>
+        <text x="9" y="10" text-anchor="middle" font-family="Alex Brush, cursive" font-size="${n.length > 7 ? 9 : 12}" fill="#7A1030">${n}</text></g></g>` : ''}
+    </g>
+    ${estrela(40, 70, 6, 0)}${estrela(184, 92, 5, .9)}${estrela(30, 178, 4.5, 1.7)}${estrela(194, 168, 6, 2.4)}${estrela(110, 34, 4, 1.2)}
+  </svg></div>`;
+}
 /* 18/12: a mesma tela serve de prévia para quem escolheu "Só no Natal" (pedido do dono: ver como a pessoa vai receber) */
 function nttMontar(host, j, previa) {
   const alvo = meiaNoiteLocal(j.ab), nome = String(j.p || '').slice(0, 40), de = String(j.d || '').slice(0, 40);
   let neve = ''; for (let i = 0; i < 40; i++) neve += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${(2 + Math.random() * 4).toFixed(1)}px;--du:${(7 + Math.random() * 8).toFixed(1)}s;--dl:-${(Math.random() * 14).toFixed(1)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`;
   const html = `<div class="ntt${previa ? ' ntt-previa' : ''}"><div class="ntt-neve" aria-hidden="true">${neve}</div>
     <div class="ntt-in">${previa ? `<p class="ntt-pv">Prévia · assim ${nome ? esc(nome) : 'a pessoa'} vê a carta até o Natal</p>` : ''}<p class="ntt-k">Carta Natalina 🎄</p>
-      <div class="ntt-pres" aria-hidden="true"><span class="ntt-laco"></span><span class="ntt-tampa"></span><span class="ntt-caixa"><span class="ntt-fita"></span></span><span class="ntt-cad">🔒</span></div>
+      ${nttPresente(nome)}
       <h1 class="ntt-t">${nome ? 'Uma carta de Natal para <em>' + esc(nome) + '</em>' : 'Uma carta de Natal para <em>você</em>'}</h1>
       <p class="ntt-sub">${de ? esc(de) + ' preparou' : 'Alguém preparou'} esta carta com carinho. Ela está guardada como um presente debaixo da árvore e só abre no Natal, à meia-noite.</p>
       <div class="ntt-cd" id="cdown" role="timer" aria-live="off"></div>

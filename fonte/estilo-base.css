@@ -2587,14 +2587,20 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 @keyframes nttNeve{to{transform:translate(var(--dx),105vh)}}
 .ntt-in{position:relative;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .ntt-k{margin:0;font:600 12px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:#F3D27A}
-.ntt-pres{position:relative;width:132px;height:128px;margin:10px 0 4px;animation:nttBalanca 3.2s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(255,200,110,.35))}
-.ntt-caixa{position:absolute;left:10px;right:10px;bottom:0;height:78px;border-radius:6px;background:linear-gradient(180deg,#C0182E,#8A0E20)}
-.ntt-tampa{position:absolute;left:2px;right:2px;top:34px;height:22px;border-radius:5px;background:linear-gradient(180deg,#D82238,#A0132A);z-index:1}
-.ntt-fita{position:absolute;left:50%;top:-22px;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#E9B94E,#FFE7A0,#E9B94E)}
-.ntt-tampa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,#E9B94E,#FFE7A0,#E9B94E)}
-.ntt-laco{position:absolute;left:50%;top:6px;width:64px;height:32px;margin-left:-32px;z-index:2;background:radial-gradient(circle at 25% 50%,transparent 7px,#F2C663 8px,#E3A93B 15px,transparent 16px),radial-gradient(circle at 75% 50%,transparent 7px,#F2C663 8px,#E3A93B 15px,transparent 16px)}
-.ntt-cad{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;font-size:30px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
-@keyframes nttBalanca{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+.ntt-pres{position:relative;width:220px;height:230px;margin:0 0 -6px}
+.ntt-pres svg{display:block;width:100%;height:100%;overflow:visible}
+.ntp-balanca{transform-box:view-box;transform-origin:110px 214px;animation:ntpBal 4.4s ease-in-out infinite}
+@keyframes ntpBal{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.ntp-sombra{transform-box:fill-box;transform-origin:center;animation:ntpSom 4.4s ease-in-out infinite}
+@keyframes ntpSom{0%,100%{transform:translateX(-7px) scaleX(.94)}50%{transform:translateX(7px) scaleX(.94)}}
+.ntp-halo{transform-box:fill-box;transform-origin:center;animation:ntpHalo 4.4s ease-in-out infinite}
+@keyframes ntpHalo{50%{opacity:.7;transform:scale(1.05)}}
+.ntp-etiqueta{transform-box:view-box;transform-origin:118px 96px;animation:ntpTag 4.4s ease-in-out -1.1s infinite}
+@keyframes ntpTag{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-6deg)}}
+.ntp-luz{animation:ntpLuz 4.8s ease-in-out 1s infinite}
+@keyframes ntpLuz{0%,45%{transform:skewX(-18deg) translateX(0)}100%{transform:skewX(-18deg) translateX(330px)}}
+.ntp-brilho{transform-box:fill-box;transform-origin:center;opacity:0;animation:ntpBrilho 3.2s ease-in-out infinite}
+@keyframes ntpBrilho{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
 .ntt-t{margin:0;font:500 clamp(26px,7.4vw,32px)/1.18 var(--f-display);color:#FFF6E2;text-wrap:balance}
 .ntt-t em{font-style:italic;background:linear-gradient(90deg,#ffd27a,#fff6dc,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ntt-sub{margin:0;font:italic 400 16.5px/1.5 var(--f-text);color:#F6E4C4;text-wrap:balance}
@@ -2607,7 +2613,7 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .ntt-previa.sai{opacity:0;pointer-events:none}
 .ntt-pv{margin:0 0 2px;padding:6px 12px;border-radius:999px;border:1px solid rgba(243,210,122,.4);background:rgba(0,0,0,.22);font:600 11.5px/1.3 var(--f-ui);letter-spacing:.04em;color:#F3D27A;text-align:center}
 .ntt-ver{flex:none;height:52px;min-height:52px;margin-top:8px;padding:0 24px;font-size:15px;border-radius:999px}
-@media (prefers-reduced-motion:reduce){.ntt-neve i,.ntt-pres{animation:none}.ntt-neve{display:none}}
+@media (prefers-reduced-motion:reduce){.ntt-neve i,.ntp-balanca,.ntp-sombra,.ntp-halo,.ntp-etiqueta,.ntp-luz,.ntp-brilho{animation:none}.ntt-neve{display:none}.ntp-brilho{opacity:.8}}
 /* 17/12: destaque da Carta Natalina no começo do site 30% menor (pedido do dono) */
 .nc-wrap{margin:2px 0 14px}
 .nc-card{width:min(82%,330px);margin:0 auto;gap:4px;padding:11px 12px 11px;border-width:2.5px;border-radius:16px}
