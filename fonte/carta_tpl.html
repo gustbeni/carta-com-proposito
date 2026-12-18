@@ -3825,7 +3825,9 @@ function cartaAcessoHTML(c, ehNovo) {
     : c.plano === 'premium' && c.expira ? `<p class="ace-meta">✨ Premium · fica no ar até ${esc(dataCurta(c.expira))}</p>`
     : c.plano === 'premium' ? `<p class="ace-meta">✨ Premium · o link funciona para sempre</p>`
     : c.plano === 'padrao' && !c.expira ? `<p class="ace-meta">Padrão · vitalícia, o link funciona para sempre</p>`
-    : c.plano === 'padrao' ? `<p class="ace-meta">Padrão · fica no ar até ${esc(dataCurta(c.expira))}</p>` : '';
+    : c.plano === 'padrao' ? `<p class="ace-meta">Padrão · fica no ar até ${esc(dataCurta(c.expira))}</p>`
+    : c.plano === 'natal' && c.expira ? `<p class="ace-meta">🎄 Natalina · fica no ar até ${esc(dataCurta(c.expira))}</p>` /* 18/12: a Natalina não tinha a linha do prazo no Meu acesso */
+    : c.plano === 'natal' ? `<p class="ace-meta">🎄 Natalina · o link funciona para sempre</p>` : '';
   const edita = podeEditar(c);
   return `<article class="ace-card lt" data-theme="${esc(L.theme)}" data-id="${esc(c.id)}">
     ${ehNovo ? '' : `<div class="ace-top"><span class="seal"><span>${sealInner(L)}</span></span><div style="min-width:0"><p class="ace-para gold-t">Para ${esc(L.to)}</p><p class="ace-occ">Paga em ${esc(dataCurta(c.pagoEm))}</p></div></div>`}
