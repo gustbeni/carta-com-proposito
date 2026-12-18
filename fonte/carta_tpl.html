@@ -3094,7 +3094,11 @@ function mudarParaNatal() {
      com a lista do que veio da carta para a pessoa só mudar o que quiser, sem refazer os passos */
   const ex = (S.extras || []).filter(k => k === 'vit' || k === 'audio');
   S.plano = 'natal'; S.extras = ex; S.vozDaLista = false; S.semFotosOk = false;
-  if (!ex.includes('audio')) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; }
+  if (!ex.includes('audio') && !audioOk(S.au)) { S.au = ''; S.auSo = false; S.auModo = 'escrever'; } /* 18/12: voz já gravada vem junto (a cobrança aparece no Finalizar, onde dá para tirar) */
+  /* 18/12 (pedido do dono): aproveita o máximo das fotos: as vagas 5 a 7 da Natalina recebem as fotos a mais (álbum, mini filme, 4ª da abertura, cabine) que a pessoa já tinha colocado */
+  { const livres = [4, 5, 6].filter(i => !S.photos[i]), sobra = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].filter(i => S.photos[i] && ![0, 1, 2, 3, 4, 5, 6].some(j => S.photos[j] === S.photos[i]));
+    livres.forEach(i => { const k = sobra.shift(); if (k === undefined) return; S.photos[i] = S.photos[k]; S.captions[i] = S.captions[k] || ''; if (fotosUp[k]) fotosUp[i] = fotosUp[k]; try { savePhoto(i); } catch (e) {} });
+    store.set('cp2:fotosUp', fotosUp); }
   if (S.prayer === 3 && (S.prayerCustom || '').trim() && !(S.oraNPropria || '').trim()) { S.oraN = 6; S.oraNPropria = S.prayerCustom.trim().slice(0, 420); }
   S.veioDaCarta = true;
   save(); etapa('mudou-para-natal'); track('escolheu_natal');
@@ -3244,9 +3248,10 @@ const VIEWS = {
   mensagem() {
     const opts = messageOptions(S.recipient, S.occasion);
     /* 06/12: a voz é oferecida só DEPOIS de pagar (pedido do dono): quem aceita volta aqui pela edição e escolhe escrever, gravar ou os dois */
-    const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio') && (S.vozDaLista || audioOk(S.au))), /* só depois do Continuar dos adicionais (ou já gravada) */ /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
+    const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio') && (S.vozDaLista || audioOk(S.au))) || (S.plano === 'natal' && !editavel()), /* 18/12 (pedido do dono): na Natalina a voz é oferecida aqui antes de pagar; o valor só aparece no Finalizar, onde dá para tirar */ /* só depois do Continuar dos adicionais (ou já gravada) */ /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
     return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
       <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
+      ${S.plano === 'natal' && !editavel() && !audioOk(S.au) ? `<p class="nt-voz-dica"><span aria-hidden="true">🎙️</span><span><b>Você também pode colocar a sua voz.</b> Ela fica embaixo do pergaminho de Natal, e ${esc(toName())} ouve com a música baixinha. Toque em <b>Só a voz</b> ou <b>Os dois</b>.</span></p>` : ''}
       ${podeVoz ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
         <button type="button" role="radio" aria-checked="${modo === 'escrever'}" class="mm${modo === 'escrever' ? ' on' : ''}" data-modo="escrever"><span class="mm-i" aria-hidden="true">✍️</span><b>Escrever</b></button>
         <button type="button" role="radio" aria-checked="${modo === 'gravar'}" class="mm${modo === 'gravar' ? ' on' : ''}" data-modo="gravar"><span class="mm-i" aria-hidden="true">🎙️</span><b>Só a voz</b>${taxa}</button>
@@ -4102,7 +4107,10 @@ function emailSheet() {
   aquecerPagamento(); preSubirFotos();
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
-  const valor = comRisco(precoFinal(S.plano, S.extras)), prem = S.plano === 'premium' && !editavel();
+  let valor = comRisco(precoFinal(S.plano, S.extras)); const prem = S.plano === 'premium' && !editavel();
+  /* 18/12 (pedido do dono): na Natalina, a voz gravada aparece aqui com o valor; desmarcando, ela sai e não é cobrada */
+  const vozLinha = S.plano === 'natal' && !editavel() && (audioOk(S.au) || (ui.auTirada && audioOk(ui.auTirada.au)))
+    ? `<label class="fz-voz"><input type="checkbox" id="fzVoz"${audioOk(S.au) ? ' checked' : ''}><span class="fz-voz-t"><b>🎙️ Mensagem na sua voz</b><small>Fica embaixo do pergaminho. Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(AUDIO_NATAL)}</span></label>` : '';
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   /* 14/12 (rascunho): no topo, a miniatura da carta (foto + nome) e as garantias, para dar segurança antes de pagar */
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
@@ -4114,6 +4122,7 @@ function emailSheet() {
     ${mini}
     ${promoRelogio(false)}
     <p class="fz-sub fz-aviso"><span class="fz-ai" aria-hidden="true">👉</span><span>Pague e <b>volte para esta página</b>: a carta para <b>${esc(S.to || 'quem você ama')}</b> abre aqui na hora, depois da aprovação do pagamento.</span></p>
+    ${vozLinha}
     <div class="pay fz-pay">
       <button class="payopt" data-shpay="pix" aria-pressed="${S.pay !== 'card'}"><span class="radio"></span><span><b>Pix</b><small>Aprovado na hora</small></span><span class="badge">Mais rápido</span></button>
       <button class="payopt" data-shpay="card" aria-pressed="${S.pay === 'card'}"${cfg.reserva ? ' hidden' : ''}><span class="radio"></span><span><b>Cartão de crédito</b>${BANDEIRAS}<small>De qualquer banco: Nubank, Itaú, Bradesco, Santander, BB, Caixa e outros</small><small class="mp-seguro">${ICON.lock}Ambiente seguro Mercado Pago</small></span>${ICON.card}</button>
@@ -4126,12 +4135,18 @@ function emailSheet() {
   fbFaixa(card); /* 15/12: faixa de comentários anda sozinha e dá para arrastar com o dedo */
   const ir = card.querySelector('#shIr');
   const atualizar = () => {
-    const pix = S.pay !== 'card';
+    const pix = S.pay !== 'card'; valor = comRisco(precoFinal(S.plano, S.extras));
     ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : pix ? 'Pagar com Pix' : 'Pagar com cartão'} · ${valor}`;
     card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
   };
   atualizar();
   card.querySelectorAll('[data-shpay]').forEach(b => b.addEventListener('click', () => { S.pay = b.dataset.shpay; save(); atualizar(); refreshBar(); }));
+  const fv = card.querySelector('#fzVoz');
+  if (fv) fv.addEventListener('change', () => {
+    if (fv.checked) { if (ui.auTirada) { S.au = ui.auTirada.au; S.auSo = ui.auTirada.auSo; S.auModo = ui.auTirada.auModo; ui.auTirada = null; } etapa('fin-voz-voltou'); }
+    else { ui.auTirada = { au: S.au, auSo: S.auSo, auModo: S.auModo }; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.extras = (S.extras || []).filter(k => k !== 'audio'); etapa('fin-voz-tirou'); }
+    save(); atualizar(); refreshBar();
+  });
   /* 29/11 (rascunho): sem e-mail nesta janela; a carta abre aqui e fica no Meu acesso deste aparelho */
   const seguir = () => {
     S.email = ''; S.semEmail = true; S.emailPulado = false; S.zap = ''; save(); closeSheet();
