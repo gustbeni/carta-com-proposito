@@ -2419,6 +2419,24 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .ed-carta-ok{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .ed-carta.pronto .ed-carta-ok{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.ed-ov-luz{display:none}.ed-carta,.ed-ov.guarda .ed-carta,.ed-carta-ceu i,.ed-carta-est .r{animation:none!important}}
+/* 18/12 (pedido do dono): bilhete do pote com cara de papelaria fina: papel marfim, moldura dupla de ouro, cantos ornados, selo de cera vinho, botão de veludo. Um brilho de ouro passa uma vez (só transform) */
+.nt-bilhete{width:min(100%,334px);padding:44px 28px 26px;border-radius:10px;background:radial-gradient(130% 90% at 50% 0%,#FFFEF8 0%,#FBF3DF 55%,#F0DFB6 100%);box-shadow:0 0 0 1px #C9A24A,0 0 0 3px rgba(255,236,180,.28),0 0 46px rgba(255,200,110,.22),0 30px 70px -14px rgba(0,0,0,.9)}
+.nt-bilhete::before,.nt-bilhete::after{content:"";position:absolute;pointer-events:none;border-radius:6px}
+.nt-bilhete::before{inset:9px;border:1px solid rgba(168,116,26,.6)}
+.nt-bilhete::after{inset:13px;border:.5px solid rgba(168,116,26,.35)}
+.bl-canto{position:absolute;width:30px;height:30px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='none' stroke='%23B8862A' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M3 22V8Q3 3 8 3H22'/%3E%3Cpath d='M8 3Q8 11 14 11Q11 8 13 6'/%3E%3Cpath d='M3 8Q11 8 11 14Q8 11 6 13'/%3E%3C/g%3E%3Ccircle cx='3' cy='3' r='1.8' fill='%23D9A63C'/%3E%3C/svg%3E") center/contain no-repeat}
+.bl-canto.a{top:4px;left:4px}.bl-canto.b{top:4px;right:4px;transform:scaleX(-1)}.bl-canto.c{bottom:4px;left:4px;transform:scaleY(-1)}.bl-canto.d{bottom:4px;right:4px;transform:scale(-1)}
+.bl-selo{position:absolute;left:50%;top:-27px;width:56px;height:56px;margin-left:-28px;overflow:visible;filter:drop-shadow(0 4px 5px rgba(60,0,10,.5));animation:blSelo .6s cubic-bezier(.3,1.6,.5,1) .45s both}
+@keyframes blSelo{from{opacity:0;transform:scale(1.5) rotate(-20deg)}}
+.nt-bilhete .bl-k{margin:0 0 14px;font:700 10.5px/1 var(--f-ui);letter-spacing:.3em;color:#A8741A}
+.nt-bilhete p{margin:0 0 14px;font:italic 500 clamp(24px,6.8vw,28px)/1.34 var(--f-verse);color:#5A0F22;text-wrap:balance}
+.bl-orn{display:block;width:120px;height:12px;margin:0 auto 12px;animation:bilheteTxt .45s ease .6s both}
+.nt-bilhete #ovN{margin-bottom:18px;font:600 10px/1 var(--f-ui);letter-spacing:.24em;color:rgba(122,80,20,.75)}
+.nt-btn.bl-ok{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;background:linear-gradient(180deg,#8E1530 0%,#6A0B21 55%,#4E0716 100%);color:#F7DE9C;font:600 14.5px/1 var(--f-ui);letter-spacing:.04em;box-shadow:0 0 0 1px rgba(236,193,107,.85),0 0 0 3px rgba(122,14,36,.18),0 10px 22px -8px rgba(80,0,20,.8),inset 0 1px 0 rgba(255,200,200,.25)}
+.bl-brilho{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}
+.bl-brilho::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,246,210,.7),rgba(255,225,140,.35),transparent);transform:translateX(-130%) skewX(-12deg);animation:blBrilho 1.5s ease-in-out .75s both}
+@keyframes blBrilho{to{transform:translateX(330%) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){.bl-brilho,.bl-selo{animation:none!important}.bl-brilho{display:none}}
 </style>
 
 
@@ -2866,10 +2884,14 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 </div>
 <div class="nt-ov" id="ov" hidden>
   <div class="nt-bilhete" role="dialog" aria-live="polite">
-    <i class="laco"></i>
+    <i class="bl-brilho" aria-hidden="true"></i>
+    <i class="bl-canto a" aria-hidden="true"></i><i class="bl-canto b" aria-hidden="true"></i><i class="bl-canto c" aria-hidden="true"></i><i class="bl-canto d" aria-hidden="true"></i>
+    <svg class="bl-selo" viewBox="-30 -30 60 60" aria-hidden="true"><defs><radialGradient id="blCera" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#C2324E"/><stop offset=".55" stop-color="#8A1028"/><stop offset="1" stop-color="#4E0614"/></radialGradient><linearGradient id="blOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".45" stop-color="#E8B84A"/><stop offset="1" stop-color="#A8741A"/></linearGradient></defs><path d="M0-27C6-27 9-24 13-23 18-21 22-19 24-14 27-9 26-5 27 0 27 6 24 9 23 13 21 18 18 22 13 24 9 26 5 27 0 27-6 27-9 24-13 23-18 21-22 18-24 13-27 9-26 5-27 0-27-6-24-9-23-13-21-18-18-22-13-24-9-26-5-27 0-27Z" fill="url(#blCera)"/><circle r="18.5" fill="none" stroke="#5A0716" stroke-opacity=".55" stroke-width="2"/><circle r="17" fill="none" stroke="url(#blOuro)" stroke-width=".9" opacity=".8"/><path d="M0-11C.9-3.5 3.5-.9 11 0 3.5.9.9 3.5 0 11-.9 3.5-3.5.9-11 0-3.5-.9-.9-3.5 0-11Z" fill="url(#blOuro)"/><ellipse cx="-8" cy="-12" rx="7" ry="3.2" fill="#fff" opacity=".16" transform="rotate(-30 -8 -12)"/></svg>
+    <span class="bl-k">Por que eu te amo</span>
     <p id="ovTxt"></p>
+    <svg class="bl-orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H46M74 6H118" stroke="#C99A3C" stroke-width=".8"/><path d="M60 1L62 6 60 11 58 6Z M50 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M66 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="url(#blOuro)"/></svg>
     <span id="ovN"></span>
-    <button class="nt-btn" id="ovOk">Guardar no coração</button>
+    <button class="nt-btn bl-ok" id="ovOk">Guardar no pote</button>
   </div>
 </div>
 
@@ -3389,7 +3411,7 @@ Trilha.montar();
     document.documentElement.classList.add('ov-aberto');
     $('ov').hidden = false; Som.bilhete(); setTimeout(() => $('ovOk').focus({ preventScroll: true }), 300);
   };
-  /* 17/12: guardar no coração: o bilhete volta voando para dentro do pote, o pote brilha, balança e solta coraçõezinhos (pedido do dono) */
+  /* 17/12: guardar no pote (até 18/12 "guardar no coração"): o bilhete volta voando para dentro do pote, o pote brilha, balança e solta coraçõezinhos (pedido do dono) */
   let guardando = false;
   const fecha = () => {
     if ($('ov').hidden || guardando) return;
@@ -3409,7 +3431,7 @@ Trilha.montar();
     $('ov').hidden = true; document.documentElement.classList.remove('ov-aberto'); ocupado = false; recebe();
     if (atualI >= 0) lidos.add(atualI);
     const todos = lidos.size === motivos.length;
-    $('conta').textContent = todos ? 'Todos os bilhetes guardados no coração ♥' : lidos.size >= meta ? `${lidos.size} de ${motivos.length} bilhetes lidos · já pode continuar` : `${lidos.size} de ${meta} bilhetes lidos`;
+    $('conta').textContent = todos ? 'Todos os bilhetes guardados no pote ♥' : lidos.size >= meta ? `${lidos.size} de ${motivos.length} bilhetes lidos · já pode continuar` : `${lidos.size} de ${meta} bilhetes lidos`;
     if (!todos && lidos.size >= meta && !liberou) { liberou = true; window.ntFeito && ntFeito('pote'); }
     if (todos && !$('np').classList.contains('todos')) { window.ntFeito && ntFeito('pote'); $('np').classList.add('todos'); setTimeout(() => Som.festa(), 250); setTimeout(() => papeis.forEach(x => x.classList.remove('saiu')), 700); } /* leu todos: o pote se enche de novo */
     pote.focus({ preventScroll: true });

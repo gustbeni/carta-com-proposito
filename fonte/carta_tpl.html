@@ -1068,7 +1068,7 @@ const Sfx = (() => {
         o.connect(g).connect(rv); o.start(t); o.stop(t + 1.9); });
       [88, 92, 95].forEach((m, i) => tom(t + .25 + i * .09, H(m), .012, .003, .9, 'sine', undefined, rv));
     }),
-    /* "Guardar no coração": duas notinhas descendo, como um suspiro, e uma batida macia do coração */
+    /* "Guardar no pote" (até 18/12 "Guardar no coração"): duas notinhas descendo, como um suspiro, e uma batida macia do coração */
     bilheteGuarda: fim(() => {
       const t = agora(), H = m => 440 * Math.pow(2, (m - 69) / 12), rv = ecoSuave();
       tom(t, H(83), .03, .004, .9, 'triangle', undefined, rv); tom(t + .16, H(76), .032, .004, 1.3, 'triangle', undefined, rv);
@@ -2494,7 +2494,7 @@ function noteOverlay(host, from, text, n, total, paper, onClose) {
   o.className = 'note-ov';
   o.style.setProperty('--fx', `${(fb.left + fb.width / 2 - hb.left - hb.width / 2).toFixed(0)}px`);
   o.style.setProperty('--fy', `${(fb.top + fb.height * .25 - hb.top - hb.height / 2).toFixed(0)}px`);
-  o.innerHTML = `<div class="note-card" role="dialog" aria-live="polite" style="--c:${paper}"><i class="tape a"></i><i class="tape b"></i><div class="note-in"><p></p><span class="note-n">Bilhete ${n} de ${total}</span><button class="note-ok">${ICON.heartFill}Guardar no coração</button></div></div>`;
+  o.innerHTML = `<div class="note-card" role="dialog" aria-live="polite" style="--c:${paper}"><i class="tape a"></i><i class="tape b"></i><div class="note-in"><p></p><span class="note-n">Bilhete ${n} de ${total}</span><button class="note-ok">${ICON.heartFill}Guardar no pote</button></div></div>`;
   o.querySelector('p').textContent = text;
   host.appendChild(o); void o.offsetWidth; o.classList.add('on'); Sfx.bilheteAbre();
   let closed = false;
