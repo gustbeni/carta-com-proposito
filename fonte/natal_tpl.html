@@ -1551,12 +1551,12 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .np-l{position:absolute;left:var(--x);top:var(--y);width:8%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9) 0 8%,var(--c) 18%,transparent 62%);opacity:.85;will-change:opacity;animation:npPisca 1.8s ease-in-out var(--d,0s) infinite}
 .np-b{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:#FFE7A3;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);will-change:transform,opacity;animation:npBrilho 2.6s ease-in-out var(--d,0s) infinite}
 
-.np-papel{transform-box:fill-box;transform-origin:center}
+.np-papel{transform-box:fill-box;transform-origin:center;animation:npBoia var(--t,3.6s) ease-in-out var(--d,0s) infinite} /* 18/12: os bilhetes boiam dentro do pote, igual ao pote da carta do site (pedido do dono) */
 @keyframes npBoia{50%{transform:translateY(-4px) rotate(7deg)}}
 .np-papel.saiu{opacity:0}
 @keyframes npSai{to{opacity:0;transform:translateY(-140px) scale(.5) rotate(50deg)}}
 @keyframes npBrilho{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
-@media (prefers-reduced-motion:reduce){.np-glow,.np-l,.np-b,.np-vidro i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.np-glow,.np-l,.np-b,.np-vidro i,.np-papel{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.ar3-halo,.ar3-raios,.ar3-estrela,.ar3-astro,.ar3-flare,.ar3-q .f::after{animation:none!important}.ar3-sobe{display:none}}
 .ar3{perspective:1000px}
 
@@ -2365,7 +2365,7 @@ html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 .np-voa::after{content:"";position:absolute;left:46%;top:-8%;bottom:-8%;width:13%;border-radius:2px;background:var(--f)}
 @keyframes npVoa{0%{transform:translate(var(--x),var(--y)) rotate(var(--a))}65%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) - 170px)) rotate(calc(var(--a) + 40deg)) scale(1.5);opacity:0}}
 /* parte que saiu da tela e o fundo atrás do bilhete aberto ficam parados: o celular só desenha o que está à vista */
-.nt-sec.nt-fora *,.nt-sec.nt-fora::before,.nt-sec.nt-fora::after,html.ov-aberto .nt-sec *{animation-play-state:paused!important}
+.nt-sec.nt-fora *,.nt-sec.nt-fora::before,.nt-sec.nt-fora::after,html.ov-aberto .nt-sec:not(.np-sec) *{animation-play-state:paused!important}
 .fc-play{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(60,14,10,.55)}
 .l-next-wrap{display:flex;justify-content:center;margin-top:20px}
 .l-next{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,rgba(255,226,160,.18),rgba(236,193,107,.07));border:1px solid rgba(236,193,107,.6);color:#F7DE9C;font:600 14.5px/1 var(--f-ui);letter-spacing:.06em;cursor:pointer;background-color:rgba(40,6,14,.55);animation:npBtIn .7s var(--ease) both}
@@ -2396,6 +2396,8 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .np-pausa,.np-pausa *,.np-pausa *::before,.np-pausa *::after{animation-play-state:paused!important}
 .ed-ceu i:not(.nova):nth-of-type(2n),.rl-neve i:nth-child(2n){display:none}
 .nt-neve-fundo i,.gx-neve i,.ed-ceu i,.np-l,.rl-luzes i{will-change:transform,opacity}
+.ed-sobe .l-next svg{animation-name:npSobe}
+@keyframes npSobe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 
 
@@ -2592,11 +2594,11 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 
 <div class="lt nt nt-dentro" data-mode="full" data-theme="natal">
 
-  <!-- 17/12: roleta da Palavra da carta de Natal: Jesus gira, versículos de gratidão e amor -->
+  <!-- 17/12: roleta da Palavra da carta de Natal: Jesus gira; desde 18/12 com os versículos de amor da carta do site -->
   <section class="nt-sec rl-sec">
     <p class="cv-kicker">A roleta da Palavra</p>
     <h3 class="rl-tit"><span class="gold-t shine">Gire e receba um versículo</span></h3>
-    <p class="nt-sub">Versículos de gratidão e amor, escolhidos por Deus para você.</p>
+    <p class="nt-sub">Versículos de amor, escolhidos por Deus para você.</p>
     <div class="rl-ceu" aria-hidden="true"><div class="rl-renas"><div class="rl-renas-b"><svg class="rl-renas-svg" viewBox="-60 -8 330 50" aria-hidden="true"><g fill="#FFE29A" stroke="#FFE29A"><g><path d="M6 10H30C36 10 38 22 30 24H10C4 24 2 14 6 10ZM6 10C2 6 2 2 6 0"/><path d="M0 30H34C40 30 42 26 40 23M10 24V30M28 24V30" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="6"/><circle cx="24" cy="1" r="3.6"/><path d="M19 4H29V11H19Z"/></g><path d="M34 14C70 22 120 14 236 18" fill="none" stroke-width=".7" opacity=".8"/><g transform="translate(56 0)"><g><path d="M10 18C10 13 17 11 27 11 35 11 39 12 41 14L45 7C46 5 49 5 50 7L52 9C53 10.5 52 12 50 12L47 12.5C46 17 43 20 38 21 32 22 22 22 16 22 12 22 10 21 10 18Z"/><path d="M38 20 46 26 49 25.5M36 21 42 29M15 21 6 25 4 24M18 22 11 30M10 16 6 13" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 7C46 3 44 1 41 0M46 4 49 1.5M44 2.4 43-.5M49 6C50 2 52 0 55-1M51 2.5 53 3.6" fill="none" stroke-width="1.5" stroke-linecap="round"/></g></g><g transform="translate(102 -3)"><g><path d="M10 18C10 13 17 11 27 11 35 11 39 12 41 14L45 7C46 5 49 5 50 7L52 9C53 10.5 52 12 50 12L47 12.5C46 17 43 20 38 21 32 22 22 22 16 22 12 22 10 21 10 18Z"/><path d="M38 20 46 26 49 25.5M36 21 42 29M15 21 6 25 4 24M18 22 11 30M10 16 6 13" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 7C46 3 44 1 41 0M46 4 49 1.5M44 2.4 43-.5M49 6C50 2 52 0 55-1M51 2.5 53 3.6" fill="none" stroke-width="1.5" stroke-linecap="round"/></g></g><g transform="translate(148 0)"><g><path d="M10 18C10 13 17 11 27 11 35 11 39 12 41 14L45 7C46 5 49 5 50 7L52 9C53 10.5 52 12 50 12L47 12.5C46 17 43 20 38 21 32 22 22 22 16 22 12 22 10 21 10 18Z"/><path d="M38 20 46 26 49 25.5M36 21 42 29M15 21 6 25 4 24M18 22 11 30M10 16 6 13" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 7C46 3 44 1 41 0M46 4 49 1.5M44 2.4 43-.5M49 6C50 2 52 0 55-1M51 2.5 53 3.6" fill="none" stroke-width="1.5" stroke-linecap="round"/></g></g><g transform="translate(194 -3)"><g><path d="M10 18C10 13 17 11 27 11 35 11 39 12 41 14L45 7C46 5 49 5 50 7L52 9C53 10.5 52 12 50 12L47 12.5C46 17 43 20 38 21 32 22 22 22 16 22 12 22 10 21 10 18Z"/><path d="M38 20 46 26 49 25.5M36 21 42 29M15 21 6 25 4 24M18 22 11 30M10 16 6 13" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 7C46 3 44 1 41 0M46 4 49 1.5M44 2.4 43-.5M49 6C50 2 52 0 55-1M51 2.5 53 3.6" fill="none" stroke-width="1.5" stroke-linecap="round"/></g></g></g><g fill="#FFF3C4"><circle cx="-6" cy="20.0" r="1.60" opacity="1.00"/><circle cx="-13" cy="23.4" r="1.47" opacity="0.91"/><circle cx="-20" cy="23.6" r="1.34" opacity="0.82"/><circle cx="-27" cy="20.6" r="1.21" opacity="0.73"/><circle cx="-34" cy="17.0" r="1.08" opacity="0.64"/><circle cx="-41" cy="16.2" r="0.95" opacity="0.55"/><circle cx="-48" cy="18.9" r="0.82" opacity="0.46"/><circle cx="-55" cy="22.6" r="0.69" opacity="0.37"/><circle cx="-62" cy="24.0" r="0.56" opacity="0.28"/><circle cx="-69" cy="21.6" r="0.43" opacity="0.19"/></g></svg></div></div></div>
     <div class="rl-neve" aria-hidden="true"><i style="--x:3.0%;--d:0.00s;--du:6.0s;--s:9px">❄</i><i style="--x:10.3%;--d:6.17s;--du:7.9s;--s:14px">❄</i><i style="--x:17.6%;--d:5.34s;--du:9.8s;--s:10px">❄</i><i style="--x:24.9%;--d:4.51s;--du:6.7s;--s:15px">❄</i><i style="--x:32.2%;--d:3.68s;--du:8.6s;--s:11px">❄</i><i style="--x:39.5%;--d:2.85s;--du:10.5s;--s:16px">❄</i><i style="--x:46.8%;--d:2.02s;--du:7.4s;--s:12px">❄</i><i style="--x:54.1%;--d:1.19s;--du:9.3s;--s:17px">❄</i><i style="--x:61.4%;--d:0.36s;--du:6.2s;--s:13px">❄</i><i style="--x:68.7%;--d:6.53s;--du:8.1s;--s:9px">❄</i><i style="--x:76.0%;--d:5.70s;--du:10.0s;--s:14px">❄</i><i style="--x:83.3%;--d:4.87s;--du:6.9s;--s:10px">❄</i><i style="--x:90.6%;--d:4.04s;--du:8.8s;--s:15px">❄</i><i style="--x:97.9%;--d:3.21s;--du:10.7s;--s:11px">❄</i><i style="--x:5.2%;--d:2.38s;--du:7.6s;--s:16px">❄</i><i style="--x:12.5%;--d:1.55s;--du:9.5s;--s:12px">❄</i></div>
     <div class="rl-palco" id="rlPalco">
@@ -3882,21 +3884,43 @@ const Som = (() => {
 </script>
 
 <script>
-/* 17/12: roleta da Palavra da carta de Natal: versículos de gratidão e amor */
+/* 17/12: roleta da Palavra da carta de Natal (desde 18/12 com os versículos de amor da carta do site) */
 (() => {
-  const VERS = [
-    ['1 Tessalonicenses 5:18', 'Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.'],
-    ['Salmos 107:1', 'Louvai ao Senhor, porque ele é bom, porque a sua benignidade é para sempre.'],
-    ['Salmos 9:1', 'Eu te louvarei, Senhor, de todo o meu coração; contarei todas as tuas maravilhas.'],
-    ['Salmos 103:2', 'Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.'],
-    ['Efésios 5:20', 'Dando sempre graças por tudo a nosso Deus e Pai, em nome de nosso Senhor Jesus Cristo.'],
-    ['Filipenses 1:3', 'Agradeço ao meu Deus todas as vezes que me lembro de vós.'],
+  const VERS = [ /* 18/12 (pedido do dono): os mesmos versículos de amor da roleta da carta do site (ocasiões de amor) */
+    ['Eclesiastes 4:12', 'E se alguém prevalecer contra um, dois podem resistir contra ele; porque o cordão de três dobras não se rompe tão depressa.'],
     ['1 Coríntios 13:4', 'O amor é paciente, é bondoso; o amor não é invejoso; o amor não é orgulhoso, não é arrogante.'],
-    ['1 João 4:19', 'Nós o amamos, porque ele nos amou primeiro.'],
     ['Cantares 8:7', 'Muitas águas não poderiam apagar este amor, nem os rios afogá-lo.'],
     ['Colossenses 3:14', 'E acima de tudo isto, revesti-vos do amor, que é o vínculo da perfeição.'],
+    ['Eclesiastes 4:9-10', 'Dois são melhores do que um, porque eles têm melhor recompensa por seu trabalho. Porque se vierem a cair, um levanta ao seu companheiro.'],
+    ['1 Coríntios 13:7-8', 'Tudo aguenta, tudo crê, tudo espera, tudo suporta. O amor nunca falha.'],
+    ['Cantares 3:4', 'Logo achei a quem minha alma ama.'],
+    ['Jeremias 31:3', 'Com amor eterno eu tenho te amado; por isso com bondade te sustento.'],
+    ['1 João 4:19', 'Nós o amamos, porque ele nos amou primeiro.'],
+    ['Efésios 4:2-3', 'Com toda humildade e mansidão; com paciência, tolerando uns aos outros em amor. Procurai guardar a unidade do Espírito pelo vínculo da paz.'],
+    ['Cantares 8:6', 'Põe-me como selo sobre o teu coração, como selo sobre o teu braço; porque o amor é forte como a morte.'],
     ['1 Coríntios 13:13', 'E agora continuam a fé, a esperança, e o amor, estes três; porém o maior destes é o amor.'],
-    ['João 15:12', 'Este é meu mandamento: que vos ameis uns aos outros, assim como eu vos amei.']
+    ['Rute 1:16', 'De onde quer que tu fores, irei eu; e de onde quer que viveres, viverei. Teu povo será meu povo, e teu Deus meu Deus.'],
+    ['Mateus 19:6', 'Assim eles já não são mais dois, mas sim uma única carne; portanto, o que Deus juntou, o ser humano não separe.'],
+    ['Salmos 127:1', 'Se o SENHOR não estiver edificando a casa, em vão trabalham nela seus construtores.'],
+    ['Gênesis 2:24', 'Portanto, deixará o homem a seu pai e a sua mãe, e se achegará à sua mulher, e serão uma só carne.'],
+    ['1 Pedro 4:8', 'Mas, acima de tudo, tende fervoroso amor uns para com os outros; porque o amor cobrirá uma multidão de pecados.'],
+    ['Salmos 20:4', 'Que ele dê a ti conforme o teu coração, e faça cumprir todo o teu propósito.'],
+    ['Jeremias 29:11', 'Porque eu sei os pensamentos que penso quanto a vós, diz o SENHOR, pensamentos de paz, e não de mal, para vos dar um futuro com esperança.'],
+    ['Números 6:24-26', 'O SENHOR te abençoe, e te guarde; faça resplandecer o SENHOR seu rosto sobre ti, e tenha de ti misericórdia; o SENHOR levante a ti seu rosto, e ponha em ti paz.'],
+    ['Cantares 4:7', 'Tu és bela, minha querida! Não há defeito algum em ti.'],
+    ['Sofonias 3:17', 'O SENHOR está no meio de ti, guerreiro que salva; ele terá prazer em ti com alegria; ele te aquietará em seu amor.'],
+    ['Romanos 8:28', 'E sabemos que todas as coisas juntamente contribuem para o bem daqueles que amam a Deus, dos que são chamados segundo o seu propósito.'],
+    ['1 João 4:7', 'Amados, nos amemos uns aos outros; porque o amor é de Deus, e todo aquele que ama é nascido de Deus e conhece a Deus.'],
+    ['Gênesis 31:49', 'Vigie o SENHOR entre mim e entre ti, quando nos separarmos um do outro.'],
+    ['Romanos 8:38-39', 'Pois tenho certeza que nem a morte, nem a vida, nem anjos, nem principados, nem poderes, nem o presente, nem o futuro, nem altura, nem profundeza, nem qualquer outra criatura poderá nos separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.'],
+    ['2 Timóteo 1:3', 'Sem cessar tenho memória de ti nas minhas orações noite e dia.'],
+    ['Filipenses 1:3', 'Agradeço ao meu Deus todas as vezes que me lembro de vós.'],
+    ['Efésios 4:32', 'Sede benignos uns com os outros, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.'],
+    ['Colossenses 3:13', 'Suportai-vos uns aos outros, e perdoai-vos uns aos outros, se alguém tiver queixa contra outro. Como Cristo vos perdoou, assim também fazei.'],
+    ['Lamentações 3:22-23', 'É pelas bondades do SENHOR que não somos consumidos, porque suas misericórdias não têm fim. Elas são novas a cada manhã; grande é a tua fidelidade.'],
+    ['Salmos 37:4-5', 'E agrada-te no SENHOR; e ele te dará os pedidos de teu coração. Entrega o teu caminho ao SENHOR; confia nele, e ele agirá.'],
+    ['1 João 4:18', 'No amor não há medo; pelo contrário, o perfeito amor expulsa o medo.'],
+    ['Eclesiastes 3:11', 'Tudo ele fez belo ao seu tempo.']
   ];
   const $ = id => document.getElementById(id);
   const palco = $('rlPalco'), disco = $('rlDisco'), btn = $('rlBtn'), cubo = $('rlCubo'), res = $('rlRes');
@@ -4051,7 +4075,16 @@ const Som = (() => {
     const ped = $('edPedido'); ped.hidden = false;
     const t = letras(ora, NL.oracao, 38);
     setTimeout(() => ped.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
-    setTimeout(subir, t + Math.min(4500, 1800 + NL.oracao.length * 22));
+    setTimeout(botaoSubir, t + 500);
+  }
+  /* 18/12 (pedido do dono): no fim, um botão "Subir a oração pro céu" mostra que tem essa etapa; tocou, a oração sobe e depois vem a assinatura de quem fez a carta */
+  function botaoSubir() {
+    if (document.getElementById('edSobe')) return;
+    const w = document.createElement('div'); w.className = 'l-next-wrap ed-sobe'; w.id = 'edSobe';
+    w.innerHTML = '<button type="button" class="l-next"><span>Subir a oração pro céu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    w.firstChild.addEventListener('click', () => { w.remove(); subir(); });
+    $('edPedido').after(w);
+    setTimeout(() => { const r = w.getBoundingClientRect(), lim = innerHeight - (document.documentElement.classList.contains('com-barra') ? 84 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: 'smooth' }); }, 250);
   }
   function subir() {
     const fim = () => {
