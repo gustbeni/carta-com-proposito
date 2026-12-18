@@ -1755,7 +1755,7 @@ body::before{background:#2A0309}
 .nt-bola.lida::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 16px/1 var(--f-ui);color:#3A0610}
 .nt-conta{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.08em;color:#FFD54F}
 .nt-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));background:none}
-.nt-ov::before{content:"";position:absolute;inset:0;background:rgba(20,0,4,.8);will-change:opacity;animation:ovIn .3s ease both}
+.nt-ov::before{content:"";position:absolute;inset:0;background:rgba(20,0,4,.58);will-change:opacity;animation:ovIn .3s ease both}
 @keyframes ovIn{from{opacity:0}}
 .nt-ov.guarda::before{animation:ovSai .62s ease forwards}
 @keyframes ovSai{to{opacity:0}}
@@ -2398,6 +2398,27 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .nt-neve-fundo i,.gx-neve i,.ed-ceu i,.np-l,.rl-luzes i{will-change:transform,opacity}
 .ed-sobe .l-next svg{animation-name:npSobe}
 @keyframes npSobe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* 18/12: janela do desejo da estrela: céu noturno com ouro; entra num clarão saindo da estrela e se desdobra (só transform/opacity) */
+.ed-ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
+.ed-ov[hidden]{display:none}
+.ed-ov::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(18,22,66,.86),rgba(3,3,18,.94));will-change:opacity;animation:ovIn .5s ease both}
+.ed-ov-luz{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle,#FFFBEA 0 12%,rgba(255,215,110,.75) 32%,rgba(255,200,90,0) 70%);pointer-events:none;will-change:transform,opacity;animation:edLuz 1.1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes edLuz{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.6)}100%{opacity:0;transform:scale(16)}}
+.ed-carta{position:relative;width:min(100%,330px);padding:46px 24px 24px;border-radius:22px;text-align:center;background:radial-gradient(130% 85% at 50% 0%,#2B2C7C 0%,#16174C 46%,#0A0A28 100%);border:1px solid rgba(255,226,150,.6);box-shadow:0 0 0 5px rgba(255,226,150,.07),0 0 44px rgba(255,205,110,.28),0 30px 70px -12px rgba(0,0,0,.9);will-change:transform,opacity;animation:edCartaIn 1s cubic-bezier(.2,.85,.25,1) .15s both}
+@keyframes edCartaIn{0%{opacity:0;transform:translate(var(--fx,0px),var(--fy,0px)) perspective(900px) rotateX(75deg) scale(.06)}35%{opacity:1}70%{transform:perspective(900px) rotateX(-6deg) scale(1.03)}100%{opacity:1;transform:perspective(900px) rotateX(0) scale(1)}}
+.ed-ov.guarda{pointer-events:none}
+.ed-ov.guarda::before{animation:ovSai .7s ease forwards}
+.ed-ov.guarda .ed-carta{animation:edCartaVolta .7s cubic-bezier(.55,0,.75,.4) forwards}
+@keyframes edCartaVolta{0%{opacity:1;transform:none}25%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:translate(var(--fx,0px),var(--fy,0px)) scale(.05) rotate(20deg)}}
+.ed-carta-ceu{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.ed-carta-ceu i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#FFF6D8;box-shadow:0 0 6px 1px rgba(255,236,190,.9);will-change:opacity;animation:edPisca 2.8s ease-in-out var(--d) infinite}
+.ed-carta-est{position:absolute;left:50%;top:-34px;width:68px;height:68px;margin-left:-34px;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,215,110,.85))}
+.ed-carta-est .r{transform-origin:0 0;animation:ar3Gira 14s linear infinite}
+.ed-carta-k{display:block;margin:0 0 14px;font:700 11px/1 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:#E9C468;animation:bilheteTxt .5s ease .8s both}
+.ed-carta-txt{min-height:3em;margin:0 0 20px;font-size:clamp(24px,6.8vw,28px);color:#FFF1C8}
+.ed-carta-ok{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.ed-carta.pronto .ed-carta-ok{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.ed-ov-luz{display:none}.ed-carta,.ed-ov.guarda .ed-carta,.ed-carta-ceu i,.ed-carta-est .r{animation:none!important}}
 </style>
 
 
@@ -2832,6 +2853,17 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 
 </div>
 
+<!-- 18/12 (pedido do dono): tocou na estrela dos desejos, o desejo salta na tela como o bilhete do pote, mas num cartão de céu estrelado que se desdobra de dentro da luz da estrela -->
+<div class="ed-ov" id="edOv" hidden>
+  <i class="ed-ov-luz" aria-hidden="true"></i>
+  <div class="ed-carta" role="dialog" aria-modal="true" aria-labelledby="edOvTxt">
+    <span class="ed-carta-ceu" aria-hidden="true"><i style="--x:12%;--y:18%;--d:-.4s"></i><i style="--x:84%;--y:14%;--d:-1.3s"></i><i style="--x:90%;--y:58%;--d:-2.1s"></i><i style="--x:8%;--y:66%;--d:-.9s"></i><i style="--x:24%;--y:88%;--d:-1.7s"></i><i style="--x:76%;--y:86%;--d:-2.6s"></i></span>
+    <svg class="ed-carta-est" viewBox="-30 -30 60 60" aria-hidden="true"><defs><radialGradient id="edCaG"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".55" stop-color="#FFD76A"/><stop offset="1" stop-color="#E0A21C"/></radialGradient></defs><g class="r"><path d="M0-28L1.6-3 0 0-1.6-3Z M28 0L3 1.6 0 0 3-1.6Z M0 28L-1.6 3 0 0 1.6 3Z M-28 0L-3-1.6 0 0-3 1.6Z" fill="#FFE7A3" opacity=".55" transform="rotate(45)"/></g><path d="M0-22C1.5-6 6-1.5 22 0 6 1.5 1.5 6 0 22-1.5 6-6 1.5-22 0-6-1.5-1.5-6 0-22Z" fill="url(#edCaG)" stroke="#FFF3C4" stroke-width=".6"/></svg>
+    <span class="ed-carta-k">Meu desejo pra você</span>
+    <p class="ed-txt ed-carta-txt" id="edOvTxt"></p>
+    <button type="button" class="nt-btn ed-carta-ok" id="edOvOk">Guardar este desejo ✦</button>
+  </div>
+</div>
 <div class="nt-ov" id="ov" hidden>
   <div class="nt-bilhete" role="dialog" aria-live="polite">
     <i class="laco"></i>
@@ -4056,8 +4088,33 @@ const Som = (() => {
     est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); Som.estrela(); faiscas(20, 120);
     try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {}
     if (aberta) return; aberta = true; $('edDica').textContent = 'Este é o meu desejo pra você:';
-    setTimeout(() => { const d = $('edDesejo'); d.hidden = false; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); /* 17/12: a tela acompanha o desejo enquanto ele aparece */ const t = letras($('edTxt'), DESEJO, 30); setTimeout(() => { $('edTxt').classList.add('lit'); setTimeout(seguirOracao, 900); }, t); }, 700);
+    setTimeout(abrirDesejo, 420);
   });
+  /* 18/12 (pedido do dono): o desejo salta na tela num cartão de céu estrelado que sai da luz da estrela; ao guardar, ele volta para dentro dela */
+  const ovD = $('edOv'), cartaD = ovD.querySelector('.ed-carta');
+  let desejoAberto = false, guardandoD = false;
+  function abrirDesejo() {
+    const r = est.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    ovD.style.setProperty('--sx', cx + 'px'); ovD.style.setProperty('--sy', cy + 'px');
+    cartaD.style.setProperty('--fx', Math.round(cx - innerWidth / 2) + 'px'); cartaD.style.setProperty('--fy', Math.round(cy - innerHeight / 2) + 'px');
+    cartaD.classList.remove('pronto'); $('edOvTxt').textContent = '';
+    document.documentElement.classList.add('ov-aberto'); ovD.hidden = false; desejoAberto = true; Som.desejo();
+    setTimeout(() => { const t = letras($('edOvTxt'), DESEJO, 30); setTimeout(() => { $('edOvTxt').classList.add('lit'); cartaD.classList.add('pronto'); setTimeout(() => $('edOvOk').focus({ preventScroll: true }), 50); }, t); }, 750);
+  }
+  function guardarDesejo() {
+    if (!desejoAberto || guardandoD) return;
+    guardandoD = true; ovD.classList.add('guarda'); Som.chegou();
+    setTimeout(() => {
+      ovD.hidden = true; ovD.classList.remove('guarda'); document.documentElement.classList.remove('ov-aberto'); guardandoD = false; desejoAberto = false;
+      est.classList.remove('acesa'); void est.offsetWidth; est.classList.add('acesa'); faiscas(18, 110);
+      const d = $('edDesejo'), tx = $('edTxt'); tx.textContent = DESEJO; tx.classList.add('lit'); d.hidden = false; /* o desejo fica escrito na página, embaixo da estrela */
+      setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      setTimeout(seguirOracao, 1100);
+    }, 700);
+  }
+  $('edOvOk').addEventListener('click', guardarDesejo);
+  ovD.addEventListener('click', e => { if (e.target === ovD && cartaD.classList.contains('pronto')) guardarDesejo(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && cartaD.classList.contains('pronto')) guardarDesejo(); });
   const sec = $('edSec'), ceu = $('edCeu'), ora = $('edOracao');
   /* 17/12: a oração de quem deu a carta aparece letra por letra e, depois de dar tempo de ler, sobe sozinha para o céu (quem recebe não precisa fazer nada) */
   /* 17/12: o Continuar aparece logo depois que a frase do desejo se revela; ele abre a oração (pedido do dono) */
