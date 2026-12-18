@@ -2648,3 +2648,4 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .vr-cam-passos{margin:0;padding-left:20px;font:400 13.5px/1.5 var(--f-ui);color:rgba(255,241,220,.82)}
 .vr-cam-passos li+li{margin-top:3px}
 .vr-mic-de-novo{justify-self:center;font-size:13px;opacity:.8}
+.vr-cam-dica{justify-self:center;margin-top:-6px;font:400 12px/1.4 var(--f-ui);color:rgba(255,241,220,.6)}

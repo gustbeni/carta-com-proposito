@@ -1868,7 +1868,7 @@ const Gravador = {
   app() { const u = navigator.userAgent; return /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /WhatsApp/i.test(u) ? 'WhatsApp' : /TikTok|musical_ly|Bytedance/i.test(u) ? 'TikTok' : ''; },
   pode() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
   tipo() { const ts = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']; try { return ts.find(t => MediaRecorder.isTypeSupported(t)) || ''; } catch (e) { return ''; } },
-  montar(box) { this.box = box; if (!this.semMic && /iPhone|iPad|iPod/i.test(navigator.userAgent) && /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) this.semMic = true; /* no iPhone, dentro do Instagram/Facebook, já mostra a câmera */ this.pintar(); },
+  montar(box) { this.box = box; this.pintar(); }, /* 18/12: sempre tenta o microfone primeiro (no Instagram ele funciona para a maioria); a câmera só aparece se ele falhar */
   pintar() {
     const b = this.box; if (!b || !b.isConnected) return;
     const to = esc(toName());
@@ -1891,11 +1891,12 @@ const Gravador = {
     }
     if (this.semMic) {
       const app = this.app();
-      b.innerHTML = `<div class="vr-cam-box"><p class="vr-cam-t">${app ? `Aqui dentro do ${app} o microfone fica bloqueado para sites.` : 'O microfone não abriu neste navegador.'} <b>Sem problema:</b> grave pela câmera do celular. Só a sua voz vai para a carta.</p>
+      b.innerHTML = `<div class="vr-cam-box"><p class="vr-cam-t">${app ? `O microfone não abriu aqui no ${app}.` : 'O microfone não abriu neste navegador.'} <b>Sem problema:</b> grave pela câmera do celular. Só a sua voz vai para a carta.</p>
         <label class="btn btn-primary w vr-cam"><span aria-hidden="true">🎥</span>Gravar minha voz pela câmera<input type="file" accept="video/*" capture="user" id="vrArq"></label>
         <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
         ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
-        <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button></div>`;
+        <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button>
+        <small class="vr-cam-dica">Se o celular perguntar, toque em <b>Permitir</b>.</small></div>`;
       b.querySelector('#vrArq').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.usarArquivo(f); });
       b.querySelector('#vrGo').addEventListener('click', () => this.comecar());
       return;
