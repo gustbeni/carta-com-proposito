@@ -1833,14 +1833,14 @@ body::before{background:#2A0309}
 .nt-assina{margin:0;padding:0 .3em;font:400 clamp(64px,20cqw,96px)/1.1 var(--f-script);filter:drop-shadow(0 0 18px rgba(255,200,60,.55))}
 .nt-feliz{margin:0;font:600 13px/1 var(--f-ui);letter-spacing:.42em;text-transform:uppercase;color:#FFE680;text-shadow:0 0 14px rgba(255,200,60,.8)}
 .nt-chuva{position:absolute;inset:0;pointer-events:none}
-.nt-chuva i{position:absolute;top:-20px;left:var(--x);width:var(--s);height:var(--s);background:linear-gradient(135deg,#FFFBEA,#FFC93A);clip-path:var(--star);filter:drop-shadow(0 0 4px rgba(255,210,90,.9));animation:caiEstrela var(--du) linear var(--dl) infinite}
+.nt-chuva i{position:absolute;top:-20px;left:var(--x);width:var(--s);height:var(--s);background:linear-gradient(135deg,#FFFBEA,#FFC93A);clip-path:var(--star);will-change:transform,opacity;animation:caiEstrela var(--du) linear var(--dl) infinite}
 @keyframes caiEstrela{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx),560px) rotate(var(--r));opacity:0}}
 
 .nt-sec > *{position:relative}
 .nt-arvore .luz{animation:pisca 1.3s ease-in-out infinite}
 .nt-passam{position:absolute!important;inset:0;pointer-events:none;overflow:hidden}
-.nt-passam span{position:absolute;left:0;top:var(--t);width:var(--s);height:var(--s);color:#FFD54F;opacity:.6;filter:drop-shadow(0 0 6px rgba(255,210,80,.8));animation:passa var(--du) linear var(--dl) infinite}
-.nt-passam span svg{display:block;width:100%;height:100%;animation:boia 2.4s ease-in-out infinite}
+.nt-passam span{position:absolute;left:0;top:var(--t);width:var(--s);height:var(--s);color:#FFD54F;opacity:.6;will-change:transform;animation:passa var(--du) linear var(--dl) infinite}
+.nt-passam span svg{display:block;width:100%;height:100%}
 @keyframes passa{0%{transform:translateX(-60px) rotate(0)}100%{transform:translateX(calc(100vw + 60px)) rotate(var(--r))}}
 @keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
@@ -2224,7 +2224,7 @@ body::before{background:#2A0309}
 
 /* fundo da árvore: luzes desfocadas piscando */
 .nt-bokeh{position:absolute!important;inset:0;pointer-events:none;overflow:hidden}
-.nt-bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);margin:calc(var(--z) / -2);border-radius:50%;background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 60%,transparent) 45%,transparent 72%);filter:blur(var(--b));animation:bokeh var(--du) ease-in-out var(--dl) infinite}
+.nt-bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);margin:calc(var(--z) / -2);border-radius:50%;background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 60%,transparent) 45%,transparent 72%);will-change:transform,opacity;animation:bokeh var(--du) ease-in-out var(--dl) infinite}
 @keyframes bokeh{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.1)}}
 .nt-arvore .festao{animation:corre 2.4s linear infinite}
 .nt-arvore .brilho{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.8s ease-in-out infinite}
@@ -2392,6 +2392,10 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .nt-somflut[hidden]{display:none}
 .nt-somflut svg{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){.lnm-brilho i,.l-next.l-next-musica svg{animation:none}.lnm-brilho i{display:none}}
+/* 18/12: leve como a carta do site: parte fora da tela fica com as animações paradas (o celular só trabalha no que aparece) */
+.np-pausa,.np-pausa *,.np-pausa *::before,.np-pausa *::after{animation-play-state:paused!important}
+.ed-ceu i:not(.nova):nth-of-type(2n),.rl-neve i:nth-child(2n){display:none}
+.nt-neve-fundo i,.gx-neve i,.ed-ceu i,.np-l,.rl-luzes i{will-change:transform,opacity}
 </style>
 
 
@@ -3153,8 +3157,8 @@ Trilha.montar();
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   let m = '', t = '';
-  for (let i = 0; i < 34; i++) m += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 4.6).toFixed(1)}px;--d:${rnd(9, 18).toFixed(1)}s;--dl:-${rnd(0, 18).toFixed(1)}s;--o:${rnd(.3, .8).toFixed(2)};--dx:${rnd(-40, 40).toFixed(0)}px"></i>`;
-  for (let i = 0; i < 14; i++) t += `<i style="--x:${rnd(3, 95).toFixed(1)}%;--y:${rnd(4, 92).toFixed(1)}%;--s:${rnd(7, 18).toFixed(0)}px;--d:${rnd(2.2, 5).toFixed(1)}s;--dl:-${rnd(0, 4).toFixed(1)}s"></i>`;
+  for (let i = 0; i < 16; i++) m += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 4.6).toFixed(1)}px;--d:${rnd(9, 18).toFixed(1)}s;--dl:-${rnd(0, 18).toFixed(1)}s;--o:${rnd(.3, .8).toFixed(2)};--dx:${rnd(-40, 40).toFixed(0)}px"></i>`;
+  for (let i = 0; i < 8; i++) t += `<i style="--x:${rnd(3, 95).toFixed(1)}%;--y:${rnd(4, 92).toFixed(1)}%;--s:${rnd(7, 18).toFixed(0)}px;--d:${rnd(2.2, 5).toFixed(1)}s;--dl:-${rnd(0, 4).toFixed(1)}s"></i>`;
   document.getElementById('motes').innerHTML = m;
   document.getElementById('twk').innerHTML = t;
 
@@ -3427,7 +3431,7 @@ Trilha.montar();
   /* fundo cheio de luzes coloridas desfocadas piscando */
   const cBok = ['#FFD54F','#FF2E4D','#3DFF7A','#3AB8FF','#FFFFFF','#FF8A1F','#B05CFF'];
   let bk = '';
-  for (let i = 0; i < 46; i++) { const c = cBok[i % cBok.length], z = 8 + Math.random() * 34; bk += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--y:${(Math.random() * 100).toFixed(1)}%;--z:${z.toFixed(0)}px;--c:${c};--b:${(z > 26 ? 6 : 2.5).toFixed(1)}px;--du:${(1.2 + Math.random() * 2.2).toFixed(1)}s;--dl:-${(Math.random() * 3).toFixed(1)}s"></i>`; }
+  for (let i = 0; i < 18; i++) { const c = cBok[i % cBok.length], z = 8 + Math.random() * 34; bk += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--y:${(Math.random() * 100).toFixed(1)}%;--z:${z.toFixed(0)}px;--c:${c};--b:${(z > 26 ? 6 : 2.5).toFixed(1)}px;--du:${(1.2 + Math.random() * 2.2).toFixed(1)}s;--dl:-${(Math.random() * 3).toFixed(1)}s"></i>`; }
   document.getElementById('bokeh').innerHTML = bk;
 
   const ic = {
@@ -3439,11 +3443,11 @@ Trilha.montar();
   };
   const tipos = Object.keys(ic);
   let ps = '';
-  for (let i = 0; i < 24; i++) { const tp = tipos[i % tipos.length]; ps += `<span style="--t:${(2 + Math.random() * 92).toFixed(1)}%;--s:${(16 + Math.random() * 18).toFixed(0)}px;--du:${(6 + Math.random() * 6).toFixed(1)}s;--dl:-${(Math.random() * 14).toFixed(1)}s;--r:${(Math.random() > .5 ? 1 : -1) * (90 + Math.random() * 270).toFixed(0)}deg">${ic[tp]}</span>`; }
+  for (let i = 0; i < 10; i++) { const tp = tipos[i % tipos.length]; ps += `<span style="--t:${(2 + Math.random() * 92).toFixed(1)}%;--s:${(16 + Math.random() * 18).toFixed(0)}px;--du:${(6 + Math.random() * 6).toFixed(1)}s;--dl:-${(Math.random() * 14).toFixed(1)}s;--r:${(Math.random() > .5 ? 1 : -1) * (90 + Math.random() * 270).toFixed(0)}deg">${ic[tp]}</span>`; }
   document.getElementById('passam').innerHTML = ps;
   /* mais coisas de Natal passando na tela aberta, e o festão de luzes sobre o "Feliz Natal" */
   let ps2 = '';
-  for (let i = 0; i < 18; i++) { const tp = tipos[i % tipos.length]; ps2 += `<span style="--t:${(i % 2 ? 2 + Math.random() * 22 : 72 + Math.random() * 22).toFixed(1)}%;--s:${(18 + Math.random() * 20).toFixed(0)}px;--du:${(6 + Math.random() * 6).toFixed(1)}s;--dl:-${(Math.random() * 12).toFixed(1)}s;--r:${(Math.random() > .5 ? 1 : -1) * (90 + Math.random() * 270).toFixed(0)}deg">${ic[tp]}</span>`; }
+  for (let i = 0; i < 8; i++) { const tp = tipos[i % tipos.length]; ps2 += `<span style="--t:${(i % 2 ? 2 + Math.random() * 22 : 72 + Math.random() * 22).toFixed(1)}%;--s:${(18 + Math.random() * 20).toFixed(0)}px;--du:${(6 + Math.random() * 6).toFixed(1)}s;--dl:-${(Math.random() * 12).toFixed(1)}s;--r:${(Math.random() > .5 ? 1 : -1) * (90 + Math.random() * 270).toFixed(0)}deg">${ic[tp]}</span>`; }
   document.getElementById('passam2').innerHTML = ps2;
   let fl = ''; const cf = ['#FFE680','#FF2E4D','#FFFFFF','#3DFF7A','#3AB8FF'];
   for (let k = 1; k < 16; k++) { const t = k / 16, x = 2 + 296 * t, y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 76 + t * t * 6, c = cf[k % cf.length]; fl += `<circle class="luz" cx="${x.toFixed(1)}" cy="${(y + 5).toFixed(1)}" r="4.6" fill="${c}" style="filter:drop-shadow(0 0 5px ${c});animation-delay:-${(k * .23 % 1.1).toFixed(2)}s"/>`; }
@@ -3547,13 +3551,13 @@ Trilha.montar();
   /* 17/12: sem fotos a caixa de presente não existe; não quebra o resto */
   if ($('pinhoTopo')) { $('pinhoTopo').innerHTML = pinho(7); $('pinhoBaixo').innerHTML = pinho(31); }
   let nf = '';
-  for (let i = 0; i < 34; i++) nf += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 3.4).toFixed(1)}px;--du:${rnd(7, 13).toFixed(1)}s;--dl:-${rnd(0, 13).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
+  for (let i = 0; i < 14; i++) nf += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 3.4).toFixed(1)}px;--du:${rnd(7, 13).toFixed(1)}s;--dl:-${rnd(0, 13).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
   if ($('neveFundo')) $('neveFundo').innerHTML = nf;
   let pi = '';
   for (let i = 0; i < 7; i++) pi += `<i class="gx-pisca" style="--x:${rnd(30, 70).toFixed(0)}%;--y:${rnd(28, 72).toFixed(0)}%;--du:${rnd(1.4, 2.6).toFixed(1)}s;--dl:-${rnd(0, 2.6).toFixed(1)}s"></i>`;
   if ($('gxPisca')) $('gxPisca').innerHTML = pi;
   let nv = '';
-  for (let i = 0; i < 30; i++) nv += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(2, 4.5).toFixed(1)}px;--du:${rnd(3.5, 6.5).toFixed(1)}s;--dl:-${rnd(0, 6).toFixed(1)}s;--dx:${rnd(-24, 24).toFixed(0)}px"></i>`;
+  for (let i = 0; i < 14; i++) nv += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(2, 4.5).toFixed(1)}px;--du:${rnd(3.5, 6.5).toFixed(1)}s;--dl:-${rnd(0, 6).toFixed(1)}s;--dx:${rnd(-24, 24).toFixed(0)}px"></i>`;
   if ($('gxNeve')) $('gxNeve').innerHTML = nv;
   let abrindo = false; const tempos = [];
   const abreCaixa = () => {
@@ -3575,7 +3579,7 @@ Trilha.montar();
   }
   /* chuva de estrelas na despedida */
   let ch = '';
-  for (let i = 0; i < 26; i++) ch += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(8, 18).toFixed(0)}px;--du:${rnd(4, 8).toFixed(1)}s;--dl:-${rnd(0, 8).toFixed(1)}s;--dx:${rnd(-60, 60).toFixed(0)}px;--r:${rnd(-360, 360).toFixed(0)}deg"></i>`;
+  for (let i = 0; i < 10; i++) ch += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--s:${rnd(8, 18).toFixed(0)}px;--du:${rnd(4, 8).toFixed(1)}s;--dl:-${rnd(0, 8).toFixed(1)}s;--dx:${rnd(-60, 60).toFixed(0)}px;--r:${rnd(-360, 360).toFixed(0)}deg"></i>`;
   $('chuva').innerHTML = ch;
 })();
 </script>
@@ -3786,7 +3790,7 @@ const Som = (() => {
   let rot = 0, vel = (Math.PI * 2) / 26, ultimo = 0, rodando = false, arrastando = false;
   let cw = 0, ch = 0, esc = 1;
   function desenha(t) {
-    const W = box.clientWidth, H = box.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    const W = box.clientWidth, H = box.clientHeight, dpr = Math.min(1.5, devicePixelRatio || 1); /* 1,5: as luzes são borradas, não precisa de mais e o desenho fica bem mais leve */
     if (cw !== W || ch !== H) { cw = W; ch = H; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); esc = W / 300 * dpr; }
     ctx.clearRect(0, 0, cv.width, cv.height);
     const tt = (t || 0) / 1000;
@@ -3819,11 +3823,12 @@ const Som = (() => {
     ctx.globalAlpha = 1;
     for (const q of quadros) {
       const y = +q.dataset.y, a = +q.dataset.th + rot, c = Math.cos(a), s = Math.sin(a);
-      const x = (CX + R(y) * 1.02 * s) / 300 * W, yy = y / 420 * H + 14, w = q.offsetWidth;
+      if (!q._w || q._W !== W) { q._w = q.offsetWidth; q._W = W; } /* largura guardada: ler offsetWidth a cada quadro forçava o navegador a recalcular a página */
+      const x = (CX + R(y) * 1.02 * s) / 300 * W, yy = y / 420 * H + 14, w = q._w;
       q.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px,${yy.toFixed(1)}px,0) scale(${(.74 + .26 * c).toFixed(3)}) rotateY(${(a * 180 / Math.PI).toFixed(1)}deg)`;
       const frente = c > 0;
       if (q._frente !== frente) { q._frente = frente; q.style.zIndex = frente ? 20 : 5; q.classList.toggle('atras', !frente); }
-      q.dataset.frente = c > .25 ? '1' : '';
+      const fr = c > .25 ? '1' : ''; if (q._fr !== fr) { q._fr = fr; q.dataset.frente = fr; }
     }
   }
   function quadro(t) {
@@ -4061,7 +4066,7 @@ const Som = (() => {
     const topo = Math.max(rs.top, 0) + 30, base = Math.max(topo + 40, rc.top - 90);
     const ax = rs.width * (.12 + Math.random() * .76), ay = topo + Math.random() * (base - topo) - rs.top;
     const px = ax / rs.width * 100, py = ay / rs.height * 100;
-    const x0 = rc.left + rc.width / 2 - rs.left, y0 = rc.top + rc.height / 2 - rs.top;
+    const x0 = rs.width / 2, y0 = innerHeight - (document.documentElement.classList.contains('com-barra') ? 170 : 90) - rs.top;
     const v = document.createElement('i'); v.className = 'ed-voo'; v.style.left = x0 + 'px'; v.style.top = y0 + 'px';
     v.style.setProperty('--rastro', (Math.atan2(y0 - ay, x0 - ax) * 180 / Math.PI).toFixed(0) + 'deg');
     sec.appendChild(v); Som.desejo();
@@ -4233,5 +4238,14 @@ const Som = (() => {
   new MutationObserver(() => { if (!s.classList.contains('np-espera')) setTimeout(() => { if (visivel()) entra(); }, 500); }).observe(s, { attributes: true, attributeFilter: ['class'] });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !s.classList.contains('np-espera')) { io.disconnect(); entra(); } }, { threshold: .35 }); io.observe(s); } else entra();
   $('fimDeNovo').addEventListener('click', () => { try { scrollTo(0, 0); } catch (e) {} location.reload(); });
+})();
+</script>
+
+<script>
+/* 18/12: animações só na parte que está na tela (igual à carta Premium e Padrão) */
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('np-pausa', !e.isIntersecting)), { rootMargin: '80px 0px' });
+  document.querySelectorAll('#cv').forEach(s => io.observe(s)); /* as partes de dentro já param com .nt-fora */
 })();
 </script>
