@@ -2996,6 +2996,7 @@ function abrirNatal(L, opt = {}) {
   v.innerHTML = `<iframe class="nt-frame" src="/natal/carta.html" title="Carta Natalina" allow="autoplay; encrypted-media"></iframe>
     ${mode === 'recipient' ? '' : `<div class="vw-top nt-vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span></div>`}${bottom}`;
   v.hidden = false; document.documentElement.classList.add('noscroll'); $('#app').classList.add('pausa');
+  if (mode === 'preview' && L && S.plano === 'natal' && S.travaNatal && podeTravar()) nttMontar(v, { ab: new Date(natalAlvo()).toISOString(), p: L.to, d: L.from }, true); /* 18/12: primeiro a carta trancada com a contagem, como quem recebe vai ver */
   const fr = v.querySelector('.nt-frame');
   const aoAbrir = e => { if (e.source !== fr.contentWindow || !e.data || e.data.natal !== 'abriu') return; const b = v.querySelector('.vw-bottom'); if (b) setTimeout(() => b.classList.remove('wait'), 4000); };
   window.addEventListener('message', aoAbrir);
@@ -4870,24 +4871,36 @@ function telaEspera(j) {
 
 /* 17/12: Carta Natalina trancada até a meia-noite do Natal (pedido do dono): noite de Natal, neve, presente com cadeado e a contagem */
 function telaNatalTrancada(j) {
-  const alvo = meiaNoiteLocal(j.ab), nome = String(j.p || '').slice(0, 40), de = String(j.d || '').slice(0, 40);
+  const nome = String(j.p || '').slice(0, 40);
   document.title = nome ? 'Uma carta de Natal para ' + nome : 'Uma carta de Natal para você';
+  nttMontar($('#viewer'), j, false);
+}
+/* 18/12: a mesma tela serve de prévia para quem escolheu "Só no Natal" (pedido do dono: ver como a pessoa vai receber) */
+function nttMontar(host, j, previa) {
+  const alvo = meiaNoiteLocal(j.ab), nome = String(j.p || '').slice(0, 40), de = String(j.d || '').slice(0, 40);
   let neve = ''; for (let i = 0; i < 40; i++) neve += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${(2 + Math.random() * 4).toFixed(1)}px;--du:${(7 + Math.random() * 8).toFixed(1)}s;--dl:-${(Math.random() * 14).toFixed(1)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`;
-  $('#viewer').innerHTML = `<div class="ntt"><div class="ntt-neve" aria-hidden="true">${neve}</div>
-    <div class="ntt-in"><p class="ntt-k">Carta Natalina 🎄</p>
+  const html = `<div class="ntt${previa ? ' ntt-previa' : ''}"><div class="ntt-neve" aria-hidden="true">${neve}</div>
+    <div class="ntt-in">${previa ? `<p class="ntt-pv">Prévia · assim ${nome ? esc(nome) : 'a pessoa'} vê a carta até o Natal</p>` : ''}<p class="ntt-k">Carta Natalina 🎄</p>
       <div class="ntt-pres" aria-hidden="true"><span class="ntt-laco"></span><span class="ntt-tampa"></span><span class="ntt-caixa"><span class="ntt-fita"></span></span><span class="ntt-cad">🔒</span></div>
       <h1 class="ntt-t">${nome ? 'Uma carta de Natal para <em>' + esc(nome) + '</em>' : 'Uma carta de Natal para <em>você</em>'}</h1>
       <p class="ntt-sub">${de ? esc(de) + ' preparou' : 'Alguém preparou'} esta carta com carinho. Ela está guardada como um presente debaixo da árvore e só abre no Natal, à meia-noite.</p>
       <div class="ntt-cd" id="cdown" role="timer" aria-live="off"></div>
       <p class="ntt-dica">Volte aqui à meia-noite do dia 25. Se deixar esta página aberta, a carta abre sozinha.</p>
+      ${previa ? `<button type="button" class="btn btn-primary ntt-ver">🎄 Ver como ela abre no Natal</button>` : ''}
     </div></div>`;
+  if (previa) host.insertAdjacentHTML('beforeend', html); else host.innerHTML = html;
+  const tela = previa ? host.lastElementChild : host.firstElementChild, cd = tela.querySelector('.ntt-cd');
   const caixa = (n, t) => `<span><b>${n}</b><small>${t}</small></span>`;
+  let timer = 0;
   const tic = () => {
-    let r = alvo - Date.now(); if (r <= 0) return location.reload();
+    let r = alvo - Date.now(); if (r <= 0) { if (previa) { clearInterval(timer); tela.remove(); return; } return location.reload(); }
+    if (!tela.isConnected) return clearInterval(timer);
     const d = Math.floor(r / 864e5); r %= 864e5; const h = Math.floor(r / 36e5); r %= 36e5; const m = Math.floor(r / 6e4), sg = Math.floor(r % 6e4 / 1e3);
-    $('#cdown').innerHTML = (d ? caixa(d, d === 1 ? 'dia' : 'dias') : '') + caixa(pad(h), 'horas') + caixa(pad(m), 'min') + caixa(pad(sg), 'seg');
+    cd.innerHTML = (d ? caixa(d, d === 1 ? 'dia' : 'dias') : '') + caixa(pad(h), 'horas') + caixa(pad(m), 'min') + caixa(pad(sg), 'seg');
   };
-  tic(); setInterval(tic, 1000);
+  tic(); timer = setInterval(tic, 1000);
+  if (previa) tela.querySelector('.ntt-ver').addEventListener('click', () => { clearInterval(timer); tela.classList.add('sai'); setTimeout(() => tela.remove(), reduced() ? 0 : 450); });
+  return tela;
 }
 
 /* ----- Início ----- */

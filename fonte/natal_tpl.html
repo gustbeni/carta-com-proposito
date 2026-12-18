@@ -38,8 +38,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Alex+Brush&family=Dancing+Script:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&text=Q&display=swap"><!-- 18/12: só a letra Q (leve), mais bonita na oração -->
 <style>
+/* 18/12 (pedido do dono): o "Q" itálico da Playfair parecia um "2". Em todo o site o Q vem de "Q Bonito": no itálico, o Q da EB Garamond; em pé, o próprio Q da Playfair. Só a letra Q (unicode-range), arquivos de ~1,4 KB dentro do CSS. */
+@font-face{font-family:"Q Bonito";font-style:italic;font-weight:100 900;font-display:block;size-adjust:106%;unicode-range:U+51;src:url(data:font/woff2;base64,d09GMgABAAAAAAXAABQAAAAAC2AAAAVWAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjEbfhwoP0hWQVI8P01WQVI8BmA/U1RBVHwnIgA8L1YRCAqCIIIVCwgAMIIIATYCJAMMBCAFiEwHIBv1CcjEh3DTf3cJAa8xGLI2VaNqTmEu9LsIMnHP9nud7RK+V92m3d7356XjvXSyw9pbg1AgHIdawy7LodwUWuHxzXfj1T8nhklvZBYCxU6AgEEQTxDF82qnwnJabS1dk43s3Q+ADDHIBJtfWF4Pfd8S8zj0Q+aBMejHeyyT0IMlSf5SRo0NmCchMZbpYiGFxGHZRQFIvFHftQ0h4I9ZPxbG1mE1tnSWRvYGIQiUPUczKpcaMYsYAQzIqxeGyywl9HRWy83FHOUujfQ0p27jrMU8tdOyeHjIctuiR7JZExKzKqi0eJQqyT0QAdRGm4VjKGvPwDjphAlnJU6vhn2IRznHcR+qBwv6sQY8apgzt52YwWrJRh7k6UnLPdQG5p8MioZO1OBUaADooqFhyzCMWHrGCa5SwIgQxCMb5YvrpERO7kEF/UKSDqIgF7duJW3erLre4MbwbHM0CVTdwn2DbzZXusPzbh7+cTGIXyYBeRzPqGVWLbPcNAd8eZZSL0fpNmG/8A4hEbP7KD1qiCBjZO7hXQrMAm2G7HsIJYy+6EpYIrNuRi1HxPxaiYRI40uIzLYIAtzIKcmz3Fr3uOy6cZkF4r8Flm2RM0raq2QUMzZn6mdOme0F9QMvyGwPkTWf/+5yBbtcLrLG6ZTZ7Ha7HasdDvncnDbZ9oLM5nSSNS6XSz7ncGC13V7/id1eH/Twy/I5R8qnDvnc7+EPP/yg+pE3PvklY9s92zpiI6wR8FEmdEX98kpLoMnjwgeHRqWSWLF8y41ifY62pTVk48bSj6aj+cb8pOS4ZlNRU9yUYXFqdFBrW1oVp6j2Zd/3qBkqjLUUFMfe37v8nrLuyoHCWEtBXsxcz7KSqNdLwhoDs70Kv1+njGj1bTzRFBXIR3BLnilJnN7/hi8AAARPN2t8MHbvaSpMwpqN1UlmUzxHxBJKKWXPmm4GubNVJE+J87aP3hVZBu2tM4f3Hj9x+uy5s2fPHj9+/Ojh/bt3HNv966+/br2smu8XHBIcHKw+8cd/+1Z/yP5Dx69ePHz48CWRnFy+JZfLrx87oj90YN++K6KIVFNCdl5+ekqcKSk7Nyc7KdwH0jURJ09evH6LUkooIwiCRCKVymQKhbcpyugtOXfu3IkDu3cfOEG8PD3VGuH2WtG1q4JMJV7LiqXk8tW1WobjOHeDwaCZp/Px8VlgDAgwajzZSyfXYe52Ud9qRK5Zl9iX/+h9/MGKLrf0SxKGOeqbnRrz5+2Th5u7U29/fftt6Q/MdlBwCa6Eo8/009LLt7+++Zj0B+YoSfyP3sSQi8igHyEavyT3QoYWQksLIU55ymi/ej4J+mSKrNTXfUbHt0CgoY1AoaClwCCZegKLAHIaRNATO3DwI+/5VEgky2MIoCDTmwjdIUJjYwgDPWkEFlEkBETwJjLgYMJWEEOD70CCMDwCUvBYDDLEI9/IZ5OAKKDwBFDCHXpQQQLPt7rBE0ABFsMCM3qQiymMo7+dWIcBTGBk315h77/IignUYgBDsKqZPTCjALkoWn9XDyYwhUn0I5JUl2jdo44bQd+V7Xi/It2KJOvWd1k+S6KXPb9mqiVyLIlccm4ZCmnCAGQIwxrLqRZMYxapiHYzpzCNAUxikDpricajnzKLAURhCmYMzWIJvb1RzJgFXrmKRyyiEIMYxPXbnvfLzG5R5G9NQzUGUYB+pI24rFArjMF57BqWwMz+YR4mxCAWSeBRj2EM6FXNT6phVjKKAWCvmhxY5UNBTp8FjxApa4YwcvUqK3oRhT5MYUJg7FvTg4XS8PQYut/tHM2vOxYmhP7Jzyec/uNP4QmYkAE=) format("woff2")}
+@font-face{font-family:"Q Bonito";font-style:normal;font-weight:100 900;font-display:block;unicode-range:U+51;src:url(data:font/woff2;base64,d09GMgABAAAAAAT4ABIAAAAACwAAAASSAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbaBwoP0hWQVI8BmA/U1RBVIEOADwvYBEICoIAgXILCAAwgSIBNgIkAwwEIAWKBgcgG7MJyASe59+z/7VPkg6gDMWLTgeu7rP1J7FHc2r7Bd+otg6vwELXqvYSvv2IfhkAKkQfFeEGapJI6Qk7oeYnpNxTnKGd+lVIwznhJqsRwJ/IFJ9Ujxs+9yWNElRbR98YgRt7XFvQir6P9q5YsW5zbOGNwTZfxwdvxFRmxhtFsEtnIpGhZrlCzfmSQQZFIBQ9jYZzSA/EQWc41QpBQ9R6HnUOXNuvfeLzoruJJnhaV61yOgaoE9VU2NA7ul0WCJcyKuNwYMuNayvBjrGuyscxGdZrPEZUP45/TOu8zUNKqadNDUgjQZnIi3ktT0Ptt7zi4rBk1bVnQwLMy4EkkkMFLQwwc4pblYicDuphYROi5NcZaSwVOKnvDhmaKVm0o5HaqSRQIVIbkAluxpGkk8UsqLgwGVZUNmOejz23YxQsBV+jmXAs+ArwnI6tTFP32kUWI+IlyvzVdnuLBrKafT6iiwmLrxjIc1T8xIJsFX9/xOMhyPg0ZmFG8xDAtxlwXUA9+FZdzwoOPsji77XHXw/YjLj49qzrX/U98fXXe849N/Lqu31PvFaO8Dup/L6XXqqMuPr++9Oeee01v5PeOPCk117j8Ff3ekGOeOON8RNffZXD1//kN+SI119Psur6g/o5CY7nHXwT+dn9nxebTXGl5XtTVot/3XNXU8Z94eEX+EZUpO5XXWXbG/Ty7Xe9GeOO2AzK7BrJjiyN3HXq+MDlzp2h606bn9916vjAFY6d4etOnZ8Kad41XXbJylrNxYtj9c27pssuXV6vucg6BgDCk2VDvGhK7JfV0tLE4feOp20iMwOp8N6wtLzd0JejmmZo+j9iaEplxCVlJEeEBiXFhwZFhkdEhIeFhUckRVQ3ldfmRE8t//9DzdC85a/4CaO2Lv3f338/0uf//xD+/f1vfI80vOOKazpaTuRwwRsDOJzPjzgKAaT0z+TJjZFdQXW/eWvalwCvJwz2AbzXdOVf///mCdIf0o8DLCgkqc/Fxhf//+3/Yf2h+0ir3tJUCXXqM8r56+7K1rgIL47b4zDSF3ujJPae3aT7gKSp52c1sE11PYAiUF0IGi1qCnSKVBYYxKpAsFAgHyYDKZObiwT85fIT4m6NKPzlbACNYDkadLzlYDAIlTWw4Cu7wYsqyQJvKvgZfKjhfvClhGPBjzp6wJ8yIiEAf3zNwOArGGGbTfawRTeuIHuDVawMTe3hAJaC2CoO2mwnOxt2HC7yacncsrIOT7WzPy4c7KEld2+DRaojPfhuj2Jjk1UU62eLbrnZNGxELOPeeNKhzT6CtdGe7HZRvjSJjVWWWcHVLnWxQw2FwVdOrDhYZQcXTgrgL1llgwK2cbBMIYN00Md5T6YzE9hwOPntbbYwKaaAEoooDc4yoZq5A3U/a+lgjC5qeeyxcCjqnla2DR2ghqIUmTZWTCXmVVewYQp4aQgH26xhw4oXzbhVR0UXnJhkXQHuDMUyqzt73OzNyHoXiEKszoQbpwC+rOnZheTV8tdmk4fJfu4URREvOdhnLlrquC7IyxywtCnpcimhmWKVr4MTz8V/OjsrAAAA) format("woff2")}
+
 :root{
   /* Layout: uma pergunta por tela, barra fixa embaixo; no desktop a prévia ao vivo fica num celular à direita.
      Direção: carta de ouro sobre veludo. Fundo roxo avermelhado, letras douradas, selo de cera (Ct 8:6). */
@@ -65,11 +68,11 @@
   --bg1:#5E1238; --bg2:#2A0718; --bg3:#9A2A5E; --liner:rgba(236,193,107,.38);
   --heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.2s-8.6-5.3-8.6-11.3A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.6 3.3c0 6-8.6 11.3-8.6 11.3z'/%3E%3C/svg%3E");
   --star:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
-  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-display:"Q Bonito","Playfair Display", Georgia, "Times New Roman", serif;
   --f-text:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-ui:"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-script:"Alex Brush", "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
-  --f-verse:"Playfair Display", Georgia, serif;
+  --f-verse:"Q Bonito","Playfair Display", Georgia, serif;
   --f-ink:"Dancing Script", "Segoe Script", "Apple Chancery", cursive;
   /* ouro de espelho: claro em cima, uma linha escura no meio (o "horizonte") e o reflexo embaixo */
   --mirror:linear-gradient(180deg,#FFF8DC 0%,#F9E29A 24%,#E7BA55 45%,#7E4D0E 50%,#C28A2B 55%,#F4D27A 74%,#FFF0BE 90%,#B98428 100%);
@@ -2035,7 +2038,6 @@ body::before{background:#2A0309}
 .ed-txt{margin:0;font:italic 400 clamp(26px,7.6vw,32px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))} /* 17/12: mesma fonte dos versículos */
 .ed-txt .wd{display:inline-block;white-space:nowrap}
 .ed-txt .ch{animation-name:edLetra;animation-duration:.7s}
-.ch.q{font-family:"EB Garamond","Playfair Display",Georgia,serif;font-style:italic;font-size:1.06em} /* 18/12: o "Q" em pé ficava feio na oração; agora é o Q itálico elegante da EB Garamond (pedido do dono) */
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
 .ed-pedido{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
 .ed-pedido .nt-sub{margin:0}
@@ -2343,6 +2345,7 @@ body::before{background:#2A0309}
 
 /* 17/12: carta por partes, igual à carta do site: uma parte por vez, entrando com brilho, e o "Continuar" */
 html.por-partes .nt-dentro > .nt-sec.np-espera{display:none}
+html.por-partes .nt-dentro{overflow-y:clip} /* 18/12: a animação de entrada não aumenta a página (a tela não passava do ponto e voltava) */
 html.por-partes .nt-desce{display:none}
 .np-folga{height:24px}
 html.com-barra .np-folga{height:120px}
@@ -3230,6 +3233,12 @@ const Trilha = (() => {
       if (pronto) tocar();
       setTimeout(conferir, 1800);
     },
+    /* 18/12: o 1º toque em qualquer lugar depois da abertura liga a música escolhida, se ela ainda não está tocando (como na carta Padrão) */
+    ligar() {
+      if (modo === 'none') return;
+      if (modo === 'natal') { if (!Musica.tocando) Musica.tocar(); else if (Musica.mudo) Musica.acordar(); return; }
+      this.iniciar();
+    },
     /* abaixa enquanto toca a voz gravada */
     baixo(on) {
       if (modo === 'natal') return Musica.baixo(on);
@@ -3967,6 +3976,8 @@ const Som = (() => {
   else {
     new IntersectionObserver(es => es.forEach(e => { const ia = rodando; rodando = e.isIntersecting; if (rodando && !ia) { ultimo = 0; ledT0 = performance.now() / 1000 + .3; Som.acende(); requestAnimationFrame(quadro); } }), { threshold: .35 }).observe(box);
   }
+  /* 18/12: quando a parte aparece, a árvore já entra desenhada, com as fotos no lugar (antes as fotos ficavam no canto e pulavam para o lugar) */
+  addEventListener('resize', () => requestAnimationFrame(t => { if (!rodando && box.offsetWidth) desenha(t); }));
 
   /* arrastar para girar */
   let x0 = 0, xa = 0, ta = 0, moveu = false;
@@ -4287,7 +4298,9 @@ const Som = (() => {
   let cur = -1, ultimo = 0;
   secs.forEach(x => x.classList.add('np-espera'));
   const topo = 0; /* 17/12: a parte começa no alto da tela (sem pedaço da parte de cima aparecendo) */
-  const irPara = el => scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - topo), behavior: reduz ? 'auto' : 'smooth' });
+  /* 18/12: a posição vem do lugar real da parte (sem a animação de entrada), para a tela parar exatamente no ponto e não voltar depois */
+  const topoReal = el => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const irPara = el => scrollTo({ top: Math.max(0, topoReal(el) - topo), behavior: reduz ? 'auto' : 'smooth' });
   const verBotao = b => { const r = b.getBoundingClientRect(), lim = innerHeight - (rapido ? 84 : 40); if (r.bottom > lim) scrollBy({ top: r.bottom - lim, behavior: reduz ? 'auto' : 'smooth' }); };
   function botao(host, ao, cls) {
     const w = document.createElement('div'); w.className = 'l-next-wrap' + (cls ? ' ' + cls : '');
@@ -4349,6 +4362,9 @@ const Som = (() => {
       comeca = botao(cv, ir, 'nt-comeca');
       /* 18/12: com música do YouTube/Spotify, este Continuar vira o botão dourado "Começar a música", igual à carta Padrão (pedido do dono) */
       if (Trilha.depois) { const b = comeca.querySelector('.l-next'); b.classList.add('l-next-musica'); b.innerHTML = '<b class="lnm-brilho" aria-hidden="true"><i></i><i></i><i></i></b>' + Trilha.NOTA + '<span>Começar a música</span>'; }
+      /* 18/12: depois do som da abertura, um toque em qualquer lugar já começa a música (pedido do dono) */
+      const toque = () => { removeEventListener('pointerup', toque, true); try { Trilha.ligar(); } catch (e) {} };
+      addEventListener('pointerup', toque, true);
     }, reduz ? 0 : 1400);
   }).observe(cv, { attributes: true, attributeFilter: ['class'] });
   /* 17/12: parte fora da tela fica com as animações paradas (leve como a carta Padrão); voltam quando aparece de novo */
