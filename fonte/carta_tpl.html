@@ -4170,9 +4170,11 @@ function emailSheet() {
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
   let valor = comRisco(precoFinal(S.plano, S.extras)); const prem = S.plano === 'premium' && !editavel();
-  /* 18/12 (pedido do dono): na Natalina, a voz gravada aparece aqui com o valor; desmarcando, ela sai e não é cobrada */
-  const vozLinha = S.plano === 'natal' && !editavel() && (audioOk(S.au) || (ui.auTirada && audioOk(ui.auTirada.au)))
-    ? `<label class="fz-voz"><input type="checkbox" id="fzVoz"${audioOk(S.au) ? ' checked' : ''}><span class="fz-voz-t"><b>🎙️ Mensagem na sua voz</b><small>Fica embaixo do pergaminho. Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(AUDIO_NATAL)}</span></label>` : '';
+  /* 18/12 (pedido do dono): a voz aparece aqui com o valor sempre que ela está sendo cobrada (gravada ou só marcada), em qualquer carta;
+     desmarcando, ela sai e não é cobrada. Antes só aparecia na Natalina com a voz já gravada, e o valor subia sem a pessoa ver por quê */
+  const vozCobrada = () => !!S.au || (S.extras || []).includes('audio');
+  const vozLinha = !editavel() && (vozCobrada() || ui.auTirada)
+    ? `<label class="fz-voz"><input type="checkbox" id="fzVoz"${vozCobrada() ? ' checked' : ''}><span class="fz-voz-t"><b>🎙️ Mensagem na sua voz</b><small>${audioOk(S.au) || (ui.auTirada && audioOk(ui.auTirada.au)) ? 'Fica embaixo do pergaminho. ' : ''}Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(audioPreco())}</span></label>` : '';
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   /* 14/12 (rascunho): no topo, a miniatura da carta (foto + nome) e as garantias, para dar segurança antes de pagar */
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
@@ -4205,8 +4207,8 @@ function emailSheet() {
   card.querySelectorAll('[data-shpay]').forEach(b => b.addEventListener('click', () => { S.pay = b.dataset.shpay; save(); atualizar(); refreshBar(); }));
   const fv = card.querySelector('#fzVoz');
   if (fv) fv.addEventListener('change', () => {
-    if (fv.checked) { if (ui.auTirada) { S.au = ui.auTirada.au; S.auSo = ui.auTirada.auSo; S.auModo = ui.auTirada.auModo; ui.auTirada = null; } etapa('fin-voz-voltou'); }
-    else { ui.auTirada = { au: S.au, auSo: S.auSo, auModo: S.auModo }; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.extras = (S.extras || []).filter(k => k !== 'audio'); etapa('fin-voz-tirou'); }
+    if (fv.checked) { if (ui.auTirada) { S.au = ui.auTirada.au; S.auSo = ui.auTirada.auSo; S.auModo = ui.auTirada.auModo; if (ui.auTirada.ex && !(S.extras || []).includes('audio')) S.extras = (S.extras || []).concat('audio'); ui.auTirada = null; } etapa('fin-voz-voltou'); }
+    else { ui.auTirada = { au: S.au, auSo: S.auSo, auModo: S.auModo, ex: (S.extras || []).includes('audio') }; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.extras = (S.extras || []).filter(k => k !== 'audio'); etapa('fin-voz-tirou'); }
     save(); atualizar(); refreshBar();
   });
   /* 29/11 (rascunho): sem e-mail nesta janela; a carta abre aqui e fica no Meu acesso deste aparelho */
