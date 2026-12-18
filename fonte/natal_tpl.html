@@ -38,6 +38,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Alex+Brush&family=Dancing+Script:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&text=Q&display=swap"><!-- 18/12: só a letra Q (leve), mais bonita na oração -->
 <style>
 :root{
   /* Layout: uma pergunta por tela, barra fixa embaixo; no desktop a prévia ao vivo fica num celular à direita.
@@ -2034,7 +2035,7 @@ body::before{background:#2A0309}
 .ed-txt{margin:0;font:italic 400 clamp(26px,7.6vw,32px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))} /* 17/12: mesma fonte dos versículos */
 .ed-txt .wd{display:inline-block;white-space:nowrap}
 .ed-txt .ch{animation-name:edLetra;animation-duration:.7s}
-.ch.q{font-style:normal} /* 17/12: o "Q" itálico da Playfair parecia um "2"; fica em pé (pedido do dono) */
+.ch.q{font-family:"EB Garamond","Playfair Display",Georgia,serif;font-style:italic;font-size:1.06em} /* 18/12: o "Q" em pé ficava feio na oração; agora é o Q itálico elegante da EB Garamond (pedido do dono) */
 @keyframes edLetra{from{opacity:0;transform:translateY(-.3em)}to{opacity:1;transform:none}}
 .ed-pedido{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
 .ed-pedido .nt-sub{margin:0}
@@ -2347,7 +2348,9 @@ html.por-partes .nt-desce{display:none}
 html.com-barra .np-folga{height:120px}
 /* 17/12: cada parte ocupa a tela toda, sem faixas escuras nem linhas embaixo (pedido do dono); na prévia o conteúdo
    desvia do Voltar/Exemplo em cima e do botão de baixo, mas o fundo e os efeitos vão até a borda */
-html.por-partes .nt-dentro > .nt-sec{min-height:100vh;min-height:100svh;box-sizing:border-box;justify-content:center;border-bottom:0}
+html.por-partes .nt-dentro > .nt-sec{min-height:100vh;min-height:100svh;box-sizing:border-box;justify-content:center;border-bottom:0;background-origin:border-box}
+/* 18/12: o lugar do Continuar fica guardado desde o começo; assim a parte não sobe quando ele aparece (a árvore pulava; pedido do dono) */
+html.por-partes .nt-dentro > .nt-sec:not(.nt-fim):not(:has(> .l-next-wrap)){border-bottom:68px solid transparent}
 html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:86px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 @media (max-height:760px){html.por-partes.com-barra .nt-dentro > .nt-sec{padding-top:64px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}} /* 17/12: celular de tela pequena (pedido do dono) */
@@ -2659,8 +2662,6 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       </div>
     </div>
 
-    <!-- estrela cadente que cruza o céu por trás da carta -->
-    <div class="nt-cadentes" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div>
 
     <!-- os três reis magos seguem a estrela pelo deserto -->
     <div class="nt-deserto" aria-hidden="true">
@@ -2672,12 +2673,7 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
       </div>
     </div>
 
-    <svg class="nt-star" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#F6D98C"/><stop offset="1" stop-color="#C99236"/></linearGradient></defs>
-      <path d="M50 2L55 43L68 32L58 46L96 50L58 54L68 68L55 57L50 98L45 57L32 68L42 54L4 50L42 46L32 32L45 43Z" fill="url(#sg)"/>
-      <circle cx="50" cy="50" r="5" fill="#FFFDF2"/>
-    </svg>
-    <p class="cv-kicker">Uma carta para</p>
+    <!-- 18/12: sem a estrela de cima, as estrelas cadentes do fundo e o "Uma carta para": só o nome (pedido do dono) -->
     <h2 class="cv-name gold-t shine">Ana</h2>
 
     <div class="env" data-state="closed" data-lock="off" id="env">
