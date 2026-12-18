@@ -2641,9 +2641,8 @@ function bindLetter(root, L, mode, hooks = {}) {
     else if (s.dataset.step === 'next') later(() => { const b = nextBtn(s); if (b) b.hidden = false; }, reduced() ? 0 : delayFor(s));
     if (s.dataset.step === 'end') later(() => rain(hooks.host), 700);
     if (hooks.rapido) {
-      /* prévia de exemplo: a roleta gira e a câmera dispara sozinhas */
+      /* prévia de exemplo: a câmera e a cabine disparam sozinhas; a roleta espera a pessoa tocar em girar (18/12, pedido do dono) */
       const auto = sel => later(() => { const b = s.querySelector(sel); if (steps[cur] === s && !s.dataset.done && b) b.click(); }, 900);
-      if (s.id === 's-wheel') auto('.wheel-btn');
       if (s.id === 's-final') auto('.camera');
       if (s.id === 's-booth') auto('.bt-cab');
       const dica = hooks.host && hooks.host.querySelector('.vw-dica');
