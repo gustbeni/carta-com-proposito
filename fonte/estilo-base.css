@@ -2618,6 +2618,15 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .nc-card .nc-s{max-width:185px;font-size:9px;line-height:1.3}
 .nc-card .nc-cta{margin-top:3px;height:24px;padding:0 12px;font-size:10px}
 .nc-card .nt-sn b{font-size:8px}
+/* 18/12: 20% maior (pedido do dono): de cerca de 203x121 para 244x145 */
+.nc-wrap{margin:0 0 12px}
+.nc-card{width:min(70%,258px);gap:4px;padding:10px 11px 10px;border-width:2px;border-radius:14px}
+.nc-card .nc-novo{padding:2px 8px;font-size:9px}
+.nc-card .nc-t{gap:5px;font-size:17.4px}
+.nc-card .nc-arv{font-size:16.8px}
+.nc-card .nc-s{max-width:222px;font-size:10.8px;line-height:1.3}
+.nc-card .nc-cta{margin-top:4px;height:29px;padding:0 14px;font-size:12px}
+.nc-card .nt-sn b{font-size:9.6px}
 
 /* 18/12: Natalina: aviso da voz no passo Mensagem e linha da voz (com caixinha para tirar) no Finalizar presente */
 .nt-voz-dica{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:11px 13px;border:1px solid rgba(243,210,122,.45);border-radius:14px;background:rgba(243,210,122,.08);font:500 13.5px/1.45 var(--f-ui);color:#FBE9C6;text-align:left}
