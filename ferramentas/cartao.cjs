@@ -16,9 +16,10 @@ const arq = { 'script.ttf': F + 'GreatVibes-Regular.ttf', 'sans.ttf': K + 'Instr
   await p.route('**/__f/*', r => r.fulfill({ status: 200, contentType: 'font/ttf', body: fs.readFileSync(arq[r.request().url().split('/').pop()]) }));
   await p.route('**/e.gif*', r => r.fulfill({ status: 204 })); await p.route('**/api/**', r => r.fulfill({ status: 200, body: '{}' }));
   await p.goto('http://localhost:8765/'); await p.waitForTimeout(800);
-  const png = await p.evaluate(async ({ id, nome, tema, mat }) => {
+  const natal = !!process.env.NATAL; // NATAL=1: cartão da Carta Natalina
+  const png = await p.evaluate(async ({ id, nome, tema, mat, natal }) => {
     window.QRCode = function () { this._oQRCode = { getModuleCount: () => mat.length, isDark: (r, k) => !!mat[r][k] }; }; window.QRCode.CorrectLevel = { H: 2 };
-    const q = qrCoracao('x', 1440); return await Art.card({ to: nome, theme: tema, initial: nome[0] }, q);
-  }, { id, nome, tema, mat });
+    const q = qrCoracao('x', 1440); return await Art.card({ to: nome, theme: tema, initial: nome[0], natal }, q);
+  }, { id, nome, tema, mat, natal });
   fs.writeFileSync(out, Buffer.from(png.split(',')[1], 'base64')); console.log(out); await b.close();
 })();
