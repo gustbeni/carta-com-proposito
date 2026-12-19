@@ -3008,15 +3008,13 @@ function abrirNatal(L, opt = {}) {
   window.addEventListener('message', aoAbrir);
   viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; };
   const c = $('#vwClose'); if (c) c.addEventListener('click', () => { closeViewer(); if (opt.onClose) opt.onClose(); });
-  /* 19/12 (pedido do dono): sem a página "Sua carta ficou linda" na Natalina: a prévia fica aberta por baixo do "Finalizar presente" e do "Editar" */
-  ui.natalBase = !!opt.ficaAberta;
-  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { if (!opt.ficaAberta) closeViewer(); opt.onBuy && opt.onBuy(); });
-  const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { if (!opt.ficaAberta) closeViewer(); opt.onEdit && opt.onEdit(); });
+  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { closeViewer(); opt.onBuy && opt.onBuy(); });
+  const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { closeViewer(); opt.onEdit && opt.onEdit(); });
   const create = $('#vwCreate'); if (create) create.addEventListener('click', () => { closeViewer(); opt.onCreate && opt.onCreate(); });
   setTimeout(() => { try { fr.focus(); } catch (e) {} }, 300);
 }
 function closeViewer(silent) {
-  const v = $('#viewer'); ui.natalBase = false;
+  const v = $('#viewer');
   if (viewerCleanup) { viewerCleanup(); viewerCleanup = null; }
   if (musicOff) { musicOff(); musicOff = null; }
   Music.stop(); Som.parar(true); AbSom.parar(true);
@@ -4550,13 +4548,12 @@ function openExample(plano) {
 }
 /* 14/12 (pedido do dono): sem a tela de pagamento (checkoutView). Quem toca em enviar fica na carta pronta e já abre o "Finalizar presente" */
 function irPagar() { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } etapa('tela-de-pagamento'); setTimeout(() => pay(), 250); }
-const natalSemPronta = () => S.plano === 'natal' && !editavel() && !(pedido && pedido.pago);
 function openPreview(withBuy) {
   etapa('previa-da-propria-carta');
-  const L = resolveLetter(S), fica = withBuy && natalSemPronta();
-  openViewer(L, { mode: 'preview', buy: withBuy, ficaAberta: fica, onClose: fica ? () => go(ultimoPasso(), 'back') : null, buyLabel: editavel() ? 'Salvar as mudanças' : '',
+  const L = resolveLetter(S);
+  openViewer(L, { mode: 'preview', buy: withBuy, buyLabel: editavel() ? 'Salvar as mudanças' : '',
     onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } irPagar(); },
-    onEdit: () => { if (S.view === 'ready' || fica) openEditSheet(); } });
+    onEdit: () => { if (S.view === 'ready') openEditSheet(); } });
 }
 
 /* ----- Navegação ----- */
@@ -4705,8 +4702,6 @@ function render(dir) {
   if (S.view === 'checkout') { S.view = 'ready'; save(); } /* 14/12: a tela de pagamento saiu */
   document.querySelectorAll('.desca-pill').forEach(e => e.remove());
   const scr = $('#screen');
-  if (ui.natalBase && (S.view !== 'ready' || naAcesso())) closeViewer(true); /* 19/12: saiu da Natalina pronta (editar um passo, pago): fecha a prévia que ficava por baixo */
-  if (S.view === 'ready' && !naAcesso() && natalSemPronta()) setTimeout(() => { if (S.view === 'ready' && !naAcesso() && natalSemPronta() && $('#viewer').hidden && $('#sheet').hidden) openPreview(true); }, 60); /* 19/12: voltou para a Natalina pronta (ex.: recarregou a página): mostra a prévia no lugar da página */
   if (!naAcesso()) etapa(S.view === 'step' ? 'p' + String(S.step + 1).padStart(2, '0') + '-' + ((STEPS[S.step] || {}).id || '') : ({ ready: 'carta-pronta', checkout: 'tela-de-pagamento' })[S.view] || S.view);
   if ((S.view === 'ready' || S.view === 'checkout') && !naAcesso() && !(pedido && pedido.pago)) { setTimeout(preSubirFotos, 600); setTimeout(aquecerPagamento, 900); }
   document.body.classList.toggle('na-acesso', naAcesso());
