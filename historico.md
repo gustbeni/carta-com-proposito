@@ -561,3 +561,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 18/12 noite: Voz antes de pagar em toda carta (pedido do dono): no passo Mensagem aparecem Escrever / Só a voz / Os dois, sem preço; o valor só aparece no Finalizar, marcado, com a caixinha para tirar; a voz segue junto se a pessoa mudar para a Natalina. Guardado sem publicar.
 - 18/12 noite: A voz saiu da lista de adicionais da Padrão (pedido do dono): ela fica só no passo Mensagem e é cobrada no Finalizar. Guardado sem publicar.
 - 18/12: Publicado: voz no passo Mensagem em toda carta (cobrada no Finalizar) e fora da lista de adicionais.
+- 19/12 0h30: carta MjZOkpx05Yhw (cartão de 28,98, 0h19 Brasília, operação 195065771783) ligada ao e-mail do cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono, para ele editar. **Publicado.**
