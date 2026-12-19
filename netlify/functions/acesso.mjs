@@ -17,6 +17,7 @@ const ACESSO_MANUAL = {
   "410d180616e55209dbaf17f2e4db94099bda2fa18132ea261c3d5103eb2e2db9": ["la2XmAEJr-4L"], // 14/12: carta da Maddalena (Pix de 30,98, 10h50 Brasília)
   "af2ca18622e72d8012fb33916f2c2bdeb444d998719e3e6499f902ce217fc68c": ["rw2OJDL9nANG"], // 16/12: carta do Mateus (cartão de 23,99, 21h50 Brasília)
   "ec3239c1e915dbc1d9d3bcbd9fe79fa62ed6b01fb17364868b65873ea2cd1515": ["MjZOkpx05Yhw"], // 19/12: cartão de 28,98 (0h19 Brasília, operação 195065771783)
+  "8e44bee47aa640e4ed5312bff6dc2fc5e5f69b4f56fb62f264e44e05cf261cfc": ["qVQRWRmHmx2D"], // 19/12: Pix de 28,98 (16h21 Brasília, operação 195179598301)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 

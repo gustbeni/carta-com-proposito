@@ -567,3 +567,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 19/12: Caixa de presente da Natalina balança para um lado e para o outro (e sobe e desce), igual ao pote dos motivos, fechada e aberta. Guardado sem publicar.
 - 19/12: Desfeito a pedido do dono: a página "Sua carta para Ana ficou linda" voltou na Natalina (como era antes). Nada publicado.
 - 19/12: Publicado: caixa de presente nova da Natalina (foto pula grande, fecha bonito, balança igual ao pote).
+- 19/12 16h30: acesso manual (Meu acesso) para a carta qVQRWRmHmx2D, Pix de 28,98 das 16h21; publicado.
