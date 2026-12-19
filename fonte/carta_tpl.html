@@ -1909,9 +1909,15 @@ const Gravador = {
     this.erro = '';
     if (!this.pode()) { this.semMic = true; etapa('audio-sem-suporte' + (this.app() ? '-' + this.app().toLowerCase() : '')); return this.pintar(); }
     let falha = null;
+    /* 18/12: o site pede ao iPhone para tocar som "como mídia" (contra o som travado no Instagram), e nesse modo o iPhone bloqueia o microfone
+       (InvalidStateError). Na hora de gravar, avisa que vai gravar; ao terminar, volta para mídia. Se ainda falhar, tenta no modo automático. */
+    const sessao = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
+    sessao('play-and-record');
     try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
     catch (e) { falha = e; }
     if (falha && falha.name !== 'NotAllowedError' && falha.name !== 'SecurityError') { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } } /* alguns celulares recusam os ajustes de som; tenta o pedido simples */
+    if (falha && falha.name === 'InvalidStateError' && navigator.audioSession) { sessao('auto'); try { await new Promise(r => setTimeout(r, 300)); this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } }
+    if (falha) sessao('playback');
     if (falha) { this.semMic = true; etapa('audio-sem-mic-' + String(falha.name || 'erro').slice(0, 24) + (this.app() ? '-' + this.app().toLowerCase() : '')); return this.pintar(); }
     this.semMic = false;
     try { Music.stop(); } catch (e) {}
@@ -1935,7 +1941,7 @@ const Gravador = {
     try { if (this.rec && this.rec.state !== 'inactive') this.rec.stop(); } catch (e) {}
     if (descartar) { this.fechar(); this.estado = 'parado'; }
   },
-  fechar() { try { (this.stream && this.stream.getTracks() || []).forEach(t => t.stop()); } catch (e) {} this.stream = null; },
+  fechar() { try { (this.stream && this.stream.getTracks() || []).forEach(t => t.stop()); } catch (e) {} this.stream = null; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} },
   /* vídeo gravado pela câmera: tira só o som (fica leve, até 1 minuto); se o celular não conseguir, manda o vídeo e o Cloudinary entrega só o som em mp3 */
   async extrair(arq) {
     const AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC || !OAC) return null;
