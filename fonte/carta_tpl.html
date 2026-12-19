@@ -378,7 +378,7 @@ const extrasValidos = (plano, ex, legado) => {
 const temRec = (src, k) => { if (src.plano === 'natal') return (k === 'vit' || k === 'audio') && (src.extras || []).includes(k); if (src.plano === 'premium') return true; const v = extrasValidos(src.plano, src.extras, src.legado); return v.includes(k) || (k === 'fotos' && v.includes('cine')); };
 /* posições das polaroides no rascunho: 0-2 da carta, 4-6 do adicional (ou Premium), 14 a 4ª foto da abertura de cinema */
 const polIdx = src => src.plano === 'natal' ? [0, 1, 2, 3, 4, 5, 6] : src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src, 'cine') ? [0, 1, 2, 4, 5, 6, 14] : temRec(src, 'fotos') ? [0, 1, 2, 4, 5, 6] : [0, 1, 2];
-const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine')) && !(e.id === 'audio' && audioOk(S.au) && !editavel())); /* 18/12: voz já gravada na Mensagem: sai da lista (a cobrança aparece no Finalizar) */ /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
+const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine')) && !(e.id === 'audio' && !editavel())); /* 18/12 (pedido do dono): a voz saiu da lista de adicionais; ela é gravada na Mensagem e cobrada no Finalizar */ /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
 /* 09/12: "para sempre" também na Premium, por 2,99 (VIT_PREMIUM no servidor) */
 const VIT_PREMIUM = 2.99;
 const precoTotal = (plano, ex) => plano === 'natal' ? Math.round((PRICE_NATAL + ((ex || []).includes('vit') ? VIT_NATAL : 0) + ((ex || []).includes('audio') ? AUDIO_NATAL : 0)) * 100) / 100 : plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0) + ((ex || []).includes('audio') ? 2.99 : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
@@ -3290,6 +3290,7 @@ const VIEWS = {
       <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${NATAL_VENDA ? `<button class="btn w nt-mudar" id="mudarNatal"><span class="nc-novo">Novidade</span><span>🎄 Quero mudar para a Carta Natalina</span></button>` : ''}</div>`;
   },
   adicionais() {
+    if (!editavel() && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.extras = S.extras.filter(k => k !== 'audio'); save(); } /* 18/12: a voz saiu desta lista: tira a marca antiga sem gravação */
     return `<p class="eyebrow">Adicionais ✨</p>
       <h1 class="h1" tabindex="-1">Deixe a sua carta ainda mais <em>especial</em></h1>
       <p class="sub">Marque o que quiser colocar na sua carta Padrão. É opcional: se não quiser nada, é só continuar.</p>
@@ -4588,6 +4589,7 @@ function next() {
     if (!st.ok()) return;
     if (st.id === 'adicionais' && !editavel()) setTimeout(() => avisoSilencioso('_pronta'), 350);
     /* 07/12: marcou a voz nos adicionais: o "Continuar" leva para gravar, e de lá segue para a frente */
+    if (st.id === 'adicionais' && !editavel() && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.extras = S.extras.filter(k => k !== 'audio'); save(); } /* 18/12: a voz não está mais na lista: tira a marca antiga sem gravação */
     if (st.id === 'adicionais' && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-lista-gravar'); return go(idxPasso('mensagem'), 'fwd'); }
     if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */

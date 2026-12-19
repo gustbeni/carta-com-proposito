@@ -559,3 +559,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 18/12 noite: Voz no iPhone corrigida: o modo "tocar como mídia" (17/12, contra som travado no Instagram) bloqueava o microfone (InvalidStateError, 10 vezes hoje no Instagram); agora o site avisa o iPhone que vai gravar e depois volta ao normal. Guardado sem publicar.
 - 18/12: Publicado: voz no iPhone liberada na hora de gravar.
 - 18/12 noite: Voz antes de pagar em toda carta (pedido do dono): no passo Mensagem aparecem Escrever / Só a voz / Os dois, sem preço; o valor só aparece no Finalizar, marcado, com a caixinha para tirar; a voz segue junto se a pessoa mudar para a Natalina. Guardado sem publicar.
+- 18/12 noite: A voz saiu da lista de adicionais da Padrão (pedido do dono): ela fica só no passo Mensagem e é cobrada no Finalizar. Guardado sem publicar.
