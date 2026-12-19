@@ -562,3 +562,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 18/12 noite: A voz saiu da lista de adicionais da Padrão (pedido do dono): ela fica só no passo Mensagem e é cobrada no Finalizar. Guardado sem publicar.
 - 18/12: Publicado: voz no passo Mensagem em toda carta (cobrada no Finalizar) e fora da lista de adicionais.
 - 19/12 0h30: carta MjZOkpx05Yhw (cartão de 28,98, 0h19 Brasília, operação 195065771783) ligada ao e-mail do cliente no Meu acesso (hash em ACESSO_MANUAL), a pedido do dono, para ele editar. **Publicado.**
+- 19/12: Caixa de presente da Natalina: caixa de veludo vinho com treliça e fitas de cetim dourado, laço de ouro; ao abrir, raios e clarão dourado, o laço se solta com brilho; a foto pula da caixa e fica grande no meio da tela (toque nela guarda de volta); "Fechar o presente" leva a foto para a caixa, a tampa desce e o laço se refaz com faíscas. Guardado sem publicar.

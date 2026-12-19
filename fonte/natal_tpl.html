@@ -2249,8 +2249,8 @@ body::before{background:#2A0309}
 .gx:not(.desata) .gx-cena{animation:gxRespira 3.4s ease-in-out infinite}
 @keyframes gxRespira{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 /* fundo da caixa, com a foto dentro */
-.gx-base{position:absolute;inset:0;border-radius:4px;background:linear-gradient(135deg,#7A0618,#4A0410);box-shadow:0 26px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5)}
-.gx-foto{position:absolute;inset:5%;margin:0;overflow:hidden;border:6px solid #5E0A18;border-radius:2px;box-shadow:inset 0 0 18px rgba(0,0,0,.85),0 0 0 1px #2A0208;background:#2A0208}
+.gx-base{position:absolute;inset:0;border-radius:4px;background:linear-gradient(135deg,#5A0A1C,#2A030C);box-shadow:inset 0 0 0 2px #B8862E,inset 0 0 0 3px rgba(40,4,10,.9),inset 0 0 0 4px rgba(247,222,154,.45),0 26px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5)}
+.gx-foto{position:absolute;inset:5%;margin:0;overflow:hidden;border:6px solid #3A0612;border-radius:2px;box-shadow:inset 0 0 18px rgba(0,0,0,.85),0 0 0 1px #2A0208;background:#2A0208}
 .gx-foto img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.25)}
 .gx-neve{position:absolute;inset:0;pointer-events:none;opacity:0}
 .gx-neve i{position:absolute;left:var(--x);top:-6%;width:var(--z);height:var(--z);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:gxCai var(--du) linear var(--dl) infinite}
@@ -2259,16 +2259,22 @@ body::before{background:#2A0309}
 @keyframes gxCaiFoto{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),calc(var(--W) * 1.05));opacity:.9}}
 /* tampa de cetim vermelho com as dobras do papel */
 .gx-tampa{position:absolute;inset:-2.5%;border-radius:5px;transform-style:preserve-3d;transform-origin:50% 50%;
-  background:linear-gradient(45deg,transparent 49.7%,rgba(60,0,10,.32) 50%,rgba(255,150,160,.18) 50.4%,transparent 50.9%),linear-gradient(-45deg,transparent 49.7%,rgba(60,0,10,.32) 50%,rgba(255,150,160,.18) 50.4%,transparent 50.9%),radial-gradient(120% 95% at 22% 18%,#FF4A62 0%,#D9132F 38%,#A20B24 72%,#7A0618 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,120,140,.25),inset 0 -10px 22px rgba(60,0,10,.45),inset 0 10px 18px rgba(255,140,150,.18),0 18px 30px -10px rgba(0,0,0,.85)}
-.gx-tampa::before{content:"";position:absolute;left:0;right:0;top:100%;height:12%;background:linear-gradient(180deg,#8E0A1F,#4E0410);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 4px 4px}
-.gx-cetim{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:300% 100%;animation:gxCetim 5s ease-in-out infinite;pointer-events:none}
+  /* 19/12 (pedido do dono): veludo vinho com treliça fina de ouro e moldura dourada, com cara de presente caro */
+  background:radial-gradient(circle,rgba(247,222,154,.42) 0 1.3px,transparent 1.8px) 0 0/22px 22px,repeating-linear-gradient(45deg,transparent 0 10.3px,rgba(232,192,112,.17) 10.3px 11.3px,transparent 11.3px 15.56px),repeating-linear-gradient(-45deg,transparent 0 10.3px,rgba(232,192,112,.17) 10.3px 11.3px,transparent 11.3px 15.56px),radial-gradient(120% 95% at 24% 16%,#8E1832 0%,#640A22 38%,#430616 72%,#2C030E 100%);
+  box-shadow:inset 0 0 0 2px #C99A45,inset 0 0 0 4px rgba(36,3,9,.92),inset 0 0 0 5px rgba(247,222,154,.6),inset 0 0 0 7px rgba(36,3,9,.5),inset 0 -14px 26px rgba(0,0,0,.45),inset 0 12px 22px rgba(255,190,200,.10),0 22px 36px -10px rgba(0,0,0,.9),0 0 34px rgba(255,200,110,.12)}
+.gx-tampa::before{content:"";position:absolute;left:0;right:0;top:100%;height:12%;background:linear-gradient(180deg,#5A0A1C,#24030B);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 4px 4px}
+.gx-cetim{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.13) 45%,transparent 60%);background-size:300% 100%;animation:gxCetim 5s ease-in-out infinite;pointer-events:none}
 @keyframes gxCetim{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 /* fitas de glitter */
-.gx-fita{position:absolute;background:radial-gradient(circle,rgba(255,200,205,.95) 0 .6px,transparent 1.1px) 0 0/4px 4px,radial-gradient(circle,rgba(255,255,255,.75) 0 .5px,transparent 1px) 2px 1px/6px 5px,linear-gradient(90deg,#7A0618,#C8102E 30%,#E2324C 50%,#C8102E 70%,#7A0618);box-shadow:0 0 6px rgba(0,0,0,.45);animation:gxGlitter 1.6s steps(4) infinite}
+.gx-fita{position:absolute;overflow:hidden;background:linear-gradient(90deg,#5E3A0C 0,#A87420 10%,#E2B85E 26%,#FFF4CF 42%,#F2D488 52%,#C99A45 70%,#8A5A14 88%,#5E3A0C 100%);box-shadow:0 0 0 1px rgba(60,32,4,.4),0 3px 10px rgba(0,0,0,.5)}
+.gx-fita::before{content:"";position:absolute;inset:0 15%;border-left:1px dashed rgba(96,58,10,.55);border-right:1px dashed rgba(96,58,10,.55)}
+.gx-fita.h::before{inset:15% 0;border:0;border-top:1px dashed rgba(96,58,10,.55);border-bottom:1px dashed rgba(96,58,10,.55)}
+.gx-fita::after{content:"";position:absolute;left:0;top:0;width:100%;height:30%;background:linear-gradient(180deg,transparent,rgba(255,252,236,.75),transparent);animation:gxBrilhoV 3.6s ease-in-out infinite;will-change:transform}
+.gx-fita.h::after{width:30%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,252,236,.75),transparent);animation-name:gxBrilhoH;animation-delay:-1.8s}
+@keyframes gxBrilhoV{0%,15%{transform:translateY(-110%)}60%,100%{transform:translateY(340%)}}
+@keyframes gxBrilhoH{0%,15%{transform:translateX(-110%)}60%,100%{transform:translateX(340%)}}
 .gx-fita.v{left:44.5%;width:11%;top:0;bottom:0}
-.gx-fita.h{top:44.5%;height:11%;left:0;right:0;background:radial-gradient(circle,rgba(255,200,205,.95) 0 .6px,transparent 1.1px) 0 0/4px 4px,radial-gradient(circle,rgba(255,255,255,.75) 0 .5px,transparent 1px) 1px 2px/5px 6px,linear-gradient(180deg,#7A0618,#C8102E 30%,#E2324C 50%,#C8102E 70%,#7A0618)}
-@keyframes gxGlitter{0%{background-position:0 0,2px 1px,0 0}25%{background-position:1px 2px,0 3px,0 0}50%{background-position:2px 1px,3px 0,0 0}75%{background-position:3px 3px,1px 2px,0 0}}
+.gx-fita.h{top:44.5%;height:11%;left:0;right:0}
 .gx-pisca{position:absolute;width:10px;height:10px;margin:-5px;left:var(--x);top:var(--y);background:radial-gradient(circle,#fff 0,rgba(255,240,200,.9) 30%,transparent 70%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:gxPisca var(--du) ease-in-out var(--dl) infinite;opacity:0}
 @keyframes gxPisca{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
 /* laço de cetim */
@@ -2311,6 +2317,45 @@ body::before{background:#2A0309}
 @keyframes gxRevela{0%{filter:brightness(.25)}45%{filter:brightness(1.5) saturate(.6)}100%{filter:none}}
 .gx.abre .gx-neve{opacity:1;transition:opacity 1.2s ease .9s}
 .gx.aberta .gx-cena{transform:scale(1.04);filter:none}
+/* 19/12: abertura gloriosa: raios dourados atrás da caixa, clarão no nó e o laço se desfazendo */
+.gx-raios{position:absolute;left:50%;top:50%;width:190%;height:190%;margin:-95% 0 0 -95%;z-index:0;pointer-events:none;border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.30) 0 5deg,transparent 5deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 72%);mask:radial-gradient(closest-side,#000 18%,transparent 72%);will-change:transform,opacity}
+.gx.desata .gx-raios{animation:gxRaiosIn 2.6s ease forwards,gxGira 30s linear infinite}
+.gx.fechando .gx-raios{animation:gxRaiosOut .9s ease forwards,gxGira 30s linear infinite}
+@keyframes gxRaiosIn{0%{opacity:0;scale:.5}35%{opacity:1;scale:1.05}100%{opacity:.55;scale:1}}
+@keyframes gxRaiosOut{from{opacity:.55}to{opacity:0}}
+@keyframes gxGira{to{transform:rotate(360deg)}}
+.gx-clarao{position:absolute;left:50%;top:50%;width:70%;height:70%;margin:-35% 0 0 -35%;z-index:6;pointer-events:none;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,255,245,1) 0,rgba(255,236,170,.85) 22%,rgba(255,200,90,.35) 48%,transparent 70%);will-change:transform,opacity}
+.gx.desata .gx-clarao{animation:gxClarao 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+.gx.amarra .gx-clarao{animation:gxClarao2 1.1s cubic-bezier(.2,.7,.3,1) .1s forwards}
+@keyframes gxClarao{0%{opacity:0;transform:scale(.15)}22%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes gxClarao2{0%{opacity:0;transform:scale(.15)}25%{opacity:.85;transform:scale(.55)}100%{opacity:0;transform:scale(1.9)}}
+.gx.desata .gx-laco .no{animation:gxNoSolta .8s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes gxNoSolta{0%{transform:scale(1);opacity:1}30%{transform:scale(1.35);opacity:1}100%{transform:scale(.1);opacity:0}}
+.gx.desata .gx-laco .l1,.gx.desata .gx-laco .l2{transition-duration:1.5s,1s;transition-delay:.18s,.55s;transition-timing-function:cubic-bezier(.3,.8,.3,1),ease}
+.gx.desata .gx-laco .l1{transform:translate(-80%,-45%) rotate(-70deg) scale(1.35,.6)}
+.gx.desata .gx-laco .l2{transform:translate(80%,-45%) rotate(70deg) scale(1.35,.6)}
+/* 19/12: fechar o presente: a tampa desce, as fitas voltam e o laço se refaz com brilho */
+.gx.fechando .gx-tampa{z-index:4;animation:gxTampaVolta 1.05s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes gxTampaVolta{0%{transform:translate3d(0,-120%,120px) rotateX(36deg);opacity:0}25%{opacity:1}62%{transform:translate3d(0,-6%,50px) rotateX(5deg);opacity:1}84%{transform:translate3d(0,1.5%,0) rotateX(-1deg)}100%{transform:translate3d(0,0,4px) rotateX(0);opacity:1}}
+.gx.fechando .gx-solta{animation:gxSoltaVolta .8s ease-in forwards}
+.gx.fechando .gx-solta.d{animation-name:gxSoltaVoltaD}
+@keyframes gxSoltaVolta{from{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(.05) scaleY(1.6)}}
+@keyframes gxSoltaVoltaD{from{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(.05) scaleY(1.6)}}
+.gx.amarra .gx-cena{animation:gxPousa .7s cubic-bezier(.3,.7,.3,1)}
+@keyframes gxPousa{0%{transform:scale(1)}30%{transform:scale(.96)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+.gx.amarra .gx-laco .t1,.gx.amarra .gx-laco .t2{animation:gxReamarra .7s cubic-bezier(.3,1.45,.5,1) both}
+.gx.amarra .gx-laco .l1,.gx.amarra .gx-laco .l2{animation:gxReamarra .8s cubic-bezier(.3,1.5,.5,1) .15s both}
+.gx.amarra .gx-laco .no{animation:gxReamarra .6s cubic-bezier(.3,1.7,.5,1) .38s both}
+@keyframes gxReamarra{from{transform:scale(.15) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+/* 19/12: a foto pula da caixa e fica grande; um toque guarda de volta */
+.gx.fora .gx-foto img,.gx.fora .gx-neve{opacity:0}
+.gx.recebe .gx-cena{animation:gxPousa .55s cubic-bezier(.3,.7,.3,1)}
+.gx-pop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gx-pop.on{display:flex}
+.gx-pop-fundo{position:absolute;inset:0;opacity:0;background:radial-gradient(60% 45% at 50% 46%,rgba(255,206,120,.22),transparent 70%),rgba(14,4,6,.84)}
+.gx-pop-foto{position:relative;margin:0;padding:9px;border-radius:6px;background:linear-gradient(135deg,#FFF0C2,#C99A45 30%,#8A5A14 55%,#F2D488 80%,#B8862E);box-shadow:0 0 0 1px rgba(60,32,4,.6),0 30px 60px -10px rgba(0,0,0,.9),0 0 60px rgba(255,200,110,.35);will-change:transform,opacity;transform-origin:50% 50%}
+.gx-pop-foto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;box-shadow:0 0 0 2px rgba(42,3,9,.9)}
+.gx-pop-dica{position:relative;margin:0;opacity:0;font:500 14px/1.3 var(--f-ui,system-ui);color:#FBE9C6;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .gx-leg{margin:6px 0 0;font:500 32px/1.15 var(--f-ink);color:#FFE6A8;opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease;position:relative;z-index:3}
 .gx-leg.on{opacity:1;transform:none}
 
@@ -2340,7 +2385,7 @@ body::before{background:#2A0309}
 /* enfeites da árvore menores e parados */
 .nt-bola{width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important;animation:none!important}
 .nt-bola::before{top:-5px;width:7px;height:5px;margin-left:-3.5px}
-@media (prefers-reduced-motion:reduce){.nt-cadentes{display:none}.gx-cena,.gx-laco g,.gx-fita,.gx-cetim,.gx-pisca,.nt-neve-fundo i{animation:none!important}.nt-bokeh i,.nt-arvore{animation:none!important}.nt-voo,.nt-sobe,.nt-caravana,.mago,#rena .pata,#camelo .pata,.nt-rastro{animation:none!important}.nt-voo{transform:translateX(30px) scale(.8)}.nt-caravana{transform:translateX(20px)}}
+@media (prefers-reduced-motion:reduce){.nt-cadentes{display:none}.gx-cena,.gx-laco g,.gx-fita,.gx-fita::after,.gx-raios,.gx-cetim,.gx-pisca,.nt-neve-fundo i{animation:none!important}.nt-bokeh i,.nt-arvore{animation:none!important}.nt-voo,.nt-sobe,.nt-caravana,.mago,#rena .pata,#camelo .pata,.nt-rastro{animation:none!important}.nt-voo{transform:translateX(30px) scale(.8)}.nt-caravana{transform:translateX(20px)}}
 @media (prefers-reduced-motion:reduce){.nt-star,.cv-motes,.twinkle{animation:none!important}.cv-motes{display:none}}
 
 /* 17/12: carta por partes, igual à carta do site: uma parte por vez, entrando com brilho, e o "Continuar" */
@@ -2871,19 +2916,20 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
     <p class="cv-kicker">Um presente pra você</p>
     <p class="nt-sub" id="cxDica">Toque na caixa para abrir</p>
     <div class="gx" id="caixa" role="button" tabindex="0" aria-label="Abrir o presente">
+      <i class="gx-raios" aria-hidden="true"></i>
       <div class="gx-cena">
-        <svg class="gx-solta e" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M300 46C250 20 220 78 170 52S100 12 60 44 14 70 0 52v18c16 18 42-2 64-20s70-24 108 2 78-22 128-10z" fill="url(#gxS1)"/><path d="M296 52C250 30 220 84 172 60" stroke="rgba(255,200,210,.5)" stroke-width="2" fill="none"/></svg><svg class="gx-solta d" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c50-26 80 32 130 6s70-40 110-8 46 26 60 8v18c-16 18-42-2-64-20s-70-24-108 2S50 30 0 64z" fill="url(#gxS2)"/><path d="M4 52c46-22 76 32 124 8" stroke="rgba(255,200,210,.5)" stroke-width="2" fill="none"/></svg>
+        <svg class="gx-solta e" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M300 46C250 20 220 78 170 52S100 12 60 44 14 70 0 52v18c16 18 42-2 64-20s70-24 108 2 78-22 128-10z" fill="url(#gxS1)"/><path d="M296 52C250 30 220 84 172 60" stroke="rgba(255,248,222,.6)" stroke-width="2" fill="none"/></svg><svg class="gx-solta d" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c50-26 80 32 130 6s70-40 110-8 46 26 60 8v18c-16 18-42-2-64-20s-70-24-108 2S50 30 0 64z" fill="url(#gxS2)"/><path d="M4 52c46-22 76 32 124 8" stroke="rgba(255,248,222,.6)" stroke-width="2" fill="none"/></svg>
         <div class="gx-base"><figure class="gx-foto"><img id="gxImg" src="" alt="Foto do casal"><i class="gx-neve" id="gxNeve"></i></figure></div>
         <div class="gx-tampa"><i class="gx-fita v"></i><i class="gx-fita h"></i><i class="gx-cetim"></i><span id="gxPisca"></span>
-        <svg class="gx-laco" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gxS1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B80"/><stop offset=".35" stop-color="#E3193A"/><stop offset=".7" stop-color="#99091F"/><stop offset="1" stop-color="#D8213C"/></linearGradient><linearGradient id="gxS2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B80"/><stop offset=".35" stop-color="#E3193A"/><stop offset=".7" stop-color="#99091F"/><stop offset="1" stop-color="#D8213C"/></linearGradient><linearGradient id="gxS3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset=".5" stop-color="#F0324E"/><stop offset="1" stop-color="#8A0A1E"/></linearGradient></defs>
-          <g class="t1"><path d="M97 104C86 130 72 152 52 182l18-5 5 17c14-28 24-54 29-86z" fill="url(#gxS3)"/><path d="M97 108c-8 22-20 44-36 66" stroke="rgba(255,190,200,.45)" stroke-width="2" fill="none"/></g>
-          <g class="t2"><path d="M103 104c11 26 25 48 45 78l-18-5-5 17c-14-28-24-54-29-86z" fill="url(#gxS3)"/><path d="M103 108c8 22 20 44 36 66" stroke="rgba(80,0,12,.4)" stroke-width="2" fill="none"/></g>
-          <g class="l1"><path d="M100 100C74 58 22 50 20 92c-1 34 50 34 80 8z" fill="url(#gxS1)"/><path d="M100 100C78 76 44 66 34 86" stroke="rgba(70,0,10,.45)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 84C74 66 42 58 30 74" stroke="rgba(255,200,210,.55)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-          <g class="l2"><path d="M100 100c26-42 78-50 80-8 1 34-50 34-80 8z" fill="url(#gxS2)"/><path d="M100 100c22-24 56-34 66-14" stroke="rgba(70,0,10,.45)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 84c18-18 50-26 62-10" stroke="rgba(255,200,210,.55)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-          <g class="no"><rect x="86" y="86" width="28" height="28" rx="9" fill="url(#gxS3)"/><path d="M90 94c6-4 14-4 20 0" stroke="rgba(255,200,210,.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+        <svg class="gx-laco" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gxS1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".28" stop-color="#E9C46C"/><stop offset=".62" stop-color="#9E6B1C"/><stop offset=".85" stop-color="#D9AE52"/><stop offset="1" stop-color="#F6DC92"/></linearGradient><linearGradient id="gxS2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".28" stop-color="#E9C46C"/><stop offset=".62" stop-color="#9E6B1C"/><stop offset=".85" stop-color="#D9AE52"/><stop offset="1" stop-color="#F6DC92"/></linearGradient><linearGradient id="gxS3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9852C"/><stop offset=".45" stop-color="#FFF0C2"/><stop offset=".6" stop-color="#E2B85E"/><stop offset="1" stop-color="#7A4E12"/></linearGradient></defs>
+          <g class="t1"><path d="M97 104C86 130 72 152 52 182l18-5 5 17c14-28 24-54 29-86z" fill="url(#gxS3)"/><path d="M97 108c-8 22-20 44-36 66" stroke="rgba(255,248,222,.6)" stroke-width="2" fill="none"/></g>
+          <g class="t2"><path d="M103 104c11 26 25 48 45 78l-18-5-5 17c-14-28-24-54-29-86z" fill="url(#gxS3)"/><path d="M103 108c8 22 20 44 36 66" stroke="rgba(92,56,10,.4)" stroke-width="2" fill="none"/></g>
+          <g class="l1"><path d="M100 100C74 58 22 50 20 92c-1 34 50 34 80 8z" fill="url(#gxS1)"/><path d="M100 100C78 76 44 66 34 86" stroke="rgba(92,56,10,.42)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 84C74 66 42 58 30 74" stroke="rgba(255,250,228,.75)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g class="l2"><path d="M100 100c26-42 78-50 80-8 1 34-50 34-80 8z" fill="url(#gxS2)"/><path d="M100 100c22-24 56-34 66-14" stroke="rgba(92,56,10,.42)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 84c18-18 50-26 62-10" stroke="rgba(255,250,228,.75)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <g class="no"><rect x="86" y="86" width="28" height="28" rx="9" fill="url(#gxS3)"/><path d="M90 94c6-4 14-4 20 0" stroke="rgba(255,250,228,.8)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
         </svg>
         </div>
-        <div class="gx-faiscas" id="gxFaiscas"></div>
+        <i class="gx-clarao" aria-hidden="true"></i><div class="gx-faiscas" id="gxFaiscas"></div>
       </div>
     </div>
     <p class="gx-leg" id="gxLeg">Eu te amo, meu amor</p>
@@ -3703,12 +3749,75 @@ Trilha.montar();
     tempos.push(setTimeout(() => caixa.classList.add('desata'), 550));
     tempos.push(setTimeout(() => caixa.classList.add('perto'), 2000));
     tempos.push(setTimeout(() => { caixa.classList.add('abre'); $('cxDica').textContent = 'Feliz Natal!'; try { if (navigator.vibrate) navigator.vibrate([25, 40, 25]); } catch (e) {} }, 2900));
+    tempos.push(setTimeout(() => pular(), 4300)); /* 19/12 (pedido do dono): a foto pula da caixa e fica grande */
     tempos.push(setTimeout(() => { caixa.classList.add('aberta'); $('gxLeg').classList.add('on'); cxF.hidden = false; window.ntFeito && ntFeito('caixa'); }, 4700));
   };
+  /* 19/12: a foto sai da caixa (pula e cresce no meio da tela); um toque nela guarda de volta na caixa. Só transform e opacidade. */
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pop = null, fora = false, movendo = false;
+  const montarPop = () => {
+    if (pop) return pop;
+    pop = document.createElement('div'); pop.className = 'gx-pop'; pop.setAttribute('role', 'button'); pop.setAttribute('aria-label', 'Guardar a foto no presente');
+    pop.innerHTML = '<div class="gx-pop-fundo"></div><figure class="gx-pop-foto"><img alt="Foto do casal"></figure><p class="gx-pop-dica">Toque na foto para guardar no presente</p>';
+    document.body.appendChild(pop);
+    pop.addEventListener('click', () => guardar());
+    return pop;
+  };
+  const medidas = fig => {
+    const r = caixa.querySelector('.gx-foto').getBoundingClientRect(), f = fig.getBoundingClientRect();
+    return { s: r.width / f.width, dx: (r.left + r.width / 2) - (f.left + f.width / 2), dy: (r.top + r.height / 2) - (f.top + f.height / 2) };
+  };
+  const pular = () => {
+    if (fora || movendo || !caixa) return;
+    const img = $('gxImg'); if (!img || !img.src) return;
+    montarPop(); fora = true; movendo = true;
+    const fig = pop.querySelector('figure'), fi = fig.querySelector('img');
+    fi.src = img.currentSrc || img.src;
+    const ar = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+    let w = Math.min(innerWidth * .88, 560), h = w / ar; const hm = innerHeight * .68; if (h > hm) { h = hm; w = h * ar; }
+    fig.style.width = Math.round(w + 18) + 'px'; fig.style.height = Math.round(h + 18) + 'px';
+    pop.classList.add('on');
+    const m = medidas(fig);
+    caixa.classList.add('fora');
+    try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+    const d = calmo ? 1 : 900;
+    fig.animate([{ transform: `translate(${m.dx}px,${m.dy}px) scale(${m.s})`, opacity: .5 }, { transform: `translate(0,-${Math.round(innerHeight * .06)}px) scale(1.06)`, opacity: 1, offset: .58 }, { transform: 'translate(0,5px) scale(.985)', offset: .8 }, { transform: 'none', opacity: 1 }], { duration: d, easing: 'cubic-bezier(.25,.8,.3,1)' }).onfinish = () => { movendo = false; };
+    pop.querySelector('.gx-pop-fundo').animate([{ opacity: 0 }, { opacity: 1 }], { duration: calmo ? 1 : 500, fill: 'forwards' });
+    pop.querySelector('.gx-pop-dica').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: calmo ? 1 : 500, delay: calmo ? 0 : 900, fill: 'forwards' });
+  };
+  const guardar = depois => {
+    if (!fora || !pop) { if (depois) depois(); return; }
+    if (movendo) return;
+    movendo = true;
+    const fig = pop.querySelector('figure'), m = medidas(fig), d = calmo ? 1 : 700;
+    fig.getAnimations().forEach(a => a.cancel());
+    const a = fig.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(0,-12px) scale(1.03)', opacity: 1, offset: .2 }, { transform: `translate(${m.dx}px,${m.dy}px) scale(${m.s})`, opacity: .85 }], { duration: d, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' });
+    pop.querySelector('.gx-pop-fundo').animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, fill: 'forwards' });
+    pop.querySelector('.gx-pop-dica').animate([{ opacity: 1 }, { opacity: 0 }], { duration: calmo ? 1 : 250, fill: 'forwards' });
+    a.onfinish = () => {
+      caixa.classList.remove('fora', 'recebe'); void caixa.offsetWidth; caixa.classList.add('recebe');
+      pop.classList.remove('on'); pop.querySelectorAll('*').forEach(x => x.getAnimations().forEach(y => y.cancel()));
+      fora = false; movendo = false;
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+      if (depois) depois();
+    };
+  };
+  const faiscas = () => { let fa = ''; for (let i = 0; i < 34; i++) { const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110; fa += `<i class="${i % 4 ? '' : 'e'}" style="--z:${rnd(4, 10).toFixed(0)}px;--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--r:${rnd(-120, 120).toFixed(0)}deg;--du:${rnd(1, 1.8).toFixed(2)}s;--dl:${rnd(0, .3).toFixed(2)}s"></i>`; } if ($('gxFaiscas')) $('gxFaiscas').innerHTML = fa; };
+  /* fechar: a foto volta para a caixa, a tampa desce, as fitas voltam e o laço se refaz com brilho */
+  const fechar = () => {
+    tempos.splice(0).forEach(clearTimeout);
+    $('gxLeg').classList.remove('on'); cxF.hidden = true;
+    guardar(() => {
+      caixa.classList.remove('aberta', 'recebe'); caixa.classList.add('fechando');
+      tempos.push(setTimeout(() => { caixa.classList.remove('abre', 'desata', 'perto'); caixa.classList.add('amarra'); faiscas(); try { if (navigator.vibrate) navigator.vibrate([15, 30, 15]); } catch (e) {} }, calmo ? 0 : 1000));
+      tempos.push(setTimeout(() => { caixa.classList.remove('fechando', 'amarra'); abrindo = false; $('cxDica').textContent = 'Toque na caixa para abrir'; }, calmo ? 0 : 2400));
+    });
+  };
   if (caixa) {
-  caixa.addEventListener('click', abreCaixa);
-  caixa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreCaixa(); } });
-  cxF.addEventListener('click', () => { tempos.splice(0).forEach(clearTimeout); abrindo = false; caixa.classList.remove('desata', 'perto', 'abre', 'aberta'); if ($('gxFaiscas')) $('gxFaiscas').innerHTML = ''; $('gxLeg').classList.remove('on'); cxF.hidden = true; $('cxDica').textContent = 'Toque na caixa para abrir'; });
+  caixa.addEventListener('click', () => { if (caixa.classList.contains('aberta')) pular(); else abreCaixa(); });
+  caixa.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (caixa.classList.contains('aberta')) pular(); else abreCaixa(); } });
+  cxF.addEventListener('click', fechar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && fora) guardar(); });
   }
   /* chuva de estrelas na despedida */
   let ch = '';
