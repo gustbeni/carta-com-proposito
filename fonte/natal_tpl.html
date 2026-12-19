@@ -2246,7 +2246,7 @@ body::before{background:#2A0309}
 .gx{--W:min(80vw,310px);position:relative;z-index:3;width:var(--W);height:var(--W);margin:34px 0 10px;perspective:1000px;cursor:pointer;outline:none}
 .gx:focus-visible{outline:2px solid #FFF3B8;outline-offset:8px;border-radius:8px}
 .gx-cena{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.3,1),filter 1s ease}
-.gx:not(.desata) .gx-cena{animation:gxRespira 3.4s ease-in-out infinite}
+.gx:not(.desata) .gx-cena,.gx.aberta:not(.fechando) .gx-cena{transform-origin:50% 92%;animation:npBob 3.8s ease-in-out infinite,npGira 5s ease-in-out infinite} /* 19/12 (pedido do dono): balança para um lado e para o outro, igual ao pote dos motivos */
 @keyframes gxRespira{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 /* fundo da caixa, com a foto dentro */
 .gx-base{position:absolute;inset:0;border-radius:4px;background:linear-gradient(135deg,#5A0A1C,#2A030C);box-shadow:inset 0 0 0 2px #B8862E,inset 0 0 0 3px rgba(40,4,10,.9),inset 0 0 0 4px rgba(247,222,154,.45),0 26px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.5)}
