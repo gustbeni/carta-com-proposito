@@ -395,6 +395,7 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 }
 [data-theme="dourado"]{--bg1:#53164C; --bg2:#24092A; --bg3:#8A2E7A}
 [data-theme="ceu"]{--bg1:#2C2160; --bg2:#120D2E; --bg3:#4B3A96; --seal:#23367A; --seal-hi:#5A78C9; --seal-lo:#0E1838}
+[data-theme="lar"]{--bg1:#5A2C16; --bg2:#250F06; --bg3:#94532A; --seal:#7A1E22; --seal-hi:#C2484A; --seal-lo:#3A0A0C}
 .lt{position:relative;container-type:inline-size;color:var(--ink-l);font-family:var(--f-text);background:radial-gradient(110% 55% at 50% 0%,var(--bg3) 0%,var(--bg1) 42%,var(--bg2) 100%) var(--bg2)}
 .lt[data-mode="full"]:not(.vw-cover){background:transparent}
 
@@ -2662,3 +2663,10 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .vr-cam-passos li+li{margin-top:3px}
 .vr-mic-de-novo{justify-self:center;font-size:13px;opacity:.8}
 .vr-cam-dica{justify-self:center;margin-top:-6px;font:400 12px/1.4 var(--f-ui);color:rgba(255,241,220,.6)}
+/* 20/12: na Carta Natalina, para quem é o presente (no passo dos nomes) */
+.nq-t{margin:0 0 10px}
+.nq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 26px}
+.nq-b{display:flex;align-items:center;gap:9px;min-height:50px;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:600 14px/1.2 var(--f-ui);color:var(--ink);text-align:left;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.nq-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(236,193,107,.12);color:var(--rubric)}
+.nq-ic svg{width:17px;height:17px}
+.nq-b[aria-pressed="true"]{border-color:var(--rubric);background:rgba(236,193,107,.10);box-shadow:inset 0 0 0 1px var(--rubric),0 0 22px -8px rgba(236,193,107,.4)}

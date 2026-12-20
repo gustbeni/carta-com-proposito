@@ -457,21 +457,36 @@ const VERSES = {
   is41_10: ['Isaías 41:10', 'Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus. Eu te fortaleço, te ajudo, e te sustento com a minha mão direita de justiça.'],
   is66_13: ['Isaías 66:13', 'Tal como alguém a quem sua mãe consola, assim também eu vos consolarei.'],
   js1_9: ['Josué 1:9', 'Olha que te mando que te esforces e sejas valente: não temas nem desmaies, porque o SENHOR teu Deus será contigo onde quer que fores.'],
-  ex20_12: ['Êxodo 20:12', 'Honra a teu pai e a tua mãe, para que teus dias se alarguem na terra que o SENHOR teu Deus te dá.']
+  ex20_12: ['Êxodo 20:12', 'Honra a teu pai e a tua mãe, para que teus dias se alarguem na terra que o SENHOR teu Deus te dá.'],
+  /* 20/12: versículos da carta para mãe ou pai */
+  pv1_8: ['Provérbios 1:8-9', 'Filho meu, ouve a instrução de teu pai; e não abandones a doutrina de tua mãe. Porque serão um ornamento gracioso para tua cabeça, e colares para teu pescoço.'],
+  pv22_6: ['Provérbios 22:6', 'Instrui ao menino em seu caminho, e até quando envelhecer, não se desviará dele.'],
+  ef6_2: ['Efésios 6:2-3', 'Honra teu pai e tua mãe, que é o primeiro mandamento com promessa, para que te vá bem, e vivas muito tempo sobre a terra.'],
+  pv31_25: ['Provérbios 31:25', 'Força e glória são suas roupas, e ela sorri pelo seu futuro.'],
+  pv31_26: ['Provérbios 31:26', 'Ela abre sua boca com sabedoria; e o ensinamento bondoso está em sua língua.'],
+  pv31_29: ['Provérbios 31:29', 'Muitas mulheres agem com virtude, mas tu és melhor que todas elas.'],
+  pv31_30: ['Provérbios 31:30', 'A beleza é enganosa, e a formosura é passageira; mas a mulher que teme ao SENHOR, essa será louvada.'],
+  tm1_5: ['2 Timóteo 1:5', 'Trago à memória a fé não fingida que há em ti, fé que habitou primeiro na tua avó Loide, e na tua mãe Eunice.'],
+  sl103_13: ['Salmos 103:13', 'Assim como um pai se compadece dos filhos, assim também o SENHOR se compadece daqueles que o temem.'],
+  pv20_7: ['Provérbios 20:7', 'O justo caminha em sua integridade; bem-aventurados serão seus filhos depois dele.'],
+  pv23_24: ['Provérbios 23:24', 'O pai do justo muito se alegrará; aquele que gerar o sábio se encherá de alegria por causa dele.'],
+  pv14_26: ['Provérbios 14:26', 'No temor ao SENHOR há forte confiança; e será refúgio para seus filhos.'],
+  pv17_6: ['Provérbios 17:6', 'A glória dos filhos são seus pais.'],
+  js24_15: ['Josué 24:15', 'Eu e minha casa serviremos ao SENHOR.']
 };
 
 const RECIPIENTS = [
   { id: 'amor', label: 'Meu amor', desc: 'Namoro, noivado ou casamento', icon: 'heart', theme: 'rosa' },
   { id: 'amigo', label: 'Amigo ou amiga', desc: 'Aniversário, gratidão, palavra de ânimo', icon: 'friends', theme: 'dourado' },
-  { id: 'pais', label: 'Mãe ou pai', desc: 'Dia das Mães, Dia dos Pais, aniversário', icon: 'home', theme: 'dourado' },
+  { id: 'pais', label: 'Mãe ou pai', desc: 'Dia das Mães, Dia dos Pais, aniversário', icon: 'home', theme: 'lar' }, /* 20/12: cor própria (Aconchego) */
   /* 25/11: carta de mãe ou pai para o filho ou a filha (cliente pediu uma para a filha) */
   { id: 'filhos', label: 'Filho ou filha', desc: 'Aniversário, formatura, palavra de bênção', icon: 'filhos', theme: 'ceu' }
 ];
 const REC = Object.fromEntries(RECIPIENTS.map(r => [r.id, r]));
 /* 26/11: emoji no fim de cada opção do primeiro passo (as descrições saíram da tela) */
-const QUEM_EMO = { amor: '❤️' };
-/* 04/12: "Mãe ou pai" saiu da 1ª tela (pedido do dono); continua valendo nas cartas que já usam */
-const QUEM_FORA = ['pais'];
+const QUEM_EMO = { amor: '❤️', pais: '🏡' };
+/* 04/12: "Mãe ou pai" saiu da 1ª tela (pedido do dono); 20/12: voltou (pedido do dono) */
+const QUEM_FORA = [];
 
 const OCCASIONS = {
   amor: [
@@ -495,12 +510,15 @@ const OCCASIONS = {
     { id: 'pastor', label: 'Pastor ou líder', title: 'Com gratidão pelo seu cuidado', verses: ['fp1_3', 'fp1_6', 'hb10_24', 'tm1_3', 'is40_31', 'nm6_24', 'ts5_11'] }
   ],
   pais: [
-    { id: 'dia_maes', label: 'Dia das Mães', title: 'Feliz Dia das Mães', parent: 'mae', verses: ['pv31_28', 'is66_13', 'pv31_10', 'ex20_12', 'pv23_25', 'nm6_24', 'sl91_11'] },
-    { id: 'aniv_mae', label: 'Aniversário da minha mãe', title: 'Feliz aniversário, mãe', parent: 'mae', verses: ['sl20_4', 'pv31_28', 'nm6_24', 'is66_13', 'ex20_12', 'sl91_11', 'jr29_11'] },
-    { id: 'dia_pais', label: 'Dia dos Pais', title: 'Feliz Dia dos Pais', parent: 'pai', verses: ['ex20_12', 'pv23_25', 'nm6_24', 'sl91_11', 'jr29_11', 'pv3_5'] },
-    { id: 'aniv_pai', label: 'Aniversário do meu pai', title: 'Feliz aniversário, pai', parent: 'pai', verses: ['sl20_4', 'nm6_24', 'ex20_12', 'sl91_11', 'jr29_11', 'pv23_25'] },
-    { id: 'gratidao_pais', label: 'Gratidão', title: 'Gratidão por tudo', verses: ['ex20_12', 'pv23_25', 'fp1_3', 'nm6_24', 'sl91_11', 'jr31_3'] },
-    { id: 'saudade_pais', label: 'Saudade', title: 'Saudade de você', verses: ['gn31_49', 'nm6_24', 'tm1_3', 'sl91_11', 'fp1_3', 'is66_13'] }
+    { id: 'dia_maes', label: 'Dia das Mães', title: 'Feliz Dia das Mães', parent: 'mae', verses: ['pv31_28', 'pv31_25', 'pv31_26', 'is66_13', 'tm1_5', 'pv31_29', 'pv31_10', 'pv1_8', 'ex20_12', 'pv31_30'] },
+    { id: 'aniv_mae', label: 'Aniversário da minha mãe', title: 'Feliz aniversário, mãe', parent: 'mae', verses: ['pv31_25', 'sl20_4', 'pv31_28', 'nm6_24', 'pv31_26', 'is66_13', 'tm1_5', 'ex20_12', 'pv31_29'] },
+    { id: 'dia_pais', label: 'Dia dos Pais', title: 'Feliz Dia dos Pais', parent: 'pai', verses: ['pv20_7', 'sl103_13', 'pv1_8', 'js24_15', 'pv23_24', 'pv14_26', 'ef6_2', 'ex20_12', 'pv17_6'] },
+    { id: 'aniv_pai', label: 'Aniversário do meu pai', title: 'Feliz aniversário, pai', parent: 'pai', verses: ['sl20_4', 'pv20_7', 'sl103_13', 'nm6_24', 'pv23_24', 'js24_15', 'ef6_2', 'pv14_26'] },
+    { id: 'gratidao_pais', label: 'Gratidão', title: 'Gratidão por tudo', verses: ['ex20_12', 'ef6_2', 'pv1_8', 'pv17_6', 'pv22_6', 'fp1_3', 'js24_15', 'pv23_25', 'nm6_24'] },
+    { id: 'saudade_pais', label: 'Saudade', title: 'Saudade de você', verses: ['gn31_49', 'fp1_3', 'tm1_3', 'nm6_24', 'is66_13', 'sl103_13', 'pv17_6'] },
+    /* 20/12: só da Carta Natalina (fora da tela de ocasiões): versículos de mãe ou de pai */
+    { id: 'natal_mae', label: 'Natal', title: 'Feliz Natal, mãe', parent: 'mae', verses: ['pv31_28', 'pv31_25', 'pv31_26', 'is66_13', 'tm1_5', 'pv31_29', 'pv31_10', 'ex20_12', 'pv1_8', 'pv31_30', 'nm6_24'] },
+    { id: 'natal_pai', label: 'Natal', title: 'Feliz Natal, pai', parent: 'pai', verses: ['pv20_7', 'sl103_13', 'pv1_8', 'js24_15', 'pv23_24', 'pv14_26', 'ef6_2', 'ex20_12', 'pv17_6', 'nm6_24'] }
   ],
   filhos: [
     { id: 'aniv_filho', label: 'Aniversário', title: 'Feliz aniversário', verses: ['sl20_4', 'nm6_24', 'jr29_11', 'sf3_17', 'sl91_11', 'fp1_6', 'pv23_25', 'rm8_28'] },
@@ -591,9 +609,18 @@ const OCC_MESSAGES = {
   aniv_filho: { label: 'Aniversário', text: 'Feliz aniversário, {para}! Hoje eu agradeço a Deus pelo dia em que você nasceu e encheu a nossa casa de alegria.\n\nQue este novo ano seja cheio da presença dEle, de saúde, de paz e de sonhos realizados. Eu te amo mais do que as palavras conseguem dizer.' },
   formatura: { label: 'A conquista', text: 'Parabéns, {para}! Cada esforço, cada noite de estudo e cada oração valeram a pena. Hoje eu celebro com você e agradeço a Deus por mais essa conquista.\n\nQue Ele continue abrindo portas e guiando os seus passos. Tenho muito orgulho de você!' },
   saudade_filho: { label: 'Saudade', text: '{para}, a saudade aperta, mas eu te carrego comigo em cada oração. Peço a Deus que te guarde por onde você estiver e que nunca te falte nada.\n\nVolta logo pra esse abraço.' },
+  natal_mae: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pela sua vida, pelo seu colo e por cada oração que você fez por mim.\n\nVocê me ensinou o caminho de Deus, e hoje eu vejo o amor d\'Ele em cada cuidado seu. Que o Menino Jesus encha o seu coração de paz e te dê muitos anos ao nosso lado.' },
+  natal_pai: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pela sua vida, pelos seus conselhos e pelo exemplo que você é para mim.\n\nVocê me ensinou, com atitudes, o que é amor de verdade. Que o Menino Jesus encha o seu coração de paz e te dê muitos anos ao nosso lado.' },
   aniv_pai: { label: 'Aniversário', text: 'Feliz aniversário, {para}! Hoje eu agradeço a Deus pelo dia em que você nasceu.\n\nQue este novo ano venha com saúde, paz e a alegria de ver as promessas dEle se cumprindo na sua vida. Eu te amo!' }
 };
+/* 20/12: na Carta Natalina, a primeira sugestão é uma mensagem de Natal para quem recebe (mãe e pai já têm a sua na ocasião) */
+const NATAL_MSG = {
+  amor: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus por você e pela nossa história. Foi o Senhor quem guiou o meu caminho até o seu.\n\nQue o Menino Jesus seja sempre o centro do nosso amor, hoje e em todos os Natais que vamos viver juntos.' },
+  amigo: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pela sua vida e pela nossa amizade.\n\nQue o Menino Jesus encha a sua casa de paz, e que o novo ano venha cheio de bênçãos e sonhos realizados.' },
+  filhos: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pelo presente que é a sua vida.\n\nQue o Menino Jesus guarde o seu coração, guie os seus passos e te mostre todos os dias o quanto você é amado por Deus e por mim.' }
+};
 function messageOptions(r, occId) {
+  if (typeof S !== 'undefined' && S.plano === 'natal' && NATAL_MSG[r] && !OCC_MESSAGES[occId] || (typeof S !== 'undefined' && S.plano === 'natal' && r === 'amor')) { const n = NATAL_MSG[r]; return [n, ...(MESSAGES[r] || MESSAGES.amor).filter(m => m.label !== n.label)].slice(0, 3); }
   const base = MESSAGES[r] || MESSAGES.amor, o = OCC_MESSAGES[occId];
   if (!o) return base;
   return [o, ...base.filter(m => m.label !== o.label)].slice(0, 3);
@@ -626,14 +653,22 @@ const REASONS = {
   amor: ['Seu sorriso logo cedo', 'O jeito que você ora por nós', 'Seu abraço que acalma', 'Sua paciência comigo', 'Como você me faz rir', 'Sua fé que me inspira', 'O jeito que você cuida de mim', 'Seu coração generoso', 'Nossos planos juntos', 'Você me faz querer ser melhor'],
   amigo: ['Suas orações por mim', 'Seu ombro amigo', 'Suas risadas', 'Seus conselhos sinceros', 'Você nunca desiste de mim', 'Sua fé que me inspira', 'Estar comigo nos dias difíceis', 'Seu coração generoso'],
   pais: ['Cada oração que você fez por mim', 'Seu colo', 'Os conselhos que hoje eu entendo', 'Seu cuidado nos detalhes', 'Ter me ensinado a amar a Deus', 'Sua força nos dias difíceis', 'Seu abraço que é casa', 'Sua comida que não tem igual'],
+  /* 20/12: motivos próprios quando a ocasião é de mãe ou de pai */
+  mae: ['Seu colo', 'Cada oração que você fez por mim', 'Seu abraço que é casa', 'Seu cuidado nos detalhes', 'Ter me ensinado a amar a Deus', 'Sua força nos dias difíceis', 'Os conselhos que hoje eu entendo', 'Sua comida que não tem igual', 'Seu sorriso que acalma', 'Você nunca desistiu de mim'],
+  pai: ['Seu exemplo', 'Cada sacrifício que você fez por nós', 'Os conselhos que hoje eu entendo', 'Seu abraço forte', 'Ter me ensinado a amar a Deus', 'Sua força nos dias difíceis', 'As orações que você fez por mim', 'Seu jeito de cuidar da família', 'Você nunca desistiu de mim', 'Seu trabalho para nada nos faltar'],
   filhos: ['Seu sorriso que ilumina a casa', 'Seu abraço apertado', 'Seu coração bondoso', 'Como você me faz rir', 'Sua coragem', 'Sua fé que me inspira', 'Cada conquista sua', 'Seu jeito único de ser', 'Ser quem você é', 'Você me faz querer ser melhor']
 };
 
+/* 20/12: motivos prontos da ocasião (mãe ou pai têm os seus) */
+const motivosDe = (r, occ) => REASONS[(occ && occ.parent) || r] || REASONS[r] || REASONS.amor;
 const THEMES = [
   { id: 'rosa', label: 'Vinho', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'dourado', label: 'Púrpura', bg1: '#53164C', bg2: '#24092A', bg3: '#8A2E7A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
-  { id: 'ceu', label: 'Noite', bg1: '#2C2160', bg2: '#120D2E', bg3: '#4B3A96', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#23367A', sealHi: '#5A78C9', sealLo: '#0E1838' }
+  { id: 'ceu', label: 'Noite', bg1: '#2C2160', bg2: '#120D2E', bg3: '#4B3A96', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#23367A', sealHi: '#5A78C9', sealLo: '#0E1838' },
+  /* 20/12: cor da carta para mãe ou pai: veludo cor de café com ouro, aconchego de casa (só aparece para quem escolhe "Mãe ou pai") */
+  { id: 'lar', label: 'Aconchego', so: 'pais', bg1: '#5A2C16', bg2: '#250F06', bg3: '#94532A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#7A1E22', sealHi: '#C2484A', sealLo: '#3A0A0C' }
 ];
+const temasDe = r => THEMES.filter(t => !t.so || t.so === r || t.id === S.theme);
 
 const FAQ = [
   ['Como a pessoa recebe a carta?', 'Você recebe um link e um cartão com QR code, e pode receber os dois também no seu e-mail. Pode mandar o link no WhatsApp ou imprimir o cartão e entregar junto com um presente.'],
@@ -1553,7 +1588,7 @@ function resolveLetter(src) {
   const from = (src.from || '').trim() || 'Você';
   const names = { to, from };
   const ids = (src.verses && src.verses.length ? src.verses : occ.verses.slice(0, 2)).filter(id => VERSES[id]);
-  const reasons = src.reasons && src.reasons.length ? src.reasons : REASONS[r].slice(0, 5);
+  const reasons = src.reasons && src.reasons.length ? src.reasons : motivosDe(r, occ).slice(0, 5);
   let prayer = null;
   if (src.prayer === 3) prayer = (src.prayerCustom || '').trim() || null;
   else if (src.prayer !== -1) prayer = fill(PRAYERS[r][src.prayer || 0], names);
@@ -2164,7 +2199,7 @@ function wheelHTML() {
 /* versículos da roleta: os das ocasiões desse tipo de carta, menos os que já estão na carta */
 function wheelPool(L) {
   const chosen = new Set(L.verses.map(v => v.id));
-  let ids = [...new Set((OCCASIONS[L.r] || OCCASIONS.amor).flatMap(o => o.verses))].filter(id => VERSES[id] && !chosen.has(id));
+  let ids = [...new Set((OCCASIONS[L.r] || OCCASIONS.amor).filter(o => !o.id.startsWith('natal_')).flatMap(o => o.verses))].filter(id => VERSES[id] && !chosen.has(id));
   if (!ids.length) ids = Object.keys(VERSES);
   return ids.map(id => ({ id, ref: VERSES[id][0], t: VERSES[id][1] }));
 }
@@ -2328,6 +2363,7 @@ function slidesHTML(pics, L) {
 }
 /* ===== Premium: mini filme do casal ===== */
 const FRASES_FILME = {
+  pais: ['Tudo começou no seu colo…', 'Deus me deu você como lar', 'Cada lembrança é um presente', 'Obrigado por cada cuidado', 'Você é o meu exemplo', 'Honra a teu pai e a tua mãe', 'E ainda vem muito mais…'], /* 20/12 */
   amor: ['Tudo começou com um olhar…', 'E Deus foi escrevendo a nossa história', 'Cada momento com você é um presente', 'Você é a resposta das minhas orações', 'Com você, até os dias comuns brilham', 'O amor é paciente, o amor é bondoso', 'E isso é só o começo…'],
   outro: ['Tantos momentos juntos…', 'Deus colocou você no meu caminho', 'Cada lembrança é um presente', 'Obrigado por cada abraço', 'Você deixa a vida mais bonita', 'O amor nunca falha', 'E ainda vem muito mais…']
 };
@@ -2339,7 +2375,7 @@ function filmCardHTML(L) {
 }
 /* abre o filme em tela cheia: fotos com movimento, transições, frases, música e a tela final */
 function playFilm(host, L, onEnd) {
-  const fotos = L.film, frases = FRASES_FILME[L.r === 'amor' ? 'amor' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
+  const fotos = L.film, frases = FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
   const o = document.createElement('div'); o.className = 'film'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Mini filme');
   o.innerHTML = `<div class="fm-stage"></div><i class="fm-bar t"></i><i class="fm-bar b"></i>
     <div class="fm-title"><span>Um filme de ${esc(L.from)} para</span><b class="gold-t shine">${esc(L.to)}</b></div>
@@ -2994,7 +3030,7 @@ function openViewer(L, opt = {}) {
 function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
-  window.__natalL = L ? { to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
+  window.__natalL = L ? { r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">🎄 Fazer o meu presente natalino</button></div></div>`;
@@ -3071,7 +3107,7 @@ const OCC_ORDEM = { amor: ['te_amo', 'desculpas', 'saudade', 'pedido_namoro'] };
 const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
 const OCC_EMO = { te_amo: ['❤️', 'pulsa'], desculpas: ['😭', 'chora'] }; /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
-const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado'];
+const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado', 'natal_mae', 'natal_pai'];
 const occsNaTela = r => { const ord = OCC_ORDEM[r] || [], L = OCCASIONS[r].filter(o => !OCC_FORA.includes(o.id) || o.id === S.occasion); return [...ord.map(id => L.find(o => o.id === id)).filter(Boolean), ...L.filter(o => !ord.includes(o.id))]; };
 const curOcc = () => OCC[S.occasion] || OCCASIONS[S.recipient || 'amor'][0];
 const curTheme = () => S.theme || (REC[S.recipient] || REC.amor).theme;
@@ -3143,8 +3179,7 @@ const natalDestaque = () => !NATAL_VENDA ? '' : `<div class="nc-wrap"><div class
 function iniciarNatal() {
   if (!NATAL_VENDA) return;
   if (editavel()) { toast('Esta carta já foi paga. Para fazer uma Carta Natalina, comece uma carta nova.'); return; }
-  if (S.recipient !== 'amor') { S.recipient = 'amor'; S.verses = []; S.reasons = []; S.message = ''; }
-  if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
+  natalOccOk(); /* 20/12: a Natalina pode ser para amor, amigo, mãe ou pai e filho (escolha no passo dos nomes) */
   if (S.plano !== 'natal') { S.plano = 'natal'; S.extras = []; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.vozDaLista = false; S.semFotosOk = false; }
   save(); etapa('escolheu-natal'); track('escolheu_natal');
   go(idxPasso('nomes'), 'fwd');
@@ -3153,9 +3188,8 @@ function iniciarNatal() {
    (nomes, fotos, motivos e mensagem continuam) e a pessoa segue pelos passos da Natalina, a partir das fotos */
 function mudarParaNatal() {
   if (!NATAL_VENDA || editavel()) return;
-  if (!(S.reasons || []).length) S.reasons = REASONS[REC[S.recipient] ? S.recipient : 'amor'].slice(0, 5); /* 17/12: os motivos prontos que a carta comum mostrava vão para o pote da Natalina (pedido do dono) */
-  if (S.recipient !== 'amor') { S.recipient = 'amor'; S.occasion = 'te_amo'; }
-  if (!OCC[S.occasion] || !OCCASIONS.amor.some(o => o.id === S.occasion)) S.occasion = 'te_amo';
+  if (!(S.reasons || []).length) S.reasons = motivosDe(REC[S.recipient] ? S.recipient : 'amor', curOcc()).slice(0, 5); /* 17/12: os motivos prontos que a carta comum mostrava vão para o pote da Natalina (pedido do dono) */
+  natalOccOk(); /* 20/12: continua para quem a carta já era */
   /* 17/12 (pedido do dono): reaproveita tudo o que já foi feito e abre direto no que é novo da Natalina (o desejo),
      com a lista do que veio da carta para a pessoa só mudar o que quiser, sem refazer os passos */
   const ex = (S.extras || []).filter(k => k === 'vit' || k === 'audio');
@@ -3200,7 +3234,9 @@ const VIEWS = {
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());
-    return `<h1 class="h1" tabindex="-1">${C.namesH}</h1>
+    /* 20/12: na Carta Natalina, quem dá escolhe aqui para quem é o presente (pedido do dono) */
+    const quemNatal = S.plano === 'natal' ? `<p class="group-label nq-t">Para quem é o presente?</p><div class="nq">${NATAL_QUEM.map(([r, oc, t, ic]) => `<button type="button" class="nq-b" data-nrec="${r}" data-noc="${oc}" aria-pressed="${S.recipient === r && (r !== 'pais' || S.occasion === oc)}"><span class="nq-ic" aria-hidden="true">${ICON[ic]}</span>${t}</button>`).join('')}</div>` : '';
+    return `${quemNatal}<h1 class="h1" tabindex="-1">${C.namesH}</h1>
       <p class="sub">Do jeitinho que vocês se chamam. Apelido também vale.</p>
       <div class="form">
         <div class="field"><label for="fTo">${esc(C.toLabel)}</label><input class="input" id="fTo" maxlength="26" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${esc(C.toPh)}" value="${esc(S.to)}"></div>
@@ -3226,10 +3262,10 @@ const VIEWS = {
   },
   oracaoNatal() { /* 17/12: quem dá a Carta Natalina escolhe a oração; na carta ela aparece depois do desejo e sobe para o céu */
     const k = S.oraN === 6 ? 6 : (S.oraN || 0);
-    return `<p class="eyebrow">Oração de Natal 🙏</p><h1 class="h1" tabindex="-1">Uma <em>oração</em> por vocês</h1>
+    return `<p class="eyebrow">Oração de Natal 🙏</p><h1 class="h1" tabindex="-1">Uma <em>oração</em> ${S.recipient === 'amor' || !REC[S.recipient] ? 'por vocês' : S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'pelo seu pai' : 'pela sua mãe') : 'por ' + esc(toName())}</h1>
       <p class="sub">Escolha uma oração ou escreva a sua. Na carta, ela aparece depois do desejo da estrela e sobe sozinha até o céu.</p>
       <div class="stack">
-        ${ORACOES_NATAL.map((p, i) => `<button class="pcard" data-on="${i}" aria-pressed="${k === i}"><span class="radio"></span><span>${esc(p)}</span></button>`).join('')}
+        ${oracoesNatal(S.recipient, S.occasion).map((p, i) => `<button class="pcard" data-on="${i}" aria-pressed="${k === i}"><span class="radio"></span><span>${esc(p)}</span></button>`).join('')}
         <button class="pcard plain" data-on="6" aria-pressed="${k === 6}"><span class="radio"></span><span><b>Escrever a minha</b></span></button>
         ${k === 6 ? `<div class="paper sm"><textarea id="fOraN" maxlength="420" placeholder="Senhor, …">${esc(S.oraNPropria || '')}</textarea></div>` : ''}
       </div>`;
@@ -3257,8 +3293,8 @@ const VIEWS = {
       </div>`;
   },
   desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
-    const d = (S.desejo || '').trim(), sugs = DESEJOS_NATAL.map((t, i) => [t, i]).filter(([t]) => t !== d);
-    return `<p class="eyebrow">Estrela dos desejos ✨</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> para ${esc(toName())}</h1>
+    const d = (S.desejo || '').trim(), sugs = desejosNatal(S.recipient, S.occasion).map((t, i) => [t, i]).filter(([t]) => t !== d);
+    return `<p class="eyebrow">Estrela dos desejos ✨</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> ${S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'para o seu pai' : 'para a sua mãe') : 'para ' + esc(toName())}</h1>
       <p class="sub">Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.</p>
       ${S.veioDaCarta && !editavel() ? `<button type="button" class="nt-trouxe-link" id="ntTrouxe">✓ Nomes, fotos, motivos, mensagem e música já vieram da sua carta · <u>ver ou mudar</u></button>` : ''}
       <div class="dj-escreve"><textarea class="input" id="fDesejo" maxlength="300" rows="2" placeholder="Escreva o seu desejo…"></textarea><button class="btn btn-dark" id="djAdd">Colocar na estrela ✨</button></div>
@@ -3332,7 +3368,7 @@ const VIEWS = {
       <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>${S.plano === 'natal' ? 'Se preferir pular, a carta usa uma mensagem pronta.' : 'Se preferir pular, a carta usa a primeira sugestão.'}</p>` : ''}`;
   },
   motivos() {
-    const C = copyFor(S.recipient, curOcc()), sugs = REASONS[S.recipient].filter(x => !S.reasons.includes(x));
+    const C = copyFor(S.recipient, curOcc()), sugs = motivosDe(S.recipient, curOcc()).filter(x => !S.reasons.includes(x));
     return `<h1 class="h1" tabindex="-1">${fill(C.reasonsH, { to: esc(toName()), from: '' })}</h1>
       <p class="sub">Cada motivo vira um bilhetinho no pote. Na carta, ${esc(toName())} tira um de cada vez.</p>
       <div class="add-row"><input class="input" id="fReason" maxlength="70" autocomplete="off" enterkeyhint="done" placeholder="Escreva um motivo"><button class="btn btn-dark" id="addReason">Adicionar</button></div>
@@ -3356,7 +3392,7 @@ const VIEWS = {
     return `<h1 class="h1" tabindex="-1">O toque <em>final</em></h1>
       <p class="sub">A cor da carta e a música que toca quando ${esc(toName())} quebrar o selo.</p>
       <p class="group-label">Cor</p>
-      <div class="themes">${THEMES.map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id}">${envHTML(sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
+      <div class="themes">${temasDe(S.recipient).map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id}">${envHTML(sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
       <p class="group-label">Música</p>
       <div class="stack tight">
         <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span><b>Instrumental suave</b><small>Fundo de adoração com piano e teclado suave</small></span></button><button class="circle sm${Music.playing ? ' on' : ''}" id="mPlay" aria-label="Ouvir">${Music.playing ? ICON.pause : ICON.play}</button></div>
@@ -3425,22 +3461,109 @@ function verseCard(id) {
 
 /* ----- Ligações de cada passo ----- */
 /* 17/12: orações da Carta Natalina: quem dá a carta escolhe uma ou escreve a sua; quem recebe só lê (pedido do dono) */
-const ORACOES_NATAL = [
-  'Que Deus abençoe o nosso amor e nos guarde juntos todos os dias, em nome de Jesus Cristo, amém.',
-  'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
-  'Que Deus seja o centro da nossa história, hoje e sempre, em nome de Jesus Cristo, amém.',
-  'Que nunca falte entre nós paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
-  'Senhor, realiza os sonhos que sonhamos juntos, no Teu tempo, em nome de Jesus Cristo, amém.',
-  'Que o nosso amor cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
-];
-const oraNatalTxt = src => src.oraN === 6 ? (src.oraNPropria || '').normalize('NFC').trim().slice(0, 420) || ORACOES_NATAL[0] : ORACOES_NATAL[src.oraN > 0 && src.oraN < 6 ? src.oraN : 0];
-const oraNatalDe = t => { t = (t || '').trim(); if (!t) return { oraN: 0, oraNPropria: '' }; const k = ORACOES_NATAL.indexOf(t); return k >= 0 ? { oraN: k, oraNPropria: '' } : { oraN: 6, oraNPropria: t.slice(0, 420) }; };
-const DESEJOS_NATAL = [
-  'Que neste novo ano Deus continue cuidando de você, realize os sonhos do seu coração, e que a gente viva cada dia de mãos dadas.',
-  'Que a paz de Deus encha a nossa casa, e que o nosso amor cresça a cada dia, firme n\'Ele.',
-  'Que Deus abençoe cada passo seu, te dê saúde e alegria, e que eu esteja sempre ao seu lado para ver tudo isso.',
-  'Que o próximo ano seja o mais bonito da nossa história, com Deus no centro de tudo.'
-];
+/* 20/12: a Natalina também é para amigo, mãe ou pai e filho (pedido do dono): cada um tem as suas orações e desejos */
+const ORACOES_NATAL_R = {
+  amor: [
+    'Que Deus abençoe o nosso amor e nos guarde juntos todos os dias, em nome de Jesus Cristo, amém.',
+    'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
+    'Que Deus seja o centro da nossa história, hoje e sempre, em nome de Jesus Cristo, amém.',
+    'Que nunca falte entre nós paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Senhor, realiza os sonhos que sonhamos juntos, no Teu tempo, em nome de Jesus Cristo, amém.',
+    'Que o nosso amor cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+  ],
+  amigo: [
+    'Que Deus abençoe a nossa amizade e te guarde todos os dias, em nome de Jesus Cristo, amém.',
+    'Senhor, que a Tua paz encha a sua casa neste Natal e em todo o novo ano, em nome de Jesus Cristo, amém.',
+    'Que Deus seja o centro da nossa amizade, hoje e sempre, em nome de Jesus Cristo, amém.',
+    'Que nunca falte entre nós lealdade, alegria e oração, em nome de Jesus Cristo, amém.',
+    'Senhor, realiza os sonhos do seu coração, no Teu tempo, em nome de Jesus Cristo, amém.',
+    'Que a nossa amizade cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+  ],
+  pais: [
+    'Que Deus te abençoe, te guarde e retribua cada cuidado que você teve comigo, em nome de Jesus Cristo, amém.',
+    'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
+    'Que Deus te dê saúde, alegria e muitos anos ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Que nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Senhor, honra a vida de quem me ensinou a Te amar, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+  ],
+  mae: [
+    'Que Deus te abençoe, minha mãe, e retribua cada cuidado e cada oração que você fez por mim, em nome de Jesus Cristo, amém.',
+    'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
+    'Que Deus te dê saúde, alegria e muitos anos ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Senhor, renova as forças da mulher de fé que me ensinou a Te amar, em nome de Jesus Cristo, amém.',
+    'Que o Senhor te envolva com o mesmo colo e o mesmo cuidado que você sempre me deu, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+  ],
+  pai: [
+    'Que Deus te abençoe, meu pai, e retribua cada sacrifício que você fez pela nossa família, em nome de Jesus Cristo, amém.',
+    'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
+    'Que Deus te dê saúde, força e muitos anos ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Senhor, honra a vida do homem de fé que me ensinou a Te amar, em nome de Jesus Cristo, amém.',
+    'Que o Senhor seja o seu refúgio e a sua força, como você sempre foi para nós, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada ano e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+  ],
+  filhos: [
+    'Que Deus te abençoe e te guarde todos os dias da sua vida, em nome de Jesus Cristo, amém.',
+    'Senhor, que o nosso lar seja sempre cheio da Tua paz, em nome de Jesus Cristo, amém.',
+    'Que Deus guie os seus passos e realize os sonhos do seu coração, em nome de Jesus Cristo, amém.',
+    'Que nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Senhor, cobre a sua vida com a Tua proteção, hoje e sempre, em nome de Jesus Cristo, amém.',
+    'Que você cresça a cada ano na graça e no amor de Deus, em nome de Jesus Cristo, amém.'
+  ]
+};
+const paiMae = oc => { const o = OCC[oc]; return o && o.parent; }; /* 20/12: mãe e pai têm orações e desejos próprios */
+const oracoesNatal = (r, oc) => ORACOES_NATAL_R[r === 'pais' && paiMae(oc)] || ORACOES_NATAL_R[r] || ORACOES_NATAL_R.amor;
+const oraNatalTxt = src => { const O = oracoesNatal(src.recipient, src.occasion); return src.oraN === 6 ? (src.oraNPropria || '').normalize('NFC').trim().slice(0, 420) || O[0] : O[src.oraN > 0 && src.oraN < 6 ? src.oraN : 0]; };
+const oraNatalDe = t => { t = (t || '').trim(); if (!t) return { oraN: 0, oraNPropria: '' }; for (const O of Object.values(ORACOES_NATAL_R)) { const k = O.indexOf(t); if (k >= 0) return { oraN: k, oraNPropria: '' }; } return { oraN: 6, oraNPropria: t.slice(0, 420) }; };
+const DESEJOS_NATAL_R = {
+  amor: [
+    'Que neste novo ano Deus continue cuidando de você, realize os sonhos do seu coração, e que a gente viva cada dia de mãos dadas.',
+    'Que a paz de Deus encha a nossa casa, e que o nosso amor cresça a cada dia, firme n\'Ele.',
+    'Que Deus abençoe cada passo seu, te dê saúde e alegria, e que eu esteja sempre ao seu lado para ver tudo isso.',
+    'Que o próximo ano seja o mais bonito da nossa história, com Deus no centro de tudo.'
+  ],
+  amigo: [
+    'Que neste novo ano Deus continue cuidando de você e realize os sonhos do seu coração.',
+    'Que a paz de Deus encha a sua casa, e que a nossa amizade continue firme n\'Ele.',
+    'Que Deus abençoe cada passo seu, te dê saúde e alegria, e que eu esteja por perto para celebrar com você.',
+    'Que o próximo ano seja o mais bonito da sua vida, com Deus no centro de tudo.'
+  ],
+  pais: [
+    'Que neste novo ano Deus continue cuidando de você, te dê saúde e muitos anos ao nosso lado.',
+    'Que a paz de Deus encha a nossa casa, e que a nossa família continue firme n\'Ele.',
+    'Que Deus retribua cada cuidado que você teve comigo, com saúde, alegria e paz.',
+    'Que o próximo ano seja o mais bonito da sua vida, com Deus no centro de tudo.'
+  ],
+  mae: [
+    'Que neste novo ano Deus continue cuidando de você, mãe, te dê saúde e muitos anos ao nosso lado.',
+    'Que a paz de Deus encha a nossa casa, e que o seu sorriso nunca se apague.',
+    'Que Deus retribua cada cuidado e cada oração que você fez por mim, com saúde, alegria e paz.',
+    'Que o próximo ano seja o mais bonito da sua vida, com Deus no centro de tudo.'
+  ],
+  pai: [
+    'Que neste novo ano Deus continue cuidando de você, pai, te dê saúde e muitos anos ao nosso lado.',
+    'Que a paz de Deus encha a nossa casa, e que nunca te faltem forças.',
+    'Que Deus retribua cada sacrifício que você fez por nós, com saúde, alegria e paz.',
+    'Que o próximo ano seja o mais bonito da sua vida, com Deus no centro de tudo.'
+  ],
+  filhos: [
+    'Que neste novo ano Deus continue cuidando de você e realize os sonhos do seu coração.',
+    'Que a paz de Deus encha a nossa casa, e que você cresça cada dia mais firme n\'Ele.',
+    'Que Deus abençoe cada passo seu, te dê saúde e alegria, e que eu esteja sempre por perto para ver tudo isso.',
+    'Que o próximo ano seja o mais bonito da sua vida, com Deus no centro de tudo.'
+  ]
+};
+const desejosNatal = (r, oc) => DESEJOS_NATAL_R[r === 'pais' && paiMae(oc)] || DESEJOS_NATAL_R[r] || DESEJOS_NATAL_R.amor;
+/* ocasião usada pela Natalina para cada destinatário (só para os textos de apoio: nomes, motivos, mensagens) */
+const NATAL_OCC = { amor: 'te_amo', amigo: 'gratidao_amigo', pais: 'natal_mae', filhos: 'te_amo_filho' };
+/* 20/12: na Natalina, mãe e pai são escolhas separadas (versículos, orações e sugestões de cada um) */
+const NATAL_QUEM = [['amor', 'te_amo', 'Meu amor', 'heart'], ['amigo', 'gratidao_amigo', 'Amigo ou amiga', 'friends'], ['pais', 'natal_mae', 'Minha mãe', 'home'], ['pais', 'natal_pai', 'Meu pai', 'home'], ['filhos', 'te_amo_filho', 'Filho ou filha', 'filhos']];
+const natalOccOk = () => {
+  const r = REC[S.recipient] ? S.recipient : 'amor', o = OCC[S.occasion]; S.recipient = r;
+  if (r === 'pais') { if (!o || (o.id !== 'natal_mae' && o.id !== 'natal_pai')) S.occasion = o && o.parent === 'pai' ? 'natal_pai' : 'natal_mae'; }
+  else if (!o || o.r !== r) S.occasion = NATAL_OCC[r];
+};
 const BIND = {
   desejo(el) {
     const ta = $('#fDesejo', el);
@@ -3453,7 +3576,7 @@ const BIND = {
     $('#djAdd', el).addEventListener('click', e => por(ta.value, e.currentTarget));
     /* se escreveu e seguiu sem tocar no botão, o desejo escrito vale do mesmo jeito */
     ta.addEventListener('blur', () => { const t = ta.value.normalize('NFC').trim(); if (t) { S.desejo = t.slice(0, 300); changed(); } });
-    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { ta.value = ''; por(DESEJOS_NATAL[+b.dataset.dj], b); }));
+    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { ta.value = ''; por(desejosNatal(S.recipient, S.occasion)[+b.dataset.dj], b); }));
     const x = $('[data-djx]', el); if (x) x.addEventListener('click', () => { S.desejo = ''; changed(); rerender(); });
   },
   quem(el) {
@@ -3481,6 +3604,11 @@ const BIND = {
     }));
   },
   nomes(el) {
+    el.querySelectorAll('[data-nrec]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.nrec, oc = b.dataset.noc; if (S.recipient === id && S.occasion === oc) return;
+      S.recipient = id; S.occasion = oc; S.verses = []; if (!S.themeTouched) S.theme = null;
+      save(); track('escolheu_destinatario', { tipo: id }); etapa('natal-para-' + id); rerender();
+    }));
     const to = $('#fTo', el), from = $('#fFrom', el);
     to.addEventListener('input', () => { S.to = to.value; changed(); });
     from.addEventListener('input', () => { S.from = from.value; changed(); });
