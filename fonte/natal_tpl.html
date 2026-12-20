@@ -3888,10 +3888,11 @@ const Som = (() => {
   function abrir() {
     if (ac && ac.state !== 'closed') return ac;
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-    ac = new C(); saida = ac.createGain(); saida.gain.value = .55;
+    ac = new C(); saida = ac.createGain(); saida.gain.value = 1.4; /* 20/12 (pedido do dono): era .55 e ficava baixo perto da música do YouTube; 1.4 deixa os sinos no nível dos efeitos da carta comum */
     const eco = ac.createDelay(1), volta = ac.createGain(), filtro = ac.createBiquadFilter();
     eco.delayTime.value = .23; volta.gain.value = .32; filtro.type = 'lowpass'; filtro.frequency.value = 3200;
-    saida.connect(ac.destination); saida.connect(eco); eco.connect(filtro); filtro.connect(volta); volta.connect(eco); volta.connect(ac.destination);
+    const lim = ac.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 4; lim.ratio.value = 12; lim.attack.value = .003; lim.release.value = .25; lim.connect(ac.destination); /* só segura os picos quando muitos sinos tocam juntos */
+    saida.connect(lim); saida.connect(eco); eco.connect(filtro); filtro.connect(volta); volta.connect(eco); volta.connect(lim);
     return ac;
   }
   const libera = () => { liberado = true; const a = abrir(); if (a && a.state !== 'running') a.resume(); };

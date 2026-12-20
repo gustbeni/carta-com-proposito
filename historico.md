@@ -576,3 +576,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12: criativo de Natal, gancho 2 ("O melhor Natal de todos ❤️", luz dourada letra por letra quando a caixa abre e brilha, 3 s) em ads/video/natal_gancho2.mp4 (1080x1920, 12,8 s, sem a barra do Instagram).
 - 20/12: botão "🎄 Carta de Natal" no fim da tela "Qual é a ocasião?" (só com a Natalina à venda): leva para a Natalina no passo dos nomes, mantendo os nomes (funil `natal-da-ocasiao`). Guardado sem publicar.
 - 20/12: Natalina: "para sempre" passa a R$ 3,99 (era 2,99), cobrado (`VIT_NATAL` no comum.mjs) e mostrado (carta_tpl). Publicado junto com o botão "Carta de Natal" nas ocasiões.
+- 20/12: Natalina (quem recebe): sons dos efeitos (árvore, presente, pote, estrela, filme, despedida) mais altos, no nível dos efeitos da carta comum (saída do `Som` de .55 para 1.4, com limitador de picos); antes ficavam baixos com a música do YouTube. Guardado sem publicar.
