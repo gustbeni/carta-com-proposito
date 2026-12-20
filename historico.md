@@ -589,3 +589,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: publicada a oferta nova do Álbum de Natal (botão grande + capa em miniatura).
 - 21/12: nomes (quem recebe e quem assina) podem ter até 100 letras (antes o campo cortava em 26); nome comprido diminui a letra na carta, na abertura de cinema, na Natalina e quebra em linhas no cartão com QR. Guardado sem publicar.
 - 21/12: publicado nomes até 100 letras.
+- 20/12 21h: acesso manual (Meu acesso) para o cartão de 32,97 das 20h11 (Brasília, pelo pagamento no Mercado Pago); Meu acesso passa a manter o Álbum de Natal na edição; publicado.

@@ -18,6 +18,7 @@ const ACESSO_MANUAL = {
   "af2ca18622e72d8012fb33916f2c2bdeb444d998719e3e6499f902ce217fc68c": ["rw2OJDL9nANG"], // 16/12: carta do Mateus (cartão de 23,99, 21h50 Brasília)
   "ec3239c1e915dbc1d9d3bcbd9fe79fa62ed6b01fb17364868b65873ea2cd1515": ["MjZOkpx05Yhw"], // 19/12: cartão de 28,98 (0h19 Brasília, operação 195065771783)
   "8e44bee47aa640e4ed5312bff6dc2fc5e5f69b4f56fb62f264e44e05cf261cfc": ["qVQRWRmHmx2D"], // 19/12: Pix de 28,98 (16h21 Brasília, operação 195179598301)
+  "6df15d5dbf0d75338088edf8f0dd52d80af2ce382cecb1345d0277c4192d7e60": ["mp:195388933381"], // 20/12: cartão de 32,97 (20h11 Brasília); o id da carta vem do pagamento no Mercado Pago
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
@@ -46,7 +47,7 @@ export default async (req) => {
     if (!reg.pago) continue;
     const pagoEm = reg.pagoEm || reg.criado || 0;
     cartas.push({
-      id, chave: reg.chave, plano: reg.plano || null, extras: Array.isArray(reg.extras) ? (reg.plano === "padrao" ? reg.extras : reg.extras.filter(k => k === "audio" || k === "vit")) : [], pagoEm,
+      id, chave: reg.chave, plano: reg.plano || null, extras: Array.isArray(reg.extras) ? (reg.plano === "padrao" ? reg.extras : reg.extras.filter(k => k === "audio" || k === "vit" || (reg.plano === "natal" && k === "album"))) : [], pagoEm,
       expira: temPrazo(reg) && !temRecurso(reg, "vit") ? inicioPrazo(reg) + diasDe(reg) * 864e5 : null, expirada: expirou(reg),
       editarAte: editarAteDe(id, pagoEm), emailOk: !!reg.emailOk,
       carta: cartaEntregue(reg),
