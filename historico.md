@@ -583,3 +583,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12 madrugada: rascunho do **Álbum de Natal** (adicional da Natalina) em `fonte/natal_tpl.html` (`naSec`, `NL.album`; prévia com `/natal/carta.html?album=1`): capa de veludo vinho e ouro, uma foto por página, toque vira e deslizar volta; entra no lugar da caixa de presente, sem o adicional a caixa continua. Ainda sem venda nem preço. Guardado sem publicar.
 - 21/12 madrugada: **Álbum de Natal** pronto para venda (guardado, sem publicar): R$ 2,99, marcado sem preço no passo Fotos da Natalina e cobrado no Finalizar (dá para desmarcar); na carta abre e vira as páginas sozinho, fotos inteiras (sem cortar cabeça), brilho, luz e faíscas; entra no lugar da caixa de presente.
 - 21/12: publicado o Álbum de Natal (adicional R$ 2,99 da Natalina).
+- 21/12 manhã: opção do Álbum de Natal subiu para o topo do passo Fotos (abaixo do texto), publicado.

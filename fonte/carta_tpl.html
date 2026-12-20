@@ -3255,8 +3255,8 @@ const VIEWS = {
   fotos() {
     if (S.plano === 'natal') return `<p class="eyebrow">Carta Natalina 🎄</p><h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 7. Elas viram os enfeites da árvore de Natal da carta e passam no mini filme. A última também aparece dentro do presente.</p>
-      <div class="photos">${[0, 1, 2, 3, 4, 5, 6].map(photoSlot).join('')}</div>
-      ${editavel() ? '' : `<label class="fz-voz na-oferta"><input type="checkbox" id="naQuero"${(S.extras || []).includes('album') ? ' checked' : ''}><span class="fz-voz-t"><b>📖 Álbum de Natal <i class="bump-novo">Novidade</i></b><small>As fotos num álbum de veludo e ouro que abre e vai virando as páginas sozinho, no lugar da caixa de presente.</small></span></label>`}`; /* 21/12 (pedido do dono): igual à voz: marca aqui sem preço; o valor só aparece no Finalizar, onde dá para desmarcar */
+      ${editavel() ? '' : `<label class="fz-voz na-oferta"><input type="checkbox" id="naQuero"${(S.extras || []).includes('album') ? ' checked' : ''}><span class="fz-voz-t"><b>📖 Álbum de Natal <i class="bump-novo">Novidade</i></b><small>As fotos num álbum de veludo e ouro que abre e vai virando as páginas sozinho, no lugar da caixa de presente.</small></span></label>`}
+      <div class="photos">${[0, 1, 2, 3, 4, 5, 6].map(photoSlot).join('')}</div>`; /* 21/12 (pedido do dono): igual à voz: marca aqui sem preço; o valor só aparece no Finalizar, onde dá para desmarcar */
     return `<h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 4. As três primeiras viram polaroides, e a última sai de uma câmera antiga, perto do fim da carta. Na versão Premium, que aparece mais para frente, dá para colocar mais fotos.</p>
       <div class="photos">${[0, 1, 2, 3].map(photoSlot).join('')}</div>
