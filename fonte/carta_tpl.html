@@ -390,6 +390,8 @@ const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.pla
 const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
+/* 21/12 (pedido do dono): nomes até 100 letras; nome comprido diminui a letra (--nk) para caber sem quebrar a tela */
+const nk = (t, base) => { const n = [...String(t || '')].length; return n > base ? ` style="--nk:${Math.max(.34, Math.pow(base / n, .75)).toFixed(3)}"` : ''; };
 const vozUrl = u => u.replace(/\.[a-z0-9]+$/i, '.mp3'); /* o Cloudinary entrega em mp3, que toca em todo celular */
 const NFOTOS = 19; // 0-2 polaroides, 3 foto final, 4-6 polaroides do Premium, 7-13 mini filme (Premium), 14 a 4ª polaroide da abertura de cinema, 15-18 as 4 fotos da cabine
 const CAB = [15, 16, 17, 18];
@@ -1521,7 +1523,15 @@ const Art = (() => {
     sealDraw(x, w / 2, 290, 86, T, L.initial);
     x.fillStyle = T.acc; x.font = '600 28px "DM Sans", sans-serif'; spaced(x, 'UM PRESENTE PARA', w / 2, 492, 9);
     let fs = 176; x.font = `400 ${fs}px "Alex Brush", cursive`; while (x.measureText(L.to).width > w - 260 && fs > 70) { fs -= 6; x.font = `400 ${fs}px "Alex Brush", cursive`; }
-    x.save(); x.shadowColor = 'rgba(255,190,90,.45)'; x.shadowBlur = 30; x.fillStyle = G; x.fillText(L.to, w / 2, 668); x.restore();
+    /* 21/12: nome comprido (até 100 letras) quebra em até 4 linhas, com a letra menor, sem sair do cartão */
+    let linhas = [L.to];
+    if (x.measureText(L.to).width > w - 260) {
+      const quebra = () => { const out = []; let a = ''; L.to.split(/\s+/).forEach(p => { const t = a ? a + ' ' + p : p; if (a && x.measureText(t).width > w - 260) { out.push(a); a = p; } else a = t; }); if (a) out.push(a); return out; };
+      fs = 96; x.font = `400 ${fs}px "Alex Brush", cursive`; linhas = quebra();
+      while ((linhas.length * fs * 1.02 > 190 || linhas.some(l => x.measureText(l).width > w - 260)) && fs > 34) { fs -= 4; x.font = `400 ${fs}px "Alex Brush", cursive`; linhas = quebra(); }
+    }
+    const lh = fs * 1.02, y0 = linhas.length > 1 ? 640 - (linhas.length - 1) * lh / 2 + fs * .2 : 668;
+    x.save(); x.shadowColor = 'rgba(255,190,90,.45)'; x.shadowBlur = 30; x.fillStyle = G; linhas.forEach((l, i) => x.fillText(l, w / 2, y0 + i * lh)); x.restore();
     if (qrCanvas && qrCanvas.coracao) { const hs = 720; x.save(); x.shadowColor = 'rgba(255,200,110,.45)'; x.shadowBlur = 50; x.drawImage(qrCanvas, (w - hs) / 2, 720, hs, hs); x.restore(); }
     else {
       const qs = 460, qx = (w - qs) / 2, qy = 860;
@@ -1649,7 +1659,7 @@ function cartaDoServidor(P) {
   const mf = tem('filme') && Array.isArray(P.mf) ? P.mf.slice(0, premium ? 7 : 3).map(nuvem).filter(Boolean) : [];
   const cb = tem('cabine') && Array.isArray(P.cb) ? P.cb.slice(0, 4).map(nuvem).filter(Boolean) : [];
   const base = {
-    to: txt(P.p, 40), from: txt(P.d, 40), date: txt(P.dt, 10), message: txt(P.m, 1500),
+    to: txt(P.p, 100), from: txt(P.d, 100), date: txt(P.dt, 10), message: txt(P.m, 1500),
     reasons: (Array.isArray(P.mot) ? P.mot : []).map(x => txt(x, 120)).filter(Boolean).slice(0, 20),
     photos: [fu[0] || null, fu[1] || null, fu[2] || null, nuvem(P.ffu), fu[3] || null, fu[4] || null, fu[5] || null].concat(mf, Array(7).fill(null)).slice(0, 14).concat(fu[6] || null, cb.concat(Array(4).fill(null)).slice(0, 4)),
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
@@ -1763,7 +1773,7 @@ function coverHTML(L, mode) {
     ${prem ? '<div class="cv-halo" aria-hidden="true"></div>' : ''}
     ${fx ? `<div class="cv-rays" aria-hidden="true"></div><div class="cv-motes" aria-hidden="true">${motes(mode === 'full' ? 26 : 12)}</div><div class="twinkle" aria-hidden="true">${sparkles(mode === 'full' ? 14 : 8)}</div>` : ''}
     ${'' /* 18/12: sem o "Uma carta para" na capa, só o nome (pedido do dono) */}
-    <h2 class="cv-name gold-t shine" style="--maior:${Math.max(4, ...nomeBonito(L.to).split(/\s+/).map(w => [...w].length))}">${esc(nomeBonito(L.to))}</h2>
+    <h2 class="cv-name gold-t shine" style="--maior:${Math.max(4, ...nomeBonito(L.to).split(/\s+/).map(w => [...w].length))};--nk:${(() => { const n = [...nomeBonito(L.to)].length; return n > 18 ? Math.max(.34, Math.pow(18 / n, .75)).toFixed(3) : 1; })()}">${esc(nomeBonito(L.to))}</h2>
     ${envHTML(L, { static: mode === 'thumb', prem })}
     <p class="cv-hint">Toque no selo para abrir</p>
     ${fx ? '<div class="glory" aria-hidden="true"></div>' : ''}
@@ -2370,7 +2380,7 @@ const FRASES_FILME = {
 function filmCardHTML(L) {
   return `<p class="l-label">${L.r === 'amor' ? 'O mini filme do casal' : 'O nosso mini filme'}</p>
     <button class="film-card" aria-label="Assistir ao mini filme"><img src="${L.film[0]}" alt=""><span class="fc-bars" aria-hidden="true"></span>
-      <span class="fc-play">${ICON.play}</span><span class="fc-t gold-t shine">${esc(L.to)} &amp; ${esc(L.from)}</span><span class="fc-s">${L.film.length} cenas · com música</span></button>
+      <span class="fc-play">${ICON.play}</span><span class="fc-t gold-t shine"${nk(L.to + L.from, 20)}>${esc(L.to)} &amp; ${esc(L.from)}</span><span class="fc-s">${L.film.length} cenas · com música</span></button>
     <p class="gate-note film-note">Assista ao filme para continuar a carta</p>`;
 }
 /* abre o filme em tela cheia: fotos com movimento, transições, frases, música e a tela final */
@@ -2378,9 +2388,9 @@ function playFilm(host, L, onEnd) {
   const fotos = L.film, frases = FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
   const o = document.createElement('div'); o.className = 'film'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Mini filme');
   o.innerHTML = `<div class="fm-stage"></div><i class="fm-bar t"></i><i class="fm-bar b"></i>
-    <div class="fm-title"><span>Um filme de ${esc(L.from)} para</span><b class="gold-t shine">${esc(L.to)}</b></div>
+    <div class="fm-title"><span>Um filme de ${esc(L.from)} para</span><b class="gold-t shine"${nk(L.to, 14)}>${esc(L.to)}</b></div>
     <p class="fm-txt"></p><div class="fm-prog"><i></i></div><button class="fm-x">Pular</button>
-    <div class="fm-end" hidden><p class="fm-k">Fim… ou melhor, o começo</p><b class="gold-t shine">${esc(L.to)} &amp; ${esc(L.from)}</b>
+    <div class="fm-end" hidden><p class="fm-k">Fim… ou melhor, o começo</p><b class="gold-t shine"${nk(L.to + L.from, 18)}>${esc(L.to)} &amp; ${esc(L.from)}</b>
       ${L.date ? `<p class="fm-d">Juntos desde ${esc(longDate(parseISO(L.date)))}</p>` : ''}<p class="fm-v">Que Deus continue escrevendo a nossa história</p>
       <div class="fm-btns"><button class="l-btn" data-fim>${ICON.heartFill}Continuar a carta</button><button class="l-btn ghost" data-de-novo>Assistir de novo</button></div></div>`;
   host.appendChild(o);
@@ -2472,8 +2482,8 @@ function cineOpen(host, L, onDone) {
   host.appendChild(o);
   /* o nome do casal fica sempre numa linha só: se não couber, a letra diminui */
   const nome = o.querySelector('.co-2'), ajustar = () => {
-    nome.style.fontSize = ''; const w = nome.firstElementChild.offsetWidth, max = o.clientWidth * .8;
-    if (w > max) nome.style.fontSize = (parseFloat(getComputedStyle(nome).fontSize) * max / w) + 'px';
+    nome.style.fontSize = ''; nome.style.whiteSpace = ''; const w = nome.firstElementChild.offsetWidth, max = o.clientWidth * .8, fs = parseFloat(getComputedStyle(nome).fontSize);
+    if (w > max) { const f = fs * max / w; if (f >= 34) nome.style.fontSize = f + 'px'; else { nome.style.whiteSpace = 'normal'; nome.style.fontSize = Math.max(26, fs * Math.pow(max / w, .5)) + 'px'; } } /* 21/12: nome comprido quebra em linhas em vez de ficar minúsculo */
   };
   ajustar();
   let feito = false, pararSom = () => {};
@@ -2548,12 +2558,12 @@ function letterHTML(L, mode, opt = {}) {
   else if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">Uma última foto</p>${cameraHTML(L, mini)}`);
   if (L.film.length) h += sec('s-film', '', 'film', filmCardHTML(L) + SKIP);
   if (L.ask) {
-    h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t">${esc(L.to)},</p><h3>${esc(L.ask)}</h3>
+    h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t"${nk(L.to, 16)}>${esc(L.to)},</p><h3>${esc(L.ask)}</h3>
       <div class="ask-btns"><button class="ask-yes">Sim!</button><button class="ask-no">Não</button></div>
       <div class="ask-done" hidden><b>Resposta: sim!</b><a class="l-btn light" href="${waLink(`Sim! Eu aceito, ${L.from}! ❤️`, L.phone)}" target="_blank" rel="noopener">${ICON.send}Contar para ${esc(L.from)}</a></div></div>`);
   }
   if (L.prayer) h += sec('s-prayer', '', 'amen', `<div class="pray"><div class="dove">${ICON.dove}</div><p class="l-label">${esc(C.prayLabel)}</p><p class="pray-t">${esc(L.prayer)}</p><button class="amen" aria-pressed="false">Amém</button><p class="amen-note" hidden>Agora vocês oraram juntos.</p></div>`);
-  h += sec('s-close', 'l-closing', 'end', `${orn()}<p class="l-close">${esc(C.closing)}</p><p class="l-sign gold-t shine">${esc(L.from)}</p>
+  h += sec('s-close', 'l-closing', 'end', `${orn()}<p class="l-close">${esc(C.closing)}</p><p class="l-sign gold-t shine"${nk(L.from, 14)}>${esc(L.from)}</p>
     <div class="l-actions">${opt.mode === 'recipient' ? `<a class="l-btn" href="${waLink(`${L.from}, recebi a sua carta e amei! ❤️`, L.phone)}" target="_blank" rel="noopener">${ICON.send}Responder ${esc(L.from)}</a>` : ''}<button class="l-btn ghost" data-again>Ler de novo</button>${opt.mode === 'preview' ? `<button class="l-btn ghost" data-editar>Voltar a editar</button>` : ''}</div>
     <div class="l-credit"><span class="row"><span class="seal"><span></span></span>Feito com ${BRAND}</span><span class="dom">${DOMINIO}</span>${opt.mode === 'recipient' ? '<button data-make>Faça uma carta assim</button>' : ''}<small>Versículos da Bíblia Livre (BLIVRE), © Diego Santos, Mario Sérgio e Marco Teles, CC BY 4.0.</small></div>`);
   h += `</div></div>`;
@@ -3240,8 +3250,8 @@ const VIEWS = {
     return `${quemNatal}<h1 class="h1" tabindex="-1">${C.namesH}</h1>
       <p class="sub">Do jeitinho que vocês se chamam. Apelido também vale.</p>
       <div class="form">
-        <div class="field"><label for="fTo">${esc(C.toLabel)}</label><input class="input" id="fTo" maxlength="26" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${esc(C.toPh)}" value="${esc(S.to)}"></div>
-        <div class="field"><label for="fFrom">Seu nome, para assinar</label><input class="input" id="fFrom" maxlength="26" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Ex.: Gustavo" value="${esc(S.from)}"></div>
+        <div class="field"><label for="fTo">${esc(C.toLabel)}</label><input class="input" id="fTo" maxlength="100" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${esc(C.toPh)}" value="${esc(S.to)}"></div>
+        <div class="field"><label for="fFrom">Seu nome, para assinar</label><input class="input" id="fFrom" maxlength="100" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Ex.: Gustavo" value="${esc(S.from)}"></div>
       </div>`;
   },
   data() {
@@ -3821,7 +3831,7 @@ function checkoutView() {
     itens.push(ex.includes('vit') ? 'Carta para sempre' : 'Fica no ar por 7 dias');
   }
   return `<h1 class="h1 ck-h1" tabindex="-1">Sua carta para <em>${esc(L.to)}</em> está pronta</h1>
-    <div class="ck-mini lt" data-theme="${L.theme}"><span class="ck-para">Para</span><span class="ck-nome">${esc(L.to)}</span>
+    <div class="ck-mini lt" data-theme="${L.theme}"><span class="ck-para">Para</span><span class="ck-nome"${nk(L.to, 14)}>${esc(L.to)}</span>
       ${fotosIdx.length ? `<div class="ck-show ck-prem"><i class="ck-luz" aria-hidden="true"></i>${fotosIdx.map((i, k) => `<figure class="ck-pol${k === 0 ? ' on' : ''}"><img src="${L.photos[i]}" alt="">${(L.captions[i] || '').trim() ? `<figcaption>${esc(L.captions[i])}</figcaption>` : ''}</figure>`).join('')}</div>` : `<span class="seal ck-seal" style="--s:64px"><span>${sealInner(L)}</span></span>`}
       <span class="ck-pronta"><i></i>Pronta para enviar</span></div>
     <div class="ck-inclui"><b>Vai tudo nela</b><ul>${itens.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
@@ -4089,7 +4099,7 @@ function rascunhoDoServidor(P, plano, extras) {
   mf.slice(0, 7).forEach((u, j) => { caminhos[7 + j] = ok(u); });
   (Array.isArray(P.cb) ? P.cb : []).slice(0, 4).forEach((u, j) => { caminhos[CAB[j]] = ok(u); });
   const txt = (x, n) => typeof x === 'string' ? x.normalize('NFC').slice(0, n) : '';
-  const names = { to: txt(P.p, 40), from: txt(P.d, 40) };
+  const names = { to: txt(P.p, 100), from: txt(P.d, 100) };
   let prayer = -1, prayerCustom = '';
   if (P.ora) { const k = PRAYERS[r].findIndex(t => fill(t, names) === P.ora); if (k >= 0 && k < 3) prayer = k; else { prayer = 3; prayerCustom = txt(P.ora, 800); } }
   const mus = infoMusica(P.ml);
@@ -4105,7 +4115,7 @@ function rascunhoDoServidor(P, plano, extras) {
   };
   if (plano === 'natal') { /* 17/12: Carta Natalina: as 7 fotos ficam nas posições 0 a 6 */
     caminhos.fill(null); fu.slice(0, 7).forEach((u, j) => { caminhos[j] = ok(u); });
-    Object.assign(campos, { plano: 'natal', extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio'), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1, music: mus ? 'link' : P.mu === 0 ? 'none' : 'instrumental', travaNatal: ehTravaNatal(P.ab) && Date.parse(P.ab) > Date.now() });
+    Object.assign(campos, { plano: 'natal', extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio' || k === 'album'), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1, music: mus ? 'link' : P.mu === 0 ? 'none' : 'instrumental', travaNatal: ehTravaNatal(P.ab) && Date.parse(P.ab) > Date.now() });
   }
   return { campos, caminhos, fotos: caminhos.map(u => u ? `https://res.cloudinary.com/${CLOUD.nome}/image/upload/${u}` : null) };
 }
@@ -4961,7 +4971,7 @@ async function abrirCartaRecebida(id) {
   if (j && j.bloqueada) return telaEspera(j);
   if (j && j.carta && ehTravaNatal(j.carta.ab) && meiaNoiteLocal(j.carta.ab) > Date.now()) return telaEspera({ ab: j.carta.ab, p: j.carta.p, d: j.carta.d }); /* 17/12: no fuso de quem recebe ainda não é meia-noite */
   if (j && j.expirada) {
-    v.innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><h1 class="h1">${j.p ? 'Uma carta para ' + esc(String(j.p).slice(0, 40)) : 'Esta carta'}</h1><p class="sub">Esta carta foi feita na versão Padrão, que fica no ar por um tempo limitado, e esse prazo acabou.</p><button class="btn btn-primary" id="renovaBtn">${ICON.heartFill}Tornar ela para sempre · + ${brl(PRECO_RENOVA)}</button><p class="hint renova-hint">Ela volta a abrir na hora e nunca mais sai do ar.</p><a class="btn btn-ghost" href="/">Fazer uma carta</a></div>`;
+    v.innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><h1 class="h1">${j.p ? 'Uma carta para ' + esc(String(j.p).slice(0, 100)) : 'Esta carta'}</h1><p class="sub">Esta carta foi feita na versão Padrão, que fica no ar por um tempo limitado, e esse prazo acabou.</p><button class="btn btn-primary" id="renovaBtn">${ICON.heartFill}Tornar ela para sempre · + ${brl(PRECO_RENOVA)}</button><p class="hint renova-hint">Ela volta a abrir na hora e nunca mais sai do ar.</p><a class="btn btn-ghost" href="/">Fazer uma carta</a></div>`;
     pingE('carta-expirada-vista');
     $('#renovaBtn').addEventListener('click', () => renovarCarta(id));
     return;
@@ -5006,7 +5016,7 @@ async function renovarCarta(id) {
 /* cartas antigas podiam ter dia marcado para abrir */
 function telaEspera(j) {
   if (ehTravaNatal(j.ab)) return telaNatalTrancada(j);
-  const alvo = Date.parse(j.ab), nome = String(j.p || '').slice(0, 40), de = String(j.d || '').slice(0, 40);
+  const alvo = Date.parse(j.ab), nome = String(j.p || '').slice(0, 100), de = String(j.d || '').slice(0, 100);
   $('#viewer').innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><h1 class="h1">${nome ? 'Uma carta para ' + esc(nome) : 'Uma carta para você'}</h1>
     <p class="sub">Ela foi preparada com carinho e só pode ser aberta em ${esc(longDate(new Date(alvo)))}.</p><p class="countdown" id="cdown"></p>${de ? `<p class="sub">Com carinho, ${esc(de)}</p>` : ''}</div>`;
   const tic = () => {
@@ -5019,7 +5029,7 @@ function telaEspera(j) {
 
 /* 17/12: Carta Natalina trancada até a meia-noite do Natal (pedido do dono): noite de Natal, neve, presente com cadeado e a contagem */
 function telaNatalTrancada(j) {
-  const nome = String(j.p || '').slice(0, 40);
+  const nome = String(j.p || '').slice(0, 100);
   document.title = nome ? 'Uma carta de Natal para ' + nome : 'Uma carta de Natal para você';
   nttMontar($('#viewer'), j, false);
 }
@@ -5084,7 +5094,7 @@ function nttPresente(nome) {
 }
 /* 18/12: a mesma tela serve de prévia para quem escolheu "Só no Natal" (pedido do dono: ver como a pessoa vai receber) */
 function nttMontar(host, j, previa) {
-  const alvo = meiaNoiteLocal(j.ab), nome = String(j.p || '').slice(0, 40), de = String(j.d || '').slice(0, 40);
+  const alvo = meiaNoiteLocal(j.ab), nome = String(j.p || '').slice(0, 100), de = String(j.d || '').slice(0, 100);
   let neve = ''; for (let i = 0; i < 40; i++) neve += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${(2 + Math.random() * 4).toFixed(1)}px;--du:${(7 + Math.random() * 8).toFixed(1)}s;--dl:-${(Math.random() * 14).toFixed(1)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`;
   const html = `<div class="ntt${previa ? ' ntt-previa' : ''}"><div class="ntt-neve" aria-hidden="true">${neve}</div>
     <div class="ntt-in">${previa ? `<p class="ntt-pv">Prévia · assim ${nome ? esc(nome) : 'a pessoa'} vê a carta até o Natal</p>` : ''}<p class="ntt-k">Carta Natalina 🎄</p>

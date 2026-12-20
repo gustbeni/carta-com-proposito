@@ -2629,6 +2629,11 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .rl-palco{margin-top:24px} .rl-res{margin-top:26px} /* 18/12: espaços iguais aos da roleta Premium; o versículo fica do mesmo tamanho dela (pedido do dono: idênticas) */
 .rl-jesus{width:40.8%;margin-right:-9%}
 .rl-roda{width:68%}
+/* 21/12: nomes compridos (até 100 letras) */
+.cv-name{font-size:calc(clamp(60px,19cqw,90px) * var(--nk,1))}
+.nt-assina{font-size:calc(clamp(64px,20cqw,96px) * var(--nk,1));overflow-wrap:anywhere}
+.nf-card .fc-t{font-size:calc(clamp(38px,12cqw,50px) * var(--nk,1))}
+.nt-feliz-tit .nome{font-size:calc(1em * var(--nk,1))}
 </style>
 
 
@@ -3303,7 +3308,7 @@ const NL = (() => {
   const versos = Array.isArray(L.versos) ? L.versos.filter(v => Array.isArray(v) && typeof v[0] === 'string' && typeof v[1] === 'string').slice(0, 40) : [];
   const t = (x, n) => typeof x === 'string' ? x.normalize('NFC').trim().slice(0, n) : '';
   const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const para = t(L.to, 40) || 'você', de = t(L.from, 40) || 'Você';
+  const para = t(L.to, 100) || 'você', de = t(L.from, 100) || 'Você';
   const fill = x => x.replace(/\{para\}/g, para).replace(/\{de\}/g, de);
   const ph = (L.photos || []).slice(0, 7).map((u, i) => u ? { u, c: t((L.captions || [])[i], 100) } : null).filter(Boolean);
   const leg = (c, i) => c || LEGS[i % LEGS.length];
@@ -3430,6 +3435,12 @@ Trilha.montar();
   if (N.exemplo || N.preview) document.documentElement.classList.add('com-barra');
   const troca = (el, de, por) => { if (el) el.innerHTML = el.innerHTML.split(de).join(por); };
   document.querySelectorAll('.cv-name, .nt-feliz-tit .nome').forEach(el => el.textContent = N.para);
+  /* 21/12: nomes até 100 letras: nome comprido diminui a letra */
+  const nk = (t, base) => { const n = [...String(t)].length; return n > base ? Math.max(.34, Math.pow(base / n, .75)).toFixed(3) : ''; };
+  const kp = nk(N.para, 14), kd = nk(N.de, 14), kj = nk(N.para + N.de, 20);
+  if (kp) document.querySelectorAll('.cv-name, .nt-feliz-tit .nome').forEach(el => el.style.setProperty('--nk', kp));
+  if (kd) document.querySelectorAll('.nt-assina').forEach(el => el.style.setProperty('--nk', kd));
+  if (kj) { const f = document.getElementById('nfNomes'); if (f) f.style.setProperty('--nk', kj); }
   /* 20/12: textos de amigo, mãe ou pai e filho */
   if (N.tipo !== 'amor') {
     const tx = (sel, v) => { const el = document.querySelector(sel); if (el && v) el.textContent = v; };

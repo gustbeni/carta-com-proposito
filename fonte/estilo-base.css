@@ -2694,3 +2694,14 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 @media (prefers-reduced-motion:reduce){.nao-livro,.nao-livro i{animation:none}}
 @keyframes naoBob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-3px)}}
 @keyframes naoCetim{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* 21/12: nomes compridos (até 100 letras): a letra diminui pelo --nk do elemento */
+.cv-name{font-size:calc(min(clamp(72px,22.8cqw,103px),calc(156cqw / var(--maior,6))) * var(--nk,1))}
+.lt[data-mode="thumb"] .cv-name{font-size:calc(min(11cqw,calc(130cqw / var(--maior,6))) * var(--nk,1))}
+.fc-t{font-size:calc(clamp(38px,11cqw,48px) * var(--nk,1))}
+.fm-title b{font-size:calc(clamp(58px,17vw,84px) * var(--nk,1))}
+.fm-end b{font-size:calc(clamp(54px,15vw,76px) * var(--nk,1))}
+.ask-k{font-size:calc(52px * var(--nk,1))}
+.l-sign{font-size:calc(clamp(76px,24cqw,104px) * var(--nk,1))}
+.ck-nome{font-size:calc(clamp(40px,14vw,58px) * var(--nk,1))}
+.co-2 span{max-width:100%}
+.env-paper b,.ace-para,.cv-name,.l-sign,.ask-k,.fm-title b,.fm-end b,.fc-t,.ck-nome{overflow-wrap:anywhere}
