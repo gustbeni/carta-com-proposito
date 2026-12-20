@@ -580,3 +580,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12: Publicado: efeitos da Natalina no volume da carta comum.
 - 20/12: criativo de Natal completo 2 (gancho 2 "O melhor Natal de todos" + gravação da carta + tela final + voz Juliana com bilhetinhos), 31,6 s, em ads/video/natal_completo2.mp4 (1080x1920, sem zoom).
 - 20/12 (~00h50): Meta: campanha nova "VENDA CARTA 2 - NATAL 2" (mesmas configurações da NATAL), R$ 70/dia, começa na hora, só com o anúncio "NATAL COMPLETO 2" (ads/video/natal_completo2.mp4). A NATAL 1 foi aprovada e está rodando.
+- 20/12 madrugada: rascunho do **Álbum de Natal** (adicional da Natalina) em `fonte/natal_tpl.html` (`naSec`, `NL.album`; prévia com `/natal/carta.html?album=1`): capa de veludo vinho e ouro, uma foto por página, toque vira e deslizar volta; entra no lugar da caixa de presente, sem o adicional a caixa continua. Ainda sem venda nem preço. Guardado sem publicar.

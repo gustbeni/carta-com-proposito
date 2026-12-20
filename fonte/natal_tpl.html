@@ -2356,6 +2356,47 @@ body::before{background:#2A0309}
 .gx-pop-foto{position:relative;margin:0;padding:9px;border-radius:6px;background:linear-gradient(135deg,#FFF0C2,#C99A45 30%,#8A5A14 55%,#F2D488 80%,#B8862E);box-shadow:0 0 0 1px rgba(60,32,4,.6),0 30px 60px -10px rgba(0,0,0,.9),0 0 60px rgba(255,200,110,.35);will-change:transform,opacity;transform-origin:50% 50%}
 .gx-pop-foto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;box-shadow:0 0 0 2px rgba(42,3,9,.9)}
 .gx-pop-dica{position:relative;margin:0;opacity:0;font:500 14px/1.3 var(--f-ui,system-ui);color:#FBE9C6;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+/* 21/12 (rascunho): álbum de Natal: capa de veludo vinho com treliça de ouro, páginas de papel creme, cantoneiras de ouro */
+.na-sec .cv-kicker,.na-sec .nt-sub{position:relative;z-index:1}
+.na{position:relative;z-index:1;width:min(78vw,330px);aspect-ratio:3/4.15;margin:22px auto 0;perspective:1900px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.na:not(.aberto) .na-livro{transform-origin:50% 92%;animation:npBob 3.8s ease-in-out infinite}
+.na.aberto{transform:translateX(4%)}
+.na-luz{position:absolute;left:50%;top:50%;width:170%;height:150%;margin:-75% 0 0 -85%;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,120,.26),transparent 72%);opacity:.75}
+.na-livro{position:absolute;inset:0;transform-style:preserve-3d}
+.na-miolo{position:absolute;inset:0;border-radius:3px 8px 8px 3px;transform:translate(6px,6px);background:repeating-linear-gradient(90deg,#F6EBD2 0 1px,#D9C49A 1px 2px);box-shadow:0 28px 44px -14px rgba(0,0,0,.95)}
+.na-miolo::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translate(5px,5px);z-index:-1;background:linear-gradient(135deg,#5A0A1C,#24030B);box-shadow:inset 0 0 0 1px #9C6E26}
+.na-pg{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity .15s ease;will-change:transform}
+.na-pg.virou{transform:rotateY(-178deg);opacity:0;transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity .35s ease .8s;pointer-events:none}
+.na-f,.na-v{position:absolute;inset:0;overflow:hidden;border-radius:3px 8px 8px 3px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.na-v{transform:rotateY(180deg);border-radius:8px 3px 3px 8px}
+.na-papel{background:linear-gradient(90deg,rgba(110,70,20,.28),rgba(110,70,20,0) 9%),radial-gradient(120% 90% at 50% 38%,#FFFAEE 0,#F6E9CB 70%,#E9D4A6 100%);box-shadow:inset 0 0 0 9px rgba(0,0,0,0),inset 0 0 0 10px rgba(201,154,69,.75),inset 0 0 0 12px rgba(0,0,0,0),inset 0 0 0 13px rgba(201,154,69,.35)}
+.na-v.na-papel{background:linear-gradient(270deg,rgba(110,70,20,.28),rgba(110,70,20,0) 9%),radial-gradient(120% 90% at 50% 38%,#FBF3E0 0,#EFDDB6 100%)}
+.na-foto{position:absolute;left:12%;right:12%;top:9%;height:62%;margin:0;padding:6px;background:#FFFDF7;transform:rotate(var(--r,0deg));box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 16px -6px rgba(70,35,0,.55)}
+.na-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.na-canto{position:absolute;width:20px;height:20px;background:linear-gradient(135deg,#FFF0C2,#C99A45 40%,#8A5A14 70%,#E9C46C);clip-path:polygon(0 0,100% 0,0 100%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.na-canto.a{left:-3px;top:-3px}.na-canto.b{right:-3px;top:-3px;transform:rotate(90deg)}.na-canto.c{right:-3px;bottom:-3px;transform:rotate(180deg)}.na-canto.d{left:-3px;bottom:-3px;transform:rotate(270deg)}
+.na-leg{position:absolute;left:11%;right:11%;top:75%;margin:0;font:600 clamp(18px,5.6vw,23px)/1.2 var(--f-ink);color:#4A2A10;text-align:center;text-wrap:balance}
+.na-pn{position:absolute;left:0;right:0;bottom:5.5%;text-align:center;font:italic 500 12px/1 var(--f-display);color:#9C6E26;letter-spacing:.12em}
+.na-ramo{position:absolute;width:62px;height:50px;bottom:3%;opacity:.95}
+.na-ramo.e{left:4%;transform:scaleX(-1)}.na-ramo.d{right:4%}
+.na-capa{background:radial-gradient(circle,rgba(247,222,154,.42) 0 1.3px,transparent 1.8px) 0 0/22px 22px,repeating-linear-gradient(45deg,transparent 0 10.3px,rgba(232,192,112,.17) 10.3px 11.3px,transparent 11.3px 15.56px),repeating-linear-gradient(-45deg,transparent 0 10.3px,rgba(232,192,112,.17) 10.3px 11.3px,transparent 11.3px 15.56px),radial-gradient(120% 95% at 30% 16%,#8E1832 0%,#640A22 38%,#430616 72%,#2C030E 100%);
+  box-shadow:inset 0 0 0 2px #C99A45,inset 0 0 0 4px rgba(36,3,9,.92),inset 0 0 0 5px rgba(247,222,154,.6),inset 0 -16px 28px rgba(0,0,0,.45),inset 0 12px 22px rgba(255,190,200,.1)}
+.na-capa::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#1E020A,#4A0718 55%,#2A030E);box-shadow:1px 0 0 #C99A45,2px 0 0 rgba(36,3,9,.9),3px 0 0 rgba(247,222,154,.45)}
+.na-cetim{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.13) 45%,transparent 60%);background-size:300% 100%;animation:gxCetim 5s ease-in-out infinite;pointer-events:none}
+.na-mold{position:absolute;left:18%;right:10%;top:16%;bottom:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:50% / 30%;background:radial-gradient(closest-side,rgba(30,2,8,.55),rgba(30,2,8,.2));box-shadow:0 0 0 2px #C99A45,0 0 0 4px rgba(36,3,9,.9),0 0 0 5px rgba(247,222,154,.55),0 0 24px rgba(255,200,110,.18)}
+.na-azev{width:56px;height:46px}
+.na-tit{font:400 clamp(40px,12.5vw,54px)/1 var(--f-script);background:linear-gradient(100deg,#8A5A14,#E9C46C 25%,#FFF4CF 45%,#D9AE52 60%,#8A5A14 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:goldShine 7s linear infinite;padding:4px 6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.na-ano{font:600 11px/1 var(--f-ui);letter-spacing:.32em;color:#E9C46C;text-transform:uppercase}
+.na-plaq{margin-top:8px;padding:6px 14px;border-radius:999px;font:600 11px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:#3A2206;background:linear-gradient(100deg,#B8862E,#FFF0C2 45%,#C99A45);box-shadow:0 2px 6px rgba(0,0,0,.5);max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.na-fili{position:absolute;width:58px;height:58px;opacity:.9}
+.na-fili.f1{left:10%;top:2.5%}.na-fili.f2{right:2.5%;top:2.5%;transform:scaleX(-1)}.na-fili.f3{right:2.5%;bottom:2.5%;transform:scale(-1)}.na-fili.f4{left:10%;bottom:2.5%;transform:scaleY(-1)}
+.na-fim{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 14%;text-align:center;gap:14px}
+.na-fim p{margin:0;font:600 clamp(21px,6.4vw,26px)/1.25 var(--f-ink);color:#4A2A10;text-wrap:balance}
+.na-fim b{font:400 clamp(30px,9vw,38px)/1 var(--f-script);color:#9C6E26}
+.na-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;margin:18px auto 0;font:600 13px/1 var(--f-ui);letter-spacing:.08em;color:#F2D488;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.na-seta{width:42px;height:42px;border-radius:50%;border:1px solid rgba(233,196,108,.55);background:rgba(30,4,10,.55);color:#F2D488;font:400 26px/1 var(--f-display);display:grid;place-items:center;padding-bottom:3px;cursor:pointer}
+.na-seta:disabled{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.na-pg,.na-pg.virou{transition:none}.na:not(.aberto) .na-livro{animation:none}}
 .gx-leg{margin:6px 0 0;font:500 32px/1.15 var(--f-ink);color:#FFE6A8;opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease;position:relative;z-index:3}
 .gx-leg.on{opacity:1;transform:none}
 
@@ -2908,6 +2949,20 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
     </div>
   </section>
 
+  <!-- 21/12 (rascunho, pedido do dono): álbum de Natal (adicional). As fotos da árvore num álbum de veludo vinho e ouro, uma por página.
+       Com o adicional ele entra no lugar da caixa de presente; sem ele a caixa continua. Só transform e opacidade. -->
+  <section class="nt-sec nt-pres-sec na-sec" id="naSec">
+    <div class="nt-pinho topo" id="naPinhoT" aria-hidden="true"></div>
+    <div class="nt-pinho baixo" id="naPinhoB" aria-hidden="true"></div>
+    <p class="cv-kicker">O nosso álbum de Natal</p>
+    <p class="nt-sub" id="naDica">Toque no álbum para abrir</p>
+    <div class="na" id="na" role="button" tabindex="0" aria-label="Abrir o álbum de Natal">
+      <i class="na-luz" aria-hidden="true"></i>
+      <div class="na-livro" id="naLivro"><div class="na-miolo" aria-hidden="true"></div></div>
+    </div>
+    <div class="na-nav" id="naNav" hidden><button type="button" class="na-seta" id="naAnt" aria-label="Página anterior">‹</button><span id="naNum"></span><button type="button" class="na-seta" id="naProx" aria-label="Próxima página">›</button></div>
+  </section>
+
   <!-- 5. caixa de presente (23/11, igual ao vídeo do dono): vista de cima, o laço se desfaz, a tampa sobe e a foto está dentro -->
   <section class="nt-sec nt-pres-sec">
     <div class="nt-pinho topo" id="pinhoTopo" aria-hidden="true"></div>
@@ -3231,7 +3286,7 @@ const NL = (() => {
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3') : '';
   return {
     tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview,
-    arv, filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
+    arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
     desejo: t(L.desejo, 300) || T.desejo || DESEJO_PADRAO,
@@ -3363,7 +3418,9 @@ Trilha.montar();
   else qs.forEach((q, i) => { const f = N.arv[i]; q.dataset.legenda = f.c; q.setAttribute('aria-label', 'Ver foto: ' + f.c); q.querySelector('img').src = f.u; });
   $('tinta').textContent = N.mensagem;
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
-  if (N.presente) $('gxImg').src = N.presente; else { const c = $('caixa'); if (c) c.closest('section').remove(); }
+  /* 21/12 (rascunho): com o álbum de Natal ele entra no lugar da caixa de presente; sem ele a caixa continua */
+  if (N.album && N.fotos.length) { const c = $('caixa'); if (c) c.closest('section').remove(); }
+  else { const a = $('naSec'); if (a) a.remove(); if (N.presente) $('gxImg').src = N.presente; else { const c = $('caixa'); if (c) c.closest('section').remove(); } }
   if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' cenas' : ' cena') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
@@ -3784,6 +3841,7 @@ Trilha.montar();
   };
   /* 17/12: sem fotos a caixa de presente não existe; não quebra o resto */
   if ($('pinhoTopo')) { $('pinhoTopo').innerHTML = pinho(7); $('pinhoBaixo').innerHTML = pinho(31); }
+  if ($('naPinhoT')) { $('naPinhoT').innerHTML = pinho(7); $('naPinhoB').innerHTML = pinho(31); }
   let nf = '';
   for (let i = 0; i < 14; i++) nf += `<i style="--x:${rnd(0, 100).toFixed(1)}%;--z:${rnd(1.5, 3.4).toFixed(1)}px;--du:${rnd(7, 13).toFixed(1)}s;--dl:-${rnd(0, 13).toFixed(1)}s;--dx:${rnd(-30, 30).toFixed(0)}px"></i>`;
   if ($('neveFundo')) $('neveFundo').innerHTML = nf;
@@ -3949,8 +4007,51 @@ const Som = (() => {
     guarda() { if (!pronto()) return; [1046.5, 1318.5, 1568].forEach((f, i) => sino(f, i * .02, .045, 1.8)); },
     /* 17/12: despedida: guizos de Natal e sinos subindo quando o nome aparece */
     dedicatoria() { if (!pronto()) return; vento(1.4, 700, 4800, .06); for (let i = 0; i < 9; i++) { const q = .05 + i * .06 + Math.random() * .03; vento(.08, 7000, 9000, .06, q); sino(2800 + Math.random() * 900, q, .03, .35); } [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => sino(f, .6 + i * .12, .06, 2.2)); [1046.5, 1568, 2093].forEach(f => sino(f, 1.45, .05, 3)); },
+    /* 21/12: álbum de Natal: a capa abrindo e cada página virando */
+    album() { if (!pronto()) return; baque(150, 60, .2, .18); vento(.8, 600, 3800, .08, .05); [1318.5, 1568, 2093, 2637].forEach((f, i) => sino(f, .15 + i * .07, .055, 1.6)); },
+    folha() { if (!pronto()) return; vento(.42, 3400, 900, .11); vento(.1, 6000, 8000, .05, .32); },
     festa() { if (!pronto()) return; vento(1.2, 900, 5000, .05); [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach((f, i) => sino(f, i * .1, .07, 1.8)); [1046.5, 1568, 2093].forEach(f => sino(f, .75, .06, 2.6)); },
   };
+})();
+/* 21/12 (rascunho): álbum de Natal: toque vira a página, deslizar para a direita volta; na última, um toque fecha o álbum */
+(function () {
+  const $ = id => document.getElementById(id), na = $('na'), livro = $('naLivro');
+  if (!na || !livro) return;
+  const N = NL, esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fotos = N.fotos, voltaV = '<div class="na-v na-papel"></div>';
+  const ano = new Date().getFullYear();
+  const pags = [`<div class="na-f na-capa"><i class="na-cetim"></i>${[1, 2, 3, 4].map(k => `<svg class="na-fili f${k}" viewBox="0 0 80 80" aria-hidden="true"><use href="#filigrana"/></svg>`).join('')}<div class="na-mold"><svg class="na-azev" viewBox="0 0 60 50" aria-hidden="true"><use href="#azevinho"/></svg><b class="na-tit">Nosso Natal</b><span class="na-ano">${ano}</span><span class="na-plaq">Para ${esc(N.para)}</span></div></div><div class="na-v na-capa"></div>`]
+    .concat(fotos.map((f, i) => `<div class="na-f na-papel"><figure class="na-foto" style="--r:${[-1.6, 1.4, -.8, 1.8, -1.2, .9, -1.5][i % 7]}deg"><img src="${esc(f.u)}" alt="${esc(f.c)}" decoding="async"><i class="na-canto a"></i><i class="na-canto b"></i><i class="na-canto c"></i><i class="na-canto d"></i></figure><p class="na-leg">${esc(f.c)}</p><svg class="na-ramo ${i % 2 ? 'e' : 'd'}" viewBox="0 0 78 62" aria-hidden="true"><use href="#ramoNatal"/></svg><span class="na-pn">${i + 1} de ${fotos.length}</span></div>${voltaV}`))
+    .concat(`<div class="na-f na-papel na-fim"><svg class="na-azev" viewBox="0 0 60 50" aria-hidden="true"><use href="#azevinho"/></svg><p>Que Deus abençoe cada Natal que ainda vamos viver juntos.</p><b>Com amor, ${N.deH}</b></div>`);
+  const pgs = pags.map((h, k) => { const p = document.createElement('div'); p.className = 'na-pg'; p.style.zIndex = pags.length - k; p.innerHTML = h; livro.appendChild(p); return p; });
+  const ult = pgs.length - 1, dica = $('naDica'), nav = $('naNav'), num = $('naNum');
+  let at = 0, fim = false, tempos = [];
+  const pinta = () => {
+    na.classList.toggle('aberto', at > 0);
+    na.setAttribute('aria-label', at === 0 ? 'Abrir o álbum de Natal' : at === ult ? 'Fechar o álbum' : 'Virar a página');
+    dica.textContent = at === 0 ? 'Toque no álbum para abrir' : at === ult ? 'Toque para fechar o álbum' : 'Toque para virar a página · deslize para voltar';
+    nav.hidden = at === 0; num.textContent = at === ult ? 'Fim' : 'Foto ' + at + ' de ' + fotos.length;
+    $('naAnt').disabled = at === 0; $('naProx').disabled = at === ult;
+  };
+  const ir = n => {
+    n = Math.max(0, Math.min(ult, n)); if (n === at) return;
+    tempos.splice(0).forEach(clearTimeout);
+    const vai = n > at, de = at, passo = Math.abs(n - de) > 1 ? 110 : 0;
+    if (de === 0 && vai) { try { Som.album(); } catch (e) {} } else { try { Som.folha(); } catch (e) {} }
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+    if (vai) for (let k = de; k < n; k++) tempos.push(setTimeout(() => { pgs[k].style.zIndex = 100 + k; pgs[k].classList.add('virou'); }, (k - de) * passo));
+    else for (let k = de - 1; k >= n; k--) tempos.push(setTimeout(() => { pgs[k].classList.remove('virou'); pgs[k].style.zIndex = 200 + k; setTimeout(() => { if (!pgs[k].classList.contains('virou')) pgs[k].style.zIndex = pags.length - k; }, 1200); }, (de - 1 - k) * passo));
+    at = n; pinta();
+    if (at === ult && !fim) { fim = true; setTimeout(() => window.ntFeito && ntFeito('caixa'), 700); }
+  };
+  let x0 = null, y0 = 0, arrastou = false;
+  na.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; arrastou = false; });
+  na.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { arrastou = true; ir(dx > 0 ? at - 1 : at + 1); } });
+  na.addEventListener('click', () => { if (arrastou) { arrastou = false; return; } ir(at === ult ? 0 : at + 1); });
+  na.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); ir(at === ult ? 0 : at + 1); } else if (e.key === 'ArrowLeft') ir(at - 1); });
+  $('naAnt').addEventListener('click', () => ir(at - 1));
+  $('naProx').addEventListener('click', () => ir(at + 1));
+  pinta();
 })();
 (function () {
   const box = document.getElementById('ar3');
