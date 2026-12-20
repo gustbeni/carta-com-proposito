@@ -577,3 +577,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12: botão "🎄 Carta de Natal" no fim da tela "Qual é a ocasião?" (só com a Natalina à venda): leva para a Natalina no passo dos nomes, mantendo os nomes (funil `natal-da-ocasiao`). Guardado sem publicar.
 - 20/12: Natalina: "para sempre" passa a R$ 3,99 (era 2,99), cobrado (`VIT_NATAL` no comum.mjs) e mostrado (carta_tpl). Publicado junto com o botão "Carta de Natal" nas ocasiões.
 - 20/12: Natalina (quem recebe): sons dos efeitos (árvore, presente, pote, estrela, filme, despedida) mais altos, no nível dos efeitos da carta comum (saída do `Som` de .55 para 1.4, com limitador de picos); antes ficavam baixos com a música do YouTube. Guardado sem publicar.
+- 20/12: Publicado: efeitos da Natalina no volume da carta comum.
