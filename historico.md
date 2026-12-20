@@ -588,3 +588,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: na oferta do Álbum de Natal, o livrinho virou a capa do álbum em miniatura (veludo, treliça de ouro, azevinho, "Nosso Natal" e o ano), balançando. Guardado sem publicar.
 - 21/12: publicada a oferta nova do Álbum de Natal (botão grande + capa em miniatura).
 - 21/12: nomes (quem recebe e quem assina) podem ter até 100 letras (antes o campo cortava em 26); nome comprido diminui a letra na carta, na abertura de cinema, na Natalina e quebra em linhas no cartão com QR. Guardado sem publicar.
+- 21/12: publicado nomes até 100 letras.
