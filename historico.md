@@ -569,3 +569,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 19/12: Publicado: caixa de presente nova da Natalina (foto pula grande, fecha bonito, balança igual ao pote).
 - 19/12 16h30: acesso manual (Meu acesso) para a carta qVQRWRmHmx2D, Pix de 28,98 das 16h21; publicado.
 - 20/12: Árvore das fotos da Natalina mais imponente: maior (até 112% da largura, ajusta em tela baixa), 8 cordões de luz, luzes piscando em volta, corações pendurados, festão de contas de ouro e 40 LEDs na saia; leve igual antes (medido em CPU 4x). Guardado sem publicar.
+- 20/12: Publicado: árvore das fotos da Natalina maior, com mais luzes, corações e festão de ouro.
