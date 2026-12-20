@@ -3255,7 +3255,8 @@ const VIEWS = {
   fotos() {
     if (S.plano === 'natal') return `<p class="eyebrow">Carta Natalina 🎄</p><h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 7. Elas viram os enfeites da árvore de Natal da carta e passam no mini filme. A última também aparece dentro do presente.</p>
-      ${editavel() ? '' : `<label class="fz-voz na-oferta"><input type="checkbox" id="naQuero"${(S.extras || []).includes('album') ? ' checked' : ''}><span class="fz-voz-t"><b>📖 Álbum de Natal <i class="bump-novo">Novidade</i></b><small>As fotos num álbum de veludo e ouro que abre e vai virando as páginas sozinho, no lugar da caixa de presente.</small></span></label>`}
+      ${editavel() ? '' : `<div class="na-oferta${(S.extras || []).includes('album') ? ' on' : ''}" id="naOferta"><span class="nao-livro" aria-hidden="true"><i></i><b>📖</b></span><span class="nao-t"><i class="bump-novo">Novidade</i><b>Quer um Álbum de Natal?</b><small>As fotos que você colocar aqui viram um álbum de veludo e ouro, que abre e vira as páginas sozinho na carta.</small></span>
+      <button type="button" class="nao-bt" id="naQuero" aria-pressed="${(S.extras || []).includes('album')}"><span class="nao-sim">✓ Álbum de Natal adicionado</span><span class="nao-nao">＋ Quero o Álbum de Natal</span></button><small class="nao-tirar">Toque de novo para tirar</small></div>`}
       <div class="photos">${[0, 1, 2, 3, 4, 5, 6].map(photoSlot).join('')}</div>`; /* 21/12 (pedido do dono): igual à voz: marca aqui sem preço; o valor só aparece no Finalizar, onde dá para desmarcar */
     return `<h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 4. As três primeiras viram polaroides, e a última sai de uma câmera antiga, perto do fim da carta. Na versão Premium, que aparece mais para frente, dá para colocar mais fotos.</p>
@@ -3629,7 +3630,7 @@ const BIND = {
     d.addEventListener('input', upd); d.addEventListener('change', upd);
   },
   fotos(el) {
-    const naq = el.querySelector('#naQuero'); if (naq) naq.addEventListener('change', () => { S.extras = (S.extras || []).filter(k => k !== 'album').concat(naq.checked ? ['album'] : []); ui.albTirado = false; save(); etapa(naq.checked ? 'album-natal-quer' : 'album-natal-tirou'); refreshBar(); });
+    const naq = el.querySelector('#naQuero'); if (naq) naq.addEventListener('click', () => { const quer = !(S.extras || []).includes('album'); naq.checked = quer; naq.setAttribute('aria-pressed', quer); el.querySelector('#naOferta').classList.toggle('on', quer); S.extras = (S.extras || []).filter(k => k !== 'album').concat(naq.checked ? ['album'] : []); ui.albTirado = false; save(); etapa(naq.checked ? 'album-natal-quer' : 'album-natal-tirou'); refreshBar(); });
     const file = $('#fileIn');
     el.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => abrirGaleria(+b.dataset.add)));
     el.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.rm; S.photos[i] = null; S.captions[i] = ''; savePhoto(i); save(); rerender(); }));

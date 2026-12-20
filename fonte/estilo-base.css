@@ -2673,4 +2673,19 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 
 /* 20/12: botão "Carta de Natal" no fim das ocasiões */
 .occ-natal{margin-top:14px;min-height:64px;font-size:17px}
-.na-oferta{margin:16px 0 4px}
+/* 21/12 (pedido do dono): oferta do Álbum de Natal mais clara: cartão com um botão grande para adicionar */
+.na-oferta{position:relative;display:grid;grid-template-columns:58px 1fr;gap:6px 14px;margin:16px 0 6px;padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(120,14,40,.55),rgba(40,4,14,.6));border:1.5px solid rgba(233,196,108,.7);box-shadow:0 0 0 4px rgba(233,196,108,.08),0 14px 30px -16px rgba(0,0,0,.8)}
+.nao-livro{position:relative;width:54px;height:70px;border-radius:3px 7px 7px 3px;background:radial-gradient(circle,rgba(247,222,154,.45) 0 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(120% 95% at 30% 16%,#8E1832,#430616 75%);box-shadow:inset 0 0 0 1.5px #C99A45,inset 4px 0 0 #2A030E,0 8px 14px -6px rgba(0,0,0,.8);display:grid;place-items:center;font-size:22px;transform-origin:50% 90%;animation:npBob 3.8s ease-in-out infinite}
+.nao-livro i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,236,200,.3) 45%,transparent 60%);background-size:300% 100%;animation:gxCetim 4s ease-in-out infinite}
+.nao-t{display:grid;gap:4px;align-content:start}
+.nao-t .bump-novo{justify-self:start}
+.nao-t b{font:600 17px/1.2 var(--f-ui);color:#FFF1CC}
+.nao-t small{font-size:13.5px;line-height:1.38;color:rgba(255,236,205,.82)}
+.nao-bt{grid-column:1/-1;display:flex;align-items:center;justify-content:center;width:100%;text-align:center;margin-top:8px;min-height:52px;border-radius:999px;border:0;font:700 16px/1.2 var(--f-ui);color:#3A2206;background:linear-gradient(100deg,#B8862E,#FFF0C2 45%,#E2B85E 70%,#C99A45);box-shadow:0 8px 18px -8px rgba(255,200,100,.7);cursor:pointer;transition:transform .15s,background .3s}
+.nao-bt:active{transform:scale(.97)}
+.nao-sim,.nao-tirar{display:none}
+.na-oferta.on{border-color:#5BE38A;box-shadow:0 0 0 4px rgba(91,227,138,.12),0 14px 30px -16px rgba(0,0,0,.8)}
+.na-oferta.on .nao-bt{color:#fff;background:linear-gradient(100deg,#1E7A45,#2EA35E 50%,#1E7A45)}
+.na-oferta.on .nao-sim{display:inline}.na-oferta.on .nao-nao{display:none}
+.na-oferta.on .nao-tirar{display:block;grid-column:1/-1;text-align:center;font-size:12.5px;color:rgba(255,236,205,.7)}
+@media (prefers-reduced-motion:reduce){.nao-livro,.nao-livro i{animation:none}}
