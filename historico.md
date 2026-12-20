@@ -585,3 +585,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: publicado o Álbum de Natal (adicional R$ 2,99 da Natalina).
 - 21/12 manhã: opção do Álbum de Natal subiu para o topo do passo Fotos (abaixo do texto), publicado.
 - 21/12: oferta do Álbum de Natal virou um cartão com botão grande "＋ Quero o Álbum de Natal" (marcado fica verde "✓ Álbum de Natal adicionado"). Guardado sem publicar.
+- 21/12: na oferta do Álbum de Natal, o livrinho virou a capa do álbum em miniatura (veludo, treliça de ouro, azevinho, "Nosso Natal" e o ano), balançando. Guardado sem publicar.
