@@ -37,7 +37,7 @@ export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 
 export const EXTRAS_PREMIUM = ["audio", "vit"]; // 09/12: "para sempre" virou adicional também na Premium
 export const VIT_PREMIUM = 2.99;
 export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
-export const VIT_NATAL = 2.99, AUDIO_NATAL = 3.99; // 17/12: para sempre 2,99 e voz 3,99 (pedido do dono) // 17/12: adicionais da Carta Natalina
+export const VIT_NATAL = 3.99, AUDIO_NATAL = 3.99; // 20/12: para sempre 3,99 (era 2,99 desde 17/12) e voz 3,99 (pedido do dono) // 17/12: adicionais da Carta Natalina
 export const precoExtra = (k, plano) => planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];

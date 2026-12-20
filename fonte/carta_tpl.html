@@ -349,7 +349,7 @@ setInterval(() => { const els = document.querySelectorAll('.promo-rel, .vit-prem
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-promo-prem]'); if (!b) return; e.preventDefault(); etapa('promo-relogio'); try { if (!$('#sheet').hidden) closeSheet(); } catch (x) {} setTimeout(() => { if (S.view !== 'step') S.view = 'step'; querPremiumDosAdicionais(); }, 200); });
 const promoSelo = () => PROMO_HOJE ? `<p class="promo-hoje">🔥 <b>${PROMO_FIM_M}:</b> Padrão de <s>${brl(24.99)}</s> por <b>${brl(PRICE)}</b> · Premium de <s>${brl(PROMO.de)}</s> por <b>${brl(PROMO.por)}</b></p>` : '';
 /* 17/12: Carta Natalina (um pacote só). Só o texto; o cobrado de verdade é PRECO_NATAL, VIT_NATAL e AUDIO_NATAL em netlify/lib/comum.mjs */
-const PRICE_NATAL = 25.99, VIT_NATAL = 2.99, AUDIO_NATAL = 3.99;
+const PRICE_NATAL = 25.99, VIT_NATAL = 3.99, AUDIO_NATAL = 3.99; /* 20/12: para sempre 3,99 (era 2,99) */
 /* 17/12 (pedido do dono): Carta Natalina fora de venda enquanto é arrumada. false = some o destaque da 1ª tela e o botão na oferta da Premium,
    e quem estava montando uma Natalina (sem pagamento começado) volta para a carta comum. Cartas Natalinas já pagas continuam abrindo e editando.
    Para colocar de volta: true. */
