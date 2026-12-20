@@ -3230,7 +3230,8 @@ const VIEWS = {
   },
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
-      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>`;
+      <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>
+      ${NATAL_VENDA && S.plano !== 'natal' && !editavel() ? `<button type="button" class="btn w nt-mudar occ-natal" id="occNatal">🎄 Carta de Natal</button>` : ''}`; /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());
@@ -3602,6 +3603,7 @@ const BIND = {
       el.querySelectorAll('[data-occ]').forEach(x => x.setAttribute('aria-pressed', x === b));
       save(); setTimeout(() => go(idxPasso('ocasiao') + 1), 240);
     }));
+    const on = $('#occNatal', el); if (on) on.addEventListener('click', () => { etapa('natal-da-ocasiao'); iniciarNatal(); });
   },
   nomes(el) {
     el.querySelectorAll('[data-nrec]').forEach(b => b.addEventListener('click', () => {

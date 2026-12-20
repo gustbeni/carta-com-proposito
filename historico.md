@@ -574,3 +574,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12: Publicado: carta para mãe ou pai de volta e Carta Natalina para amor, amigo, mãe, pai e filho.
 - 20/12 (00h): Meta: campanha nova "VENDA CARTA 2 - NATAL" (cópia da VENDA CARTA 2: vendas, pixel Compra, Brasil, público Advantage+), R$ 70/dia, começa 20/12 00:00, só com o anúncio "NATAL COMPLETO 1" (ads/video/natal_completo1.mp4).
 - 20/12: criativo de Natal, gancho 2 ("O melhor Natal de todos ❤️", luz dourada letra por letra quando a caixa abre e brilha, 3 s) em ads/video/natal_gancho2.mp4 (1080x1920, 12,8 s, sem a barra do Instagram).
+- 20/12: botão "🎄 Carta de Natal" no fim da tela "Qual é a ocasião?" (só com a Natalina à venda): leva para a Natalina no passo dos nomes, mantendo os nomes (funil `natal-da-ocasiao`). Guardado sem publicar.
