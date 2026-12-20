@@ -572,3 +572,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12: Publicado: árvore das fotos da Natalina maior, com mais luzes, corações e festão de ouro.
 - 20/12: "Mãe ou pai" de volta na 1ª tela, com cor Aconchego, versículos, motivos e frases de mãe e de pai. Carta Natalina agora também para amigo, mãe, pai e filho (escolha no passo dos nomes; versículos, orações, desejos e sugestões de cada um). Guardado sem publicar.
 - 20/12: Publicado: carta para mãe ou pai de volta e Carta Natalina para amor, amigo, mãe, pai e filho.
+- 20/12 (00h): Meta: campanha nova "VENDA CARTA 2 - NATAL" (cópia da VENDA CARTA 2: vendas, pixel Compra, Brasil, público Advantage+), R$ 70/dia, começa 20/12 00:00, só com o anúncio "NATAL COMPLETO 1" (ads/video/natal_completo1.mp4).
