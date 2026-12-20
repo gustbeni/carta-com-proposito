@@ -2408,7 +2408,7 @@ html.por-partes .np-folga,html.por-partes.com-barra .np-folga{height:0}
 @keyframes npVarre{to{transform:translateX(260%) skewX(-12deg)}}
 /* 17/12: árvore e pote maiores (pedido do dono): menos espaço entre título, desenho e dica; o desenho usa mais da largura */
 .nt-sec.ar-sec,.nt-sec.np-sec{gap:10px}
-.ar-sec .ar3{width:min(calc(100% + 28px),440px);margin:-12px auto -12px}
+.ar-sec .ar3{width:min(112vw,480px,calc((100svh - 210px) * .714));flex:none;align-self:flex-start;left:50%;translate:-50% 0;margin:-14px 0 -12px} /* 19/12 (pedido do dono): árvore maior; em tela baixa ela se ajusta para caber */
 .ar-sec .ar3-dica{margin-top:0}
 .np-sec .np{width:min(calc(100% + 16px),400px);margin:-18px auto -14px}
 /* 17/12: animações leves (pedido do dono): o bilhete enrolado voa para fora do pote fora do desenho, só com transform e opacity */
@@ -3949,11 +3949,18 @@ const Som = (() => {
 
   /* enfeites e luzes que giram com a árvore: desenhados num canvas (leve: não redesenha o SVG da árvore a cada quadro) */
   const itens = [];
-  for (let k = 0; k < 6; k++) for (let y = TOPO + 10; y < BASE - 4; y += 5.0) { /* 17/12: luzes maiores e somando brilho (mais luz sem pesar) */
+  for (let k = 0; k < 8; k++) for (let y = TOPO + 10; y < BASE - 4; y += 6.2) { /* 19/12: 8 cordões de luz (eram 6) */ /* 17/12: luzes maiores e somando brilho (mais luz sem pesar) */
     const tt = (y - TOPO) / (BASE - TOPO), th = tt * Math.PI * 2 * 3.2 + k * Math.PI / 3;
-    itens.push({ luz: itens.length % 4, y: y + Math.sin(th * 3) * 1.5, th, f: .9, fase: (itens.length % 3) * 2.1 });
+    itens.push({ luz: itens.length % 4, y: y + Math.sin(th * 3) * 1.5, th: th + (k % 2 ? .21 : 0), f: .9, fase: (itens.length % 3) * 2.1 });
   }
   for (let i = 0; i < 44; i++) itens.push({ bola: i % 6, r: 3.6 + rnd() * 2.6, y: TOPO + 26 + rnd() * (BASE - TOPO - 34), th: rnd() * Math.PI * 2, f: .84 });
+  /* 19/12 (pedido do dono): árvore mais imponente, cara e amorosa: corações pendurados, festão de contas de ouro em espiral e luzes em volta da árvore */
+  for (let i = 0; i < 16; i++) itens.push({ cor: i % 3, r: 4.4 + rnd() * 1.6, y: TOPO + 40 + rnd() * (BASE - TOPO - 56), th: rnd() * Math.PI * 2, f: .86 });
+  const contas = [];
+  for (let k = 0; k < 2; k++) for (let y = TOPO + 22; y < BASE - 12; y += 3.6) { const tt = (y - TOPO) / (BASE - TOPO); contas.push({ y: y + 4 * Math.abs(Math.sin(tt * Math.PI * 2 * 2.4 * 2 + k)), th: tt * Math.PI * 2 * 2.4 + k * Math.PI }); }
+  const aura = [];
+  for (let i = 0; i < 32; i++) { const y = TOPO + 6 + rnd() * (BASE - TOPO + 8), lado = i % 2 ? 1 : -1; aura.push({ x: CX + lado * (R(Math.min(BASE, y)) + 10 + rnd() * 26), y, s: 7 + rnd() * 12, c: i % 4, fase: rnd() * 6.3, v: 1.4 + rnd() * 2 }); }
+  for (let i = 0; i < 8; i++) { const a = rnd() * Math.PI * 2, d = 30 + rnd() * 34; aura.push({ x: CX + Math.cos(a) * d, y: 30 + Math.sin(a) * d * .7, s: 5 + rnd() * 8, c: 0, fase: rnd() * 6.3, v: 2 + rnd() * 2 }); }
   const sprite = (lado, pinta) => { const c = document.createElement('canvas'); c.width = c.height = lado; pinta(c.getContext('2d'), lado); return c; };
   const SPL = ['#FFF8E0', '#FFE7A0', '#FFF2C8', '#FFD9A0'].map(cor => sprite(64, (g, L) => {
     const r = g.createRadialGradient(L / 2, L / 2, 0, L / 2, L / 2, L / 2);
@@ -3966,7 +3973,15 @@ const Som = (() => {
     g.fillStyle = r; g.beginPath(); g.arc(L / 2, L / 2, L / 2 - 1, 0, 7); g.fill();
     g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(L * .36, L * .32, L * .11, 0, 7); g.fill();
   }));
-  const LEDS = 26; let ledT0 = 1e9;
+  const CORACOES = [['#FF9AAA', '#D3122F', '#6A0418'], ['#FFF8D6', '#F2C140', '#8A5A04'], ['#F6C6D0', '#A80F33', '#4A0214']].map(([c0, c1, c2]) => sprite(64, (g, L) => {
+    const cor = new Path2D('M32 56C14 43 6 33 6 22 6 13 13 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 8 0 15 6 15 15 0 11-8 21-26 34Z');
+    g.save(); g.scale(L / 64, L / 64);
+    const r = g.createRadialGradient(22, 20, 2, 32, 32, 34); r.addColorStop(0, c0); r.addColorStop(.42, c1); r.addColorStop(1, c2);
+    g.fillStyle = r; g.fill(cor); g.lineWidth = 2.4; g.strokeStyle = '#FFE27A'; g.stroke(cor);
+    g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.ellipse(21, 19, 5, 3.2, -.6, 0, 7); g.fill(); g.restore();
+  }));
+  const CONTA = sprite(24, (g, L) => { const r = g.createRadialGradient(L * .38, L * .34, 1, L / 2, L / 2, L / 2); r.addColorStop(0, '#FFFBE6'); r.addColorStop(.4, '#F4C84A'); r.addColorStop(1, '#8A5A04'); g.fillStyle = r; g.beginPath(); g.arc(L / 2, L / 2, L / 2 - 1, 0, 7); g.fill(); });
+  const LEDS = 40; let ledT0 = 1e9;
   const LED = ['#FFF7DC', '#FFD54F', '#FF5A6E', '#FFF7DC'].map(cor => sprite(48, (g, L) => {
     const r = g.createRadialGradient(L / 2, L / 2, 0, L / 2, L / 2, L / 2);
     r.addColorStop(0, '#FFFFFF'); r.addColorStop(.14, cor); r.addColorStop(.36, cor + '88'); r.addColorStop(1, cor + '00');
@@ -4036,16 +4051,27 @@ const Som = (() => {
     if (cw !== W || ch !== H) { cw = W; ch = H; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); esc = W / 300 * dpr; }
     ctx.clearRect(0, 0, cv.width, cv.height);
     const tt = (t || 0) / 1000;
-    for (const it of itens) { /* bolas */
-      if (it.bola === undefined) continue;
+    for (const ct of contas) { /* festão de contas de ouro */
+      const a = ct.th + rot, c = Math.cos(a);
+      if (c < .05) continue;
+      const x = (CX + R(ct.y) * .9 * Math.sin(a)) * esc, y = ct.y * esc, L = 3.1 * (.7 + .3 * c) * esc;
+      ctx.drawImage(CONTA, x - L / 2, y - L / 2, L, L);
+    }
+    for (const it of itens) { /* bolas e corações */
+      if (it.bola === undefined && it.cor === undefined) continue;
       const a = it.th + rot, c = Math.cos(a);
       if (c < .02) continue;
       const x = (CX + R(it.y) * it.f * Math.sin(a)) * esc, y = it.y * esc, L = it.r * 2 * (.65 + .35 * c) * esc;
-      ctx.drawImage(BOLAS[it.bola], x - L / 2, y - L / 2, L, L);
+      if (it.cor !== undefined) { const Lc = L * 1.25; ctx.drawImage(CORACOES[it.cor], x - Lc / 2, y - Lc / 2 + Lc * .1, Lc, Lc); }
+      else ctx.drawImage(BOLAS[it.bola], x - L / 2, y - L / 2, L, L);
     }
     ctx.globalCompositeOperation = 'lighter'; /* luzes somam brilho: a árvore fica mais iluminada */
+    for (const p of aura) { /* luzes em volta da árvore, piscando devagar */
+      const L = p.s * esc; ctx.globalAlpha = .25 + .75 * Math.sin(tt * p.v + p.fase) ** 2;
+      ctx.drawImage(SPL[p.c], p.x * esc - L / 2, p.y * esc - L / 2, L, L);
+    }
     for (const it of itens) {
-      if (it.bola !== undefined) continue;
+      if (it.bola !== undefined || it.cor !== undefined) continue;
       const a = it.th + rot, c = Math.cos(a);
       if (c < .02) continue;
       const x = (CX + R(it.y) * it.f * Math.sin(a)) * esc, y = it.y * esc, L = 22 * (.65 + .35 * c) * esc;
