@@ -1,5 +1,5 @@
 // uso: node cartao.js <id> <nome> [tema] [saida.png]
-// Gera o cartão de presente (igual ao "Cartão para imprimir" do site) com o QR em coração. Precisa do site servido em localhost:8765 (python3 -m http.server 8765 dentro de public/). As fontes do Google ficam bloqueadas aqui: usa Great Vibes no lugar de Alex Brush e Instrument Sans no lugar de DM Sans.
+// Gera o cartão de presente (igual ao "Cartão para imprimir" do site) com o QR em coração. Precisa do site servido em localhost:8765 (python3 -m http.server 8765 dentro de public/). As fontes do Google ficam bloqueadas aqui: usa Instrument Sans no lugar de DM Sans.
 const { chromium } = require('playwright'); const fs = require('fs');
 const [,, id, nome, tema = 'rosa', out = `cartao-${id}.png`] = process.argv;
 const V = '/opt/node22/lib/node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode', QR = require(V), E = require(V + '/QRErrorCorrectLevel');
