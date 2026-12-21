@@ -1,4 +1,6 @@
 // Página /meuacesso: a pessoa digita o e-mail da compra e vê as cartas pagas (link, QR code e edição por 7 dias)
+// 21/12: ou digita o número do comprovante (Pix "mpqrinter…" ou operação do cartão): o pagamento é conferido no Mercado Pago
+// e, se for desta loja e estiver aprovado, a carta dele aparece (sem precisar de e-mail)
 import { comBrindes, mp, loja, acessos, resposta, chaveEmail, sha, confirmarPagamento, expirou, temRecurso, cartaEntregue, dadosNavegador, diasDe, DIAS_PARA_EDITAR, editarAteDe, temPrazo, inicioPrazo } from "../lib/comum.mjs";
 
 // cartas pagas sem e-mail que o dono ligou ao e-mail da cliente (só o hash do e-mail, sem dado pessoal no código)
@@ -26,13 +28,19 @@ export default async (req) => {
   if (req.method !== "POST") return resposta({ erro: "metodo" }, 405);
   let b; try { b = await req.json(); } catch { return resposta({ erro: "dados" }, 400); }
   const email = String(b.email || "").trim().toLowerCase().slice(0, 120);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return resposta({ erro: "email" }, 400);
+  const comps = [...new Set((Array.isArray(b.comprovantes) ? b.comprovantes : []).slice(0, 8).map(numeroComprovante).filter(Boolean))];
+  const temEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!temEmail && !comps.length) return resposta({ erro: b.comprovantes ? "comprovante" : "email" }, 400);
   if (!(await dentroDoLimite(req))) return resposta({ erro: "limite" }, 429);
-  await indexarAntigas();
+  if (temEmail) await indexarAntigas();
 
-  const ind = (await acessos().get(chaveEmail(email), { type: "json" }).catch(() => null)) || { ids: [] };
-  const manuais = [];
-  for (const m of ACESSO_MANUAL[sha(email)] || []) {
+  const ind = (temEmail && (await acessos().get(chaveEmail(email), { type: "json" }).catch(() => null))) || { ids: [] };
+  const manuais = [], achados = {};
+  for (const n of comps) { /* comprovante: só vale pagamento aprovado desta conta do Mercado Pago */
+    try { const p = await mp("/v1/payments/" + n); const ref = String(p.external_reference || "").replace(/[._](voz|renova)$/, "");
+      if (p.status === "approved" && /^[A-Za-z0-9_-]{6,20}$/.test(ref)) { manuais.push(ref); achados[n] = ref; } } catch {}
+  }
+  for (const m of temEmail ? ACESSO_MANUAL[sha(email)] || [] : []) {
     if (!m.startsWith("mp:")) { manuais.push(m); continue; }
     /* "mp:<pagamento>": acha a carta pela referência do pagamento no Mercado Pago */
     try { const p = await mp("/v1/payments/" + m.slice(3)); const ref = String(p.external_reference || "").replace(/[._](voz|renova)$/, ""); if (/^[A-Za-z0-9_-]{6,20}$/.test(ref)) manuais.push(ref); } catch {}
@@ -43,7 +51,7 @@ export default async (req) => {
   for (const [id, reg] of regs) {
     if (!reg || (!manuais.includes(id) && String(reg.email || "").trim().toLowerCase() !== email)) continue;
     // pedido recente que ainda não aparece como pago: confere no Mercado Pago (o webhook pode ter atrasado)
-    if (!reg.pago && Date.now() - (reg.criado || 0) < 864e5) { try { await confirmarPagamento(id, reg); } catch {} }
+    if (!reg.pago && (Date.now() - (reg.criado || 0) < 864e5 || Object.values(achados).includes(id))) { try { await confirmarPagamento(id, reg); } catch {} }
     if (!reg.pago) continue;
     const pagoEm = reg.pagoEm || reg.criado || 0;
     cartas.push({
@@ -54,8 +62,15 @@ export default async (req) => {
     });
   }
   cartas.sort((a, b) => b.pagoEm - a.pagoEm);
-  return resposta({ cartas });
+  if (comps.length) console.log("acesso-comprovante", comps.length, "achou=" + Object.keys(achados).length);
+  return resposta({ cartas, comprovantes: achados });
 };
+
+// "mpqrinter196561784550", "Operação nº 195065771783" ou só os números: fica o número do pagamento
+function numeroComprovante(v) {
+  const m = String(v || "").replace(/[\s.]/g, "").match(/\d{9,14}/);
+  return m ? m[0] : "";
+}
 
 // para ninguém ficar testando e-mails sem parar
 async function dentroDoLimite(req) {

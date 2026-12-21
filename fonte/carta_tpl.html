@@ -3235,7 +3235,7 @@ const VIEWS = {
       <!-- 17/12 (pedido do dono): com a Natalina à venda saíram as prévias Premium e Padrão daqui; com ela fora de venda (NATAL_VENDA = false) elas voltam (pedido do dono, 17/12) -->
       ${NATAL_VENDA ? '' : `<div class="ex-links"><button class="link ex-link ex-premium" id="exPremium"><span class="emo" aria-hidden="true">👁️</span> <span class="ex-txt">Ver prévia carta Premium<span class="ex-fio" aria-hidden="true"><span>Ver prévia carta Premium</span></span></span></button>
       <button class="link ex-link" id="exBtn"><span class="emo" aria-hidden="true">👁️</span> <span class="ex-txt">Ver prévia carta Padrão<span class="ex-fio" aria-hidden="true"><span>Ver prévia carta Padrão</span></span></span></button></div>`}
-      <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Entrar no Meu acesso</a></p>${ajudaLinha('Dúvidas?', 'Oi! Tenho uma dúvida sobre a Carta com Propósito.')}
+      <p class="ja-comprou">Já presenteou? <a class="link" href="/meuacesso" id="meuAcessoLink">Ver minha carta pelo comprovante</a></p>${ajudaLinha('Dúvidas?', 'Oi! Tenho uma dúvida sobre a Carta com Propósito.')}
       ${seloSite('Site oficial').replace('site-oficial', 'site-oficial rodape')}`;
   },
   ocasiao() {
@@ -3904,7 +3904,10 @@ function bindCheckout(el) {
 /* ===== Meu acesso (/meuacesso): com o e-mail da compra, a pessoa vê todas as cartas pagas,
    copia o link, baixa o QR code, abre e edita (por 7 dias). Depois do pagamento ela cai aqui. ===== */
 const ACE = 'cp2:acesso';
-const acesso = { email: (store.get(ACE) || {}).email || '', cartas: null, carregando: false, erro: '', novo: null, trocar: false };
+const acesso = { email: (store.get(ACE) || {}).email || '', cartas: null, carregando: false, erro: '', novo: null, trocar: false, comps: (store.get(ACE) || {}).comps || [], achou: false, compErro: '', compBusca: false };
+/* 21/12: comprovante do pagamento (Pix "mpqrinter…" ou operação do cartão): só o número do pagamento */
+const numComprovante = v => { const m = String(v || '').replace(/[\s.]/g, '').match(/\d{9,14}/); return m ? m[0] : ''; };
+const salvarAcesso = () => store.set(ACE, { email: acesso.email, comps: acesso.comps });
 const naAcesso = () => ui.acesso || S.view === 'done';
 const rotaAcessoUrl = () => /^\/meuacesso\/?$/i.test(location.pathname);
 function irAcesso(novo, trocarUrl) {
@@ -3918,14 +3921,34 @@ function sairAcesso() {
 }
 async function carregarAcesso(email) {
   if (email != null) acesso.email = email.trim().toLowerCase();
-  if (!isEmail(acesso.email)) { acesso.cartas = null; return; }
-  store.set(ACE, { email: acesso.email });
+  if (!isEmail(acesso.email) && !acesso.comps.length) { acesso.cartas = null; return; }
+  salvarAcesso();
   acesso.carregando = true; acesso.erro = ''; redesenharAcesso();
-  try { const j = await api('/acesso', { email: acesso.email }); acesso.cartas = Array.isArray(j.cartas) ? j.cartas : []; if (acesso.boasVindas && acesso.cartas.length) { acesso.boasVindas = false; setTimeout(boasVindasSheet, 450); } }
+  try { const j = await api('/acesso', { email: isEmail(acesso.email) ? acesso.email : '', comprovantes: acesso.comps }); acesso.cartas = Array.isArray(j.cartas) ? j.cartas : []; if (acesso.boasVindas && acesso.cartas.length) { acesso.boasVindas = false; setTimeout(boasVindasSheet, 450); } }
   catch (e) { acesso.erro = e.status === 429 ? 'Muitas consultas seguidas. Espere um pouco e tente de novo.' : 'Não foi possível buscar as cartas agora. Confira sua internet e tente de novo.'; }
   acesso.carregando = false; redesenharAcesso();
 }
 const redesenharAcesso = () => { if (naAcesso()) render(null); };
+/* 21/12: a pessoa digita o número do comprovante; o servidor confere no Mercado Pago e devolve a carta paga dele */
+async function buscarComprovante(v) {
+  const n = numComprovante(v);
+  if (!n) { acesso.compErro = 'Digite o número que aparece no comprovante (ex.: mpqrinter123456789012).'; render(null); return; }
+  acesso.compBusca = true; acesso.compErro = ''; render(null); etapa('comprovante-busca');
+  try {
+    const comps = [...new Set([...acesso.comps, n])].slice(-8);
+    const j = await api('/acesso', { email: isEmail(acesso.email) ? acesso.email : '', comprovantes: comps });
+    const id = (j.comprovantes || {})[n], cartas = Array.isArray(j.cartas) ? j.cartas : [];
+    if (id && cartas.some(c => c.id === id)) {
+      etapa('comprovante-achou'); acesso.comps = comps; salvarAcesso(); acesso.cartas = cartas; acesso.novo = id; acesso.achou = true; acesso.trocar = false;
+      acesso.compBusca = false; render(null); window.scrollTo(0, 0); return;
+    }
+    etapa('comprovante-nao-achou'); acesso.compErro = 'Não achamos um pagamento aprovado com esse número. Confira se copiou o número inteiro da "Identificação do pagamento" do comprovante.';
+  } catch (e) { acesso.compErro = e.status === 429 ? 'Muitas consultas seguidas. Espere um pouco e tente de novo.' : 'Não foi possível buscar agora. Confira sua internet e tente de novo.'; }
+  acesso.compBusca = false; render(null);
+}
+const compFormHTML = () => `<form class="ace-form ace-comp" id="compForm" novalidate><p class="ace-comp-t">🧾 Tem o comprovante do pagamento?</p><p class="ace-comp-s">No comprovante do Pix, copie o número da <b>Identificação do pagamento</b> (começa com <b>mpqrinter</b>). No cartão, o número da operação.</p>
+  <div class="field"><label for="compNum">Número do comprovante</label><input class="input" id="compNum" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mpqrinter123456789012"><p class="err" id="compErr" ${acesso.compErro ? '' : 'hidden'}>${esc(acesso.compErro)}</p></div>
+  <button class="btn btn-primary w" type="submit" ${acesso.compBusca ? 'disabled' : ''}>${acesso.compBusca ? '<span class="spin"></span>Procurando a sua carta…' : 'Ver minha carta'}</button></form>`;
 function itensAcesso() {
   const lista = [];
   (acesso.cartas || []).forEach(c => { try { lista.push({ ...c, L: cartaDoServidor(c.carta || {}) }); } catch (e) {} });
@@ -3943,20 +3966,21 @@ const dataCurta = t => new Date(t).toLocaleDateString('pt-BR', { day: 'numeric',
 function acessoView() {
   const itens = itensAcesso(), novo = acesso.novo && itens.find(c => c.id === acesso.novo);
   const soLocal = !!novo && !isEmail(acesso.email) && !acesso.trocar; /* pagou sem e-mail: mostra a carta deste aparelho */
-  const temLista = soLocal || (isEmail(acesso.email) && (acesso.cartas || itens.length) && !acesso.trocar);
+  const temLista = soLocal || ((isEmail(acesso.email) || acesso.comps.length) && (acesso.cartas || itens.length) && !acesso.trocar);
   let h = novo
     ? `<div class="done-head"><div class="stamp"><span class="seal"><span>${sealInner(novo.L)}</span></span></div>
-      <p class="eyebrow">Pagamento aprovado</p>
+      <p class="eyebrow">${acesso.achou ? 'Achamos a sua carta' : 'Pagamento aprovado'}</p>
       <h1 class="h1" tabindex="-1">A carta para <em>${esc(novo.L.to)}</em> está pronta</h1>
       <p class="sub">Agora é só entregar.</p>
       <div id="mailArea" class="ace-mail"></div></div>`
     : `<div class="done-head"><p class="eyebrow">Meu acesso</p><h1 class="h1" tabindex="-1">Suas <em>cartas</em></h1>
-      <p class="sub">${temLista ? 'Copie o link, baixe o QR code ou mude a carta.' : 'Digite o seu e-mail para ver as suas cartas.'}</p></div>`;
+      <p class="sub">${temLista ? 'Copie o link, baixe o QR code ou mude a carta.' : 'Use o comprovante do pagamento ou o seu e-mail para ver as suas cartas.'}</p></div>`;
   if (!temLista) {
+    h += compFormHTML() + `<p class="ace-ou"><span>ou</span></p>`;
     h += `<form class="ace-form" id="aceForm" novalidate><div class="field"><label for="aceEmail">Seu e-mail</label><input class="input" id="aceEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" value="${esc(acesso.email)}"><p class="err" id="aceErr" hidden>Confira o e-mail: falta algo como @gmail.com.</p></div>
       <button class="btn btn-primary w" type="submit">Ver minhas cartas</button></form>
-      <div class="ace-ajuda"><b>Fez a carta sem e-mail e ela sumiu?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> caso precise de qualquer suporte com o presente. Se precisar, enviaremos novamente o link da sua carta pronta 💌❤️<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
-  } else if (!soLocal && !novo) {
+      <div class="ace-ajuda"><b>Não achou o comprovante?</b>Chame a gente no Instagram <b class="ig">@carta.comproposito</b> caso precise de qualquer suporte com o presente. Se precisar, enviaremos novamente o link da sua carta pronta 💌❤️<a class="btn btn-ghost sm" href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener">Chamar no Instagram</a></div>`;
+  } else if (!soLocal && !novo && isEmail(acesso.email)) {
     h += `<p class="ace-quem">Cartas de <b>${esc(acesso.email)}</b> · <button class="link" id="aceTrocar">Trocar e-mail</button></p>`;
   }
   if (acesso.carregando && !itens.length) h += `<div class="waiting"><span class="spin"></span>Buscando suas cartas…</div>`;
@@ -3964,8 +3988,9 @@ function acessoView() {
   if (temLista && !acesso.carregando && !acesso.erro && !itens.length) h += `<p class="ace-vazio">Não achamos cartas pagas com este e-mail. Confira se é o mesmo e-mail que você usou no pagamento.</p>`;
   if (temLista && itens.length) h += `<div class="ace-lista">${itens.map(c => cartaAcessoHTML(c, novo && c.id === novo.id)).join('')}</div>`;
   /* 25/11: "Criar outra carta" era um link miúdo no rodapé e clientes não achavam; agora é um quadro com botão logo depois das cartas */
+  if (temLista && itens.length) h += `<details class="ace-comp-mais"${acesso.compErro ? ' open' : ''}><summary>🧾 Achar outra carta pelo comprovante</summary>${compFormHTML()}</details>`;
   if (temLista && itens.length) h += `<div class="ace-outra"><span class="ace-outra-ic" aria-hidden="true">💌</span><p class="ace-outra-t">Tem mais alguém especial?</p><p class="ace-outra-s">Faça uma carta para sua mãe, filha, amiga ou para quem você ama.</p><button class="btn btn-primary w" id="aceNova">Fazer outra carta</button></div>`;
-  if (isEmail(acesso.email) && !acesso.trocar) h += `<button class="btn btn-ghost w ace-sair" id="aceSair">Sair do Meu acesso</button>`; /* 08/12: sair para entrar com outro e-mail */
+  if ((isEmail(acesso.email) || acesso.comps.length) && !acesso.trocar) h += `<button class="btn btn-ghost w ace-sair" id="aceSair">Sair do Meu acesso</button>`; /* 08/12: sair para entrar com outro e-mail */
   h += ajudaLinha('Precisa de ajuda com a carta?', 'Oi! Já paguei minha carta e preciso de ajuda.');
   h += `<p class="done-foot ace-pe">${novo ? `Para voltar depois: <b>${esc(siteBase().replace(/^https?:\/\//, ''))}/meuacesso</b>` : ''}${temLista && itens.length ? '' : `${novo ? '<br>' : ''}<button class="link" id="aceNova">Criar outra carta</button>`}</p>`;
   return h;
@@ -4001,7 +4026,8 @@ function bindAcesso(el) {
     if (!isEmail(v)) { $('#aceErr', el).hidden = false; $('#aceEmail', el).classList.add('bad'); return; }
     acesso.trocar = false; acesso.cartas = null; acesso.boasVindas = true; carregarAcesso(v);
   });
-  const sr = $('#aceSair', el); if (sr) sr.addEventListener('click', () => { etapa('acesso-sair'); acesso.email = ''; acesso.cartas = null; acesso.erro = ''; acesso.trocar = false; try { store.set(ACE, {}); } catch (e) {} render(null); window.scrollTo(0, 0); setTimeout(() => { const i = $('#aceEmail'); if (i) i.focus(); }, 300); toast('Você saiu. Entre com outro e-mail.'); });
+  const sr = $('#aceSair', el); if (sr) sr.addEventListener('click', () => { etapa('acesso-sair'); acesso.email = ''; acesso.comps = []; acesso.novo = null; acesso.achou = false; acesso.cartas = null; acesso.erro = ''; acesso.trocar = false; try { store.set(ACE, {}); } catch (e) {} render(null); window.scrollTo(0, 0); toast('Você saiu do Meu acesso.'); });
+  const cf = $('#compForm', el); if (cf) cf.addEventListener('submit', e => { e.preventDefault(); if (!acesso.compBusca) buscarComprovante($('#compNum', el).value); });
   const tr = $('#aceTrocar', el); if (tr) tr.addEventListener('click', () => { acesso.trocar = true; render(null); const i = $('#aceEmail'); if (i) i.focus(); });
   const dn = $('#aceDeNovo', el); if (dn) dn.addEventListener('click', () => carregarAcesso());
   $('#aceNova', el).addEventListener('click', () => { etapa('fazer-outra'); criarOutra(); });
