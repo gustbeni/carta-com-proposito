@@ -590,3 +590,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: nomes (quem recebe e quem assina) podem ter até 100 letras (antes o campo cortava em 26); nome comprido diminui a letra na carta, na abertura de cinema, na Natalina e quebra em linhas no cartão com QR. Guardado sem publicar.
 - 21/12: publicado nomes até 100 letras.
 - 20/12 21h: acesso manual (Meu acesso) para o cartão de 32,97 das 20h11 (Brasília, pelo pagamento no Mercado Pago); Meu acesso passa a manter o Álbum de Natal na edição; publicado.
+- 21/12 (madrugada): Finalizar presente: na Natalina com voz + Álbum de Natal marcados, o botão de pagar ficava fora da tela em celular pequeno (iPhone 8/SE, 360x640). Juntas, as duas linhas ficam baixinhas (fz-dupla); em telas bem baixas (até 600 px) a explicação some. Logs do dia sem erro no pagar/aviso. [skip netlify]
