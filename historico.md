@@ -592,3 +592,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 20/12 21h: acesso manual (Meu acesso) para o cartão de 32,97 das 20h11 (Brasília, pelo pagamento no Mercado Pago); Meu acesso passa a manter o Álbum de Natal na edição; publicado.
 - 21/12 (madrugada): Finalizar presente: na Natalina com voz + Álbum de Natal marcados, o botão de pagar ficava fora da tela em celular pequeno (iPhone 8/SE, 360x640). Juntas, as duas linhas ficam baixinhas (fz-dupla); em telas bem baixas (até 600 px) a explicação some. Logs do dia sem erro no pagar/aviso. [skip netlify]
 - 21/12: fonte de letra cursiva (Alex Brush) trocada em todo o site, carta, carta de Natal e cartão de presente pela Playfair Display itálica 600, mais legível (pedido do dono). Na carta de Natal, nome comprido em maiúsculas diminui para caber numa linha. Guardado sem publicar.
+- 21/12: publicado fonte nova (Playfair itálica) e o botão de pagar no Finalizar em celular pequeno.
