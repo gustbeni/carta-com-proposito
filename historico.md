@@ -595,3 +595,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: publicado fonte nova (Playfair itálica) e o botão de pagar no Finalizar em celular pequeno.
 - 21/12: Meu acesso: achar a carta pelo número do comprovante (Pix "mpqrinter…" ou operação do cartão), conferido no Mercado Pago; na 1ª tela o link virou "Ver minha carta pelo comprovante". Guardado sem publicar.
 - 21/12 manhã: a chave Pix do CPF foi levada do Mercado Pago para a InfinitePay (08:24 Brasília) e o Pix do site parou (processing_error) até o dono cadastrar uma chave aleatória no Mercado Pago (~09:05). O Mercado Pago precisa de pelo menos uma chave Pix na conta para gerar Pix.
+- 21/12: publicado Meu acesso pelo comprovante.
