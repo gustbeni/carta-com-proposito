@@ -619,3 +619,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: Estética Natalina: depois de vista, cada parte de Natal fica fixa na carta com a cara de Natal (árvore, álbum, pote, pergaminho de Natal e mini filme), sem botão; saiu o resumo. Guardado sem publicar.
 - 22/12 noite: publicado (partes de Natal fixas na carta).
 - 22/12 madrugada: voz gravada sai em mp3 a 128 kbps (br_128k; o padrão chiava) e, na Carta Natalina com música do YouTube, a música para enquanto a voz toca e volta no fim (no iPhone o volume do YouTube não abaixa). Guardado sem publicar.
+- 22/12 madrugada: publicado (voz mp3 128k e música do YouTube para na voz da Natalina).
