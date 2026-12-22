@@ -21,6 +21,7 @@ const ACESSO_MANUAL = {
   "ec3239c1e915dbc1d9d3bcbd9fe79fa62ed6b01fb17364868b65873ea2cd1515": ["MjZOkpx05Yhw"], // 19/12: cartão de 28,98 (0h19 Brasília, operação 195065771783)
   "8e44bee47aa640e4ed5312bff6dc2fc5e5f69b4f56fb62f264e44e05cf261cfc": ["qVQRWRmHmx2D"], // 19/12: Pix de 28,98 (16h21 Brasília, operação 195179598301)
   "6df15d5dbf0d75338088edf8f0dd52d80af2ce382cecb1345d0277c4192d7e60": ["mp:195388933381"], // 20/12: cartão de 32,97 (20h11 Brasília); o id da carta vem do pagamento no Mercado Pago
+  "1c7d39b90a8001b50af1925f0eb105e46b8e2d0542fd7716b6241de723f231aa": ["nSKWyAxqo3hK"], // 22/12: Pix de 28,98 (00h40 Brasília)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 

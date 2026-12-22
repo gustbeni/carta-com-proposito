@@ -611,3 +611,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: publicado (álbum de Natal sem 3D, caixa com cores no iPhone, pergaminho fica na carta, caixinha marcada).
 - 22/12 noite: "Ver como ficaria na versão Premium" mostra a Premium normal, sem os efeitos de Natal, mesmo com a Estética Natalina marcada na Padrão. Guardado sem publicar.
 - 22/12 noite: publicado (prévia da Premium sem a Estética Natalina).
+- 22/12 noite: acesso manual (Meu acesso por e-mail) para a carta do Pix de 28,98 de 00h40 (Brasília). Guardado sem publicar.
