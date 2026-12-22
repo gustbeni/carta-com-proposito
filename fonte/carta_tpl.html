@@ -2560,7 +2560,10 @@ function letterHTML(L, mode, opt = {}) {
     <div class="wheel-res" hidden aria-live="polite"><blockquote class="l-verse"><p class="chars"></p><cite></cite></blockquote></div>${SKIP}`);
   /* 22/12: Estética Natalina: no lugar do varal entram a árvore de fotos, o álbum de Natal e o pote de Natal (a página da Carta de Natal numa moldura, só essas partes) */
   const estN = full && L.est;
-  if (estN) h += sec('s-natal', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="1" title="Partes de Natal da carta" allow="autoplay"></iframe>${SKIP}`);
+  /* 22/12 (pedido do dono): as partes de Natal abrem por cima da carta, em tela cheia, como a prévia da Carta Natalina (estComecar);
+     aqui fica só o lugar delas, com "Ver de novo" para quem voltar a rolar a carta */
+  const estLugar = (parte, rot, tit) => `<p class="l-label">${rot}</p><h3 class="l-h gold-t">${tit}</h3><div class="est-lugar" data-parte="${parte}"><span class="est-lugar-ico" aria-hidden="true">🎄</span><button type="button" class="l-btn est-rever" hidden>Ver de novo</button></div>${SKIP}`;
+  if (estN) h += sec('s-natal', 'l-natal', 'natal', estLugar('1', 'Nosso Natal', 'Nossos momentos de Natal'));
   else if (pics.length || mini) {
     const grade = `<div class="pols${pics.length > 3 && L.premium ? ' pols6' : ''}${L.grandes ? ' grandes' : ''}" data-n="${pics.length || 3}">${(pics.length ? pics : [{}, {}, {}]).map(polHTML).join('')}</div>`;
     const temAlbum = (L.premium || L.album) && full && pics.length > 1;
@@ -2576,13 +2579,13 @@ function letterHTML(L, mode, opt = {}) {
     ${full ? '' : '<div class="slip" hidden aria-live="polite"><p></p><span class="slip-n"></span></div>'}
     ${full ? '<p class="gate-note">Leia todos os bilhetes para continuar a carta</p>' : ''}${SKIP}</div>`);
   h += sec('s-verses', 'l-verses', 'next', `<p class="l-label">Versículos que escolhi para você</p>${L.verses.map(verseHTML).join(FLOURISH)}`);
-  if (estN) h += sec('s-perg', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="perg" title="Pergaminho de Natal da carta" allow="autoplay"></iframe>${SKIP}`); /* 22/12: pergaminho de Natal (presente que abre, pena escrevendo e a voz) */
+  if (estN) h += sec('s-perg', 'l-natal', 'natal', estLugar('perg', 'Um presente pra você', 'A sua carta de Natal')); /* 22/12: pergaminho de Natal (presente que abre, pena escrevendo e a voz) */
   else h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, full, false)}${L.au ? vozHTML(L, full) : ''}`);
   if (L.stats || mini) h += sec('s-numbers', `l-numbers${L.stats ? '' : ' ph-mode'}`, 'next', numbersHTML(L, C, !L.stats));
   const cab = L.cabine ? fotosCabine(L) : [];
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
   else if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">Uma última foto</p>${cameraHTML(L, mini)}`);
-  if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="filme" title="Mini filme de Natal" allow="autoplay"></iframe>${SKIP}`) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
+  if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', estLugar('filme', 'O nosso filme', 'O nosso filme de Natal')) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
   if (L.ask) {
     h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t"${nk(L.to, 16)}>${esc(L.to)},</p><h3>${esc(L.ask)}</h3>
       <div class="ask-btns"><button class="ask-yes">Sim!</button><button class="ask-no">Não</button></div>
@@ -2716,7 +2719,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     if (s.id === 's-photos' && !reduced()) s.querySelectorAll('.pol').forEach((p, i) => later(() => Sfx.polaroide(), 420 + Math.min(i, 2) * 450 + Math.max(0, i - 2) * 90));
     if (s.id === 's-numbers') { const hh = s.querySelector('.hc-heart'); if (hh && !reduced()) { hh.style.animation = 'none'; void hh.offsetWidth; hh.style.animation = ''; Sfx.coracao(6); } later(() => countUp(s), reduced() ? 0 : 800); later(() => sparkBurst(s.querySelector('.heart-count')), 3100); } /* a contagem espera a parte aparecer */
     if (s.classList.contains('l-natal')) estComecar(s);
-    { const i = steps.indexOf(s), f = steps.slice(i + 1, i + 3).map(x => x.querySelector('.est-frame')).find(Boolean); estCarregar(f); } /* carrega a próxima parte de Natal um pouco antes */
+    else { const i = steps.indexOf(s), p = steps.slice(i + 1, i + 3).find(x => x.classList.contains('l-natal')); if (p) estCarregar(p); } /* carrega a próxima parte de Natal um pouco antes (nunca duas abertas ao mesmo tempo) */
     if (s.id === 's-message') escrever(s);
     else if (s.dataset.step === 'next') later(() => { const b = nextBtn(s); if (b) b.hidden = false; }, reduced() ? 0 : delayFor(s));
     if (s.dataset.step === 'end') later(() => rain(hooks.host), 700);
@@ -2741,22 +2744,42 @@ function bindLetter(root, L, mode, hooks = {}) {
     const r = root.getBoundingClientRect(), b = el.getBoundingClientRect();
     if (b.bottom > r.bottom - folga) root.scrollBy({ top: b.bottom - (r.bottom - folga), behavior: reduced() ? 'auto' : 'smooth' });
   };
-  /* 22/12: Estética Natalina: a moldura avisa quando carregou (trechoPronto) e quando a pessoa terminou o pote (trechoFim) */
-  function estCarregar(f) { if (f && !f.src) f.src = '/natal/carta.html?trecho=' + (f.dataset.parte || '1'); }
-  function estComecar(s) {
-    const f = s.querySelector('.est-frame'); if (!f) return;
-    estCarregar(f);
-    f.dataset.quer = '1';
-    if (f.dataset.pronto) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {}
+  /* 22/12 (pedido do dono: sem bordas, sem travar no álbum, igual à prévia da Carta Natalina): cada parte de Natal (árvore, álbum e pote;
+     pergaminho; mini filme) abre numa camada de tela cheia por cima da carta, com a página da Carta de Natal. A página avisa quando carregou
+     (trechoPronto) e quando a pessoa tocou no último Continuar (trechoFim); aí a camada some, sai da memória e a carta segue sozinha */
+  const camadas = new Map(), fx = hooks.host && hooks.host.querySelector('.vw-fx');
+  const estParte = s => { const p = s && s.querySelector('.est-lugar'); return p ? p.dataset.parte : ''; };
+  function estCarregar(s) {
+    const parte = estParte(s); if (!parte || !hooks.host) return null;
+    let c = camadas.get(parte); if (c) return c;
+    c = document.createElement('div'); c.className = 'est-camada'; c.sec = s;
+    c.innerHTML = `<iframe src="/natal/carta.html#trecho=${parte}" title="Parte de Natal da carta" allow="autoplay"></iframe>`;
+    hooks.host.appendChild(c); camadas.set(parte, c); return c;
   }
-  if (full && root.querySelector('.est-frame')) {
+  const estMandar = c => { try { c.firstChild.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {} };
+  function estComecar(s, rever) {
+    const c = estCarregar(s); if (!c) return;
+    c.quer = true; c.rever = !!rever;
+    requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa'); if (fx) fx.classList.add('pausa'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
+    if (c.pronto) estMandar(c);
+  }
+  function estFechar(c) {
+    camadas.forEach((v, k) => { if (v === c) camadas.delete(k); });
+    root.classList.remove('pausa'); if (fx) fx.classList.remove('pausa');
+    c.classList.remove('on'); setTimeout(() => c.remove(), 650);
+    try { Voz.baixo(false); } catch (e) {}
+  }
+  if (full && root.querySelector('.est-lugar')) {
     const onMsg = e => {
-      const f = [...root.querySelectorAll('.est-frame')].find(x => e.source === x.contentWindow); if (!f || !e.data) return;
+      if (!e.data) return;
+      let c = null; camadas.forEach(v => { if (v.firstChild && e.source === v.firstChild.contentWindow) c = v; }); if (!c) return;
       if (e.data.natal === 'baixo') Voz.baixo(!!e.data.on);
-      if (e.data.natal === 'trechoPronto') { f.dataset.pronto = '1'; if (f.dataset.quer) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (x) {} }
-      if (e.data.natal === 'trechoFim') { const s = f.closest('.lsec'); done(s); setTimeout(() => { const b = nextBtn(s); if (b) mostrar(b, 120); }, 120); }
+      if (e.data.natal === 'trechoPronto') { c.pronto = true; if (c.quer) estMandar(c); }
+      if (e.data.natal === 'trechoFim') { const s = c.sec, r = s.querySelector('.est-rever'); estFechar(c); if (r) r.hidden = false; if (!c.rever) done(s, 200); }
     };
     addEventListener('message', onMsg); cleanups.push(() => removeEventListener('message', onMsg));
+    root.querySelectorAll('.est-rever').forEach(b => b.addEventListener('click', () => estComecar(b.closest('.lsec'), true)));
+    cleanups.push(() => { camadas.forEach(c => c.remove()); camadas.clear(); });
   }
   let ultimoAvanco = 0;
   function advance() {

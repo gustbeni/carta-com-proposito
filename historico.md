@@ -603,3 +603,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12: botões "Quero mudar para a Carta Natalina" e "Carta de Natal" com luzinhas piscando, brilho e texto centralizado. Guardado sem publicar.
 - 22/12: janela "Quer a Premium versão Natal? + R$ 2,99" logo depois do "Quero a Premium" (Sim / Ver como fica / Não). Guardado sem publicar.
 - 22/12: publicado (pergunta da Premium versão Natal, botões da Natalina brilhando).
+- 22/12 noite: Estética Natalina: as partes de Natal (árvore, álbum e pote; pergaminho; mini filme) agora abrem em tela cheia por cima da carta, como a prévia da Carta Natalina, sem bordas (no celular o álbum ficava cortado, sem foto e sem Continuar); fotos do álbum de Natal bem maiores, quase enchendo a página (vale também na Carta Natalina). Guardado sem publicar.
