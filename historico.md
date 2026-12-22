@@ -626,3 +626,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 manhã: publicado (parte de Natal fixa montada antes, rolagem lisa).
 - 22/12 manhã: Estética Natalina: a parte de Natal que fica na carta congela como uma foto (árvore com as fotos, álbum na 1ª foto, pote, capa do filme), sem luzes piscando nem árvore girando por trás, para a rolagem ficar leve. Guardado sem publicar.
 - 22/12 manhã: publicado (parte de Natal fixa congelada, rolagem leve).
+- 22/12 noite: e-mail para o dono a cada carta paga (link, QR code e mensagem pronta; sai da conta EMAIL_USUARIO para ela mesma; log email-dono ok/falhou). Guardado sem publicar.

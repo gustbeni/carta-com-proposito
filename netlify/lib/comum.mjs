@@ -1,7 +1,7 @@
 // Funções compartilhadas: Mercado Pago + armazenamento das cartas (Netlify Blobs)
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
-import { emailLigado, enviarCartaPorEmail } from "./correio.mjs";
+import { emailLigado, enviarCartaPorEmail, enviarParaDono } from "./correio.mjs";
 
 export const PRECO = Number(process.env.PRECO || "24.99"); // valor cobrado de verdade (carta Padrão); 24,99 desde 18/12 noite (23,99 de 09/12 17h a 18/12; 24,99 de 08/12 18h a 09/12; 22,99 antes)
 export const PRECO_NATAL = Number(process.env.PRECO_NATAL || "25.99"); // 17/12: Carta Natalina (pacote único, 7 dias; voz 2,99 e para sempre 1,99)
@@ -208,6 +208,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
   const depois = async () => {
     try { await avisarMeta(id, reg); } catch (e) { console.error("Meta CAPI", e.message); }
     try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
+    await emailDono(id, reg);
     if (email) await mandarEmail(id, reg);
   };
   if (reg.origem) console.log("pago-origem", id, reg.origem, "valor=" + reg.valor); // 16/12: venda que veio do anúncio do TikTok ou da Meta
@@ -388,6 +389,19 @@ function prazo(p, ms) {
   let t; const limite = new Promise((_, nao) => { t = setTimeout(() => nao(new Error("demorou")), ms); });
   return Promise.race([p, limite]).finally(() => clearTimeout(t));
 }
+// 22/12 (pedido do dono): e-mail para o dono a cada carta paga, com link, QR code e mensagem pronta (uma vez por carta)
+async function emailDono(id, reg) {
+  if (!emailLigado() || reg.donoEmailOk) return;
+  try {
+    const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
+    await prazo(enviarParaDono({ link: site + "/c/" + id, para: (reg.carta || {}).p, valor: reg.valor, plano: reg.plano }), 12000);
+    const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null);
+    const r = atual || reg; r.donoEmailOk = Date.now(); reg.donoEmailOk = r.donoEmailOk;
+    await loja().setJSON("c/" + id, r);
+    console.log("email-dono ok", id);
+  } catch (e) { console.error("email-dono falhou", id, e.code || (e.message === "demorou" ? "demorou" : "erro"), e.responseCode || ""); }
+}
+
 export async function mandarEmail(id, reg, { forcar = false } = {}) {
   if (!emailLigado() || !reg.pago || !reg.email) return false;
   if (!forcar && (!reg.querEmail || reg.emailOk || (reg.emailErros || 0) >= 3)) return !!reg.emailOk;
