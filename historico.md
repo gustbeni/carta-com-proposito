@@ -609,3 +609,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: Estética Natalina: caixa de presente do pergaminho com as cores no iPhone (os desenhos ficavam num svg escondido); depois que o pergaminho de Natal fecha, a mensagem fica na carta para ler de novo. Guardado sem publicar.
 - 22/12 noite: Estética Natalina na lista de adicionais: a caixinha agora fica dourada com ✓ e aparece "✓ Marcada" (antes não mudava). Guardado sem publicar.
 - 22/12 noite: publicado (álbum de Natal sem 3D, caixa com cores no iPhone, pergaminho fica na carta, caixinha marcada).
+- 22/12 noite: "Ver como ficaria na versão Premium" mostra a Premium normal, sem os efeitos de Natal, mesmo com a Estética Natalina marcada na Padrão. Guardado sem publicar.

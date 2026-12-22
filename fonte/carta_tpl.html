@@ -3778,7 +3778,7 @@ const BIND = {
   adicionais(el) { bindBumps(el); },
   premium(el) {
     bindBumps(el);
-    $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium' }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
+    $('#verPremium', el).addEventListener('click', () => { track('viu_premium'); openViewer(resolveLetter({ ...S, plano: 'premium', extras: (S.extras || []).filter(x => x !== 'est') }), { mode: 'preview' }); setTimeout(() => avisoSilencioso('_premium'), 120); });
     const mn = $('#mudarNatal', el); if (mn) mn.addEventListener('click', mudarParaNatal);
     const ntt = $('#ntTrouxe', el); if (ntt) ntt.addEventListener('click', natalTrouxe);
     $('#ficarPadrao', el).addEventListener('click', () => { S.plano = 'padrao'; save(); track('escolheu_padrao'); go(idxPasso('adicionais'), 'fwd'); });
