@@ -124,7 +124,7 @@ export async function enviarLembrete({ site, emailDestino, para, transporte }) {
 
 // 22/12 (pedido do dono): a cada carta paga, um e-mail para o próprio dono (a conta EMAIL_USUARIO) com o link, o QR code
 // e a mensagem pronta para mandar. Só o nome de quem recebe; nada de quem comprou.
-export async function enviarParaDono({ link, para, valor, plano, transporte }) {
+export async function enviarParaDono({ link, para, valor, plano, cartao, transporte }) {
   const t = transporte || nodemailer.createTransport({
     service: "gmail",
     auth: { user: process.env.EMAIL_USUARIO, pass: String(process.env.EMAIL_SENHA_APP || "").replace(/\s+/g, "") },
@@ -135,18 +135,20 @@ export async function enviarParaDono({ link, para, valor, plano, transporte }) {
   const vl = Number(valor || 0).toFixed(2).replace(".", ",");
   const msg = `${nome || "[ NOME]"}, preparei um presente especial pra você ❤️💌`;
   const assunto = `💌 Carta paga · ${pl} R$ ${vl}${nome ? " · para " + nome : ""}`;
-  const texto = [`Carta ${pl} paga: R$ ${vl}`, nome ? "Para: " + nome : "", "", "Mensagem pronta:", msg, "", link, "", "O QR code vai junto, como imagem."].filter((x, i) => x !== "" || i > 1).join("\n");
+  const texto = [`Carta ${pl} paga: R$ ${vl}`, nome ? "Para: " + nome : "", "", "Mensagem pronta:", msg, "", link, "", cartao ? "O cartão de presente com o QR code vai junto, como imagem." : "O QR code vai junto, como imagem."].filter((x, i) => x !== "" || i > 1).join("\n");
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:20px 12px;background:#F6EFE6;font-family:Arial,sans-serif">
 <div style="max-width:480px;margin:0 auto;background:#3A1331;border-radius:18px;padding:26px 24px;text-align:center;color:#F2DCCB">
   <p style="margin:0;font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;color:#ECC16B">CARTA PAGA · ${esc(pl.toUpperCase())} · R$ ${esc(vl)}</p>
   <h1 style="margin:10px 0 16px;font:italic 600 26px/1.2 Georgia,serif;color:#F7D995">${nome ? "Para " + esc(nome) : "Carta nova"}</h1>
   <div style="background:#FFF7EC;border-radius:12px;padding:14px;text-align:left;color:#3A0B2B;font:400 15px/1.5 Arial,sans-serif">${esc(msg)}<br><br><a href="${esc(link)}" style="color:#8A1F4E;word-break:break-all">${esc(link)}</a></div>
-  <div style="display:inline-block;margin-top:18px;padding:10px;background:#FFFFFF;border-radius:12px"><img src="cid:qrcarta" width="200" height="200" alt="QR code da carta" style="display:block;width:200px;height:200px"></div>
+  ${cartao ? `<img src="cid:cartao" width="300" alt="Cartão de presente com o QR code da carta" style="display:block;margin:18px auto 0;width:300px;max-width:100%;height:auto;border-radius:10px">` : `<div style="display:inline-block;margin-top:18px;padding:10px;background:#FFFFFF;border-radius:12px"><img src="cid:qrcarta" width="200" height="200" alt="QR code da carta" style="display:block;width:200px;height:200px"></div>`}
   <p style="margin:16px 0 0"><a href="${esc(link)}" style="display:inline-block;padding:12px 26px;border-radius:999px;background:#ECC16B;color:#3A0B2B;font:700 15px/1 Arial,sans-serif;text-decoration:none">Abrir a carta</a></p>
 </div></body></html>`;
   return t.sendMail({
     from: { name: "Carta com Propósito", address: process.env.EMAIL_USUARIO || "carta@exemplo.com" },
     to: process.env.EMAIL_USUARIO, subject: assunto, text: texto, html,
-    attachments: [{ filename: "qrcode-" + (nome || "carta").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30) + ".png", content: qr, contentType: "image/png", cid: "qrcarta" }],
+    attachments: cartao
+      ? [{ filename: "Cartao " + (nome || "carta").replace(/[^\p{L}\p{N} ]+/gu, "").slice(0, 30).trim() + ".png", content: cartao, contentType: "image/png", cid: "cartao" }]
+      : [{ filename: "qrcode-" + (nome || "carta").replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30) + ".png", content: qr, contentType: "image/png", cid: "qrcarta" }],
   });
 }

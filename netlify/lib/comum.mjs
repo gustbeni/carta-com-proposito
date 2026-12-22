@@ -394,7 +394,10 @@ async function emailDono(id, reg) {
   if (!emailLigado() || reg.donoEmailOk) return;
   try {
     const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
-    await prazo(enviarParaDono({ link: site + "/c/" + id, para: (reg.carta || {}).p, valor: reg.valor, plano: reg.plano }), 12000);
+    const link = site + "/c/" + id, ct = reg.carta || {};
+    let cartao = null; /* o cartão bonito (selo, nome e QR em coração); se não der para desenhar, vai só o QR */
+    try { const { cartaoPNG } = await import("./cartao.mjs"); cartao = cartaoPNG({ link, para: ct.p, tema: ct.th, natal: reg.plano === "natal" || temRecurso(reg, "est") }); } catch (e) { console.error("cartao-dono falhou", e.message); }
+    await prazo(enviarParaDono({ link, para: ct.p, valor: reg.valor, plano: reg.plano, cartao }), 15000);
     const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null);
     const r = atual || reg; r.donoEmailOk = Date.now(); reg.donoEmailOk = r.donoEmailOk;
     await loja().setJSON("c/" + id, r);

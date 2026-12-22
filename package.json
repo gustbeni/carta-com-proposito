@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "@netlify/blobs": "^8.1.0",
     "nodemailer": "10.0.16",
     "qrcode": "1.5.4"
