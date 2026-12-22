@@ -1636,7 +1636,7 @@ function resolveLetter(src) {
    a oração da carta e a música (a instrumental vira a música de Natal) */
 function natalDeEst(L) {
   const idx = L.pol.concat(3).filter(i => L.photos[i]).slice(0, 7);
-  return { ...L, album: true, photos: idx.map(i => L.photos[i]), captions: idx.map(i => L.captions[i] || ''), desejo: '', oracaoNatal: L.prayer || '', filme: L.film && L.film.length ? L.film : null,
+  return { ...L, album: true, message: L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, photos: idx.map(i => L.photos[i]), captions: idx.map(i => L.captions[i] || ''), desejo: '', oracaoNatal: L.prayer || '', filme: L.film && L.film.length ? L.film : null,
     music: L.music === 'link' ? 'link' : L.music === 'none' ? 'none' : 'instrumental' };
 }
 /* mini filme: as fotos do filme; se ficou vazio, usa as fotos da carta */
@@ -2289,9 +2289,11 @@ function cameraSVG(u) {
 }
 function cameraHTML(L, mini) {
   const cap = L.captions[3];
-  return `<div class="cam-wrap${mini ? ' shot dev' : ''}${L.premium ? ' premium' : ''}">${L.premium ? '<i class="cam-rays" aria-hidden="true"></i>' : ''}
-    <button class="camera" aria-label="Tirar e revelar a última foto">${cameraSVG(++svgUid)}<span class="cam-flash" aria-hidden="true"></span></button>
-    <div class="cam-out"><div class="cam-slide"><figure class="cam-pol"><div class="cp-img"><img src="${L.photos[3]}" alt="${esc(cap || 'Foto')}"><i class="cp-veil"></i></div><figcaption>${cap ? esc(cap) : '&nbsp;'}</figcaption></figure></div></div>
+  /* 22/12 (pedido do dono): Estética Natalina: luzinhas piscando, neve, gorro de Papai Noel na câmera e polaroide de Natal (azevinho e faixa vermelha e verde) */
+  const nat = L.est;
+  return `<div class="cam-wrap${mini ? ' shot dev' : ''}${L.premium ? ' premium' : ''}${nat ? ' cam-natal' : ''}">${L.premium ? '<i class="cam-rays" aria-hidden="true"></i>' : ''}${nat ? EST_LUZES : ''}
+    <button class="camera" aria-label="Tirar e revelar a última foto">${cameraSVG(++svgUid)}${nat ? GORRO_SVG : ''}<span class="cam-flash" aria-hidden="true"></span></button>
+    <div class="cam-out"><div class="cam-slide"><figure class="cam-pol">${nat ? AZEV_SVG : ''}<div class="cp-img"><img src="${L.photos[3]}" alt="${esc(cap || 'Foto')}"><i class="cp-veil"></i></div><figcaption>${cap ? esc(cap) : '&nbsp;'}</figcaption></figure></div></div>
     <p class="cam-hint">Toque na câmera para revelar a foto</p>
   </div>`;
 }
@@ -2558,7 +2560,7 @@ function letterHTML(L, mode, opt = {}) {
     <div class="wheel-res" hidden aria-live="polite"><blockquote class="l-verse"><p class="chars"></p><cite></cite></blockquote></div>${SKIP}`);
   /* 22/12: Estética Natalina: no lugar do varal entram a árvore de fotos, o álbum de Natal e o pote de Natal (a página da Carta de Natal numa moldura, só essas partes) */
   const estN = full && L.est;
-  if (estN) h += sec('s-natal', 'l-natal', 'natal', `<iframe class="est-frame" title="Partes de Natal da carta" allow="autoplay"></iframe>${SKIP}`);
+  if (estN) h += sec('s-natal', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="1" title="Partes de Natal da carta" allow="autoplay"></iframe>${SKIP}`);
   else if (pics.length || mini) {
     const grade = `<div class="pols${pics.length > 3 && L.premium ? ' pols6' : ''}${L.grandes ? ' grandes' : ''}" data-n="${pics.length || 3}">${(pics.length ? pics : [{}, {}, {}]).map(polHTML).join('')}</div>`;
     const temAlbum = (L.premium || L.album) && full && pics.length > 1;
@@ -2574,12 +2576,13 @@ function letterHTML(L, mode, opt = {}) {
     ${full ? '' : '<div class="slip" hidden aria-live="polite"><p></p><span class="slip-n"></span></div>'}
     ${full ? '<p class="gate-note">Leia todos os bilhetes para continuar a carta</p>' : ''}${SKIP}</div>`);
   h += sec('s-verses', 'l-verses', 'next', `<p class="l-label">Versículos que escolhi para você</p>${L.verses.map(verseHTML).join(FLOURISH)}`);
-  h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, full, false)}${L.au ? vozHTML(L, full) : ''}`);
+  if (estN) h += sec('s-perg', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="perg" title="Pergaminho de Natal da carta" allow="autoplay"></iframe>${SKIP}`); /* 22/12: pergaminho de Natal (presente que abre, pena escrevendo e a voz) */
+  else h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, full, false)}${L.au ? vozHTML(L, full) : ''}`);
   if (L.stats || mini) h += sec('s-numbers', `l-numbers${L.stats ? '' : ' ph-mode'}`, 'next', numbersHTML(L, C, !L.stats));
   const cab = L.cabine ? fotosCabine(L) : [];
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
   else if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">Uma última foto</p>${cameraHTML(L, mini)}`);
-  if (L.film.length) h += sec('s-film', '', 'film', filmCardHTML(L) + SKIP);
+  if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', `<iframe class="est-frame" data-parte="filme" title="Mini filme de Natal" allow="autoplay"></iframe>${SKIP}`) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
   if (L.ask) {
     h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t"${nk(L.to, 16)}>${esc(L.to)},</p><h3>${esc(L.ask)}</h3>
       <div class="ask-btns"><button class="ask-yes">Sim!</button><button class="ask-no">Não</button></div>
@@ -2712,8 +2715,8 @@ function bindLetter(root, L, mode, hooks = {}) {
     if (s.id === 's-verses' && !reduced()) Sfx.versiculos();
     if (s.id === 's-photos' && !reduced()) s.querySelectorAll('.pol').forEach((p, i) => later(() => Sfx.polaroide(), 420 + Math.min(i, 2) * 450 + Math.max(0, i - 2) * 90));
     if (s.id === 's-numbers') { const hh = s.querySelector('.hc-heart'); if (hh && !reduced()) { hh.style.animation = 'none'; void hh.offsetWidth; hh.style.animation = ''; Sfx.coracao(6); } later(() => countUp(s), reduced() ? 0 : 800); later(() => sparkBurst(s.querySelector('.heart-count')), 3100); } /* a contagem espera a parte aparecer */
-    if (s.id === 's-natal') estComecar(s);
-    if (s.id === 's-wheel' || s.id === 's-open') { const f = root.querySelector('.est-frame'); if (f && !f.src) f.src = '/natal/carta.html?trecho=1'; } /* carrega as partes de Natal um pouco antes */
+    if (s.classList.contains('l-natal')) estComecar(s);
+    { const i = steps.indexOf(s), f = steps.slice(i + 1, i + 3).map(x => x.querySelector('.est-frame')).find(Boolean); estCarregar(f); } /* carrega a próxima parte de Natal um pouco antes */
     if (s.id === 's-message') escrever(s);
     else if (s.dataset.step === 'next') later(() => { const b = nextBtn(s); if (b) b.hidden = false; }, reduced() ? 0 : delayFor(s));
     if (s.dataset.step === 'end') later(() => rain(hooks.host), 700);
@@ -2739,15 +2742,17 @@ function bindLetter(root, L, mode, hooks = {}) {
     if (b.bottom > r.bottom - folga) root.scrollBy({ top: b.bottom - (r.bottom - folga), behavior: reduced() ? 'auto' : 'smooth' });
   };
   /* 22/12: Estética Natalina: a moldura avisa quando carregou (trechoPronto) e quando a pessoa terminou o pote (trechoFim) */
+  function estCarregar(f) { if (f && !f.src) f.src = '/natal/carta.html?trecho=' + (f.dataset.parte || '1'); }
   function estComecar(s) {
     const f = s.querySelector('.est-frame'); if (!f) return;
-    if (!f.src) f.src = '/natal/carta.html?trecho=1';
+    estCarregar(f);
     f.dataset.quer = '1';
     if (f.dataset.pronto) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {}
   }
   if (full && root.querySelector('.est-frame')) {
     const onMsg = e => {
-      const f = root.querySelector('.est-frame'); if (!f || e.source !== f.contentWindow || !e.data) return;
+      const f = [...root.querySelectorAll('.est-frame')].find(x => e.source === x.contentWindow); if (!f || !e.data) return;
+      if (e.data.natal === 'baixo') Voz.baixo(!!e.data.on);
       if (e.data.natal === 'trechoPronto') { f.dataset.pronto = '1'; if (f.dataset.quer) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (x) {} }
       if (e.data.natal === 'trechoFim') { const s = f.closest('.lsec'); done(s); setTimeout(() => { const b = nextBtn(s); if (b) mostrar(b, 120); }, 120); }
     };
@@ -3157,7 +3162,7 @@ const toName = () => (S.to || '').trim() || copyFor(S.recipient || 'amor', OCC[S
 /* 26/11: ordem e cores das ocasiões só na tela de escolha (a ordem de OCCASIONS fica igual, porque o [0] é o padrão das cartas antigas) */
 const OCC_ORDEM = { amor: ['te_amo', 'desculpas', 'saudade', 'pedido_namoro'] }; /* 28/11: desculpas ao lado do te amo */
 const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
-const OCC_EMO = { te_amo: ['❤️', 'pulsa'], desculpas: ['😭', 'chora'] }; /* emoji animado no fim do texto (28/11) */
+const OCC_EMO = {}; /* 22/12 (pedido do dono): saíram o coração e o choro (eram te_amo ['❤️','pulsa'] e desculpas ['😭','chora']) */ /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
 const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado', 'natal_mae', 'natal_pai'];
 const occsNaTela = r => { const ord = OCC_ORDEM[r] || [], L = OCCASIONS[r].filter(o => !OCC_FORA.includes(o.id) || o.id === S.occasion); return [...ord.map(id => L.find(o => o.id === id)).filter(Boolean), ...L.filter(o => !ord.includes(o.id))]; };
@@ -3283,7 +3288,7 @@ const VIEWS = {
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
       <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>
-      ${NATAL_VENDA && S.plano !== 'natal' && !editavel() ? `<button type="button" class="btn w nt-mudar occ-natal" id="occNatal">🎄 Carta de Natal</button>` : ''}`; /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
+      ${NATAL_VENDA && S.plano !== 'natal' && !editavel() ? `<button type="button" class="btn w nt-mudar occ-natal" id="occNatal">${EST_LUZES}<span class="on-txt">🎄 Carta de Natal</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}`; /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());
@@ -3843,6 +3848,8 @@ function readyView() {
 /* 22/12 (pedido do dono): Estética Natalina na carta pronta (Padrão 4,99, Premium 2,99): marcou, a miniatura e a prévia já ficam de Natal */
 /* luzinhas de Natal piscando no alto do adicional e neve caindo (só CSS: transform e opacidade) */
 const EST_LUZES = `<span class="est-fio" aria-hidden="true">${['#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF', '#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF', '#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF'].map((c, i) => `<i style="--c:${c};--i:${i % 3}"></i>`).join('')}</span><span class="est-neve" aria-hidden="true">${[8, 22, 37, 51, 66, 80, 93].map((x, i) => `<b style="left:${x}%;--d:-${(i * 1.3).toFixed(1)}s;--du:${(5 + i % 3 * 1.4).toFixed(1)}s">❄</b>`).join('')}</span>`;
+const GORRO_SVG = `<svg class="cn-gorro" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 62C22 30 52 6 86 10c14 2 22 14 24 30-8-8-18-10-26-6C70 40 60 52 58 62Z" fill="#C8102E"/><path d="M30 52C42 28 62 16 84 16" stroke="#E2394F" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/><rect x="8" y="58" width="60" height="16" rx="8" fill="#FFF8EC"/><circle cx="110" cy="44" r="9" fill="#FFF8EC"/></svg>`;
+const AZEV_SVG = `<svg class="cn-azev" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 24C22 12 10 10 2 14c6 2 7 6 4 10 6-2 10 1 10 6 4-6 10-6 14-6Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 24C38 12 50 10 58 14c-6 2-7 6-4 10-6-2-10 1-10 6-4-6-10-6-14-6Z" fill="#256B3E" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="26" r="4.2" fill="#D3203C"/><circle cx="34" cy="26" r="4.2" fill="#C8102E"/><circle cx="30" cy="20" r="4.2" fill="#E2394F"/></svg>`;
 const estPreco = () => S.plano === 'premium' ? EST_PREMIUM : EXTRAS.find(e => e.id === 'est').preco;
 function estCardHTML() {
   const on = (S.extras || []).includes('est');

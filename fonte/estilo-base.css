@@ -2742,3 +2742,24 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 [data-theme="natal"]{--bg1:#8A1424; --bg2:#2E050C; --bg3:#B01C40; --seal:#0F5C34; --seal-hi:#3BA56A; --seal-lo:#06281A}
 .lt[data-mode="full"] .lsec.l-natal{padding-left:0;padding-right:0;padding-top:0}
 .est-frame{display:block;width:100%;height:calc(100svh - 70px);min-height:520px;border:0;background:#2E050C}
+
+/* 22/12: polaroide final de Natal (Estética Natalina) */
+.cam-natal{padding-top:30px}
+.cam-natal .est-fio{position:absolute;left:-4%;right:-4%;top:0;z-index:0}
+.cam-natal .est-neve{z-index:0}
+.cam-natal .camera{z-index:2}
+.camera .cn-gorro{position:absolute;z-index:3;width:26%;height:auto;left:-1%;top:-12%;rotate:-16deg;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));pointer-events:none}
+.cam-natal .cam-pol{position:relative;padding:9px 9px 0;background:repeating-linear-gradient(45deg,#C8102E 0 8px,#FFFBF2 8px 16px,#2E7D4A 16px 24px,#FFFBF2 24px 32px)}
+.cn-azev{position:absolute;z-index:3;width:58px;left:2px;top:0;rotate:-20deg;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.cam-natal .cam-pol figcaption{color:#8A1424;background:#FFFBF2;margin:0 -9px;padding-left:17px;padding-right:17px}
+
+/* 22/12 (pedido do dono): botão "Carta de Natal" das ocasiões brilhando: luzinhas piscando, neve, brilho passando e pulso de luz */
+.occ-natal{position:relative;overflow:hidden;isolation:isolate;min-height:74px;padding-top:18px;animation:onPulso 2.2s ease-in-out infinite}
+.occ-natal .est-fio{position:absolute;left:4%;right:4%;top:0;height:18px;border-top:0;z-index:0}
+.occ-natal .est-fio::before{top:-12px}
+.occ-natal .est-fio i{top:3px;width:7px;height:10px}
+.occ-natal .on-txt{position:relative;z-index:2;font-size:18px;text-shadow:0 0 10px rgba(255,226,154,.7)}
+.on-brilho{position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:onBrilho 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes onBrilho{0%{left:-60%}60%,100%{left:130%}}
+@keyframes onPulso{0%,100%{box-shadow:0 0 10px rgba(232,48,63,.35),0 0 0 0 rgba(255,213,79,0)}50%{box-shadow:0 0 26px rgba(255,213,79,.6),0 0 0 3px rgba(255,213,79,.25)}}
+@media (prefers-reduced-motion:reduce){.occ-natal,.on-brilho{animation:none}}

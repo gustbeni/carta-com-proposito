@@ -598,3 +598,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 21/12: publicado Meu acesso pelo comprovante.
 - 22/12: nova Estética Natalina (adicional `est`, Padrão 4,99 / Premium 2,99, até 26/12): a carta abre como a Carta de Natal (árvore, álbum de Natal, pote de Natal, música de Natal); adicional com luzinhas piscando; Álbum de ouro saiu da venda. Guardado sem publicar.
 - 22/12: Estética Natalina refeita a pedido do dono: a carta normal fica inteira (versículos, números, cabine, câmera, pedido) e só troca o varal e o pote pela árvore de fotos + álbum de Natal + pote de Natal, com cor de Natal e música de Natal. Guardado sem publicar.
+- 22/12: Estética Natalina: pergaminho, mini filme e polaroide final também de Natal; botão "Carta de Natal" das ocasiões com luzinhas piscando e brilho; saíram os emojis ❤️ e 😭 das ocasiões. Guardado sem publicar.
