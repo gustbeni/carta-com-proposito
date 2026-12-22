@@ -2653,6 +2653,11 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 /* 22/12: Estética Natalina: só as partes de Natal, dentro da carta do site (sem capa, sem música própria; uma parte por vez) */
 html.trecho .lt.nt:not(.nt-dentro),html.trecho .trecho-fora,html.trecho #ntMus,html.trecho .nt-somflut{display:none!important}
 html.trecho .nt-dentro > .nt-sec{min-height:100vh}
+html.fixo,html.fixo body{overflow:hidden;background:transparent} /* 22/12: parada dentro da carta: a altura é a do conteúdo (nada depende da altura da tela, senão a moldura cresceria sem parar) */
+html.fixo .nt-dentro > .nt-sec,html.fixo.por-partes .nt-dentro > .nt-sec{min-height:0!important;padding-top:28px;padding-bottom:28px}
+html.fixo .ar-sec .ar3{width:min(112vw,480px)}
+html.fixo .rolo.pronto,html.fixo .rolo.pronto *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+html.fixo .l-next-wrap,html.fixo .np-folga,html.fixo .np-brilho{display:none!important}
 html.trecho.por-partes:not(.com-barra) .nt-dentro > .nt-sec{padding-top:64px} /* 22/12: o Fechar e a Música da carta ficam por cima, no alto */
 </style>
 
@@ -3336,7 +3341,7 @@ const NL = (() => {
   const motivos = (Array.isArray(L.reasons) ? L.reasons : []).map(x => t(x, 120)).filter(Boolean);
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3') : '';
   return {
-    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
+    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
@@ -3490,7 +3495,7 @@ Trilha.montar();
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
   /* 22/12: Estética Natalina: esta página entra como uma parte da carta do site (árvore, álbum de Natal e pote); o resto fica com a carta do site */
   if (N.trecho) {
-    document.documentElement.classList.add('trecho'); document.documentElement.classList.remove('fechada'); /* 22/12: sem envelope aqui; a página rola se a parte for maior que a tela (o álbum ficava cortado e o Continuar sumia) */
+    document.documentElement.classList.add('trecho'); document.documentElement.classList.remove('fechada'); if (N.fixo) document.documentElement.classList.add('fixo'); /* 22/12: sem envelope aqui; a página rola se a parte for maior que a tela (o álbum ficava cortado e o Continuar sumia) */
     const ar = document.querySelector('.ar-sec'), na = $('naSec'), np = document.querySelector('.np-sec'), ng = document.querySelector('.ng-sec'), nf = document.querySelector('.nf-sec');
     const fica = N.parte === 'perg' ? [ng] : N.parte === 'filme' ? [nf] : [ar, na, np];
     document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => { if (!fica.includes(x)) x.classList.add('trecho-fora'); }); /* escondidas (o código das outras partes continua achando o que precisa) */
@@ -3859,6 +3864,8 @@ Trilha.montar();
         vez(() => escrever(), 650); /* 17/12: a pena começa logo que o pergaminho abre (pedido do dono) */
       }, 2700);
     });
+    /* 22/12: parte parada na carta do site (modo fixo): o presente já aberto e o pergaminho escrito, sem som e sem animar de novo */
+    window.ngPronto = () => { if (foi) return; foi = true; $('ngDica').classList.add('fim'); ng.classList.add('abre', 'tampa', 'sobe', 'sai', 'fim'); rolo.classList.remove('ng-guardado'); rolo.classList.add('chega', 'desenrola', 'pronto'); tinta.textContent = txt; rolo.style.setProperty('--h', (perg.offsetHeight + 10) + 'px'); const nv = document.getElementById('nv'); if (nv) nv.hidden = false; };
   })();
   $('seloPerg').innerHTML = document.getElementById('emblem').innerHTML;
   /* 17/12: guirlanda de pinheiro com neve, bolinhas e laço vermelho no rolo de cima do pergaminho (desenho parado: leve) */
@@ -4741,6 +4748,19 @@ const Som = (() => {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
     setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
+  }
+  if (NL.trecho && NL.fixo) {
+    /* 22/12 (pedido do dono): depois de vista em tela cheia, a parte fica na carta, parada e inteira (árvore, álbum aberto e pote; ou o
+       pergaminho de Natal; ou o mini filme), sem Continuar; a altura vai para a carta, que estica a moldura (sem rolagem dentro) */
+    secs.forEach(x => { x.classList.remove('np-espera'); x.dataset.feito = '1'; });
+    dispatchEvent(new Event('resize'));
+    const na = document.getElementById('na'); if (na) setTimeout(() => na.click(), 400);
+    try { navigator.vibrate = () => false; } catch (e) {}
+    try { Object.keys(Som).forEach(k => { if (typeof Som[k] === 'function') Som[k] = () => {}; }); } catch (e) {} /* parada: sem sons nem vibração */
+    if (window.ngPronto) window.ngPronto();
+    let hAnt = 0; const alt = () => { const h = Math.ceil(box.getBoundingClientRect().height); if (Math.abs(h - hAnt) > 2) { hAnt = h; try { parent.postMessage({ natal: 'altura', h }, '*'); } catch (e) {} } };
+    try { new ResizeObserver(alt).observe(box); } catch (e) { setInterval(alt, 1000); } alt();
+    return;
   }
   if (NL.trecho) {
     const fimT = () => { try { parent.postMessage({ natal: 'trechoFim' }, '*'); } catch (e) {} };

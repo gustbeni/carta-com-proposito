@@ -2789,14 +2789,5 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .bump.bump-est.on{background:radial-gradient(120% 90% at 0% 0%,rgba(46,125,74,.75),transparent 60%),linear-gradient(160deg,#A3182C,#5A0816 70%,#2E050C)}
 .bump-est.on .bump-txt b::after{content:"  ✓ Marcada";font-size:.68em;font-weight:700;letter-spacing:.04em;color:#0F5C34;background:#FFE29A;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 
-/* 22/12: resumo que fica na carta depois de cada parte de Natal (leve: sem animação) */
-.est-resumo{display:flex;flex-direction:column;align-items:center;gap:14px}
-.est-resumo .pols{margin:4px 0 6px}
-.est-mot-t{margin-top:10px}
-.est-mot{list-style:none;counter-reset:m;margin:0;padding:0;width:100%;max-width:440px;display:grid;gap:8px}
-.est-mot li{counter-increment:m;position:relative;padding:11px 14px 11px 44px;border-radius:12px;background:rgba(255,236,190,.07);border:1px solid rgba(233,196,104,.28);color:#FBEFD9;font:500 15px/1.4 var(--sans,'DM Sans',sans-serif);text-align:left}
-.est-mot li::before{content:counter(m);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F3D58A,#B98A2C);color:#3A0B1A;font-size:12px;font-weight:700}
-.est-tira{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:4px 2px 8px;scrollbar-width:none}
-.est-tira::-webkit-scrollbar{display:none}
-.est-tira img{flex:0 0 auto;width:96px;height:128px;object-fit:cover;border-radius:6px;border:3px solid #F6EBD3;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.est-rever{margin-top:4px}
+/* 22/12: a parte de Natal fica na carta depois de vista (página de Natal parada, da altura do conteúdo) */
+.est-lugar .est-fixo{display:block;width:calc(100% + 44px);margin:0 -22px;height:600px;border:0;background:transparent}
