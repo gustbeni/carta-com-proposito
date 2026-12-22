@@ -617,3 +617,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: Estética Natalina: depois de cada parte de Natal nada some da carta (fica um resumo com as fotos, os motivos e a tira do mini filme, com "Ver de novo") e a carta vai direto para a próxima parte (antes voltava para a roleta). Guardado sem publicar.
 - 22/12 noite: publicado (resumo das partes de Natal fica na carta, sem pulo para a roleta).
 - 22/12 noite: Estética Natalina: depois de vista, cada parte de Natal fica fixa na carta com a cara de Natal (árvore, álbum, pote, pergaminho de Natal e mini filme), sem botão; saiu o resumo. Guardado sem publicar.
+- 22/12 noite: publicado (partes de Natal fixas na carta).
