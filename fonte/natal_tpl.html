@@ -2657,6 +2657,8 @@ html.fixo,html.fixo body{overflow:hidden;background:transparent} /* 22/12: parad
 html.fixo .nt-dentro > .nt-sec,html.fixo.por-partes .nt-dentro > .nt-sec{min-height:0!important;padding-top:28px;padding-bottom:28px}
 html.fixo .ar-sec .ar3{width:min(112vw,480px)}
 html.fixo .rolo.pronto,html.fixo .rolo.pronto *{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+html.fixo .ar3-dica,html.fixo #conta,html.fixo #naDica,html.fixo #naNav,html.fixo .np-sec .nt-sub,html.fixo .nf-sec .nt-sub{display:none!important} /* parada: sem os "toque aqui" */
+html.parado *,html.parado *::before,html.parado *::after{animation-play-state:paused!important;transition:none!important}
 html.fixo .l-next-wrap,html.fixo .np-folga,html.fixo .np-brilho{display:none!important}
 html.trecho.por-partes:not(.com-barra) .nt-dentro > .nt-sec{padding-top:64px} /* 22/12: o Fechar e a Música da carta ficam por cima, no alto */
 </style>
@@ -4759,6 +4761,13 @@ const Som = (() => {
     try { navigator.vibrate = () => false; } catch (e) {}
     try { Object.keys(Som).forEach(k => { if (typeof Som[k] === 'function') Som[k] = () => {}; }); } catch (e) {} /* parada: sem sons nem vibração */
     if (window.ngPronto) window.ngPronto();
+    /* 22/12 (pedido do dono: leve e fluido): depois que tudo apareceu (árvore com as fotos, álbum na 1ª foto, pote), a parte congela como uma
+       foto: param as animações, as luzes, a árvore girando e as páginas virando, e o celular não gasta nada com ela enquanto a carta rola */
+    setTimeout(() => {
+      document.documentElement.classList.add('parado');
+      try { document.getAnimations().forEach(x => x.pause()); } catch (e) {}
+      if (NL.parte !== 'perg') { const nada = () => 0; window.requestAnimationFrame = nada; window.setTimeout = nada; window.setInterval = nada; } /* no pergaminho a voz continua tocando */
+    }, 3000);
     let hAnt = 0; const alt = () => { const h = Math.ceil(box.getBoundingClientRect().height); if (Math.abs(h - hAnt) > 2) { hAnt = h; try { parent.postMessage({ natal: 'altura', h }, '*'); } catch (e) {} } };
     try { new ResizeObserver(alt).observe(box); } catch (e) { setInterval(alt, 1000); } alt();
     return;

@@ -624,3 +624,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 madrugada: publicado (gravação da voz sem ganho automático e a 128 kbps).
 - 22/12 manhã: Estética Natalina: a parte de Natal que fica na carta já é montada no tamanho certo enquanto a camada está aberta (a árvore não cresce mais depois) e a árvore/álbum/pote não seguram o dedo na rolagem. Guardado sem publicar.
 - 22/12 manhã: publicado (parte de Natal fixa montada antes, rolagem lisa).
+- 22/12 manhã: Estética Natalina: a parte de Natal que fica na carta congela como uma foto (árvore com as fotos, álbum na 1ª foto, pote, capa do filme), sem luzes piscando nem árvore girando por trás, para a rolagem ficar leve. Guardado sem publicar.

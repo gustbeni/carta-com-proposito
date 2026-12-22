@@ -2794,4 +2794,4 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .est-lugar.pre{height:0;overflow:hidden;visibility:hidden} /* montada escondida, já no tamanho certo */
 .est-lugar.aparece{animation:estAparece .8s ease both}
 @keyframes estAparece{from{opacity:0}to{opacity:1}}
-.est-lugar[data-parte="1"] .est-fixo{pointer-events:none} /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */
+.est-lugar[data-parte="1"] .est-fixo,.est-lugar[data-parte="filme"] .est-fixo{pointer-events:none} /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */
