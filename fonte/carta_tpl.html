@@ -4725,7 +4725,7 @@ function vozPremiumSheet() {
   let feito = false;
   const seguir = () => { if (feito) return; feito = true; go(idxPasso('extras'), 'fwd'); };
   const nome = (S.to || '').trim();
-  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Sua carta agora é Premium ✨</p>
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${(S.extras || []).includes('est') ? 'Sua carta agora é Premium versão Natal 🎄' : 'Sua carta agora é Premium ✨'}</p>
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <p><i class="bump-novo">Novidade</i></p>
     <h2 class="h2">Que tal ${nome ? esc(nome) + ' ouvir' : 'colocar'} <em>a sua voz</em>?</h2>
@@ -4891,7 +4891,7 @@ function next() {
     if (st.id === 'mensagem' && S.vozDaLista && !editavel()) { S.vozDaLista = false; save(); track('passo_' + st.id); if (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine')) return go(idxPasso('extras'), 'fwd'); ui.editando = false; return verCartaFinal(); }
     if (vozParaPagar()) { etapa('voz-finalizar'); return salvarMudancas(); } /* 06/12: gravou a voz na carta paga: salva e já abre o Pix de 3,99 */
     track('passo_' + st.id);
-    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if (NATAL_VENDA && !editavel() && !(S.extras || []).includes('est') && !ui.estPerguntou) { ui.estPerguntou = true; return estPremiumSheet(() => next()); } /* 22/12 (pedido do dono): logo no "Quero a Premium", pergunta se quer a versão de Natal */ if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } if (!(S.extras || []).includes('audio') && !audioOk(S.au) && !editavel()) return vozPremiumSheet(); /* 18/12: já gravou a voz na Mensagem: não oferece de novo */ return go(idxPasso('extras'), 'fwd'); } /* 16/12: a voz saiu da tela da Premium; depois do "Quero a Premium" abre a janela vozPremiumSheet */ // o botão de baixo é o "Quero a versão Premium"
+    if (st.id === 'premium') { S.plano = 'premium'; save(); track('escolheu_premium'); if (NATAL_VENDA && !editavel() && !(S.extras || []).includes('est') && !ui.estPerguntou) { ui.estPerguntou = true; return estPremiumSheet(() => { next(); ui.estPerguntou = false; }); } /* 22/12: pergunta toda vez que tocar em "Quero a Premium" (antes só uma vez por visita) */ /* 22/12 (pedido do dono): logo no "Quero a Premium", pergunta se quer a versão de Natal */ if ((S.extras || []).includes('audio') && !audioOk(S.au)) { S.vozDaLista = true; save(); etapa('voz-premium-gravar'); return go(idxPasso('mensagem'), 'fwd'); } if (!(S.extras || []).includes('audio') && !audioOk(S.au) && !editavel()) return vozPremiumSheet(); /* 18/12: já gravou a voz na Mensagem: não oferece de novo */ return go(idxPasso('extras'), 'fwd'); } /* 16/12: a voz saiu da tela da Premium; depois do "Quero a Premium" abre a janela vozPremiumSheet */ // o botão de baixo é o "Quero a versão Premium"
     if (st.id === 'adicionais' && (temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'))) return go(idxPasso('extras'), 'fwd');
     if (st.id === 'adicionais') { ui.editando = false; return verCartaFinal(); }
     if (ui.voltaNatal != null) { const v = ui.voltaNatal; ui.voltaNatal = null; ui.editando = false; return go(v, 'fwd'); } /* 17/12: mudou um item do que veio da carta: volta para a Natalina */
