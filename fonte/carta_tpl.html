@@ -394,7 +394,7 @@ const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
 /* 21/12 (pedido do dono): nomes até 100 letras; nome comprido diminui a letra (--nk) para caber sem quebrar a tela */
 const nk = (t, base) => { const n = [...String(t || '')].length; return n > base ? ` style="--nk:${Math.max(.34, Math.pow(base / n, .75)).toFixed(3)}"` : ''; };
-const vozUrl = u => u.replace(/\.[a-z0-9]+$/i, '.mp3'); /* o Cloudinary entrega em mp3, que toca em todo celular */
+const vozUrl = u => u.replace(/\/video\/upload\/(?!br_)/, '/video/upload/br_128k/').replace(/\.[a-z0-9]+$/i, '.mp3'); /* 22/12: mp3 a 128 kbps (o padrão saía chiado) */ /* o Cloudinary entrega em mp3, que toca em todo celular */
 const NFOTOS = 19; // 0-2 polaroides, 3 foto final, 4-6 polaroides do Premium, 7-13 mini filme (Premium), 14 a 4ª polaroide da abertura de cinema, 15-18 as 4 fotos da cabine
 const CAB = [15, 16, 17, 18];
 const API = '/api';        // funções do Netlify (Mercado Pago, cartas)

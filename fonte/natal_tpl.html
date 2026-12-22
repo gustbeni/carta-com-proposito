@@ -3339,7 +3339,7 @@ const NL = (() => {
   const leg = (c, i) => c || LEGS[i % LEGS.length];
   const arv = ph.length ? Array.from({ length: 7 }, (_, i) => { const f = ph[i % ph.length]; return { u: f.u, c: leg(f.c, i) }; }) : [];
   const motivos = (Array.isArray(L.reasons) ? L.reasons : []).map(x => t(x, 120)).filter(Boolean);
-  const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3') : '';
+  const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3').replace(/\/video\/upload\/(?!br_)/, '/video/upload/br_128k/') : '';
   return {
     tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
@@ -3450,7 +3450,8 @@ const Trilha = (() => {
       if (modo === 'natal') return Musica.baixo(on);
       if (modo !== 'link') return;
       baixa = on;
-      if (yt) { try { yt.setVolume(on ? 20 : 100); } catch (e) {} }
+      /* 22/12 (pedido do dono): a música do YouTube para enquanto a voz toca e volta no fim (no iPhone o volume do YouTube não muda, então abaixar não funcionava) */
+      if (yt) { try { if (on) { if (yt.getPlayerState && yt.getPlayerState() === 1) { yt.pauseVideo(); Trilha._ytVoltar = true; } } else if (Trilha._ytVoltar) { Trilha._ytVoltar = false; yt.playVideo(); } } catch (e) {} }
       else if (sp) { if (on && tocando) { Trilha._voltar = true; pausar(); } else if (!on && Trilha._voltar) { Trilha._voltar = false; tocar(); } }
     }
   };
