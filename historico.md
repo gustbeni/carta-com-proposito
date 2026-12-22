@@ -601,3 +601,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12: Estética Natalina: pergaminho, mini filme e polaroide final também de Natal; botão "Carta de Natal" das ocasiões com luzinhas piscando e brilho; saíram os emojis ❤️ e 😭 das ocasiões. Guardado sem publicar.
 - 22/12: publicado (Estética Natalina, pergaminho/filme/polaroide de Natal, botão Carta de Natal brilhando, ocasiões sem emojis, álbum de ouro fora de venda).
 - 22/12: botões "Quero mudar para a Carta Natalina" e "Carta de Natal" com luzinhas piscando, brilho e texto centralizado. Guardado sem publicar.
+- 22/12: janela "Quer a Premium versão Natal? + R$ 2,99" logo depois do "Quero a Premium" (Sim / Ver como fica / Não). Guardado sem publicar.

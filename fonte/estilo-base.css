@@ -2772,3 +2772,9 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .nt-brilha .on-txt{position:relative;z-index:2;display:block;width:100%;text-align:center;text-shadow:0 0 10px rgba(255,226,154,.7)}
 .nt-brilha .nc-novo{position:relative;z-index:2;animation:novoBrilha 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.nt-mudar.nt-brilha,.nt-brilha .nc-novo{animation:none}}
+
+/* 22/12: janela "Quer a Premium versão Natal?" */
+.est-sh{position:relative;padding-top:20px}
+.est-sh .est-fio{position:absolute;left:0;right:0;top:-6px;height:20px;border-top:0}
+.est-sh .est-fio::before{top:-12px}
+.est-ico{font-size:44px;line-height:1}
