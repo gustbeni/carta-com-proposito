@@ -3288,7 +3288,7 @@ const VIEWS = {
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
       <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>
-      ${NATAL_VENDA && S.plano !== 'natal' && !editavel() ? `<button type="button" class="btn w nt-mudar occ-natal" id="occNatal">${EST_LUZES}<span class="on-txt">🎄 Carta de Natal</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}`; /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
+      ${NATAL_VENDA && S.plano !== 'natal' && !editavel() ? `<button type="button" class="btn w nt-mudar nt-brilha occ-natal" id="occNatal">${EST_LUZES}<span class="on-txt">🎄 Carta de Natal</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}`; /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());
@@ -3383,7 +3383,7 @@ const VIEWS = {
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
       </ul>
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
-      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${NATAL_VENDA ? `<button class="btn w nt-mudar" id="mudarNatal"><span class="nc-novo">Novidade</span><span>🎄 Quero mudar para a Carta Natalina</span></button>` : ''}</div>`;
+      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${NATAL_VENDA ? `<button class="btn w nt-mudar nt-brilha" id="mudarNatal">${EST_LUZES}<span class="nc-novo">Novidade</span><span class="on-txt">🎄 Quero mudar para a Carta Natalina</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}</div>`;
   },
   adicionais() {
     if (!editavel() && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.extras = S.extras.filter(k => k !== 'audio'); save(); } /* 18/12: a voz saiu desta lista: tira a marca antiga sem gravação */
