@@ -2775,7 +2775,13 @@ function bindLetter(root, L, mode, hooks = {}) {
       let c = null; camadas.forEach(v => { if (v.firstChild && e.source === v.firstChild.contentWindow) c = v; }); if (!c) return;
       if (e.data.natal === 'baixo') Voz.baixo(!!e.data.on);
       if (e.data.natal === 'trechoPronto') { c.pronto = true; if (c.quer) estMandar(c); }
-      if (e.data.natal === 'trechoFim') { const s = c.sec; estFechar(c); s.classList.add('est-feito'); done(s, 0); }
+      if (e.data.natal === 'trechoFim') {
+        const s = c.sec; estFechar(c);
+        /* 22/12 (pedido do dono): o pergaminho fica na carta para quem recebe ler de novo (com a voz); as outras partes somem */
+        if (estParte(s) === 'perg') { const lg = s.querySelector('.est-lugar'); lg.outerHTML = `<p class="l-label">Um presente pra você</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, false)}${L.au ? vozHTML(L, false) : ''}`; s.classList.add('est-lido'); }
+        else s.classList.add('est-feito');
+        done(s, 0);
+      }
     };
     addEventListener('message', onMsg); cleanups.push(() => removeEventListener('message', onMsg));
     cleanups.push(() => { camadas.forEach(c => c.remove()); camadas.clear(); });

@@ -3495,6 +3495,9 @@ Trilha.montar();
     const fica = N.parte === 'perg' ? [ng] : N.parte === 'filme' ? [nf] : [ar, na, np];
     document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => { if (!fica.includes(x)) x.classList.add('trecho-fora'); }); /* escondidas (o código das outras partes continua achando o que precisa) */
     if (ar && na) ar.after(na);
+    /* 22/12: os desenhos (caixa de presente, filigranas…) moram num svg dentro do envelope, que fica escondido aqui; no iPhone o que está
+       escondido perde as cores (a caixa aparecia só com o contorno). O svg sai do envelope e fica no começo da página */
+    document.querySelectorAll('.lt.nt:not(.nt-dentro) svg[width="0"]').forEach(sp => document.body.prepend(sp));
   }
   if (N.voz) { $('nvAudio').src = N.voz; troca(document.querySelector('.nv-info b'), 'Gabriel', N.deH); $('nvPlay').setAttribute('aria-label', 'Ouvir a voz de ' + N.de); }
   else { const v = $('nv'); if (v) v.remove(); }

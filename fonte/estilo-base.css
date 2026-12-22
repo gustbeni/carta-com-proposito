@@ -2746,6 +2746,7 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .est-camada iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
 .lsec.l-natal{min-height:70svh}
 .lsec.l-natal.est-feito{display:none}
+.lsec.l-natal.est-lido{min-height:0}
 
 /* 22/12: polaroide final de Natal (Estética Natalina) */
 .cam-natal{padding-top:30px}
