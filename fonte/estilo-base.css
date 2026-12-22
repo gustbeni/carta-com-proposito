@@ -2720,3 +2720,21 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .ace-comp-mais>summary{cursor:pointer;list-style:none;text-align:center;font-size:14.5px;color:var(--gold,#E2BC6A);text-decoration:underline;text-underline-offset:3px}
 .ace-comp-mais>summary::-webkit-details-marker{display:none}
 .ace-comp-mais .ace-comp{margin-top:12px}
+
+/* 22/12 (pedido do dono): adicional Estética Natalina bem chamativo: veludo vinho e verde, fio de luzinhas piscando e neve */
+.bump.bump-est{overflow:hidden;isolation:isolate;padding-top:26px;border:1.5px solid #E9C468;background:radial-gradient(120% 90% at 0% 0%,rgba(46,125,74,.55),transparent 60%),linear-gradient(160deg,#8A1424,#4A0612 70%,#2E050C);box-shadow:0 0 0 1px rgba(243,213,138,.25),0 0 22px rgba(255,51,85,.35);animation:estPulso 2.6s ease-in-out infinite}
+.bump.bump-est.on{border-color:#FFE29A;box-shadow:0 0 0 2px rgba(255,226,154,.6),0 0 26px rgba(255,213,79,.45)}
+.bump-est .bump-txt b{color:#FFE9B0;font-size:1.05em}
+.bump-est .bump-txt small{color:#F6DCC0}
+.bump-est>strong{color:#FFE29A}
+.bump-est .bump-novo{background:linear-gradient(180deg,#3BA56A,#0F5C34);color:#fff}
+.est-fio{position:absolute;left:0;right:0;top:0;height:22px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:-1;background:radial-gradient(120% 18px at 50% -6px,transparent 60%,transparent 61%);border-top:2px solid #1E4A2A}
+.est-fio::before{content:"";position:absolute;left:-2%;right:-2%;top:-10px;height:20px;border-bottom:2px solid #2C5A33;border-radius:0 0 50% 50%/0 0 100% 100%}
+.est-fio i{position:relative;top:6px;width:8px;height:12px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:estPisca 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+.est-fio i::before{content:"";position:absolute;top:-4px;left:2px;width:4px;height:4px;border-radius:1px;background:#2C5A33}
+.est-neve{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.est-neve b{position:absolute;top:-14px;color:#fff;opacity:.7;font-size:11px;font-weight:400;animation:estNeve var(--du) linear infinite;animation-delay:var(--d)}
+@keyframes estPisca{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.82)}}
+@keyframes estNeve{to{transform:translate3d(10px,150px,0) rotate(160deg)}}
+@keyframes estPulso{0%,100%{box-shadow:0 0 0 1px rgba(243,213,138,.25),0 0 14px rgba(255,51,85,.28)}50%{box-shadow:0 0 0 1px rgba(243,213,138,.5),0 0 26px rgba(255,213,79,.45)}}
+@media (prefers-reduced-motion:reduce){.bump.bump-est,.est-fio i,.est-neve b{animation:none}}

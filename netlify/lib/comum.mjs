@@ -32,13 +32,13 @@ export const planoDe = p => p === "premium" ? "premium" : p === "natal" ? "natal
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
-export const EXTRAS_PREMIUM = ["audio", "vit"], EXTRAS_NATAL = ["audio", "vit", "album"]; // 09/12: "para sempre" virou adicional também na Premium
-export const VIT_PREMIUM = 2.99;
+export const EXTRAS_PREMIUM = ["audio", "vit", "est"], EXTRAS_NATAL = ["audio", "vit", "album"]; // 09/12: "para sempre" virou adicional também na Premium
+export const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99; // 22/12: Estética Natalina (carta abre como a Carta de Natal): 4,99 na Padrão (EXTRAS.est), 2,99 na Premium
 export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
 export const VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2.99; // 21/12: álbum de Natal 2,99 (pedido do dono); // 20/12: para sempre 3,99 (era 2,99 desde 17/12) e voz 3,99 (pedido do dono) // 17/12: adicionais da Carta Natalina
-export const precoExtra = (k, plano) => planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : EXTRAS[k];
+export const precoExtra = (k, plano) => planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : planoDe(plano) === "premium" && k === "est" ? EST_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
   if (planoDe(plano) === "natal") return EXTRAS_NATAL.filter(k => lista.includes(k)); // 21/12: Natalina: voz, para sempre e álbum de Natal

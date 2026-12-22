@@ -358,10 +358,12 @@ const precoDe = plano => plano === 'natal' ? PRICE_NATAL : plano === 'premium' ?
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
 const EXTRAS = [
+  /* 22/12 (pedido do dono): Estética Natalina: a carta abre como a Carta de Natal (árvore de fotos, pote de Natal, álbum de Natal e música de Natal). Sai de venda junto com a Natalina (NATAL_VENDA) */
+  { id: 'est', preco: 4.99, t: 'Estética Natalina 🎄', d: 'A carta vira uma carta de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, e o pote dos motivos ganha neve, luzes e música de Natal.', novo: true, oculto: !NATAL_VENDA },
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
   { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span>', novo: true },
   { id: 'cabine', preco: 2.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
-  { id: 'album', preco: 2.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.' }, // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
+  { id: 'album', preco: 2.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.', oculto: true }, // 22/12: fora de venda (pedido do dono); fica para as cartas que já compraram // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
   { id: 'filme', preco: 3.99, t: 'Mini filme do casal', d: 'As fotos da carta e mais 3 viram um filminho com transições, frases, música e tela final.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
   { id: 'fotos', preco: 3.99, t: 'Mais 3 fotos do casal', d: 'Mais 3 polaroides penduradas junto com as outras, 6 no total.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
@@ -375,18 +377,18 @@ const extrasValidos = (plano, ex, legado) => {
   const v = EXTRAS.filter(e => (legado || !e.oculto) && ex.includes(e.id)).map(e => e.id);
   return v.includes('cine') ? v.filter(k => k !== 'fotos') : v;
 };
-const temRec = (src, k) => { if (src.plano === 'natal') return (k === 'vit' || k === 'audio' || k === 'album') && (src.extras || []).includes(k); if (src.plano === 'premium') return true; const v = extrasValidos(src.plano, src.extras, src.legado); return v.includes(k) || (k === 'fotos' && v.includes('cine')); };
+const temRec = (src, k) => { if (k === 'est') return src.plano !== 'natal' && (src.extras || []).includes('est') && (!!src.legado || NATAL_VENDA); if (src.plano === 'natal') return (k === 'vit' || k === 'audio' || k === 'album') && (src.extras || []).includes(k); if (src.plano === 'premium') return true; const v = extrasValidos(src.plano, src.extras, src.legado); return v.includes(k) || (k === 'fotos' && v.includes('cine')); };
 /* posições das polaroides no rascunho: 0-2 da carta, 4-6 do adicional (ou Premium), 14 a 4ª foto da abertura de cinema */
 const polIdx = src => src.plano === 'natal' ? [0, 1, 2, 3, 4, 5, 6] : src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src, 'cine') ? [0, 1, 2, 4, 5, 6, 14] : temRec(src, 'fotos') ? [0, 1, 2, 4, 5, 6] : [0, 1, 2];
 const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine')) && !(e.id === 'audio' && !editavel())); /* 18/12 (pedido do dono): a voz saiu da lista de adicionais; ela é gravada na Mensagem e cobrada no Finalizar */ /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
 /* 09/12: "para sempre" também na Premium, por 2,99 (VIT_PREMIUM no servidor) */
-const VIT_PREMIUM = 2.99;
-const precoTotal = (plano, ex) => plano === 'natal' ? Math.round((PRICE_NATAL + ((ex || []).includes('vit') ? VIT_NATAL : 0) + ((ex || []).includes('audio') ? AUDIO_NATAL : 0) + ((ex || []).includes('album') ? ALBUM_NATAL : 0)) * 100) / 100 : plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0) + ((ex || []).includes('audio') ? 2.99 : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
+const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99; /* 22/12: Estética Natalina por 2,99 na Premium (EXTRAS.est na Padrão) */
+const precoTotal = (plano, ex) => plano === 'natal' ? Math.round((PRICE_NATAL + ((ex || []).includes('vit') ? VIT_NATAL : 0) + ((ex || []).includes('audio') ? AUDIO_NATAL : 0) + ((ex || []).includes('album') ? ALBUM_NATAL : 0)) * 100) / 100 : plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0) + ((ex || []).includes('audio') ? 2.99 : 0) + ((ex || []).includes('est') && NATAL_VENDA ? EST_PREMIUM : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 3,99 desde 07/12, antes 4,99, na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
 const AUDIO_PRECO_PADRAO = 3.99, AUDIO_PREMIUM = 2.99, AUDIO_MAX = 60; /* 09/12: voz por 2,99 na Premium */
 const audioPreco = () => S.plano === 'natal' ? AUDIO_NATAL : S.plano === 'premium' ? AUDIO_PREMIUM : AUDIO_PRECO_PADRAO;
 const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? audioPreco() : 0)) * 100) / 100;
-const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium' || S.plano === 'natal') v = v.concat(['vit', 'audio'].concat(S.plano === 'natal' ? ['album'] : []).filter(k => (S.extras || []).includes(k))); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
+const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium' || S.plano === 'natal') v = v.concat(['vit', 'audio'].concat(S.plano === 'natal' ? ['album'] : NATAL_VENDA ? ['est'] : []).filter(k => (S.extras || []).includes(k))); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
 const vozParaPagar = () => S.view === 'step' && STEPS[S.step] && STEPS[S.step].id === 'mensagem' && editavel() && audioOk(S.au) && !vozPaga() && Gravador.estado === 'parado';
 const vozPaga = () => !!(pedido && Array.isArray(pedido.extras) && pedido.extras.includes('audio'));
 const audioOk = u => typeof u === 'string' && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
@@ -1511,7 +1513,7 @@ const Art = (() => {
   }
   async function card(L, qrCanvas) {
     /* 17/12: Carta Natalina: veludo vermelho, selo verde, azevinho nos cantos e flocos de neve */
-    const T = L.natal ? { bg1: '#8A1424', bg2: '#2E050C', acc: '#F3D27A', ink: '#FFF1D6', ink2: '#EBCFA3', seal: '#0F5C34', sealHi: '#3BA56A', sealLo: '#06281A' } : THEMES.find(t => t.id === L.theme) || THEMES[0];
+    const T = L.natal || L.est ? { bg1: '#8A1424', bg2: '#2E050C', acc: '#F3D27A', ink: '#FFF1D6', ink2: '#EBCFA3', seal: '#0F5C34', sealHi: '#3BA56A', sealLo: '#06281A' } : THEMES.find(t => t.id === L.theme) || THEMES[0];
     try { await Promise.all(['italic 500 48px "Playfair Display"', 'italic 600 48px "Playfair Display"', '600 30px "DM Sans"'].map(f => document.fonts.load(f))); } catch (e) {}
     const w = 1200, h = 1800, [c, x] = mk(w, h);
     const G = lin(x, 0, 0, w, 0, [[0, '#B4822C'], [.22, '#F6DB92'], [.38, '#FFF4D2'], [.55, '#D9A845'], [.78, '#FBE6A6'], [1, '#B4822C']]);
@@ -1519,7 +1521,7 @@ const Art = (() => {
     x.fillStyle = rad(x, w / 2, 300, 0, h * .7, [[0, 'rgba(255,205,130,.3)'], [1, 'rgba(255,205,130,0)']]); x.fillRect(0, 0, w, h);
     x.strokeStyle = G; x.lineWidth = 3; x.strokeRect(56, 56, w - 112, h - 112); x.globalAlpha = .45; x.lineWidth = 1.5; x.strokeRect(72, 72, w - 144, h - 144); x.globalAlpha = 1;
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    if (L.natal) natalEnfeites(x, w, h);
+    if (L.natal || L.est) natalEnfeites(x, w, h);
     sealDraw(x, w / 2, 290, 86, T, L.initial);
     x.fillStyle = T.acc; x.font = '600 28px "DM Sans", sans-serif'; spaced(x, 'UM PRESENTE PARA', w / 2, 492, 9);
     let fs = 144; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; while (x.measureText(L.to).width > w - 260 && fs > 58) { fs -= 6; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; }
@@ -1616,8 +1618,16 @@ function resolveLetter(src) {
     grandes: src.plano !== 'premium' && temRec(src, 'grandes'), cabine: temRec(src, 'cabine'),
     film: src.plano === 'premium' ? filmeFotos(src.photos || []) : temRec(src, 'filme') ? filmePadrao(src) : [],
     initial: (src.from || '').trim() ? from.charAt(0).toUpperCase() : '',
-    au: audioOk(src.au) ? src.au : '', soVoz: !!(audioOk(src.au) && src.auSo)
+    au: audioOk(src.au) ? src.au : '', soVoz: !!(audioOk(src.au) && src.auSo),
+    est: temRec(src, 'est') /* 22/12: Estética Natalina: abre na página da Carta de Natal (natalDeEst) */
   };
+}
+/* 22/12: carta Padrão/Premium com a Estética Natalina, no formato da Carta de Natal: as fotos da carta (polaroides e a foto final) na árvore e no álbum de Natal,
+   a oração da carta e a música (a instrumental vira a música de Natal) */
+function natalDeEst(L) {
+  const idx = L.pol.concat(3).filter(i => L.photos[i]).slice(0, 7);
+  return { ...L, album: true, photos: idx.map(i => L.photos[i]), captions: idx.map(i => L.captions[i] || ''), desejo: '', oracaoNatal: L.prayer || '', filme: L.film && L.film.length ? L.film : null,
+    music: L.music === 'link' ? 'link' : L.music === 'none' ? 'none' : 'instrumental' };
 }
 /* mini filme: as fotos do filme; se ficou vazio, usa as fotos da carta */
 function filmeFotos(ph) {
@@ -1654,7 +1664,7 @@ function cartaDoServidor(P) {
   const nuvem = u => typeof u === 'string' && /^[\w\/.-]+$/.test(u) ? `https://res.cloudinary.com/${CLOUD.nome}/image/upload/${u}` : null;
   const natalP = P.pl === 'n'; /* 17/12: Carta Natalina */
   const premium = P.pl === 'p'; // quem marca é o servidor, pelo pedido (pl = Premium, ex = adicionais da Padrão)
-  const extras = premium ? [] : extrasValidos('padrao', P.ex, true), tem = k => premium || extras.includes(k) || (k === 'fotos' && extras.includes('cine'));
+  const extras = premium ? (Array.isArray(P.ex) && P.ex.includes('est') ? ['est'] : []) : extrasValidos('padrao', P.ex, true), tem = k => premium || extras.includes(k) || (k === 'fotos' && extras.includes('cine'));
   const fu = (Array.isArray(P.fu) ? P.fu : []).slice(0, natalP || (!premium && tem('cine')) ? 7 : tem('fotos') ? 6 : 3).map(nuvem).filter(Boolean), fc = Array.isArray(P.fc) ? P.fc : [];
   const mf = tem('filme') && Array.isArray(P.mf) ? P.mf.slice(0, premium ? 7 : 3).map(nuvem).filter(Boolean) : [];
   const cb = tem('cabine') && Array.isArray(P.cb) ? P.cb.slice(0, 4).map(nuvem).filter(Boolean) : [];
@@ -2942,6 +2952,7 @@ function bindLetter(root, L, mode, hooks = {}) {
 let viewerCleanup = null, musicOff = null;
 function openViewer(L, opt = {}) {
   if (L && L.natal) return abrirNatal(L, opt);
+  if (L && L.est) return abrirNatal(natalDeEst(L), opt);
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
   let bottom = '';
@@ -3040,7 +3051,7 @@ function openViewer(L, opt = {}) {
 function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
-  window.__natalL = L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
+  window.__natalL = L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">🎄 Fazer o meu presente natalino</button></div></div>`;
@@ -3786,16 +3797,35 @@ function readyView() {
       <ul>${itens.map(x => `<li>${ICON.check}<span>${x}</span></li>`).join('')}</ul></button>`;
   return `<p class="eyebrow">Tudo pronto</p>
     <h1 class="h1" tabindex="-1">Sua carta para <em>${esc(L.to)}</em> ficou linda</h1>
-    <button class="ready${L.natal ? ' nt-ready' : ''}" id="readyOpen" aria-label="Ver a carta como ${esc(L.to)} vai receber">${L.natal ? natalThumb(L) : `<div class="lt" data-theme="${L.theme}" data-mode="thumb">${coverHTML(L, 'thumb')}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(L.to)} vai receber</span></button>
+    <button class="ready${L.natal || L.est ? ' nt-ready' : ''}" id="readyOpen" aria-label="Ver a carta como ${esc(L.to)} vai receber">${L.natal || L.est ? natalThumb(L.est ? natalDeEst(L) : L) : `<div class="lt" data-theme="${L.theme}" data-mode="thumb">${coverHTML(L, 'thumb')}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(L.to)} vai receber</span></button>
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${L.natal ? (pago ? `<p class="price-note">Esta Carta Natalina já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido nt-plano"><span><b>Carta Natalina 🎄</b><small>${temRec(S, 'vit') ? 'Para sempre: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span></div>
     <div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong><span class="tag">Carta Natalina</span></div>
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`) + `<button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>` : `
     ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? 'Vitalícia, com abertura de cinema e mini filme' : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
     ${pago || prem ? '' : `<div class="adic-res"><span><b>Adicionais</b><small>${extrasValidos(S.plano, S.extras).length ? EXTRAS.filter(e => extrasValidos(S.plano, S.extras).includes(e.id)).map(e => e.t).join(' · ') : 'Nenhum'}</small></span><button class="link" id="mudarAdic">${extrasValidos(S.plano, S.extras).length ? 'Mudar' : 'Adicionar'}</button></div>`}
+    ${pago || !NATAL_VENDA ? '' : estCardHTML()}
     ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : ((S.extras || []).includes('vit') ? '<span class="tag">Premium · para sempre</span>' : '<span class="tag">Premium</span>')) : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`}
     <button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>`}`;
+}
+/* 22/12 (pedido do dono): Estética Natalina na carta pronta (Padrão 4,99, Premium 2,99): marcou, a miniatura e a prévia já ficam de Natal */
+/* luzinhas de Natal piscando no alto do adicional e neve caindo (só CSS: transform e opacidade) */
+const EST_LUZES = `<span class="est-fio" aria-hidden="true">${['#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF', '#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF', '#FF3355', '#FFD54F', '#5BE38A', '#5AB4FF'].map((c, i) => `<i style="--c:${c};--i:${i % 3}"></i>`).join('')}</span><span class="est-neve" aria-hidden="true">${[8, 22, 37, 51, 66, 80, 93].map((x, i) => `<b style="left:${x}%;--d:-${(i * 1.3).toFixed(1)}s;--du:${(5 + i % 3 * 1.4).toFixed(1)}s">❄</b>`).join('')}</span>`;
+const estPreco = () => S.plano === 'premium' ? EST_PREMIUM : EXTRAS.find(e => e.id === 'est').preco;
+function estCardHTML() {
+  const on = (S.extras || []).includes('est');
+  return `<label class="bump bump-est est-card${on ? ' on' : ''}"><input type="checkbox" id="estChk"${on ? ' checked' : ''}>${EST_LUZES}<span class="check-box" aria-hidden="true">${ICON.check}</span>
+    <span class="bump-txt"><i class="bump-novo">Novidade</i><b>Estética Natalina 🎄</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + ' agora é de Natal. Toque na carta acima para ver.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
+    ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span><strong>+ ${brl(estPreco())}</strong></label>`;
+}
+function previaEst() {
+  etapa('previa-estetica-natal');
+  const ex = [...new Set((S.extras || []).concat('est'))];
+  const L = resolveLetter({ ...S, extras: ex });
+  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: '🎄 Quero a carta de Natal · + ' + brl(estPreco()),
+    onBuy: () => { S.extras = ex; save(); track('adicional_est'); if (S.view === 'ready') render(); else { render(); refreshBar(); } },
+    onEdit: () => {} });
 }
 /* 17/12: miniatura da Carta Natalina (sem carregar a página dela) */
 function natalThumb(L) {
@@ -3806,8 +3836,8 @@ function natalThumb(L) {
 function bumpsHTML() {
   const ex = extrasValidos(S.plano, S.extras);
   return `<div class="bumps"><p class="bumps-t">${ICON.sparkle}Deixe a sua carta ainda mais especial</p>
-    ${bumpsVisiveis(ex).map(e => `<label class="bump${e.id === 'audio' ? ' bump-voz' : ''}${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}><span class="check-box" aria-hidden="true">${ICON.check}</span>
-      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
+    ${bumpsVisiveis(ex).map(e => `<label class="bump${e.id === 'audio' ? ' bump-voz' : ''}${e.id === 'est' ? ' bump-est' : ''}${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}>${e.id === 'est' ? EST_LUZES : ''}<span class="check-box" aria-hidden="true">${ICON.check}</span>
+      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}${e.id === 'est' ? `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver a minha carta de Natal</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
     ${ex.includes('fotos') || ex.includes('cine') || ex.includes('filme') || ex.includes('cabine') ? `<p class="hint bump-fotos">${ICON.image}No próximo passo você escolhe as fotos dos adicionais.</p>` : ''}
   </div>`;
 }
@@ -3847,11 +3877,14 @@ function bindReady(el) {
   $('#readyOpen', el).addEventListener('click', () => openPreview(true));
   $('#readyDesk', el).addEventListener('click', () => openPreview(true));
   $('#editBtn', el).addEventListener('click', openEditSheet);
+  const ec = $('#estChk', el); if (ec) ec.addEventListener('change', () => { const ex = new Set(S.extras || []); if (ec.checked) { ex.add('est'); track('adicional_est'); } else ex.delete('est'); S.extras = [...ex]; save(); render(); refreshBar(); });
+  el.querySelectorAll('[data-previa-est]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previaEst(); }));
 }
 function bindBumps(el) {
   el.querySelectorAll('[data-previa-album]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previaAlbum(); }));
   el.querySelectorAll('[data-ir-premium]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); querPremiumDosAdicionais(); }));
   el.querySelectorAll('[data-previa-cabine]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previaCabine(); }));
+  el.querySelectorAll('[data-previa-est]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); previaEst(); }));
   el.querySelectorAll('[data-extra]').forEach(c => c.addEventListener('change', () => {
     const k = c.dataset.extra, ex = new Set(S.extras || []);
     if (c.checked) { ex.add(k); track('adicional_' + k); if (k === 'cine') ex.delete('fotos'); } else ex.delete(k);
@@ -4062,7 +4095,7 @@ async function mostrarCartao(L, url) {
   etapa('cartao-abriu'); openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Preparando o seu cartão…</h2><div class="card-prep"><span class="spin"></span></div>`);
   await qrPronto(); await qrGarantir();
   let qrCanvas = null;
-  qrCanvas = qrCoracao(url, 1440, !!L.natal);
+  qrCanvas = qrCoracao(url, 1440, !!(L.natal || L.est));
   if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
   if (!qrCanvas) { closeSheet(); toast('Não conseguimos gerar o QR code agora. Confira a internet e tente de novo.'); return; }
   const png = await Art.card(L, qrCanvas);

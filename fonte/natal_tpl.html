@@ -3321,7 +3321,7 @@ const NL = (() => {
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
     desejo: t(L.desejo, 300) || T.desejo || DESEJO_PADRAO,
-    oracao: t(L.oracao, 420) || T.oracao || ORACAO_PADRAO,
+    oracao: t(L.oracao, 800) || T.oracao || ORACAO_PADRAO,
     voz,
     /* 17/12: música escolhida por quem deu a carta: de Natal (padrão), uma música de vocês (YouTube ou Spotify) ou sem música */
     musica: L.musica === 'none' ? 'none' : L.musica === 'link' && typeof L.ml === 'string' && (/^y:[A-Za-z0-9_-]{11}$/.test(L.ml) || /^s:(track|album|playlist|episode)\/[A-Za-z0-9]{10,40}$/.test(L.ml)) ? 'link' : 'natal',
