@@ -1978,7 +1978,8 @@ const Gravador = {
        (InvalidStateError). Na hora de gravar, avisa que vai gravar; ao terminar, volta para mídia. Se ainda falhar, tenta no modo automático. */
     const sessao = t => { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} };
     sessao('play-and-record');
-    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    /* 22/12: sem o ganho automático (no iPhone ele aumentava demais: a voz saía estourada e o chiado do fundo subia junto) e gravação a 128 kbps */
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 } }); }
     catch (e) { falha = e; }
     if (falha && falha.name !== 'NotAllowedError' && falha.name !== 'SecurityError') { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } } /* alguns celulares recusam os ajustes de som; tenta o pedido simples */
     if (falha && falha.name === 'InvalidStateError' && navigator.audioSession) { sessao('auto'); try { await new Promise(r => setTimeout(r, 300)); this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } }
@@ -1987,7 +1988,7 @@ const Gravador = {
     this.semMic = false;
     try { Music.stop(); } catch (e) {}
     const tipo = this.tipo();
-    try { this.rec = new MediaRecorder(this.stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 64000 } : undefined); }
+    try { this.rec = new MediaRecorder(this.stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 128000 } : undefined); }
     catch (e) { try { this.rec = new MediaRecorder(this.stream); } catch (x) { this.fechar(); this.erro = 'Não deu para gravar neste celular.'; return this.pintar(); } }
     this.partes = [];
     this.rec.ondataavailable = ev => { if (ev.data && ev.data.size) this.partes.push(ev.data); };
