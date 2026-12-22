@@ -628,3 +628,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 manhã: publicado (parte de Natal fixa congelada, rolagem leve).
 - 22/12 noite: e-mail para o dono a cada carta paga (link, QR code e mensagem pronta; sai da conta EMAIL_USUARIO para ela mesma; log email-dono ok/falhou). Guardado sem publicar.
 - 22/12 noite: o e-mail do dono leva o cartão de presente bonito (selo, nome, QR em coração; de Natal na Natalina e na Estética Natalina), desenhado no servidor. Guardado sem publicar.
+- 22/12 noite: publicado (e-mail para o dono a cada carta paga, com o cartão de presente e a mensagem pronta).
