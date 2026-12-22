@@ -2761,9 +2761,18 @@ function bindLetter(root, L, mode, hooks = {}) {
     hooks.host.appendChild(c); camadas.set(parte, c); return c;
   }
   const estMandar = c => { try { c.firstChild.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {} };
+  /* 22/12 (pedido do dono: sem a árvore aparecer pequena e crescer depois, sem engasgar a rolagem): a parte que fica na carta é montada
+     escondida enquanto a camada está por cima, já no tamanho certo; quando a camada fecha ela só aparece */
+  function estFixo(s) {
+    const lg = s && s.querySelector('.est-lugar'); if (!lg || lg.querySelector('iframe')) return lg;
+    lg.classList.add('pre');
+    lg.innerHTML = `<iframe class="est-fixo" src="/natal/carta.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte de Natal da carta" scrolling="no" tabindex="-1"></iframe>`;
+    return lg;
+  }
   function estComecar(s, rever) {
     const c = estCarregar(s); if (!c) return;
     c.quer = true; c.rever = !!rever;
+    if (!rever) setTimeout(() => estFixo(s), 2500); /* depois que a camada já abriu (não disputa o carregamento com ela) */
     requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa'); if (fx) fx.classList.add('pausa'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
     if (c.pronto) estMandar(c);
   }
@@ -2784,7 +2793,7 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (e.data.natal === 'trechoFim') {
         const s = c.sec; rolarJa = true; setTimeout(() => estFechar(c), 220);
         /* 22/12 (pedido do dono): nada some da carta: a parte de Natal fica nela, parada e inteira, com a cara de Natal (a mesma página, em modo fixo) */
-        const lg = s.querySelector('.est-lugar'); if (lg) { lg.removeAttribute('aria-hidden'); lg.innerHTML = `<iframe class="est-fixo" src="/natal/carta.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte de Natal da carta" scrolling="no"></iframe>`; }
+        const lg = estFixo(s); if (lg) { lg.removeAttribute('aria-hidden'); lg.classList.remove('pre'); lg.classList.add('aparece'); }
         s.classList.add('est-lido');
         done(s, 0);
       }

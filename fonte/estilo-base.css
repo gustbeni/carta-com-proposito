@@ -2791,3 +2791,7 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 
 /* 22/12: a parte de Natal fica na carta depois de vista (página de Natal parada, da altura do conteúdo) */
 .est-lugar .est-fixo{display:block;width:calc(100% + 44px);margin:0 -22px;height:600px;border:0;background:transparent}
+.est-lugar.pre{height:0;overflow:hidden;visibility:hidden} /* montada escondida, já no tamanho certo */
+.est-lugar.aparece{animation:estAparece .8s ease both}
+@keyframes estAparece{from{opacity:0}to{opacity:1}}
+.est-lugar[data-parte="1"] .est-fixo{pointer-events:none} /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */

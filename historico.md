@@ -622,3 +622,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 madrugada: publicado (voz mp3 128k e música do YouTube para na voz da Natalina).
 - 22/12 madrugada: gravação da voz sem ganho automático e a 128 kbps (a voz saía estourada e chiada no iPhone; o arquivo original já vinha assim). Guardado sem publicar.
 - 22/12 madrugada: publicado (gravação da voz sem ganho automático e a 128 kbps).
+- 22/12 manhã: Estética Natalina: a parte de Natal que fica na carta já é montada no tamanho certo enquanto a camada está aberta (a árvore não cresce mais depois) e a árvore/álbum/pote não seguram o dedo na rolagem. Guardado sem publicar.
