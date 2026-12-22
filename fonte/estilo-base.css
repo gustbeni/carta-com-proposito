@@ -2744,9 +2744,8 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .est-camada{position:absolute;inset:0;z-index:4;background:#2E050C;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s linear .5s}
 .est-camada.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s ease}
 .est-camada iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
-.lsec.l-natal{text-align:center}
-.est-lugar{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:16px}
-.est-lugar-ico{font-size:44px;line-height:1;filter:drop-shadow(0 0 16px rgba(255,214,110,.55))}
+.lsec.l-natal{min-height:70svh}
+.lsec.l-natal.est-feito{display:none}
 
 /* 22/12: polaroide final de Natal (Estética Natalina) */
 .cam-natal{padding-top:30px}

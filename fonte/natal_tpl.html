@@ -2362,12 +2362,27 @@ body::before{background:#2A0309}
 .na:not(.aberto) .na-livro{transform-origin:50% 92%;animation:npBob 3.8s ease-in-out infinite}
 .na.aberto{transform:translateX(4%)}
 .na-luz{position:absolute;left:50%;top:50%;width:170%;height:150%;margin:-75% 0 0 -85%;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,120,.26),transparent 72%);opacity:.75}
-.na-livro{position:absolute;inset:0;transform-style:preserve-3d}
+.na-livro{position:absolute;inset:0}
 .na-miolo{position:absolute;inset:0;border-radius:3px 8px 8px 3px;transform:translate(6px,6px);background:repeating-linear-gradient(90deg,#F6EBD2 0 1px,#D9C49A 1px 2px);box-shadow:0 28px 44px -14px rgba(0,0,0,.95)}
 .na-miolo::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translate(5px,5px);z-index:-1;background:linear-gradient(135deg,#5A0A1C,#24030B);box-shadow:inset 0 0 0 1px #9C6E26}
-.na-pg{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.45,.05,.25,1),opacity .15s ease;will-change:transform}
-.na-pg.virou{transform:rotateY(-178deg);opacity:0;transition:transform 1.4s cubic-bezier(.45,.05,.25,1),opacity .35s ease 1s;pointer-events:none}
-.na-f,.na-v{position:absolute;inset:0;overflow:hidden;border-radius:3px 8px 8px 3px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.na-pg{position:absolute;inset:0;transform-origin:50% 60%;opacity:0;visibility:hidden;z-index:1!important;will-change:transform,opacity}
+.na-pg.atual{opacity:1;visibility:visible;z-index:3!important}
+.na-pg.sai,.na-pg.saiV,.na-pg.abre{visibility:visible;z-index:4!important;pointer-events:none}
+.na-pg.sai{animation:naSai .9s cubic-bezier(.6,0,.4,1) forwards}
+.na-pg.saiV{animation:naSaiV .9s cubic-bezier(.6,0,.4,1) forwards}
+.na-pg.abre{transform-origin:0 50%;animation:naAbre 1s cubic-bezier(.55,.05,.35,1) forwards}
+.na-pg.entra{animation:naEntra 1s cubic-bezier(.2,.8,.2,1) both}
+.na-pg.entraV{animation:naEntraV 1s cubic-bezier(.2,.8,.2,1) both}
+.na-pg.entraC{animation:naEntraC 1s ease-out both}
+.na-pg.fecha{animation:naEntraC .9s ease-out both}
+@keyframes naSai{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateX(-46%) rotate(-8deg) scale(.86);filter:blur(6px)}}
+@keyframes naSaiV{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateX(46%) rotate(8deg) scale(.86);filter:blur(6px)}}
+@keyframes naEntra{0%{opacity:0;transform:translateX(42%) rotate(8deg) scale(.86);filter:blur(6px) brightness(1.5)}60%{filter:blur(0) brightness(1.12)}100%{opacity:1;transform:none;filter:none}}
+@keyframes naEntraV{0%{opacity:0;transform:translateX(-42%) rotate(-8deg) scale(.86);filter:blur(6px) brightness(1.5)}60%{filter:blur(0) brightness(1.12)}100%{opacity:1;transform:none;filter:none}}
+@keyframes naEntraC{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes naAbre{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:scaleX(.04) skewY(-4deg)}}
+.na-v{display:none}
+.na-f,.na-v{position:absolute;inset:0;overflow:hidden;border-radius:3px 8px 8px 3px}
 .na-v{transform:rotateY(180deg);border-radius:8px 3px 3px 8px}
 .na-papel{background:linear-gradient(90deg,rgba(110,70,20,.28),rgba(110,70,20,0) 9%),radial-gradient(120% 90% at 50% 38%,#FFFAEE 0,#F6E9CB 70%,#E9D4A6 100%);box-shadow:inset 0 0 0 9px rgba(0,0,0,0),inset 0 0 0 10px rgba(201,154,69,.75),inset 0 0 0 12px rgba(0,0,0,0),inset 0 0 0 13px rgba(201,154,69,.35)}
 .na-v.na-papel{background:linear-gradient(270deg,rgba(110,70,20,.28),rgba(110,70,20,0) 9%),radial-gradient(120% 90% at 50% 38%,#FBF3E0 0,#EFDDB6 100%)}
@@ -2386,7 +2401,7 @@ body::before{background:#2A0309}
 .na-leg{opacity:0;transform:translateY(6px);transition:opacity .9s ease 1.1s,transform .9s ease 1.1s}
 .na-pg.atual .na-leg,.na-fim .na-leg{opacity:1;transform:none}
 .na-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,5,.4),transparent 35%,transparent 70%,rgba(255,250,230,.45));opacity:0;pointer-events:none}
-.na-pg.virando .na-f::after{animation:naCurva 1.4s cubic-bezier(.45,.05,.25,1)}
+.na-pg.abre .na-f::after{animation:naCurva 1s ease}
 @keyframes naCurva{40%{opacity:1}100%{opacity:0}}
 .na-raios{position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;margin:-100% 0 0 -100%;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.16) 0 5deg,transparent 5deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 72%);mask:radial-gradient(closest-side,#000 20%,transparent 72%);animation:gxGira 40s linear infinite;will-change:transform}
 .na-luz{animation:naAura 5s ease-in-out infinite}
@@ -2422,7 +2437,7 @@ body::before{background:#2A0309}
 .na-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;margin:18px auto 0;font:600 13px/1 var(--f-ui);letter-spacing:.08em;color:#F2D488;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .na-seta{width:42px;height:42px;border-radius:50%;border:1px solid rgba(233,196,108,.55);background:rgba(30,4,10,.55);color:#F2D488;font:400 26px/1 var(--f-display);display:grid;place-items:center;padding-bottom:3px;cursor:pointer}
 .na-seta:disabled{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.na-pg,.na-pg.virou{transition:none}.na:not(.aberto) .na-livro,.na-raios,.na-luz,.na-pg.atual .na-foto img{animation:none}.na-motes{display:none}}
+@media (prefers-reduced-motion:reduce){.na-pg{animation:none!important}.na:not(.aberto) .na-livro,.na-raios,.na-luz,.na-pg.atual .na-foto img{animation:none}.na-motes{display:none}}
 .gx-leg{margin:6px 0 0;font:500 32px/1.15 var(--f-ink);color:#FFE6A8;opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease;position:relative;z-index:3}
 .gx-leg.on{opacity:1;transform:none}
 
@@ -4110,11 +4125,18 @@ const Som = (() => {
   const ir = n => {
     n = Math.max(0, Math.min(ult, n)); if (n === at) return;
     tempos.splice(0).forEach(clearTimeout);
-    const vai = n > at, de = at, passo = Math.abs(n - de) > 1 ? 110 : 0;
+    const vai = n > at, de = at;
     if (de === 0 && vai) { try { Som.album(); } catch (e) {} const fl = $('naFlash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); } else { try { Som.folha(); } catch (e) {} }
     try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
-    if (vai) { for (let k = de; k < n; k++) tempos.push(setTimeout(() => { const p = pgs[k]; p.style.zIndex = 100 + k; p.classList.add('virando', 'virou'); setTimeout(() => p.classList.remove('virando'), 1450); }, (k - de) * passo)); faiscas(); }
-    else for (let k = de - 1; k >= n; k--) tempos.push(setTimeout(() => { pgs[k].classList.remove('virou'); pgs[k].style.zIndex = 200 + k; setTimeout(() => { if (!pgs[k].classList.contains('virou')) pgs[k].style.zIndex = pags.length - k; }, 1500); }, (de - 1 - k) * passo));
+    /* 22/12 (pedido do dono): sem virar a página em 3D (no iPhone o verso branco cobria a foto). Igual ao álbum de ouro: a página sai
+       deslizando de lado e a próxima entra com brilho; a capa dobra para a esquerda. Só transform e opacidade, leve no celular */
+    const velha = pgs[de], nova = pgs[n], CL = ['sai', 'saiV', 'abre', 'entra', 'entraV', 'entraC', 'fecha'];
+    pgs.forEach(p => p.classList.remove(...CL));
+    void nova.offsetWidth;
+    velha.classList.add(de === 0 && vai ? 'abre' : vai ? 'sai' : 'saiV');
+    nova.classList.add(n === 0 ? 'fecha' : de === 0 ? 'entraC' : vai ? 'entra' : 'entraV');
+    tempos.push(setTimeout(() => velha.classList.remove('sai', 'saiV', 'abre'), 1100));
+    if (vai) faiscas();
     at = n; pinta();
     if (at === ult && !fim) { fim = true; setTimeout(() => window.ntFeito && ntFeito('caixa'), 900); }
     programa(at === 0 ? 2400 : 3400);

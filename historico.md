@@ -605,3 +605,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12: publicado (pergunta da Premium versão Natal, botões da Natalina brilhando).
 - 22/12 noite: Estética Natalina: as partes de Natal (árvore, álbum e pote; pergaminho; mini filme) agora abrem em tela cheia por cima da carta, como a prévia da Carta Natalina, sem bordas (no celular o álbum ficava cortado, sem foto e sem Continuar); fotos do álbum de Natal bem maiores, quase enchendo a página (vale também na Carta Natalina). Guardado sem publicar.
 - 22/12 noite: publicado (Estética Natalina em tela cheia, fotos do álbum maiores).
+- 22/12 noite: álbum de Natal sem virar página em 3D (no iPhone a foto sumia): passa igual ao álbum de ouro; na Estética Natalina o lugar da parte de Natal some da carta depois que ela acaba. Guardado sem publicar.
