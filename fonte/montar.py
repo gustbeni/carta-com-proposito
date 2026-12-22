@@ -46,3 +46,13 @@ if esb:
 os.makedirs(os.path.join(raiz, "public", "natal"), exist_ok=True)
 open(os.path.join(raiz, "public", "natal", "carta.html"), "w", encoding="utf-8").write(n)
 print("public/natal/carta.html montado:", len(n), "caracteres")
+
+# 22/12: música de Natal ("Noite Feliz") sozinha, para a Estética Natalina da carta do site (carregada só quando a carta tem esse adicional)
+n0 = open(os.path.join(aqui, "natal_tpl.html"), encoding="utf-8").read()
+m = re.search(r"const Musica = \(\(\) => \{.*?\n\}\)\(\);", n0, flags=re.S)
+if not m: raise SystemExit("montar: não achei a Musica no natal_tpl.html")
+mus = m.group(0).replace("const Musica = ", "window.MusicaNatal = ", 1)
+mus = "\n".join(l for l in mus.split("\n") if not l.startswith("  document.addEventListener('visibilitychange'"))  # quem para e volta é a carta do site
+if esb: mus = compactar(mus, "js")
+open(os.path.join(raiz, "public", "natal", "musica.js"), "w", encoding="utf-8").write(mus)
+print("public/natal/musica.js montado:", len(mus), "caracteres")

@@ -841,11 +841,20 @@ const Music = (() => {
   }
   function emit() { listeners.forEach(fn => fn(playing)); }
 
+  /* 22/12: Estética Natalina: a instrumental vira a música de Natal ("Noite Feliz", a mesma da Carta de Natal, em /natal/musica.js, carregada só quando precisa) */
+  let nat = false;
+  const MN = () => nat && window.MusicaNatal;
   return {
     get playing() { return playing; },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    natal(on) {
+      if (!!on === nat) return;
+      if (playing) this.stop(); nat = !!on;
+      if (nat && !window.MusicaNatal && !document.getElementById('musNatalJs')) { const sc = document.createElement('script'); sc.id = 'musNatalJs'; sc.src = '/natal/musica.js'; sc.async = true; document.head.appendChild(sc); }
+    },
     start() {
       if (playing) return;
+      if (MN()) { MusicaNatal.tocar(); playing = true; emit(); return; }
       if ((!ac || ac.state === 'closed') && !setup()) return;
       if (ac.state !== 'running') ac.resume();
       const now = ac.currentTime;
@@ -858,6 +867,7 @@ const Music = (() => {
     },
     stop() {
       if (!playing) return;
+      if (MN()) { playing = false; emit(); MusicaNatal.parar(); return; }
       playing = false; emit();
       clearInterval(timer); timer = null;
       const now = ac.currentTime;
@@ -867,7 +877,7 @@ const Music = (() => {
     },
     toggle() { playing ? this.stop() : this.start(); },
     /* 06/12: abaixa a música enquanto toca a voz gravada */
-    baixo(on) { if (!ac || !playing) return; const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(on ? VOL * .2 : VOL, now + .6); } /* 07/12: 20% do volume normal */
+    baixo(on) { if (MN()) return MusicaNatal.baixo(on); if (!ac || !playing) return; const now = ac.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(on ? VOL * .2 : VOL, now + .6); } /* 07/12: 20% do volume normal */
   };
 })();
 document.addEventListener('visibilitychange', () => { if (document.hidden) Music.stop(); });
@@ -1904,7 +1914,7 @@ function previaVoz() {
   const L = resolveLetter(S); if (!L.au) return;
   const C = L.C, v = $('#viewer');
   closeViewer(true);
-  v.dataset.theme = L.theme;
+  v.dataset.theme = L.est ? 'natal' : L.theme;
   v.innerHTML = `<div class="vw-fx" aria-hidden="true"><div class="cv-motes">${motes(18)}</div><div class="twinkle">${sparkles(10)}</div></div>
     <div class="vw-scroll vw-previa-voz" id="vwScroll"><div class="lt" data-theme="${L.theme}" data-mode="full"><div class="lb">
       <section class="lsec in written" id="s-message"><p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, false, true)}${vozHTML(L, false)}</section>
@@ -2537,8 +2547,8 @@ function letterHTML(L, mode, opt = {}) {
   const NEXT = `<div class="l-next-wrap"><button class="l-next" hidden><span>Continuar</span>${ICON.down}</button></div>`;
   const rapido = full && opt.mode === 'example';
   const SKIP = demo && !rapido ? `<button class="l-skip" data-skip>Pular esta parte${ICON.down}</button>` : ''; // nas prévias de exemplo a carta passa sozinha ao rolar
-  const sec = (id, cls, step, inner) => `<section class="lsec${cls ? ' ' + cls : ''}${full ? ' wait' : ''}"${id ? ` id="${id}"` : ''}${full ? ` data-step="${step}"` : ''}>${inner}${full && (step === 'next' || step === 'spin' || step === 'booth') ? NEXT : ''}</section>`;
-  let h = `<div class="lt" data-theme="${L.theme}" data-mode="${mode}">`;
+  const sec = (id, cls, step, inner) => `<section class="lsec${cls ? ' ' + cls : ''}${full ? ' wait' : ''}"${id ? ` id="${id}"` : ''}${full ? ` data-step="${step}"` : ''}>${inner}${full && (step === 'next' || step === 'spin' || step === 'booth' || step === 'natal') ? NEXT : ''}</section>`;
+  let h = `<div class="lt" data-theme="${L.est ? 'natal' : L.theme}" data-mode="${mode}">`;
   if (!full) h += coverHTML(L, mode);
   h += `<div class="lb">`;
   h += sec('s-open', 'l-open', 'next', `<div class="l-to-wrap"><i class="lt-raios" aria-hidden="true"></i><i class="lt-aura" aria-hidden="true"></i><h2 class="l-to gold-t shine" style="--maior:${Math.max(4, ...nomeBonito(L.to).split(/\s+/).map(w => [...w].length))}">${esc(nomeBonito(L.to))},</h2><i class="lt-luz" aria-hidden="true"></i></div>`);
@@ -2546,7 +2556,10 @@ function letterHTML(L, mode, opt = {}) {
   h += sec('s-wheel', '', 'spin', `<p class="l-label">A roleta da Palavra</p><h3 class="l-h gold-t">Gire e receba um versículo</h3><p class="l-sub">${WHEEL_SUB[L.r] || WHEEL_SUB.amor}</p>${wheelHTML()}
     <button class="l-btn wheel-btn">${ICON.sparkle}Girar a roleta</button>
     <div class="wheel-res" hidden aria-live="polite"><blockquote class="l-verse"><p class="chars"></p><cite></cite></blockquote></div>${SKIP}`);
-  if (pics.length || mini) {
+  /* 22/12: Estética Natalina: no lugar do varal entram a árvore de fotos, o álbum de Natal e o pote de Natal (a página da Carta de Natal numa moldura, só essas partes) */
+  const estN = full && L.est;
+  if (estN) h += sec('s-natal', 'l-natal', 'natal', `<iframe class="est-frame" title="Partes de Natal da carta" allow="autoplay"></iframe>${SKIP}`);
+  else if (pics.length || mini) {
     const grade = `<div class="pols${pics.length > 3 && L.premium ? ' pols6' : ''}${L.grandes ? ' grandes' : ''}" data-n="${pics.length || 3}">${(pics.length ? pics : [{}, {}, {}]).map(polHTML).join('')}</div>`;
     const temAlbum = (L.premium || L.album) && full && pics.length > 1;
     h += sec('s-photos', temAlbum ? 'cine-photos' : '', 'next', `<p class="l-label">Nossos momentos</p>${temAlbum ? slidesHTML(pics, L) + grade + SKIP : grade}`);
@@ -2554,7 +2567,7 @@ function letterHTML(L, mode, opt = {}) {
   /* mini player com o vídeo da música escolhida, logo depois das fotos (o player é criado no toque do selo, já dentro dele) */
   if (full && L.ml) h += sec('s-music', 'l-music', 'next', `<p class="l-label">Nossa música</p><h3 class="l-h gold-t">Esta é a nossa música</h3>${musicaCard(L)}<p class="l-sub">Ela está tocando desde que você abriu a carta 🎶</p>`);
   const n = L.reasons.length;
-  h += sec('s-jar', '', 'jar', `<p class="l-label">O pote dos motivos</p><h3 class="l-h gold-t">${esc(C.jarH)}</h3><p class="l-sub">Toque no pote e tire um bilhete.</p>
+  if (!estN) h += sec('s-jar', '', 'jar', `<p class="l-label">O pote dos motivos</p><h3 class="l-h gold-t">${esc(C.jarH)}</h3><p class="l-sub">Toque no pote e tire um bilhete.</p>
     <div class="jar-wrap"><button class="jar" aria-label="Tirar um bilhete do pote">${jarSVG(n)}</button>
     ${n <= 14 ? `<div class="jar-prog" aria-hidden="true">${'<i></i>'.repeat(n)}</div>` : ''}
     <p class="jar-hint"><b>0</b> de ${n} bilhetes lidos</p>
@@ -2699,6 +2712,8 @@ function bindLetter(root, L, mode, hooks = {}) {
     if (s.id === 's-verses' && !reduced()) Sfx.versiculos();
     if (s.id === 's-photos' && !reduced()) s.querySelectorAll('.pol').forEach((p, i) => later(() => Sfx.polaroide(), 420 + Math.min(i, 2) * 450 + Math.max(0, i - 2) * 90));
     if (s.id === 's-numbers') { const hh = s.querySelector('.hc-heart'); if (hh && !reduced()) { hh.style.animation = 'none'; void hh.offsetWidth; hh.style.animation = ''; Sfx.coracao(6); } later(() => countUp(s), reduced() ? 0 : 800); later(() => sparkBurst(s.querySelector('.heart-count')), 3100); } /* a contagem espera a parte aparecer */
+    if (s.id === 's-natal') estComecar(s);
+    if (s.id === 's-wheel' || s.id === 's-open') { const f = root.querySelector('.est-frame'); if (f && !f.src) f.src = '/natal/carta.html?trecho=1'; } /* carrega as partes de Natal um pouco antes */
     if (s.id === 's-message') escrever(s);
     else if (s.dataset.step === 'next') later(() => { const b = nextBtn(s); if (b) b.hidden = false; }, reduced() ? 0 : delayFor(s));
     if (s.dataset.step === 'end') later(() => rain(hooks.host), 700);
@@ -2723,6 +2738,21 @@ function bindLetter(root, L, mode, hooks = {}) {
     const r = root.getBoundingClientRect(), b = el.getBoundingClientRect();
     if (b.bottom > r.bottom - folga) root.scrollBy({ top: b.bottom - (r.bottom - folga), behavior: reduced() ? 'auto' : 'smooth' });
   };
+  /* 22/12: Estética Natalina: a moldura avisa quando carregou (trechoPronto) e quando a pessoa terminou o pote (trechoFim) */
+  function estComecar(s) {
+    const f = s.querySelector('.est-frame'); if (!f) return;
+    if (!f.src) f.src = '/natal/carta.html?trecho=1';
+    f.dataset.quer = '1';
+    if (f.dataset.pronto) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {}
+  }
+  if (full && root.querySelector('.est-frame')) {
+    const onMsg = e => {
+      const f = root.querySelector('.est-frame'); if (!f || e.source !== f.contentWindow || !e.data) return;
+      if (e.data.natal === 'trechoPronto') { f.dataset.pronto = '1'; if (f.dataset.quer) try { f.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (x) {} }
+      if (e.data.natal === 'trechoFim') { const s = f.closest('.lsec'); done(s); setTimeout(() => { const b = nextBtn(s); if (b) mostrar(b, 120); }, 120); }
+    };
+    addEventListener('message', onMsg); cleanups.push(() => removeEventListener('message', onMsg));
+  }
   let ultimoAvanco = 0;
   function advance() {
     if (cur + 1 >= steps.length) return;
@@ -2952,7 +2982,6 @@ function bindLetter(root, L, mode, hooks = {}) {
 let viewerCleanup = null, musicOff = null;
 function openViewer(L, opt = {}) {
   if (L && L.natal) return abrirNatal(L, opt);
-  if (L && L.est) return abrirNatal(natalDeEst(L), opt);
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
   let bottom = '';
@@ -2961,10 +2990,11 @@ function openViewer(L, opt = {}) {
   let music = '';
   if (L.music === 'instrumental') music = `<button class="pill" id="vwMusic" aria-pressed="false" hidden><span class="eq"><i></i><i></i><i></i></span><span>Música</span></button>`;
   if (L.ml) music = `<button class="pill" id="vwMusic" aria-pressed="false" hidden><span class="eq"><i></i><i></i><i></i></span><span>Nossa música</span></button>`;
-  v.dataset.theme = L.theme;
+  v.dataset.theme = L.est ? 'natal' : L.theme;
+  if (L.est) { window.__natalL = { ...dadosNatal(natalDeEst(L), mode), trecho: true, musica: 'none' }; Music.natal(true); }
   v.innerHTML = `<div class="vw-fx" aria-hidden="true"><div class="cv-motes">${motes(24)}</div><div class="twinkle">${sparkles(12)}</div></div>
     <div class="vw-scroll locked${bottom ? ' has-bar' : ''}" id="vwScroll">${letterHTML(L, 'full', opt)}</div>
-    <div class="vw-cover lt" data-theme="${L.theme}" data-mode="full" id="vwCover">${coverHTML(L, 'full')}</div>
+    <div class="vw-cover lt" data-theme="${L.est ? 'natal' : L.theme}" data-mode="full" id="vwCover">${coverHTML(L, 'full')}</div>
     <div class="vw-top"><button class="pill" id="vwClose">${ICON.x}<span>${mode === 'recipient' ? 'Fechar' : 'Voltar'}</span></button>${mode === 'recipient' ? '' : `<span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span>`}<span class="vw-sp"></span>${music}</div>
     ${bottom}${mode === 'example' ? `<div class="vw-dica" aria-hidden="true" hidden>${ICON.down}<span>Role a tela para ver a próxima parte</span></div>` : ''}
     <div class="lightbox" id="lightbox" hidden><img alt=""><p></p></div>`;
@@ -3048,10 +3078,11 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
+const dadosNatal = (L, mode) => L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
 function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
-  window.__natalL = L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null;
+  window.__natalL = dadosNatal(L, mode);
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">🎄 Fazer o meu presente natalino</button></div></div>`;
@@ -3074,7 +3105,7 @@ function closeViewer(silent) {
   const v = $('#viewer');
   if (viewerCleanup) { viewerCleanup(); viewerCleanup = null; }
   if (musicOff) { musicOff(); musicOff = null; }
-  Music.stop(); Som.parar(true); AbSom.parar(true);
+  Music.stop(); Music.natal(false); window.__natalL = null; Som.parar(true); AbSom.parar(true);
   if (!v.hidden || silent) { v.hidden = true; v.innerHTML = ''; }
   $('#app').classList.remove('pausa');
   document.documentElement.classList.remove('noscroll');

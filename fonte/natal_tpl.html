@@ -2634,6 +2634,10 @@ html.com-barra .cv > .nt-comeca{bottom:calc(118px + env(safe-area-inset-bottom,0
 .nt-assina{font-size:calc(clamp(64px,20cqw,96px) * var(--nk,1) * .82);overflow-wrap:anywhere}
 .nf-card .fc-t{font-size:calc(clamp(38px,12cqw,50px) * var(--nk,1) * .82)}
 .nt-feliz-tit .nome{font-size:calc(1em * var(--nk,1))}
+
+/* 22/12: Estética Natalina: só as partes de Natal, dentro da carta do site (sem capa, sem música própria; uma parte por vez) */
+html.trecho .lt.nt:not(.nt-dentro),html.trecho .trecho-fora,html.trecho #ntMus,html.trecho .nt-somflut{display:none!important}
+html.trecho .nt-dentro > .nt-sec{min-height:100vh}
 </style>
 
 
@@ -3316,7 +3320,7 @@ const NL = (() => {
   const motivos = (Array.isArray(L.reasons) ? L.reasons : []).map(x => t(x, 120)).filter(Boolean);
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3') : '';
   return {
-    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview,
+    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
@@ -3467,6 +3471,13 @@ Trilha.montar();
   if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' cenas' : ' cena') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
+  /* 22/12: Estética Natalina: esta página entra como uma parte da carta do site (árvore, álbum de Natal e pote); o resto fica com a carta do site */
+  if (N.trecho) {
+    document.documentElement.classList.add('trecho');
+    const ar = document.querySelector('.ar-sec'), na = $('naSec'), np = document.querySelector('.np-sec');
+    document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => { if (x !== ar && x !== na && x !== np) x.classList.add('trecho-fora'); }); /* escondidas (o código das outras partes continua achando o que precisa) */
+    if (ar && na) ar.after(na);
+  }
   if (N.voz) { $('nvAudio').src = N.voz; troca(document.querySelector('.nv-info b'), 'Gabriel', N.deH); $('nvPlay').setAttribute('aria-label', 'Ouvir a voz de ' + N.de); }
   else { const v = $('nv'); if (v) v.remove(); }
 })();
@@ -4646,7 +4657,7 @@ const Som = (() => {
    a pena terminou, viu o filme, a estrela mostrou o desejo). Na prévia, deslizar para baixo também passa de parte. */
 (() => {
   const box = document.querySelector('.nt-dentro'), cv = document.getElementById('cv'); if (!box || !cv) return;
-  const secs = [...box.querySelectorAll(':scope > .nt-sec')]; if (!secs.length) return;
+  const secs = [...box.querySelectorAll(':scope > .nt-sec')].filter(x => !x.classList.contains('trecho-fora')); if (!secs.length) return;
   const H = document.documentElement, rapido = H.classList.contains('com-barra'), reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   H.classList.add('por-partes');
@@ -4702,6 +4713,15 @@ const Som = (() => {
     if (!s || s.dataset.feito || s.classList.contains('nt-fim')) return;
     s.dataset.feito = '1';
     setTimeout(() => { if (secs[cur] !== s || s.querySelector(':scope > .l-next-wrap')) return; const w = botao(s, () => mostrar(secs.indexOf(s) + 1)); setTimeout(() => verBotao(w), 80); }, reduz ? 0 : ms);
+  }
+  if (NL.trecho) {
+    const fimT = () => { try { parent.postMessage({ natal: 'trechoFim' }, '*'); } catch (e) {} };
+    const mostrarT = mostrar;
+    mostrar = i => { if (i >= secs.length) return fimT(); secs.forEach((x, j) => { if (j !== i) x.style.display = 'none'; }); secs[i].style.display = ''; mostrarT(i); scrollTo(0, 0); };
+    const feitoT = feito;
+    feito = (s, ms) => { if (secs.indexOf(s) === secs.length - 1) { if (s.dataset.feito) return; s.dataset.feito = '1'; setTimeout(fimT, reduz ? 0 : Math.min(ms, 1200)); return; } feitoT(s, ms); };
+    addEventListener('message', e => { if (e.source === parent && e.data && e.data.natal === 'comecar' && cur < 0) mostrar(0); });
+    try { parent.postMessage({ natal: 'trechoPronto' }, '*'); } catch (e) {}
   }
   const achar = k => secs.find(x => k === 'pote' ? x.querySelector('#np') : k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', ed: 'ed-sec', caixa: 'nt-pres-sec' }[k]));
   window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };

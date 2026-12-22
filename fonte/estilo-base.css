@@ -2738,3 +2738,7 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 @keyframes estNeve{to{transform:translate3d(10px,150px,0) rotate(160deg)}}
 @keyframes estPulso{0%,100%{box-shadow:0 0 0 1px rgba(243,213,138,.25),0 0 14px rgba(255,51,85,.28)}50%{box-shadow:0 0 0 1px rgba(243,213,138,.5),0 0 26px rgba(255,213,79,.45)}}
 @media (prefers-reduced-motion:reduce){.bump.bump-est,.est-fio i,.est-neve b{animation:none}}
+/* 22/12: Estética Natalina na carta: veludo vinho de Natal e selo verde; a árvore, o álbum e o pote de Natal vêm da página da Carta de Natal numa moldura */
+[data-theme="natal"]{--bg1:#8A1424; --bg2:#2E050C; --bg3:#B01C40; --seal:#0F5C34; --seal-hi:#3BA56A; --seal-lo:#06281A}
+.lt[data-mode="full"] .lsec.l-natal{padding-left:0;padding-right:0;padding-top:0}
+.est-frame{display:block;width:100%;height:calc(100svh - 70px);min-height:520px;border:0;background:#2E050C}
