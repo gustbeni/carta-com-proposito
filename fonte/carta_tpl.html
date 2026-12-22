@@ -2563,7 +2563,11 @@ function letterHTML(L, mode, opt = {}) {
   /* 22/12 (pedido do dono): as partes de Natal abrem por cima da carta, em tela cheia, como a prévia da Carta Natalina (estComecar);
      aqui fica só o lugar delas, com "Ver de novo" para quem voltar a rolar a carta */
   const estLugar = parte => `<div class="est-lugar" data-parte="${parte}" aria-hidden="true"></div>${SKIP}`; /* 22/12: só o lugar; depois que a parte de Natal acaba ele some da carta (o "Ver de novo" parecia que a árvore nem tinha aberto) */
-  if (estN) h += sec('s-natal', 'l-natal', 'natal', estLugar('1'));
+  /* 22/12 (pedido do dono: nada pode sumir da carta): quando a parte de Natal acaba, fica na carta um resumo leve e parado (fotos, motivos)
+     com "Ver de novo", que reabre a parte em tela cheia sem mexer no resto da carta */
+  const estResumo = (titulo, corpo, rever) => `<div class="est-resumo" hidden><p class="l-label">${titulo}</p>${corpo}<button type="button" class="l-btn est-rever">${ICON.sparkle}${rever}</button></div>`;
+  const estMot = L.reasons.length ? `<ol class="est-mot">${L.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '';
+  if (estN) h += sec('s-natal', 'l-natal', 'natal', estLugar('1') + estResumo('Nossos momentos de Natal', (pics.length ? `<div class="pols${pics.length > 3 ? ' pols6' : ''}" data-n="${pics.length}">${pics.map(polHTML).join('')}</div>` : '') + (estMot ? `<p class="l-label est-mot-t">Os motivos do pote</p>${estMot}` : ''), 'Ver a árvore e o álbum de novo'));
   else if (pics.length || mini) {
     const grade = `<div class="pols${pics.length > 3 && L.premium ? ' pols6' : ''}${L.grandes ? ' grandes' : ''}" data-n="${pics.length || 3}">${(pics.length ? pics : [{}, {}, {}]).map(polHTML).join('')}</div>`;
     const temAlbum = (L.premium || L.album) && full && pics.length > 1;
@@ -2585,7 +2589,7 @@ function letterHTML(L, mode, opt = {}) {
   const cab = L.cabine ? fotosCabine(L) : [];
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
   else if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">Uma última foto</p>${cameraHTML(L, mini)}`);
-  if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', estLugar('filme')) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
+  if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', estLugar('filme') + estResumo('Nosso mini filme de Natal', `<div class="est-tira">${L.film.slice(0, 7).map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>`, 'Assistir de novo')) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
   if (L.ask) {
     h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t"${nk(L.to, 16)}>${esc(L.to)},</p><h3>${esc(L.ask)}</h3>
       <div class="ask-btns"><button class="ask-yes">Sim!</button><button class="ask-no">Não</button></div>
@@ -2732,11 +2736,12 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (dica) dica.hidden = s.id !== 's-open'; /* só no começo da carta */
     }
   }
+  let rolarJa = false; /* 22/12: saindo de uma parte de Natal a carta pula direto para a próxima parte, por baixo da camada (antes a parte sumia e a tela voltava para a roleta) */
   const topOf = el => { let y = 0; for (let e = el; e && e !== root; e = e.offsetParent) y += e.offsetTop; return y; };
   /* rola até "el" ficar logo abaixo dos botões de cima */
   const irPara = (el, off = 0) => {
     const bar = hooks.host && hooks.host.querySelector('.vw-top'), pad = bar ? bar.getBoundingClientRect().bottom - root.getBoundingClientRect().top + 14 : 70;
-    root.scrollTo({ top: Math.max(0, topOf(el) + off - pad), behavior: reduced() ? 'auto' : 'smooth' });
+    root.scrollTo({ top: Math.max(0, topOf(el) + off - pad), behavior: reduced() || rolarJa ? 'auto' : 'smooth' }); rolarJa = false;
   };
   /* rola só o necessário para "el" não ficar escondido atrás da barra de baixo */
   const mostrar = (el, folga = 170) => {
@@ -2776,14 +2781,16 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (e.data.natal === 'baixo') Voz.baixo(!!e.data.on);
       if (e.data.natal === 'trechoPronto') { c.pronto = true; if (c.quer) estMandar(c); }
       if (e.data.natal === 'trechoFim') {
-        const s = c.sec; estFechar(c);
+        if (c.rever) return estFechar(c); /* viu de novo: só fecha, a carta fica onde estava */
+        const s = c.sec; rolarJa = true; setTimeout(() => estFechar(c), 220);
         /* 22/12 (pedido do dono): o pergaminho fica na carta para quem recebe ler de novo (com a voz); as outras partes somem */
         if (estParte(s) === 'perg') { const lg = s.querySelector('.est-lugar'); lg.outerHTML = `<p class="l-label">Um presente pra você</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, false)}${L.au ? vozHTML(L, false) : ''}`; s.classList.add('est-lido'); }
-        else s.classList.add('est-feito');
+        else { const rs = s.querySelector('.est-resumo'), lg = s.querySelector('.est-lugar'); if (rs) { rs.hidden = false; if (lg) lg.remove(); s.classList.add('est-lido'); } else s.classList.add('est-feito'); }
         done(s, 0);
       }
     };
-    addEventListener('message', onMsg); cleanups.push(() => removeEventListener('message', onMsg));
+    addEventListener('message', onMsg);
+    root.querySelectorAll('.est-rever').forEach(b => b.addEventListener('click', () => { const s = b.closest('.lsec'); const lg = document.createElement('div'); lg.className = 'est-lugar'; lg.hidden = true; lg.dataset.parte = s.id === 's-natal' ? '1' : 'filme'; s.appendChild(lg); estComecar(s, true); })); cleanups.push(() => removeEventListener('message', onMsg));
     cleanups.push(() => { camadas.forEach(c => c.remove()); camadas.clear(); });
   }
   let ultimoAvanco = 0;

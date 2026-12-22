@@ -614,3 +614,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: acesso manual (Meu acesso por e-mail) para a carta do Pix de 28,98 de 00h40 (Brasília). Guardado sem publicar.
 - 22/12 noite: "Quer a Premium versão Natal?" aparece toda vez que tocar em "Quero a Premium" (antes só uma vez por visita); com a Natal já marcada, a janela da voz diz "Premium versão Natal 🎄". Guardado sem publicar.
 - 22/12 noite: publicado (pergunta da Premium versão Natal toda vez; acesso manual da carta do Pix de 28,98 de 00h40).
+- 22/12 noite: Estética Natalina: depois de cada parte de Natal nada some da carta (fica um resumo com as fotos, os motivos e a tira do mini filme, com "Ver de novo") e a carta vai direto para a próxima parte (antes voltava para a roleta). Guardado sem publicar.
