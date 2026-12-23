@@ -630,3 +630,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 22/12 noite: o e-mail do dono leva o cartão de presente bonito (selo, nome, QR em coração; de Natal na Natalina e na Estética Natalina), desenhado no servidor. Guardado sem publicar.
 - 22/12 noite: publicado (e-mail para o dono a cada carta paga, com o cartão de presente e a mensagem pronta).
 - 23/12 manhã: voz negada no Instagram (NotAllowedError, 11 vezes em 22/12): o quadro da câmera agora explica como liberar o microfone (iPhone: Ajustes > Instagram > Microfone; Android: abrir no navegador) e, no modo "Só a voz", tem "Prefiro escrever a mensagem" (conta como audio-sem-mic-escrever). Guardado sem publicar.
+- 23/12: acesso manual (Meu acesso por e-mail) para a carta do Jadiel (Pix de 35,96 de 20/12, 11h31 Brasília). Guardado sem publicar.
