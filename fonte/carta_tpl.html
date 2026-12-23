@@ -4641,9 +4641,12 @@ function openPix(pix, ate) {
     <button class="btn btn-ghost w" id="copyPix">${ICON.copy}Copiar código Pix</button>
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento…</div>
+    ${cfg.reserva ? '' : `<div class="pix-trava"><p>O app do banco ficou rodando e não foi? Às vezes o Pix demora no banco. Pague com <b>cartão</b> e a carta abre do mesmo jeito.</p><button class="btn btn-ghost w" id="pixPraCartao">Pagar ${brl(precoFinal(S.plano, S.extras))} com cartão</button><small>Se o banco já mostrou o Pix como pago, não pague de novo: espere aqui que a carta abre.</small></div>`}
     <p class="hint pix-note">Pode sair do site para pagar. Quando você voltar, a carta é liberada aqui.</p>${/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? `<p class="hint pix-note pix-ig">Se, ao voltar do banco, o Instagram fechar esta página, é só tocar de novo no anúncio ou no link do perfil @carta.comproposito: este Pix e a sua carta abrem sozinhos aqui.${pedido && pedido.querEmail ? ' A carta também chega no seu e-mail.' : ''}</p>` : ''}${ajudaLinha('Problema para pagar?', 'Oi! Gerei o Pix da minha carta e preciso de ajuda para pagar.')}`, () => clearInterval(timer));
   { const cd = $('#sheet .sheet-card'); if (cd) cd.classList.add('pix-card'); } /* 08/12: X mais aparente na tela do Pix */
   $('#copyPix').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
+  /* 23/12: o Pix ficou rodando no app do banco (instabilidade do Mercado Pago com o banco) e a cliente só conseguiu pagar no cartão: atalho na própria tela do Pix */
+  { const bc = $('#pixPraCartao'); if (bc) bc.addEventListener('click', () => { etapa('pix-trocou-cartao'); clearTimeout(esperando); esperando = null; clearInterval(timer); closeSheet(); S.pay = 'card'; save(); setTimeout(() => pay(true), 250); }); }
   Sfx.pix();
   /* o relógio mostra 5 minutos; desde 15/12 o Mercado Pago aceita até 10 (PT10M no pagar.mjs), e quem paga depois dos 5 é aprovado ao voltar ao site */
   const end = ate || Date.now() + PIX_MS, total = Math.max(PIX_MS, end - Date.now());
