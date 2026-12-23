@@ -1524,7 +1524,7 @@ const Art = (() => {
   async function card(L, qrCanvas) {
     /* 17/12: Carta Natalina: veludo vermelho, selo verde, azevinho nos cantos e flocos de neve */
     const T = L.natal || L.est ? { bg1: '#8A1424', bg2: '#2E050C', acc: '#F3D27A', ink: '#FFF1D6', ink2: '#EBCFA3', seal: '#0F5C34', sealHi: '#3BA56A', sealLo: '#06281A' } : THEMES.find(t => t.id === L.theme) || THEMES[0];
-    try { await Promise.all(['italic 500 48px "Playfair Display"', 'italic 600 48px "Playfair Display"', '600 30px "DM Sans"'].map(f => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all(['italic 500 48px "Q Bonito","Playfair Display"', 'italic 600 48px "Q Bonito","Playfair Display"', 'italic 600 48px "Q Bonito"', '600 30px "DM Sans"'].map(f => document.fonts.load(f))); } catch (e) {}
     const w = 1200, h = 1800, [c, x] = mk(w, h);
     const G = lin(x, 0, 0, w, 0, [[0, '#B4822C'], [.22, '#F6DB92'], [.38, '#FFF4D2'], [.55, '#D9A845'], [.78, '#FBE6A6'], [1, '#B4822C']]);
     x.fillStyle = lin(x, 0, 0, 0, h, [[0, T.bg1], [1, T.bg2]]); x.fillRect(0, 0, w, h);
@@ -1534,13 +1534,13 @@ const Art = (() => {
     if (L.natal || L.est) natalEnfeites(x, w, h);
     sealDraw(x, w / 2, 290, 86, T, L.initial);
     x.fillStyle = T.acc; x.font = '600 28px "DM Sans", sans-serif'; spaced(x, 'UM PRESENTE PARA', w / 2, 492, 9);
-    let fs = 144; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; while (x.measureText(L.to).width > w - 260 && fs > 58) { fs -= 6; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; }
+    let fs = 144; x.font = `italic 600 ${fs}px "Q Bonito","Playfair Display", Georgia, serif`; while (x.measureText(L.to).width > w - 260 && fs > 58) { fs -= 6; x.font = `italic 600 ${fs}px "Q Bonito","Playfair Display", Georgia, serif`; }
     /* 21/12: nome comprido (até 100 letras) quebra em até 4 linhas, com a letra menor, sem sair do cartão */
     let linhas = [L.to];
     if (x.measureText(L.to).width > w - 260) {
       const quebra = () => { const out = []; let a = ''; L.to.split(/\s+/).forEach(p => { const t = a ? a + ' ' + p : p; if (a && x.measureText(t).width > w - 260) { out.push(a); a = p; } else a = t; }); if (a) out.push(a); return out; };
-      fs = 80; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; linhas = quebra();
-      while ((linhas.length * fs * 1.12 > 190 || linhas.some(l => x.measureText(l).width > w - 260)) && fs > 34) { fs -= 4; x.font = `italic 600 ${fs}px "Playfair Display", Georgia, serif`; linhas = quebra(); }
+      fs = 80; x.font = `italic 600 ${fs}px "Q Bonito","Playfair Display", Georgia, serif`; linhas = quebra();
+      while ((linhas.length * fs * 1.12 > 190 || linhas.some(l => x.measureText(l).width > w - 260)) && fs > 34) { fs -= 4; x.font = `italic 600 ${fs}px "Q Bonito","Playfair Display", Georgia, serif`; linhas = quebra(); }
     }
     const lh = fs * 1.12, y0 = linhas.length > 1 ? 640 - (linhas.length - 1) * lh / 2 + fs * .2 : 668;
     x.save(); x.shadowColor = 'rgba(255,190,90,.45)'; x.shadowBlur = 30; x.fillStyle = G; linhas.forEach((l, i) => x.fillText(l, w / 2, y0 + i * lh)); x.restore();
@@ -1552,7 +1552,7 @@ const Art = (() => {
       if (qrCanvas) { x.imageSmoothingEnabled = false; x.drawImage(qrCanvas, qx, qy, qs, qs); }
     }
     x.fillStyle = T.ink; x.font = '600 34px "DM Sans", sans-serif'; x.fillText('Aponte a câmera do celular', w / 2, 1470);
-    x.fillStyle = G; x.font = 'italic 500 38px "Playfair Display", Georgia, serif'; x.fillText('“Põe-me como selo sobre o teu coração.”', w / 2, 1604);
+    x.fillStyle = G; x.font = 'italic 500 38px "Q Bonito","Playfair Display", Georgia, serif'; x.fillText('“Põe-me como selo sobre o teu coração.”', w / 2, 1604);
     x.fillStyle = T.ink2; x.font = '600 19px "DM Sans", sans-serif'; spaced(x, 'CANTARES 8:6', w / 2, 1646, 5);
     x.fillStyle = T.acc; x.font = '600 20px "DM Sans", sans-serif'; spaced(x, DOMINIO.toUpperCase(), w / 2, 1700, 5);
     return c.toDataURL('image/png');
@@ -2591,8 +2591,9 @@ function letterHTML(L, mode, opt = {}) {
   else h += sec('s-message', '', 'next', `<p class="l-label">${esc(C.msgLabel)}</p>${scrollHTML(L.soVoz ? `${L.to}, gravei um recado com a minha voz, só para você. Aperte o play aqui embaixo e escute com carinho.` : L.message, full, false)}${L.au ? vozHTML(L, full) : ''}`);
   if (L.stats || mini) h += sec('s-numbers', `l-numbers${L.stats ? '' : ' ph-mode'}`, 'next', numbersHTML(L, C, !L.stats));
   const cab = L.cabine ? fotosCabine(L) : [];
+  /* 23/12: com a cabine, a foto final (4ª foto, com a legenda) também aparece na câmera, antes da cabine (antes ela só ia pequena na tira) */
+  if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">${cab.length ? 'Uma foto especial' : 'Uma última foto'}</p>${cameraHTML(L, mini)}`);
   if (cab.length) h += sec('s-booth', 'l-booth', 'booth', `<p class="l-label">Nossa cabine de fotos</p>${boothHTML(cab, L, mini)}`);
-  else if (L.photos[3]) h += sec('s-final', '', 'reveal', `<p class="l-label">Uma última foto</p>${cameraHTML(L, mini)}`);
   if (L.film.length) h += estN ? sec('s-nfilme', 'l-natal', 'natal', estLugar('filme')) : sec('s-film', '', 'film', filmCardHTML(L) + SKIP); /* 22/12: mini filme de Natal */
   if (L.ask) {
     h += sec('s-ask', '', 'ask', `<div class="ask"><p class="ask-k gold-t"${nk(L.to, 16)}>${esc(L.to)},</p><h3>${esc(L.ask)}</h3>

@@ -27,6 +27,7 @@ function carregarFontes() {
     GlobalFonts.registerFromPath(join(d, "pf500i.ttf"), "Playfair Display");
     GlobalFonts.registerFromPath(join(d, "pf600i.ttf"), "Playfair Display");
     GlobalFonts.registerFromPath(join(d, "dmsans600.ttf"), "DM Sans");
+    GlobalFonts.registerFromPath(join(d, "qbonito600i.ttf"), "Q Bonito"); // 23/12: J, K, Q, T, X e Z da EB Garamond (os da Playfair itálica pareciam outras letras)
     return;
   }
   console.error("cartao: fontes não achadas");
@@ -91,7 +92,7 @@ export function cartaoPNG({ link, para, tema, natal }) {
   carregarFontes();
   const T = natal ? NATAL : THEMES[tema] || THEMES.rosa, to = String(para || "").trim() || "você";
   const w = 1200, h = 1800, c = createCanvas(w, h), x = c.getContext("2d");
-  const PF = (wt, s) => `italic ${wt} ${s}px "Playfair Display"`, DM = s => `600 ${s}px "DM Sans"`;
+  const PF = (wt, s) => `italic ${wt} ${s}px "Q Bonito", "Playfair Display"`, DM = s => `600 ${s}px "DM Sans"`;
   const G = lin(x, 0, 0, w, 0, [[0, "#B4822C"], [.22, "#F6DB92"], [.38, "#FFF4D2"], [.55, "#D9A845"], [.78, "#FBE6A6"], [1, "#B4822C"]]);
   x.fillStyle = lin(x, 0, 0, 0, h, [[0, T.bg1], [1, T.bg2]]); x.fillRect(0, 0, w, h);
   x.fillStyle = rad(x, w / 2, 300, 0, h * .7, [[0, "rgba(255,205,130,.3)"], [1, "rgba(255,205,130,0)"]]); x.fillRect(0, 0, w, h);
