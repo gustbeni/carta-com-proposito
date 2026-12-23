@@ -2795,3 +2795,6 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .est-lugar.aparece{animation:estAparece .8s ease both}
 @keyframes estAparece{from{opacity:0}to{opacity:1}}
 .est-lugar[data-parte="1"] .est-fixo,.est-lugar[data-parte="filme"] .est-fixo{pointer-events:none} /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */
+
+/* 23/12: microfone negado dentro do app: como liberar */
+.vr-negado{margin:0;font:400 12.5px/1.45 var(--f-ui);color:rgba(255,241,220,.78);text-align:center}

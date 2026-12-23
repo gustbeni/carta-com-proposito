@@ -1960,9 +1960,13 @@ const Gravador = {
         <label class="btn btn-primary w vr-cam"><span aria-hidden="true">🎥</span>Gravar minha voz pela câmera<input type="file" accept="video/*" capture="user" id="vrArq"></label>
         <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
         ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
+        ${this.negado && app ? `<p class="vr-negado">${/iPhone|iPad/i.test(navigator.userAgent) ? `Se preferir o microfone: abra os <b>Ajustes</b> do iPhone, toque em <b>${app}</b> e ligue o <b>Microfone</b>. Depois volte aqui e toque em “Tentar pelo microfone de novo”.` : `Se preferir o microfone: toque nos <b>três pontinhos</b> lá em cima e em <b>Abrir no navegador</b>. Lá você começa a carta de novo.`}</p>` : ''}
         <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button>
-        <small class="vr-cam-dica">Se o celular perguntar, toque em <b>Permitir</b>.</small></div>`;
+        <small class="vr-cam-dica">Se o celular perguntar, toque em <b>Permitir</b>.</small>
+        ${S.auModo === 'gravar' ? '<button type="button" class="link vr-mic-de-novo" id="vrEscrever">Prefiro escrever a mensagem</button>' : ''}</div>`;
       b.querySelector('#vrArq').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) this.usarArquivo(f); });
+      /* 23/12: quem não consegue gravar no Instagram tem como seguir escrevendo (antes ficava só a câmera e o microfone de novo) */
+      const esc2 = b.querySelector('#vrEscrever'); if (esc2) esc2.addEventListener('click', () => { etapa('audio-sem-mic-escrever'); S.auModo = 'escrever'; S.auSo = false; save(); rerender(); refreshBar(); });
       b.querySelector('#vrGo').addEventListener('click', () => this.comecar());
       return;
     }
@@ -1984,6 +1988,7 @@ const Gravador = {
     if (falha && falha.name !== 'NotAllowedError' && falha.name !== 'SecurityError') { try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } } /* alguns celulares recusam os ajustes de som; tenta o pedido simples */
     if (falha && falha.name === 'InvalidStateError' && navigator.audioSession) { sessao('auto'); try { await new Promise(r => setTimeout(r, 300)); this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); falha = null; } catch (e) { falha = e; } }
     if (falha) sessao('playback');
+    this.negado = !!(falha && falha.name === 'NotAllowedError');
     if (falha) { this.semMic = true; etapa('audio-sem-mic-' + String(falha.name || 'erro').slice(0, 24) + (this.app() ? '-' + this.app().toLowerCase() : '')); return this.pintar(); }
     this.semMic = false;
     try { Music.stop(); } catch (e) {}
