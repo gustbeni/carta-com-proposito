@@ -5133,17 +5133,19 @@ async function escolherFoto(f, i) {
 }
 
 /* ----- Quem recebe: /c/<id> ----- */
+/* 23/12: link secundário /c/<id>?pg=<nº da transação do Mercado Pago>: abre já a carta "Só no Natal" (o servidor confere o pagamento) */
+const PG_AGORA = (new URLSearchParams(location.search).get('pg') || '').replace(/\D/g, '').slice(0, 20);
 async function abrirCartaRecebida(id) {
   $('#app').hidden = true; document.title = 'Uma carta para você';
   const v = $('#viewer'); v.hidden = false;
   v.innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><p class="sub">Abrindo a sua carta…</p></div>`;
   let j = null;
   for (let t = 0; t < 3 && !j; t++) {
-    try { const r = await fetch(API + '/carta?id=' + encodeURIComponent(id), { cache: 'no-store' }); const x = await r.json().catch(() => ({})); if (r.ok) j = x; else if (r.status === 404) break; } catch (e) {}
+    try { const r = await fetch(API + '/carta?id=' + encodeURIComponent(id) + (PG_AGORA ? '&pg=' + PG_AGORA : ''), { cache: 'no-store' }); const x = await r.json().catch(() => ({})); if (r.ok) j = x; else if (r.status === 404) break; } catch (e) {}
     if (!j) await new Promise(ok => setTimeout(ok, 1500));
   }
   if (j && j.bloqueada) return telaEspera(j);
-  if (j && j.carta && ehTravaNatal(j.carta.ab) && meiaNoiteLocal(j.carta.ab) > Date.now()) return telaEspera({ ab: j.carta.ab, p: j.carta.p, d: j.carta.d }); /* 17/12: no fuso de quem recebe ainda não é meia-noite */
+  if (j && j.carta && !j.agora && ehTravaNatal(j.carta.ab) && meiaNoiteLocal(j.carta.ab) > Date.now()) return telaEspera({ ab: j.carta.ab, p: j.carta.p, d: j.carta.d }); /* 17/12: no fuso de quem recebe ainda não é meia-noite */
   if (j && j.expirada) {
     v.innerHTML = `<div class="msg-page"><span class="seal"><span>${ICON.heartFill}</span></span><h1 class="h1">${j.p ? 'Uma carta para ' + esc(String(j.p).slice(0, 100)) : 'Esta carta'}</h1><p class="sub">Esta carta foi feita na versão Padrão, que fica no ar por um tempo limitado, e esse prazo acabou.</p><button class="btn btn-primary" id="renovaBtn">${ICON.heartFill}Tornar ela para sempre · + ${brl(PRECO_RENOVA)}</button><p class="hint renova-hint">Ela volta a abrir na hora e nunca mais sai do ar.</p><a class="btn btn-ghost" href="/">Fazer uma carta</a></div>`;
     pingE('carta-expirada-vista');

@@ -1,5 +1,11 @@
 // Entrega a carta para quem escaneou o QR code (só se estiver paga)
-import { comBrindes, loja, resposta, idValido, confirmarPagamento, spotifyParaYouTube, tituloYouTube, expirou, cartaEntregue } from "../lib/comum.mjs";
+import { comBrindes, loja, resposta, idValido, confirmarPagamento, spotifyParaYouTube, tituloYouTube, expirou, cartaEntregue, mp } from "../lib/comum.mjs";
+
+// 23/12: link secundário ?pg=<nº da transação>: abre antes do dia se o pagamento aprovado for desta carta
+async function pgDaCarta(id, pg) {
+  if (!/^\d{6,20}$/.test(pg || "")) return false;
+  try { const p = await mp("/v1/payments/" + pg); return p.status === "approved" && String(p.external_reference || "").replace(/[._](voz|renova)$/, "") === id; } catch { return false; }
+}
 
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
@@ -13,7 +19,8 @@ export default async (req) => {
   // carta Padrão: fica no ar por 7 dias depois do pagamento desde 01/12 (15 de 26/11 a 01/12; 30 dias de 10/11 a 26/11; 3 meses antes de 10/11)
   if (expirou(reg)) return resposta({ expirada: true, p: c.p, d: c.d });
   const abre = typeof c.ab === "string" ? Date.parse(c.ab) : NaN;
-  if (abre && abre > Date.now()) {
+  const agora = abre && abre > Date.now() && await pgDaCarta(id, new URL(req.url).searchParams.get("pg"));
+  if (abre && abre > Date.now() && !agora) {
     // ainda não chegou o dia: entrega só o necessário para a contagem regressiva
     return resposta({ bloqueada: true, ab: new Date(abre).toISOString(), p: c.p, d: c.d, o: c.o });
   }
@@ -32,6 +39,6 @@ export default async (req) => {
     if (!nm) { const t = await tituloYouTube(carta.ml.slice(2)); nm = { de: carta.ml, t }; reg.musicaNome = nm; try { await loja().setJSON("c/" + id, reg); } catch (e) {} }
     if (nm.t) carta = { ...carta, mt: nm.t };
   }
-  return resposta({ carta: cartaEntregue(reg, carta) });
+  return resposta({ carta: cartaEntregue(reg, carta), ...(agora ? { agora: true } : {}) });
 };
 export const config = { path: "/api/carta" };
