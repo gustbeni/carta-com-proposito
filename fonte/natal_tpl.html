@@ -3453,8 +3453,8 @@ const Trilha = (() => {
       if (modo !== 'link') return;
       baixa = on;
       /* 22/12 (pedido do dono): a música do YouTube para enquanto a voz toca e volta no fim (no iPhone o volume do YouTube não muda, então abaixar não funcionava) */
-      if (yt) { try { if (on) { if (yt.getPlayerState && yt.getPlayerState() === 1) { yt.pauseVideo(); Trilha._ytVoltar = true; } } else if (Trilha._ytVoltar) { Trilha._ytVoltar = false; yt.playVideo(); } } catch (e) {} }
-      else if (sp) { if (on && tocando) { Trilha._voltar = true; pausar(); } else if (!on && Trilha._voltar) { Trilha._voltar = false; tocar(); } }
+      if (yt) { try { if (on) { if (yt.getPlayerState && yt.getPlayerState() === 1) { yt.pauseVideo(); Trilha._ytVoltar = true; } } else if (Trilha._ytVoltar) { Trilha._ytVoltar = false; yt.playVideo(); setTimeout(() => { if (!tocando) conferir(); }, 1500); } } catch (e) {} } /* 24/12: se não voltou sozinha (iPhone/Instagram), o próximo toque liga de novo */
+      else if (sp) { if (on && tocando) { Trilha._voltar = true; pausar(); } else if (!on && Trilha._voltar) { Trilha._voltar = false; tocar(); setTimeout(() => { if (!tocando) conferir(); }, 1500); } }
     }
   };
 })();

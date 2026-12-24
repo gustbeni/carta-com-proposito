@@ -1302,7 +1302,9 @@ const Som = {
           api.createController(alvo, { uri: 'spotify:' + inf.id.replace('/', ':'), width: '100%', height: 152 }, c => {
             this.sp = c;
             c.addListener('ready', () => { this.pronto = true; if (!this.quer) return; try { c.play(); } catch (e) {} setTimeout(() => this.conferir(), 1800); });
-            c.addListener('playback_update', e => { this.mudou(!!(e && e.data && !e.data.isPaused)); if (this.tocando && this.aviso) this.aviso.hidden = true; });
+            c.addListener('playback_update', e => { this.mudou(!!(e && e.data && !e.data.isPaused)); if (this.tocando && this.aviso) this.aviso.hidden = true;
+              /* 24/12: acabou a música antes do fim da carta: volta do começo */
+              const d = e && e.data; if (d && d.isPaused && d.duration > 0 && d.position >= d.duration - 1500 && this.quer && !Voz.spPausou && !this.spVolta) { this.spVolta = true; setTimeout(() => { this.spVolta = false; try { c.seek(0); c.resume ? c.resume() : c.play(); } catch (err) {} }, 400); } });
           });
         } catch (err) { this.falhou(); }
       });
@@ -1890,7 +1892,7 @@ const Voz = {
       else if (this.ytPausou) { Som.yt.playVideo(); this.ytPausou = false;
         /* 24/12: no iPhone (e no Instagram) o YouTube às vezes não volta sozinho depois da voz: se não voltou, o próximo toque em qualquer lugar da carta liga de novo */
         setTimeout(() => { try { if (Som.yt && Som.yt.getPlayerState && Som.yt.getPlayerState() !== 1) Som.liberar(); } catch (e) {} }, 1500); }
-    } else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; } } } catch (e) {}
+    } else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; setTimeout(() => { if (!Som.tocando) Som.liberar(); }, 1500); } } } catch (e) {}
   },
   tocar(box) {
     const a = box.querySelector('audio'), b = box.querySelector('.voz-play'), t = box.querySelector('.voz-t');
