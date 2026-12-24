@@ -2420,7 +2420,8 @@ function filmCardHTML(L) {
 }
 /* abre o filme em tela cheia: fotos com movimento, transições, frases, música e a tela final */
 function playFilm(host, L, onEnd) {
-  const fotos = L.film, frases = FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
+  /* 24/12: no filme as fotos vêm do Cloudinary já no tamanho da tela (até 1080 px, mais leves), para o iPhone não ficar sem memória */
+  const fotos = L.film.map(u => typeof u === 'string' && u.includes('res.cloudinary.com/') && u.includes('/image/upload/v') ? u.replace('/image/upload/', '/image/upload/w_1080,h_1080,c_limit,q_auto/') : u), frases = FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
   const o = document.createElement('div'); o.className = 'film'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Mini filme');
   o.innerHTML = `<div class="fm-stage"></div><i class="fm-bar t"></i><i class="fm-bar b"></i>
     <div class="fm-title"><span>Um filme de ${esc(L.from)} para</span><b class="gold-t shine"${nk(L.to, 14)}>${esc(L.to)}</b></div>
@@ -2909,8 +2910,6 @@ function bindLetter(root, L, mode, hooks = {}) {
 
   /* Premium: mini filme do casal; depois de assistir (ou pular até o fim), a carta continua */
   const filmBtn = root.querySelector('.film-card');
-  /* 24/12: quando a pessoa chega perto do filme, as fotos dele já vão baixando */
-  if (filmBtn && full && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); (L.film || []).forEach(u => { const im = new Image(); im.decoding = 'async'; im.src = u; }); } }, { rootMargin: '1500px 0px' }); io.observe(filmBtn); }
   if (filmBtn) filmBtn.addEventListener('click', () => {
     if (!full || !hooks.host) return;
     playFilm(hooks.host, L, () => { const s = filmBtn.closest('.lsec'); s.classList.add('visto'); done(s, 900); });

@@ -2248,8 +2248,6 @@ figure.ph::after{content:"";position:absolute;left:8px;right:8px;top:8px;aspect-
 .pausa,.pausa::before,.pausa::after,.pausa *,.pausa *::before,.pausa *::after{animation-play-state:paused!important}
 /* 12/12: parte da carta fora da tela nem é desenhada (o celular só desenha o que aparece) */
 .lt[data-mode="full"] .lb > .lsec.in{content-visibility:auto;contain-intrinsic-size:auto 700px}
-/* 24/12: a parte com o player da música (YouTube/Spotify) nunca deixa de ser desenhada: longe da tela, o celular podia parar a música no meio da carta */
-.lt[data-mode="full"] .lb > .lsec.in:has(.mbox){content-visibility:visible}
 
 /* ===== 12/12: animações fluidas (pedido do dono: nada pode travar, em nenhuma tela).
    Regra: o que fica rodando sem parar só mexe em posição (transform) e transparência (opacity), que o celular anima sem redesenhar a tela. ===== */
