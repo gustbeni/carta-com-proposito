@@ -1288,7 +1288,9 @@ const Som = {
             playerVars: { autoplay: adiantado ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
             events: {
               onReady: e => { this.pronto = true; if (!this.quer) return; try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (err) {} setTimeout(() => this.conferir(), 1600); },
-              onStateChange: e => { this.mudou(e.data === 1); if (e.data === 1 && this.yt && !this.yt.isMuted() && this.aviso) this.aviso.hidden = true; }
+              onStateChange: e => { this.mudou(e.data === 1); if (e.data === 1 && this.yt && !this.yt.isMuted() && this.aviso) this.aviso.hidden = true;
+                /* 24/12: a música acabava antes do fim da carta e ficava em silêncio: volta do começo enquanto a carta está aberta */
+                if (e.data === 0 && this.quer && this.yt) { try { this.yt.seekTo(0, true); this.yt.playVideo(); } catch (err) {} } }
             } });
           const ifr = box.querySelector('iframe'); if (ifr) ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
         } catch (err) { this.falhou(); }
@@ -1885,7 +1887,9 @@ const Voz = {
     try { if (Som.yt && Som.yt.setVolume) {
       if (!ios) Som.yt.setVolume(on ? 20 : 100);
       else if (on) { if (Som.yt.getPlayerState && Som.yt.getPlayerState() === 1) { Som.yt.pauseVideo(); this.ytPausou = true; } }
-      else if (this.ytPausou) { Som.yt.playVideo(); this.ytPausou = false; }
+      else if (this.ytPausou) { Som.yt.playVideo(); this.ytPausou = false;
+        /* 24/12: no iPhone (e no Instagram) o YouTube às vezes não volta sozinho depois da voz: se não voltou, o próximo toque em qualquer lugar da carta liga de novo */
+        setTimeout(() => { try { if (Som.yt && Som.yt.getPlayerState && Som.yt.getPlayerState() !== 1) Som.liberar(); } catch (e) {} }, 1500); }
     } else if (Som.sp) { if (on && Som.tocando) { Som.pausar(); this.spPausou = true; } else if (!on && this.spPausou) { Som.tocar(); this.spPausou = false; } } } catch (e) {}
   },
   tocar(box) {
