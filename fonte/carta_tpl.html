@@ -2435,9 +2435,13 @@ function playFilm(host, L, onEnd) {
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const DUR = reduced() ? 1600 : 3300, T0 = 2600;
   const total = T0 + fotos.length * DUR;
+  /* 24/12: as fotos do filme já começam a baixar na abertura do filme (antes cada uma só baixava na hora da cena e, com internet fraca, as últimas apareciam pretas); se uma falhar, tenta de novo */
+  const pre = fotos.map(u => { const im = new Image(); im.decoding = 'async'; im.onerror = () => { if (!im.dataset.de2) { im.dataset.de2 = 1; im.src = u + (u.includes('?') ? '&' : '?') + 'r=1'; } }; im.src = u; return im; });
   function cena(i) {
     const s = document.createElement('div'); s.className = `fm-shot t-${trans[i % trans.length]} kb${i % 4}`;
-    s.innerHTML = `<img src="${fotos[i]}" alt="">`; stage.appendChild(s);
+    const im = document.createElement('img'); im.alt = ''; im.src = pre[i] && pre[i].complete && pre[i].naturalWidth ? pre[i].src : fotos[i];
+    im.onerror = () => { if (!im.dataset.de2) { im.dataset.de2 = 1; im.src = fotos[i] + (fotos[i].includes('?') ? '&' : '?') + 'r=2'; } };
+    s.appendChild(im); stage.appendChild(s);
     void s.offsetWidth; s.classList.add('on');
     const ant = stage.children[stage.children.length - 2]; if (ant) { ant.classList.add('sai'); setTimeout(() => ant.remove(), 1400); }
     txt.classList.remove('on'); later(() => { txt.textContent = frases[i % frases.length]; txt.classList.add('on'); }, 500);
@@ -2905,6 +2909,8 @@ function bindLetter(root, L, mode, hooks = {}) {
 
   /* Premium: mini filme do casal; depois de assistir (ou pular até o fim), a carta continua */
   const filmBtn = root.querySelector('.film-card');
+  /* 24/12: quando a pessoa chega perto do filme, as fotos dele já vão baixando */
+  if (filmBtn && full && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); (L.film || []).forEach(u => { const im = new Image(); im.decoding = 'async'; im.src = u; }); } }, { rootMargin: '1500px 0px' }); io.observe(filmBtn); }
   if (filmBtn) filmBtn.addEventListener('click', () => {
     if (!full || !hooks.host) return;
     playFilm(hooks.host, L, () => { const s = filmBtn.closest('.lsec'); s.classList.add('visto'); done(s, 900); });
