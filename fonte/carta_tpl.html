@@ -361,7 +361,7 @@ const EXTRAS = [
   /* 22/12 (pedido do dono): Estética Natalina: a carta abre como a Carta de Natal (árvore de fotos, pote de Natal, álbum de Natal e música de Natal). Sai de venda junto com a Natalina (NATAL_VENDA) */
   { id: 'est', preco: 4.99, t: 'Estética Natalina 🎄', d: 'A carta vira uma carta de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, e o pote dos motivos ganha neve, luzes e música de Natal.', novo: true, oculto: !NATAL_VENDA },
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
-  { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span>', novo: true },
+  { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto e meio com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span>', novo: true },
   { id: 'cabine', preco: 2.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
   { id: 'album', preco: 2.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.', oculto: true }, // 22/12: fora de venda (pedido do dono); fica para as cartas que já compraram // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
@@ -385,7 +385,7 @@ const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && !(e.separado && !ex.
 const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99; /* 22/12: Estética Natalina por 2,99 na Premium (EXTRAS.est na Padrão) */
 const precoTotal = (plano, ex) => plano === 'natal' ? Math.round((PRICE_NATAL + ((ex || []).includes('vit') ? VIT_NATAL : 0) + ((ex || []).includes('audio') ? AUDIO_NATAL : 0) + ((ex || []).includes('album') ? ALBUM_NATAL : 0)) * 100) / 100 : plano === 'premium' ? Math.round((PRICE_PREMIUM + ((ex || []).includes('vit') ? VIT_PREMIUM : 0) + ((ex || []).includes('audio') ? 2.99 : 0) + ((ex || []).includes('est') && NATAL_VENDA ? EST_PREMIUM : 0)) * 100) / 100 : Math.round((PRICE + EXTRAS.filter(e => extrasValidos(plano, ex).includes(e.id)).reduce((t, e) => t + e.preco, 0)) * 100) / 100;
 /* 06/12: mensagem em áudio (adicional de 3,99 desde 07/12, antes 4,99, na Padrão e na Premium). O valor cobrado de verdade é EXTRAS.audio em netlify/lib/comum.mjs */
-const AUDIO_PRECO_PADRAO = 3.99, AUDIO_PREMIUM = 2.99, AUDIO_MAX = 60; /* 09/12: voz por 2,99 na Premium */
+const AUDIO_PRECO_PADRAO = 3.99, AUDIO_PREMIUM = 2.99, AUDIO_MAX = 90; /* 09/12: voz por 2,99 na Premium; 25/12: até 1 min e meio (era 1 min) */
 const audioPreco = () => S.plano === 'natal' ? AUDIO_NATAL : S.plano === 'premium' ? AUDIO_PREMIUM : AUDIO_PRECO_PADRAO;
 const precoFinal = (plano, ex) => Math.round((precoTotal(plano, ex) + (S.au && !S.code && !(S.extras || []).includes('audio') ? audioPreco() : 0)) * 100) / 100;
 const extrasPedido = () => { let v = extrasValidos(S.plano, S.extras); if (S.plano === 'premium' || S.plano === 'natal') v = v.concat(['vit', 'audio'].concat(S.plano === 'natal' ? ['album'] : NATAL_VENDA ? ['est'] : []).filter(k => (S.extras || []).includes(k))); return S.au && !editavel() && !v.includes('audio') ? v.concat('audio') : v; };
@@ -1953,7 +1953,7 @@ const Gravador = {
     const to = esc(toName());
     if (this.estado === 'gravando') {
       b.innerHTML = `<div class="vr-gravando"><button type="button" class="vr-mic rec" id="vrStop" aria-label="Parar de gravar"><i></i></button>
-        <div><b class="vr-tempo" id="vrTempo">0:00</b><small>Gravando… toque para parar (máximo 1 minuto)</small><span class="vr-lim"><i id="vrLim"></i></span></div></div>`;
+        <div><b class="vr-tempo" id="vrTempo">0:00</b><small>Gravando… toque para parar (máximo 1 minuto e meio)</small><span class="vr-lim"><i id="vrLim"></i></span></div></div>`;
       b.querySelector('#vrStop').addEventListener('click', () => this.parar());
       return;
     }
@@ -1972,7 +1972,7 @@ const Gravador = {
       const app = this.app();
       b.innerHTML = `<div class="vr-cam-box"><p class="vr-cam-t">${app ? `O microfone não abriu aqui no ${app}.` : 'O microfone não abriu neste navegador.'} <b>Sem problema:</b> grave pela câmera do celular. Só a sua voz vai para a carta.</p>
         <label class="btn btn-primary w vr-cam"><span aria-hidden="true">🎥</span>Gravar minha voz pela câmera<input type="file" accept="video/*" capture="user" id="vrArq"></label>
-        <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
+        <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto e meio).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
         ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
         ${this.negado && app ? `<p class="vr-negado">${/iPhone|iPad/i.test(navigator.userAgent) ? `Se preferir o microfone: abra os <b>Ajustes</b> do iPhone, toque em <b>${app}</b> e ligue o <b>Microfone</b>. Depois volte aqui e toque em “Tentar pelo microfone de novo”.` : `Se preferir o microfone: toque nos <b>três pontinhos</b> lá em cima e em <b>Abrir no navegador</b>. Lá você começa a carta de novo.`}</p>` : ''}
         <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button>
@@ -2027,7 +2027,7 @@ const Gravador = {
     if (descartar) { this.fechar(); this.estado = 'parado'; }
   },
   fechar() { try { (this.stream && this.stream.getTracks() || []).forEach(t => t.stop()); } catch (e) {} this.stream = null; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} },
-  /* vídeo gravado pela câmera: tira só o som (fica leve, até 1 minuto); se o celular não conseguir, manda o vídeo e o Cloudinary entrega só o som em mp3 */
+  /* vídeo gravado pela câmera: tira só o som (fica leve, até 1 min e meio); se o celular não conseguir, manda o vídeo e o Cloudinary entrega só o som em mp3 */
   async extrair(arq) {
     const AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC || !OAC) return null;
     const ab = await arq.arrayBuffer(); const ac = new AC();
@@ -3487,7 +3487,7 @@ const VIEWS = {
         <button type="button" role="radio" aria-checked="${modo === 'ambos'}" class="mm${modo === 'ambos' ? ' on' : ''}" data-modo="ambos"><span class="mm-i" aria-hidden="true">✍️🎙️</span><b>Os dois</b>${taxa}</button>
       </div>` : ''}
       ${voz ? `<div class="voz-rec"><p class="vr-t"><span class="vr-sel" aria-hidden="true">🎙️</span>Mensagem em áudio</p>
-        <p class="vr-s">Grave até 1 minuto com a sua voz. ${esc(toName())} ouve no pergaminho, com a música baixinha ao fundo.</p>
+        <p class="vr-s">Grave até 1 minuto e meio com a sua voz. ${esc(toName())} ouve no pergaminho, com a música baixinha ao fundo.</p>
         <div class="vr-box" id="vrBox"></div></div>` : ''}
       ${texto ? `${voz ? '<p class="group-label">E a mensagem escrita</p>' : ''}<div class="sugrow">${opts.map((m, i) => `<button class="chip" data-tpl="${i}">${ICON.sparkle}${esc(m.label)}</button>`).join('')}</div>
       <div class="paper"><textarea id="fMsg" aria-label="Sua mensagem" maxlength="1500" placeholder="Escreva aqui a sua mensagem…">${esc(S.message)}</textarea><span class="count" id="msgCount">${S.message.length}/1500</span></div>
@@ -4152,7 +4152,7 @@ function cartaAcessoHTML(c, ehNovo) {
     <p class="ace-ou"><span>ou</span></p>
     <div class="qr-card"><div class="qr" data-qr></div><div><b>Cartão com QR code</b><p>Envie ou imprima. A pessoa que recebe aponta a câmera para o QR code e a carta abre automaticamente no celular dela.</p><button class="btn btn-ghost sm" data-cartao>${ICON.download}Baixar QR code</button></div></div>
     ${(() => { const pg = (c.extras || []).includes('audio') || ((c.L && c.L.ex) || []).includes('audio') || (pedido && pedido.id === c.id && vozPaga()); /* 07/12: voz paga na lista e ainda não gravada: o quadro chama para gravar */
-      return edita && !c.expirada && (pg || vozJaOferecida(c.id)) && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div>${pg ? '' : '<i class="bump-novo">Novidade</i>'}<b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto para ' + esc(L.to) + '.' : 'Grave um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” já emociona.</span>'}</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">${pg ? 'Gravar minha voz' : 'Adicionar minha voz'}</span></button></div></div>` : ''; })()}
+      return edita && !c.expirada && (pg || vozJaOferecida(c.id)) && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div>${pg ? '' : '<i class="bump-novo">Novidade</i>'}<b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto e meio para ' + esc(L.to) + '.' : 'Grave um recado de até 1 minuto. Ele toca no pergaminho de ouro da carta. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” já emociona.</span>'}</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">${pg ? 'Gravar minha voz' : 'Adicionar minha voz'}</span></button></div></div>` : ''; })()}
 `}
   </article>`;
 }
@@ -4769,7 +4769,7 @@ function vozPremiumSheet() {
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <p><i class="bump-novo">Novidade</i></p>
     <h2 class="h2">Que tal ${nome ? esc(nome) + ' ouvir' : 'colocar'} <em>a sua voz</em>?</h2>
-    <p class="vit-txt">Grave um recado de até 1 minuto com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.</p>
+    <p class="vit-txt">Grave um recado de até 1 minuto e meio com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
     <p class="vit-preco">+ ${brl(AUDIO_PREMIUM)}</p>
     <button class="btn btn-primary w vit-sim" id="vpSim">${MIC}Quero gravar o áudio ❤️</button>
@@ -4790,7 +4790,7 @@ function vozOfertaSheet() {
   const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${paga ? 'Falta só a sua voz' : '<i class="bump-novo">Novidade ✨</i>'}</p>
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
-    <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
+    <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto e meio: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
     ${paga ? '' : `<p class="vit-preco">+ ${brl(audioPreco())}</p>`}
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
