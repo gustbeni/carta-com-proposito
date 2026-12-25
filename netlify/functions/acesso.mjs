@@ -24,6 +24,7 @@ const ACESSO_MANUAL = {
   "1c7d39b90a8001b50af1925f0eb105e46b8e2d0542fd7716b6241de723f231aa": ["nSKWyAxqo3hK"], // 22/12: Pix de 28,98 (00h40 Brasília)
   "f06580ebe3d5b9c5935e9f2a32576abfff84df8a9b0215f2b4df882119264387": ["afOzfzNbag9y"], // 23/12: carta do Jadiel (Pix de 35,96, 20/12 11h31 Brasília)
   "ba6d819569e8bea1729a2dedbdfe60782112c64b4cecb29501bf94fc60f4e60a": ["vga9m2DHUPJJ"], // 24/12: carta Premium do Guilherme (Pix de 29,97, 24/12 04h26 Brasília)
+  "fef7839726d84be4c6488057b9141ef8b3bc8008e9a53ba56675220f688c12ba": ["928YEgLB7byK"], // 25/12: Pix de 28,98 (12h06 do dono)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
