@@ -436,6 +436,17 @@ const VERSES = {
   cl3_13: ['Colossenses 3:13', 'Suportai-vos uns aos outros, e perdoai-vos uns aos outros, se alguém tiver queixa contra outro. Como Cristo vos perdoou, assim também fazei.'],
   ef4_2: ['Efésios 4:2-3', 'Com toda humildade e mansidão; com paciência, tolerando uns aos outros em amor. Procurai guardar a unidade do Espírito pelo vínculo da paz.'],
   ef4_32: ['Efésios 4:32', 'Sede benignos uns com os outros, misericordiosos, perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.'],
+  /* 25/12: reconciliação (Bíblia Livre) */
+  is43_18: ['Isaías 43:18-19', 'Não vos lembreis das coisas passadas, nem considereis as antigas. Eis que farei uma coisa nova, agora surgirá.'],
+  co5_17: ['2 Coríntios 5:17', 'Portanto, se alguém está em Cristo, uma nova criatura é; as coisas velhas já passaram, eis que tudo se fez novo.'],
+  pv17_9: ['Provérbios 17:9', 'Quem perdoa a transgressão busca a amizade; mas quem repete o assunto afasta amigos íntimos.'],
+  pv10_12: ['Provérbios 10:12', 'O ódio desperta brigas; mas o amor cobre todas as transgressões.'],
+  rm12_18: ['Romanos 12:18', 'No que for possível de vossa parte, tende paz com todos.'],
+  rm15_7: ['Romanos 15:7', 'Portanto, recebei uns aos outros, assim como também Cristo nos recebeu para a glória de Deus.'],
+  sl147_3: ['Salmos 147:3', 'Ele sara aos de coração partido, e os cura de suas dores.'],
+  sl30_5: ['Salmos 30:5', 'O choro fica pela noite, mas a alegria vem pela manhã.'],
+  ez36_26: ['Ezequiel 36:26', 'E vos darei um novo coração, e porei um novo espírito dentro de vós.'],
+  fp3_13: ['Filipenses 3:13', 'Uma coisa faço: esqueço as coisas que ficam para trás, e avanço para as que estão adiante.'],
   pe4_8: ['1 Pedro 4:8', 'Mas, acima de tudo, tende fervoroso amor uns para com os outros; porque o amor cobrirá uma multidão de pecados.'],
   jo4_19: ['1 João 4:19', 'Nós o amamos, porque ele nos amou primeiro.'],
   jo4_7: ['1 João 4:7', 'Amados, nos amemos uns aos outros; porque o amor é de Deus, e todo aquele que ama é nascido de Deus e conhece a Deus.'],
@@ -510,6 +521,20 @@ const OCCASIONS = {
     { id: 'te_amo', label: 'Só pra dizer te amo', title: 'Só pra dizer que eu te amo', verses: ['jo4_19', 'co13_4', 'ct8_7', 'ct3_4', 'jr31_3', 'co13_13', 'ec4_12', 'ct8_6', 'jo4_7', 'ct4_7'] },
     { id: 'saudade', label: 'Saudade e distância', title: 'Pra encurtar a distância', verses: ['gn31_49', 'rm8_38', 'ct8_7', 'tm1_3', 'fp1_3', 'co13_7', 'ec4_12', 'nm6_24'] },
     { id: 'desculpas', label: 'Pedido de desculpas', title: 'Me perdoa?', verses: ['pe4_8', 'ef4_32', 'cl3_13', 'co13_4', 'ef4_2', 'co13_7', 'lm3_22', 'cl3_14'] },
+    /* 25/12 (pedido do dono): reconciliação. Todas as sugestões (mensagens, orações, motivos do pote e frases do mini filme) falam de recomeço */
+    { id: 'reconciliacao', label: 'Reconciliação', title: 'Vamos recomeçar?', verses: ['is43_18', 'co5_17', 'pe4_8', 'ef4_32', 'cl3_13', 'lm3_22', 'pv17_9', 'pv10_12', 'rm12_18', 'sl147_3', 'sl30_5', 'ez36_26', 'fp3_13', 'co13_7', 'rm15_7'],
+      msgs: [
+        { label: 'Recomeço', text: '{para}, eu sei que nem tudo foi fácil, e eu também errei. Mas, olhando para trás, uma coisa nunca mudou: o que eu sinto por você.\n\nNão quero fingir que nada aconteceu. Quero aprender com tudo o que vivemos e recomeçar, desta vez com mais paciência, mais cuidado e Deus no centro. Você aceita escrever um novo capítulo comigo?' },
+        { label: 'Com fé', text: '{para}, eu orei muito antes de escrever esta carta. Pedi a Deus que cuidasse do meu coração e do seu, e que nos mostrasse o caminho de volta um para o outro.\n\nAprendi que o amor de verdade sabe perdoar e recomeçar. Eu quero lutar por nós. Que Ele restaure o que foi quebrado e faça de nós algo ainda mais forte.' },
+        { label: 'Curtinha', text: '{para}, o nosso amor vale mais do que qualquer orgulho. Eu ainda escolho você. Vamos recomeçar?' }
+      ],
+      prayers: [
+        'Senhor, coloco a nossa história nas Tuas mãos. Cura as feridas, tira todo orgulho e mágoa, e ensina a gente a perdoar como Tu nos perdoas. Restaura o nosso amor e faz de nós algo novo. Em nome de Jesus, amém.',
+        'Pai, Tu és o Deus que faz novas todas as coisas. Renova o meu coração e o coração de {para}, e que o nosso recomeço seja firme em Ti, com paciência, verdade e amor. Em nome de Jesus, amém.',
+        'Deus, obrigado porque o Teu amor não desiste da gente. Dá sabedoria para os nossos passos, paz para as nossas conversas e força para recomeçar juntos. Em nome de Jesus, amém.'
+      ],
+      reasons: ['Porque o nosso amor vale mais que o meu orgulho', 'Porque eu errei e quero fazer diferente', 'Porque sinto falta da sua risada', 'Porque ainda quero construir uma vida com você', 'Porque o perdão de Deus me ensina a recomeçar', 'Porque sem você meus dias ficaram vazios', 'Porque nossa história merece um novo capítulo', 'Porque aprendi com os meus erros', 'Porque ainda oro por nós todos os dias', 'Porque quero ser melhor para você', 'Porque seu abraço ainda é o meu lugar seguro', 'Porque o amor de verdade sabe recomeçar', 'Porque quero cuidar do seu coração de novo', 'Porque você ainda é a minha escolha', 'Porque Deus pode restaurar o que foi quebrado'],
+      frases: ['Tudo começou com um olhar…', 'Vivemos tanta coisa juntos', 'Nem todo dia foi fácil…', 'Mas o amor ainda está aqui', 'Deus faz novas todas as coisas', 'O amor tudo suporta, tudo espera', 'Vamos escrever um novo capítulo?'] },
     { id: 'pedido_namoro', label: 'Pedido de namoro', title: 'Tenho uma pergunta pra você', ask: 'você aceita namorar comigo?', verses: ['sl37_4', 'jo4_18', 'ct3_4', 'ec4_9', 'rm8_28', 'jr29_11', 'co13_4', 'ec3_11', 'ec4_12'],
       copy: { dateH: 'Desde quando vocês se <em>conhecem</em>?', dateLabel: 'Nos conhecemos em', since: 'Nos conhecemos em', big: 'dias desde que te conheci', rows: [['weeks', 'semanas de conversa'], ['hours', 'horas pensando em você']], numbersLabel: 'Nossa história até aqui' } },
     { id: 'pedido_noivado', label: 'Pedido de noivado', title: 'Tenho uma pergunta pra você', ask: 'você aceita casar comigo?', verses: ['rt1_16', 'ct8_6', 'mt19_6', 'ec4_12', 'sl37_4', 'gn2_24', 'ct8_7', 'sl127_1', 'co13_7'] }
@@ -632,6 +657,7 @@ const NATAL_MSG = {
   filhos: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pelo presente que é a sua vida.\n\nQue o Menino Jesus guarde o seu coração, guie os seus passos e te mostre todos os dias o quanto você é amado por Deus e por mim.' }
 };
 function messageOptions(r, occId) {
+  if (OCC[occId] && OCC[occId].msgs && !(typeof S !== 'undefined' && S.plano === 'natal')) return OCC[occId].msgs; /* 25/12: ocasião com mensagens próprias (reconciliação) */
   if (typeof S !== 'undefined' && S.plano === 'natal' && NATAL_MSG[r] && !OCC_MESSAGES[occId] || (typeof S !== 'undefined' && S.plano === 'natal' && r === 'amor')) { const n = NATAL_MSG[r]; return [n, ...(MESSAGES[r] || MESSAGES.amor).filter(m => m.label !== n.label)].slice(0, 3); }
   const base = MESSAGES[r] || MESSAGES.amor, o = OCC_MESSAGES[occId];
   if (!o) return base;
@@ -661,6 +687,9 @@ const PRAYERS = {
   ]
 };
 
+/* 25/12: ocasião com orações próprias (reconciliação) */
+const oracoesDe = (r, occ) => (occ && occ.prayers) || PRAYERS[r] || PRAYERS.amor;
+
 const REASONS = {
   amor: ['Seu sorriso logo cedo', 'O jeito que você ora por nós', 'Seu abraço que acalma', 'Sua paciência comigo', 'Como você me faz rir', 'Sua fé que me inspira', 'O jeito que você cuida de mim', 'Seu coração generoso', 'Nossos planos juntos', 'Você me faz querer ser melhor'],
   amigo: ['Suas orações por mim', 'Seu ombro amigo', 'Suas risadas', 'Seus conselhos sinceros', 'Você nunca desiste de mim', 'Sua fé que me inspira', 'Estar comigo nos dias difíceis', 'Seu coração generoso'],
@@ -672,7 +701,7 @@ const REASONS = {
 };
 
 /* 20/12: motivos prontos da ocasião (mãe ou pai têm os seus) */
-const motivosDe = (r, occ) => REASONS[(occ && occ.parent) || r] || REASONS[r] || REASONS.amor;
+const motivosDe = (r, occ) => (occ && occ.reasons) || REASONS[(occ && occ.parent) || r] || REASONS[r] || REASONS.amor;
 const THEMES = [
   { id: 'rosa', label: 'Vinho', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'dourado', label: 'Púrpura', bg1: '#53164C', bg2: '#24092A', bg3: '#8A2E7A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
@@ -1625,7 +1654,7 @@ function resolveLetter(src) {
   const reasons = src.reasons && src.reasons.length ? src.reasons : motivosDe(r, occ).slice(0, 5);
   let prayer = null;
   if (src.prayer === 3) prayer = (src.prayerCustom || '').trim() || null;
-  else if (src.prayer !== -1) prayer = fill(PRAYERS[r][src.prayer || 0], names);
+  else if (src.prayer !== -1) prayer = fill(oracoesDe(r, occ)[src.prayer || 0], names);
   return {
     r, occ, C, to, from, title: occ.title,
     verses: ids.map(id => ({ id, ref: VERSES[id][0], t: VERSES[id][1] })),
@@ -2457,7 +2486,7 @@ function filmCardHTML(L) {
 /* abre o filme em tela cheia: fotos com movimento, transições, frases, música e a tela final */
 function playFilm(host, L, onEnd) {
   /* 24/12: no filme as fotos vêm do Cloudinary já no tamanho da tela (até 1080 px, mais leves), para o iPhone não ficar sem memória */
-  const fotos = L.film.map(u => typeof u === 'string' && u.includes('res.cloudinary.com/') && u.includes('/image/upload/v') ? u.replace('/image/upload/', '/image/upload/w_1080,h_1080,c_limit,q_auto/') : u), frases = FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
+  const fotos = L.film.map(u => typeof u === 'string' && u.includes('res.cloudinary.com/') && u.includes('/image/upload/v') ? u.replace('/image/upload/', '/image/upload/w_1080,h_1080,c_limit,q_auto/') : u), frases = (L.occ && L.occ.frases) || FRASES_FILME[L.r === 'amor' ? 'amor' : L.r === 'pais' ? 'pais' : 'outro'], trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
   const o = document.createElement('div'); o.className = 'film'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Mini filme');
   o.innerHTML = `<div class="fm-stage"></div><i class="fm-bar t"></i><i class="fm-bar b"></i>
     <div class="fm-title"><span>Um filme de ${esc(L.from)} para</span><b class="gold-t shine"${nk(L.to, 14)}>${esc(L.to)}</b></div>
@@ -2630,7 +2659,7 @@ function letterHTML(L, mode, opt = {}) {
   const n = L.reasons.length;
   if (!estN) h += sec('s-jar', '', 'jar', `<p class="l-label">O pote dos motivos</p><h3 class="l-h gold-t">${esc(C.jarH)}</h3><p class="l-sub">Toque no pote e tire um bilhete.</p>
     <div class="jar-wrap"><button class="jar" aria-label="Tirar um bilhete do pote">${jarSVG(n)}</button>
-    ${n <= 14 ? `<div class="jar-prog" aria-hidden="true">${'<i></i>'.repeat(n)}</div>` : ''}
+    ${n <= 15 ? `<div class="jar-prog" aria-hidden="true">${'<i></i>'.repeat(n)}</div>` : ''}
     <p class="jar-hint"><b>0</b> de ${n} bilhetes lidos</p>
     ${full ? '' : '<div class="slip" hidden aria-live="polite"><p></p><span class="slip-n"></span></div>'}
     ${full ? '<p class="gate-note">Leia todos os bilhetes para continuar a carta</p>' : ''}${SKIP}</div>`);
@@ -3258,7 +3287,7 @@ function savePhoto(i) {
 }
 const toName = () => (S.to || '').trim() || copyFor(S.recipient || 'amor', OCC[S.occasion]).toFallback;
 /* 26/11: ordem e cores das ocasiões só na tela de escolha (a ordem de OCCASIONS fica igual, porque o [0] é o padrão das cartas antigas) */
-const OCC_ORDEM = { amor: ['te_amo', 'desculpas', 'saudade', 'pedido_namoro'] }; /* 28/11: desculpas ao lado do te amo */
+const OCC_ORDEM = { amor: ['te_amo', 'desculpas', 'reconciliacao', 'saudade', 'pedido_namoro'] }; /* 25/12: reconciliação ao lado das desculpas */ /* 28/11: desculpas ao lado do te amo */
 const OCC_COR = {}; /* 28/11: todas na mesma cor (de 26/11 a 28/11: te_amo ouro, saudade azul, desculpas amarelo, pedido_namoro vermelho) */
 const OCC_EMO = {}; /* 22/12 (pedido do dono): saíram o coração e o choro (eram te_amo ['❤️','pulsa'] e desculpas ['😭','chora']) */ /* emoji animado no fim do texto (28/11) */
 /* 26/11: fora da tela de escolha (continuam valendo nas cartas que já usam) */
@@ -3531,15 +3560,15 @@ const VIEWS = {
       <p class="sub">Cada motivo vira um bilhetinho no pote. Na carta, ${esc(toName())} tira um de cada vez.</p>
       <div class="add-row"><input class="input" id="fReason" maxlength="70" autocomplete="off" enterkeyhint="done" placeholder="Escreva um motivo"><button class="btn btn-dark" id="addReason">Adicionar</button></div>
       <div class="notes" id="notes">${S.reasons.map((x, i) => `<span class="note"><span>${esc(x)}</span><button data-rmr="${i}" aria-label="Remover motivo">${ICON.x}</button></span>`).join('')}</div>
-      ${sugs.length && S.reasons.length < 12 ? `<p class="group-label">Toque para adicionar</p><div class="mot-area"><div class="sugs mot-sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>${potePasso()}</div>` : `<div class="mot-area so">${potePasso()}</div>`}
-      <p class="hint">${S.reasons.length ? `${S.reasons.length} de 12 bilhetes no pote.` : 'Se pular, colocamos 5 motivos lindos no pote.'}</p>`;
+      ${sugs.length && S.reasons.length < 15 ? `<p class="group-label">Toque para adicionar</p><div class="mot-area"><div class="sugs mot-sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>${potePasso()}</div>` : `<div class="mot-area so">${potePasso()}</div>`}
+      <p class="hint">${S.reasons.length ? `${S.reasons.length} de 15 bilhetes no pote.` : 'Se pular, colocamos 5 motivos lindos no pote.'}</p>`;
   },
   oracao() {
     const C = copyFor(S.recipient, curOcc()), names = { to: toName(), from: S.from || 'Você' };
     return `<h1 class="h1" tabindex="-1">${fill(C.prayH, { to: esc(toName()), from: '' })}</h1>
       <p class="sub">Ela aparece no fim da carta, com um botão de amém.</p>
       <div class="stack">
-        ${PRAYERS[S.recipient].map((p, i) => `<button class="pcard" data-p="${i}" aria-pressed="${S.prayer === i}"><span class="radio"></span><span>${esc(fill(p, names))}</span></button>`).join('')}
+        ${oracoesDe(S.recipient, curOcc()).map((p, i) => `<button class="pcard" data-p="${i}" aria-pressed="${S.prayer === i}"><span class="radio"></span><span>${esc(fill(p, names))}</span></button>`).join('')}
         <button class="pcard plain" data-p="3" aria-pressed="${S.prayer === 3}"><span class="radio"></span><span><b>Escrever a minha</b></span></button>
         ${S.prayer === 3 ? `<div class="paper sm"><textarea id="fPrayer" maxlength="420" placeholder="Senhor, …">${esc(S.prayerCustom)}</textarea></div>` : ''}
         <button class="pcard plain" data-p="-1" aria-pressed="${S.prayer === -1}"><span class="radio"></span><span><b>Sem oração</b></span></button>
@@ -3824,11 +3853,11 @@ const BIND = {
   motivos(el) {
     const inp = $('#fReason', el);
     const add = (txt, de) => {
-      const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= 12) { toast('O pote já está cheio: são até 12 bilhetes.'); return; }
+      const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= 15) { toast('O pote já está cheio: são até 15 bilhetes.'); return; }
       if (S.reasons.includes(t)) return;
       if (de === inp) inp.value = '';
       /* 04/12: o bilhete voa até o pote e só depois entra na lista */
-      voaProPote(de, t, () => { if (!S.reasons.includes(t) && S.reasons.length < 12) S.reasons.push(t); save(); rerender(de === inp); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); poteRecebe(); });
+      voaProPote(de, t, () => { if (!S.reasons.includes(t) && S.reasons.length < 15) S.reasons.push(t); save(); rerender(de === inp); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); poteRecebe(); });
     };
     $('#addReason', el).addEventListener('click', () => add(inp.value, inp));
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(inp.value, inp); } });
@@ -4296,7 +4325,7 @@ function rascunhoDoServidor(P, plano, extras) {
   const txt = (x, n) => typeof x === 'string' ? x.normalize('NFC').slice(0, n) : '';
   const names = { to: txt(P.p, 100), from: txt(P.d, 100) };
   let prayer = -1, prayerCustom = '';
-  if (P.ora) { const k = PRAYERS[r].findIndex(t => fill(t, names) === P.ora); if (k >= 0 && k < 3) prayer = k; else { prayer = 3; prayerCustom = txt(P.ora, 800); } }
+  if (P.ora) { const k = oracoesDe(r, OCC[P.oc]).findIndex(t => fill(t, names) === P.ora); if (k >= 0 && k < 3) prayer = k; else { prayer = 3; prayerCustom = txt(P.ora, 800); } }
   const mus = infoMusica(P.ml);
   const campos = {
     recipient: r, occasion: OCC[P.oc] ? P.oc : OCCASIONS[r][0].id, to: names.to, from: names.from, date: txt(P.dt, 10),
