@@ -4790,7 +4790,7 @@ function vozOfertaSheet() {
   const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${paga ? 'Falta só a sua voz' : '<i class="bump-novo">Novidade ✨</i>'}</p>
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
-    <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto e meio: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
+    <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto e meio: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto e meio. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
     ${paga ? '' : `<p class="vit-preco">+ ${brl(audioPreco())}</p>`}
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
