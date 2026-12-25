@@ -114,6 +114,8 @@ export function enderecoSite(req) {
 
 // confere se a carta tem um formato razoável e não é grande demais.
 // O que é do Premium (mais polaroides e o mini filme) só fica se o pedido for Premium ou tiver o adicional.
+// 25/12: vozes novas ficam no próprio site (/f/<id>), o Cloudinary foi desativado
+const VOZ_SITE = /^https:\/\/cartacomproposito\.com\.br\/f\/[A-Za-z0-9]{12,40}\.(webm|m4a|mp4|ogg|wav|mp3|aac)$/;
 export function limparCarta(c, plano, extras = []) {
   if (!c || typeof c !== "object" || Array.isArray(c)) return null;
   if (!Array.isArray(c.v) || !c.v.length || typeof c.p !== "string" || !c.p.trim()) return null;
@@ -131,7 +133,7 @@ export function limparCarta(c, plano, extras = []) {
   // cabine de fotos (16/11): até 4 fotos só dela
   if (!natal && (premium || ex.includes("cabine")) && Array.isArray(limpa.cb)) limpa.cb = limpa.cb.slice(0, 4); else delete limpa.cb;
   // mensagem em áudio (06/12): só o endereço do Cloudinary da conta, e só se o pedido comprou o áudio
-  if (!(ex.includes("audio") && typeof limpa.au === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(limpa.au))) delete limpa.au;
+  if (!(ex.includes("audio") && typeof limpa.au === "string" && (/^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(limpa.au) || VOZ_SITE.test(limpa.au)))) delete limpa.au;
   return limpa;
 }
 
@@ -260,7 +262,7 @@ export async function confirmarRenovacao(id, reg) {
 // Pix separado de 3,99 (era 4,99 até 07/12), com external_reference "<id>_voz". A carta com o áudio fica guardada em reg.vozPendente;
 // quando o Pix cai, o pedido ganha o "audio" e a carta passa a ter a voz.
 export const refVoz = id => id + "_voz"; // o Mercado Pago não aceita ponto na referência
-export const audioValido = u => typeof u === "string" && /^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u);
+export const audioValido = u => typeof u === "string" && (/^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(u) || VOZ_SITE.test(u));
 export async function confirmarVoz(id, reg) {
   if (!reg || !reg.pago) return false;
   if (temRecurso(reg, "audio")) return true;
