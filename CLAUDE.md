@@ -39,7 +39,7 @@ Site em **https://cartacomproposito.com.br** desde 22/11 (Registro.br, no CPF do
 | `netlify/desligado/lembrete.mjs` | Lembrete por e-mail de Pix não pago (desligado para não gastar créditos) |
 | `rascunhos/` | Coisas fora do site (ex.: carta de Natal, ainda não usada) |
 
-Cartas no Netlify Blobs, store `cartas`, chave `c/<id>`. Fotos no Cloudinary (`kmd9kglx`, preset `carta_com_proposito`). Carta nova tem `x: 2` (`cartaParaServidor` / `cartaDoServidor`); legendas até 100 letras (NFC).
+Cartas no Netlify Blobs, store `cartas`, chave `c/<id>`. Fotos, vozes e cartão de presente **novos desde 25/12 no próprio Netlify** (função `foto`: `POST /api/foto` → Blobs store `fotos`; `GET /f/<id>.<ext>` com cache eterno; carta guarda `f/<id>.jpg`, `fotoUrl`). As antigas seguem no Cloudinary (`kmd9kglx`, preset `carta_com_proposito`; conta desativada em 25/12 por passar do limite grátis, dono assinou o Small PAYG só para manter as antigas no ar: não mandar nada novo para lá). Carta nova tem `x: 2` (`cartaParaServidor` / `cartaDoServidor`); legendas até 100 letras (NFC).
 
 ## Pacotes e adicionais (hoje)
 
