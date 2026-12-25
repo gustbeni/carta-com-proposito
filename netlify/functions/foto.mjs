@@ -36,6 +36,11 @@ export default async req => {
     return json({ u: `f/${id}.${ext}` });
   }
   if (req.method !== "GET" && req.method !== "HEAD") return json({ erro: "metodo" }, 405);
+  if (url.pathname === "/api/foto" && url.searchParams.get("migracao")) { /* andamento da cópia do Cloudinary (migrar-background) */
+    const { createHash } = await import("node:crypto");
+    if (createHash("sha256").update(url.searchParams.get("migracao")).digest("hex") !== "4158dea3b8190c88c79d01f489219a9dcce772189dcfc65752b5f5ca51b0298d") return json({ erro: "chave" }, 403);
+    return json((await loja().get("_migracao", { type: "json" })) || {});
+  }
   const m = url.pathname.match(/^\/f\/([A-Za-z0-9]{12,40})\.([a-z0-9]{2,4})$/);
   if (!m || !TIPOS[m[2]]) return new Response("não achei", { status: 404 });
   const dado = await loja().get(m[1], { type: "arrayBuffer" });

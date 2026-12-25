@@ -1850,7 +1850,7 @@ function scrollHTML(text, full, aberto) {
 /* ===== 12/12: som gravado da abertura (pedido do dono): Premium = versão 3, Padrão = versão 1 (ElevenLabs, no Cloudinary).
    Começa no toque do selo (o celular só deixa tocar dentro do toque) e a música da carta abaixa enquanto ele toca.
    Se o arquivo ainda não carregou (internet lenta) ou o celular recusar, ficam os sons feitos pelo site. ===== */
-const ABERTURA_SOM = { premium: 'https://res.cloudinary.com/kmd9kglx/video/upload/v1797117084/site/abertura_premium_3.mp3', padrao: 'https://res.cloudinary.com/kmd9kglx/video/upload/v1797117083/site/abertura_premium_1.mp3' };
+const ABERTURA_SOM = { premium: SITE_F + 'f/AberturaPremium3.mp3', padrao: SITE_F + 'f/AberturaPadrao01.mp3' }; /* 25/12: copiados do Cloudinary para o site (antes res.cloudinary.com/kmd9kglx/video/upload/v1797117084/site/abertura_premium_3.mp3 e v1797117083/site/abertura_premium_1.mp3) */
 const AbSom = {
   a: null, tocando: false,
   preparar(premium) {
