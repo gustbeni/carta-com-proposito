@@ -1941,7 +1941,11 @@ function previaVoz() {
 }
 /* gravador do passo "Mensagem" (quem compra) */
 /* 25/12: tipo do arquivo pelo nome, quando o celular não diz (ex.: áudio do WhatsApp .opus) */
-const TIPO_AUDIO = { wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', opus: 'audio/ogg', oga: 'audio/ogg', webm: 'audio/webm', mp4: 'video/mp4', mov: 'video/quicktime' };
+/* 25/12 (pedido do dono): todo tipo de áudio. O celular abre quase todos e o site transforma em WAV (toca em qualquer aparelho);
+   o que ele não abrir sobe como veio só se for um formato que todo celular toca */
+const ACEITA_AUDIO = 'audio/*,video/*,.mp3,.m4a,.m4b,.aac,.wav,.wave,.ogg,.oga,.opus,.webm,.weba,.flac,.aif,.aiff,.aifc,.caf,.amr,.awb,.3gp,.3ga,.3gpp,.wma,.mka,.mp2,.mpga,.mp4,.mov,.m4v,.mkv,.avi,.wmv';
+const AUDIO_CRU = /^(mp3|m4a|m4b|aac|mp4|m4v|mov|wav|wave)$/;
+const TIPO_AUDIO = { wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', opus: 'audio/ogg', oga: 'audio/ogg', webm: 'audio/webm', mp4: 'video/mp4', mov: 'video/quicktime', m4b: 'audio/mp4', m4v: 'video/mp4', wave: 'audio/wav' };
 const Gravador = {
   box: null, rec: null, stream: null, partes: [], t0: 0, timer: null, estado: 'parado', localUrl: '', erro: '', semMic: false, prog: 0,
   /* 18/12: dentro do Instagram/Facebook o microfone fica bloqueado para sites, mesmo com o celular permitindo.
@@ -1964,7 +1968,7 @@ const Gravador = {
       b.innerHTML = `<div class="vr-pronto"><p class="vr-ok">${ICON.checkc}<span>Áudio gravado</span></p>
         <audio controls preload="metadata" src="${esc(this.localUrl || vozUrl(S.au))}"></audio>
         <button type="button" class="btn btn-primary w vr-ver" id="vrVer">${ICON.eye}Ver como fica na carta</button>
-        <div class="vr-acoes"><button type="button" class="btn btn-ghost sm" id="vrDeNovo">${MIC}Gravar de novo</button><button type="button" class="link" id="vrTira">Tirar o áudio</button></div><label class="link vr-arq"><span aria-hidden="true">📁</span>Enviar outro áudio do celular<input type="file" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac" class="vrArqCel"></label></div>`;
+        <div class="vr-acoes"><button type="button" class="btn btn-ghost sm" id="vrDeNovo">${MIC}Gravar de novo</button><button type="button" class="link" id="vrTira">Tirar o áudio</button></div><label class="link vr-arq"><span aria-hidden="true">📁</span>Enviar outro áudio do celular<input type="file" accept="${ACEITA_AUDIO}" class="vrArqCel"></label></div>`;
       b.querySelector('#vrDeNovo').addEventListener('click', () => { if (!this.semMic) return this.comecar(); const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.setAttribute('capture', 'user'); i.addEventListener('change', () => { const f = i.files && i.files[0]; if (f) this.usarArquivo(f); }); i.click(); }); /* 18/12: quem grava pela câmera grava de novo pela câmera */
       b.querySelector('#vrVer').addEventListener('click', () => { etapa('voz-previa'); try { b.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} previaVoz(); });
       b.querySelector('#vrTira').addEventListener('click', () => { S.au = ''; this.localUrl = ''; save(); etapa('audio-tirou'); this.pintar(); refreshBar(); });
@@ -1978,7 +1982,7 @@ const Gravador = {
         <ol class="vr-cam-passos"><li>Toque no botão e grave um vídeo falando com ${to} (até 1 minuto e meio).</li><li>Pode apontar a câmera para onde quiser: a imagem não vai.</li><li>Toque em <b>Usar vídeo</b>. Pronto!</li></ol>
         ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
         ${this.negado && app ? `<p class="vr-negado">${/iPhone|iPad/i.test(navigator.userAgent) ? `Se preferir o microfone: abra os <b>Ajustes</b> do iPhone, toque em <b>${app}</b> e ligue o <b>Microfone</b>. Depois volte aqui e toque em “Tentar pelo microfone de novo”.` : `Se preferir o microfone: toque nos <b>três pontinhos</b> lá em cima e em <b>Abrir no navegador</b>. Lá você começa a carta de novo.`}</p>` : ''}
-        <label class="link vr-arq"><span aria-hidden="true">📁</span>Ou envie um áudio já gravado<input type="file" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac" class="vrArqCel"></label>
+        <label class="link vr-arq"><span aria-hidden="true">📁</span>Ou envie um áudio já gravado<input type="file" accept="${ACEITA_AUDIO}" class="vrArqCel"></label>
         <button type="button" class="link vr-mic-de-novo" id="vrGo">Tentar pelo microfone de novo</button>
         <small class="vr-cam-dica">Se o celular perguntar, toque em <b>Permitir</b>.</small>
         ${S.auModo === 'gravar' ? '<button type="button" class="link vr-mic-de-novo" id="vrEscrever">Prefiro escrever a mensagem</button>' : ''}</div>`;
@@ -1991,7 +1995,7 @@ const Gravador = {
     }
     b.innerHTML = `<button type="button" class="vr-grava" id="vrGo"><span class="vr-mic">${MIC}</span><span><b>Toque para gravar</b><small>Fale com calma, como se ${to} estivesse do seu lado</small></span></button>
       ${this.erro ? `<p class="vr-erro">${this.erro}</p>` : ''}
-      <label class="link vr-arq"><span aria-hidden="true">📁</span>Ou envie um áudio já gravado<input type="file" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac" class="vrArqCel"></label>`;
+      <label class="link vr-arq"><span aria-hidden="true">📁</span>Ou envie um áudio já gravado<input type="file" accept="${ACEITA_AUDIO}" class="vrArqCel"></label>`;
     b.querySelector('#vrGo').addEventListener('click', () => this.comecar());
     this.ligarArq(b);
   },
@@ -2041,7 +2045,10 @@ const Gravador = {
     const AC = window.AudioContext || window.webkitAudioContext, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC || !OAC) return null;
     const ab = await arq.arrayBuffer(); const ac = new AC();
     try {
-      const buf = await new Promise((ok, nao) => { const p = ac.decodeAudioData(ab, ok, nao); if (p && p.then) p.then(ok, nao); });
+      let buf = await new Promise((ok, nao) => { const p = ac.decodeAudioData(ab, ok, nao); if (p && p.then) p.then(ok, nao); }).catch(() => null);
+      /* 25/12: áudio do WhatsApp (.opus/.ogg) em celular que não abre esse formato (iPhone mais antigo): um decodificador leve (115 KB), baixado só nessa hora */
+      if (!buf && (/^(opus|ogg|oga)$/i.test((arq.name || '').split('.').pop() || '') || /ogg|opus/i.test(arq.type || ''))) buf = await this.abrirOpus(arq, ac).catch(() => null);
+      if (!buf) return null;
       const taxa = 22050, dur = Math.min(buf.duration, AUDIO_MAX), n = Math.max(1, Math.floor(dur * taxa));
       const off = new OAC(1, n, taxa), src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start(0);
       const r = await new Promise((ok, nao) => { off.oncomplete = e => ok(e.renderedBuffer); const p = off.startRendering(); if (p && p.then) p.then(ok, nao); });
@@ -2053,10 +2060,23 @@ const Gravador = {
       return { blob: new Blob([out], { type: 'audio/wav' }), seg: dur };
     } finally { try { ac.close(); } catch (e) {} }
   },
+  carregarOpus() {
+    return this._opus || (this._opus = new Promise((ok, nao) => { const sc = document.createElement('script'); sc.src = '/vendor/ogg-opus-decoder.min.js'; sc.charset = 'UTF-8'; sc.onload = () => ok(window['ogg-opus-decoder']); sc.onerror = () => { this._opus = null; nao(new Error('opus')); }; document.head.appendChild(sc); }));
+  },
+  async abrirOpus(arq, ac) {
+    const lib = await this.carregarOpus(), dec = new lib.OggOpusDecoder(); await dec.ready;
+    try {
+      const r = await dec.decodeFile(new Uint8Array(await arq.arrayBuffer()));
+      if (!r || !r.samplesDecoded || !r.channelData || !r.channelData.length) return null;
+      const n = Math.min(r.samplesDecoded, Math.ceil((AUDIO_MAX + 1) * r.sampleRate)), b = ac.createBuffer(r.channelData.length, n, r.sampleRate);
+      r.channelData.forEach((c, i) => b.getChannelData(i).set(c.subarray(0, n)));
+      return b;
+    } finally { try { dec.free(); } catch (e) {} }
+  },
   enviar(blob, nome) {
     return new Promise(ok => {
       try {
-        const x = new XMLHttpRequest(); x.open('POST', API + '/foto'); x.setRequestHeader('Content-Type', blob.type || TIPO_AUDIO[(nome.split('.').pop() || '').toLowerCase()] || 'video/mp4'); /* 25/12: no próprio site */
+        const x = new XMLHttpRequest(); x.open('POST', API + '/foto'); x.setRequestHeader('Content-Type', TIPO_AUDIO[(nome.split('.').pop() || '').toLowerCase()] || blob.type || 'video/mp4'); /* 25/12: no próprio site */
         x.upload.onprogress = e => { if (e.lengthComputable) { const p = Math.round(e.loaded / e.total * 100); if (p !== this.prog) { this.prog = p; this.pintar(); } } };
         x.onload = () => { try { const u = x.status < 300 ? JSON.parse(x.responseText).u || '' : ''; ok(/^f\//.test(u) ? SITE_F + u : ''); } catch (e) { ok(''); } };
         x.onerror = x.ontimeout = () => ok(''); x.timeout = 180000; x.send(blob); /* 25/12: corrigido (mandava fd, que não existe mais) */
@@ -2067,9 +2087,11 @@ const Gravador = {
     this.erro = ''; this.estado = 'salvando'; this.prog = 0; this.pintar(); refreshBar(); etapa(doCelular ? 'audio-arquivo' : 'audio-camera');
     try { Music.stop(); } catch (e) {}
     let ex = null; try { ex = await this.extrair(arq); } catch (e) { ex = null; }
+    const extA = ((arq.name || '').split('.').pop() || '').toLowerCase();
+    if (!ex && doCelular && !AUDIO_CRU.test(extA) && !/^(audio\/(mpeg|mp3|mp4|x-m4a|aac|wav|x-wav)|video\/(mp4|quicktime))$/.test(arq.type || '')) { this.estado = 'parado'; this.erro = 'Este celular não conseguiu abrir esse tipo de áudio' + (extA ? ' (.' + esc(extA.slice(0, 5)) + ')' : '') + '. Tente outro arquivo (MP3 ou M4A funcionam sempre) ou grave aqui pelo microfone.'; etapa('audio-arquivo-formato-' + (extA || 'x').replace(/[^a-z0-9]/g, '').slice(0, 5)); this.pintar(); return refreshBar(); }
     if (!ex && arq.size > 5.4e6) { this.estado = 'parado'; this.erro = 'Esse arquivo é grande demais. Envie um áudio de até 1 minuto e meio.'; etapa('audio-arquivo-grande'); this.pintar(); return refreshBar(); }
     if (ex && ex.seg < 1.5) { this.estado = 'parado'; this.erro = 'O áudio ficou curtinho demais. Toque e grave de novo.'; this.pintar(); return refreshBar(); }
-    const blob = ex ? ex.blob : arq, nome = ex ? 'voz.wav' : 'voz.' + ((arq.name || '').split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
+    const blob = ex ? ex.blob : arq, nome = ex ? 'voz.wav' : 'voz.' + (extA || 'mp4').replace(/[^a-z0-9]/g, '').slice(0, 5);
     let url = ''; for (let tent = 0; tent < 3 && !url; tent++) { url = await this.enviar(blob, nome); if (!url) await new Promise(r => setTimeout(r, 1200)); }
     this.estado = 'parado'; this.prog = 0;
     if (!audioOk(url)) { this.erro = 'Não conseguimos salvar a sua voz (internet fraca?). Toque e grave de novo.'; etapa('audio-erro-upload'); this.pintar(); return refreshBar(); }

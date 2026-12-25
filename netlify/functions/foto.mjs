@@ -12,12 +12,12 @@ const extDe = tipo => {
   if (t === "image/png") return "png";
   if (t === "image/webp") return "webp";
   if (t === "audio/webm" || t === "video/webm") return "webm";
-  if (t === "audio/mp4" || t === "audio/x-m4a" || t === "audio/m4a") return "m4a";
-  if (t === "video/mp4" || t === "video/quicktime") return "mp4";
+  if (t === "audio/mp4" || t === "audio/x-m4a" || t === "audio/m4a" || t === "audio/mp4a-latm" || t === "audio/x-m4b") return "m4a";
+  if (t === "video/mp4" || t === "video/quicktime" || t === "video/x-m4v") return "mp4";
   if (t === "audio/ogg" || t === "video/ogg" || t === "audio/opus") return "ogg";
-  if (t === "audio/wav" || t === "audio/x-wav" || t === "audio/wave") return "wav";
-  if (t === "audio/mpeg" || t === "audio/mp3") return "mp3";
-  if (t === "audio/aac") return "aac";
+  if (t === "audio/wav" || t === "audio/x-wav" || t === "audio/wave" || t === "audio/vnd.wave") return "wav";
+  if (t === "audio/mpeg" || t === "audio/mp3" || t === "audio/x-mpeg" || t === "audio/x-mp3") return "mp3";
+  if (t === "audio/aac" || t === "audio/x-aac" || t === "audio/aacp") return "aac";
   return "";
 };
 const novoId = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", b = crypto.getRandomValues(new Uint8Array(20)); return Array.from(b, x => a[x % a.length]).join(""); };
