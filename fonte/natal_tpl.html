@@ -1779,6 +1779,8 @@ body::before{background:#2A0309}
 .nt-perg{position:relative;width:min(100%,380px);padding:64px 34px 58px;border-radius:4px;text-align:left;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 60%) -200% 0/200% 100% no-repeat,linear-gradient(160deg,#FFF6D2 0%,#FBE29A 45%,#F3C861 100%);box-shadow:0 18px 40px -14px rgba(0,0,0,.75),inset 0 0 0 2px #E7AE2A,inset 0 0 0 7px #FFF3C4,inset 0 0 0 8.5px #C98806;animation:folha 5s ease-in-out infinite}
 @keyframes folha{0%,60%{background-position:-200% 0,0 0}100%{background-position:200% 0,0 0}}
 .nt-tinta{margin:0;font:500 21px/1.55 var(--f-ink);color:#2A0A10;text-shadow:0 0 1px rgba(201,136,6,.5)}
+.nt-tinta.medio{font-size:19px}
+.nt-tinta.longo{font-size:17.5px;line-height:1.5}
 .nt-tinta::first-letter{font-size:2.2em;line-height:.8;color:#B87400;text-shadow:0 1px 0 #FFF3C4}
 .nt-tinta .ltr{opacity:0;transition:opacity .08s linear}
 .nt-tinta .ltr.v{opacity:1}
@@ -3488,7 +3490,7 @@ Trilha.montar();
   const qs = document.querySelectorAll('.ar3-q');
   if (!N.arv.length) { const a = $('ar3'); if (a) a.closest('section').remove(); }
   else qs.forEach((q, i) => { const f = N.arv[i]; q.dataset.legenda = f.c; q.setAttribute('aria-label', 'Ver foto: ' + f.c); q.querySelector('img').src = f.u; });
-  $('tinta').textContent = N.mensagem;
+  $('tinta').textContent = N.mensagem; if (N.mensagem.length > 900) $('tinta').classList.add('longo'); else if (N.mensagem.length > 600) $('tinta').classList.add('medio'); /* 25/12: mensagem de até 1500 letras */
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
   /* 21/12 (rascunho): com o álbum de Natal ele entra no lugar da caixa de presente; sem ele a caixa continua */
   if (N.album && N.fotos.length) { const c = $('caixa'); if (c) c.closest('section').remove(); }

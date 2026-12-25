@@ -1839,7 +1839,7 @@ function scrollHTML(text, full, aberto) {
     <div class="rod" aria-hidden="true"><i class="fin l"></i><i class="fin r"></i></div>
     <div class="parch-wrap"><div class="parch"><div class="parch-in">
       <div class="orla" aria-hidden="true"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><i class="md t"></i><i class="md b"></i><i class="md l"></i><i class="md r"></i></div>
-      <div class="parch-txt"><p class="ghost" aria-hidden="true">${t}</p><p class="ink">${full ? '' : t}</p></div>
+      <div class="parch-txt${t.length > 900 ? ' longo' : t.length > 600 ? ' medio' : ''}"><p class="ghost" aria-hidden="true">${t}</p><p class="ink">${full ? '' : t}</p></div>
       <div class="parch-foot">${INKWELL}</div>
     </div></div></div>
     <div class="rod" aria-hidden="true"><i class="fin l"></i><i class="fin r"></i></div>
@@ -2888,7 +2888,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     };
     const passo = () => {
       if (fim) return;
-      i = Math.min(txt.length, i + 2); ink.textContent = txt.slice(0, i); ink.appendChild(quill);
+      i = Math.min(txt.length, i + (txt.length > 700 ? 3 : 2)); ink.textContent /* 25/12: texto longo (até 1500) escreve um pouco mais rápido */ = txt.slice(0, i); ink.appendChild(quill);
       if (txt[i - 1] !== ' ') Sfx.pena(); /* 05/12: som da pena também nas prévias */
       if (++n % 6 === 0) seguir();
       if (i < txt.length) later(passo, /[.,!?;:]/.test(txt[i - 1]) ? 170 : 36); else later(acabar, 700); /* 05/12: prévias na mesma velocidade da carta de verdade */
@@ -3490,7 +3490,7 @@ const VIEWS = {
         <p class="vr-s">Grave até 1 minuto com a sua voz. ${esc(toName())} ouve no pergaminho, com a música baixinha ao fundo.</p>
         <div class="vr-box" id="vrBox"></div></div>` : ''}
       ${texto ? `${voz ? '<p class="group-label">E a mensagem escrita</p>' : ''}<div class="sugrow">${opts.map((m, i) => `<button class="chip" data-tpl="${i}">${ICON.sparkle}${esc(m.label)}</button>`).join('')}</div>
-      <div class="paper"><textarea id="fMsg" aria-label="Sua mensagem" maxlength="600" placeholder="Escreva aqui a sua mensagem…">${esc(S.message)}</textarea><span class="count" id="msgCount">${S.message.length}/600</span></div>
+      <div class="paper"><textarea id="fMsg" aria-label="Sua mensagem" maxlength="1500" placeholder="Escreva aqui a sua mensagem…">${esc(S.message)}</textarea><span class="count" id="msgCount">${S.message.length}/1500</span></div>
       <p class="hint" id="msgHint"${S.message.trim() ? ' hidden' : ''}>${S.plano === 'natal' ? 'Se preferir pular, a carta usa uma mensagem pronta.' : 'Se preferir pular, a carta usa a primeira sugestão.'}</p>` : ''}`;
   },
   motivos() {
@@ -3782,10 +3782,10 @@ const BIND = {
     const box = $('#vrBox', el); if (box) Gravador.montar(box);
     const ta = $('#fMsg', el); if (!ta) return;
     const cnt = $('#msgCount', el), hint = $('#msgHint', el), opts = messageOptions(S.recipient, S.occasion);
-    const sync = () => { S.message = ta.value; cnt.textContent = `${ta.value.length}/600`; hint.hidden = !!ta.value.trim(); autoGrow(ta, 288); changed(); };
+    const sync = () => { S.message = ta.value; cnt.textContent = `${ta.value.length}/1500`; hint.hidden = !!ta.value.trim(); autoGrow(ta, 288); changed(); };
     ta.addEventListener('input', sync); autoGrow(ta, 288);
     el.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => {
-      ta.value = fill(opts[+b.dataset.tpl].text, { to: toName(), from: S.from || '' }).slice(0, 600); sync();
+      ta.value = fill(opts[+b.dataset.tpl].text, { to: toName(), from: S.from || '' }).slice(0, 1500); sync();
       el.querySelectorAll('[data-tpl]').forEach(x => x.classList.toggle('on', x === b));
     }));
   },

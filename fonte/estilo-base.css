@@ -622,6 +622,9 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 .parch-txt p{margin:0;font:400 clamp(20px,6cqw,24px)/1.55 var(--f-ink);color:#2B1608;white-space:pre-line;overflow-wrap:break-word;text-wrap:wrap}
 /* o texto escrito e o texto completo quebram as linhas do mesmo jeito: as palavras não pulam de linha no fim */
 .parch-txt .ghost{visibility:hidden}
+/* 25/12: mensagem de até 1500 letras: texto longo um pouco menor, para o pergaminho não ficar comprido demais */
+.parch-txt.medio p{font-size:clamp(18px,5.4cqw,22px)}
+.parch-txt.longo p{font-size:clamp(17px,5cqw,20px);line-height:1.5}
 .parch-txt .ink{position:absolute;inset:0;text-shadow:0 0 .6px rgba(43,22,8,.55)}
 .parch-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
 .inkwell{display:block;width:32px;height:32px}
