@@ -1313,7 +1313,7 @@ const Som = {
   quer: false, pronto: false,
   criar(ml, box, aviso, adiantado) {
     this.parar(true); const inf = infoMusica(ml); if (!inf || !box) return;
-    this.box = box; this.aviso = aviso; this.quer = !adiantado; this.pronto = false;
+    this.box = box; this.aviso = aviso; this.quer = !adiantado; this.pronto = false; this.semVideo = false;
     if (aviso) aviso.onclick = () => { this.tocar(true); aviso.hidden = true; };
     const alvo = document.createElement('div'); box.innerHTML = ''; box.appendChild(alvo);
     if (inf.tipo === 'y') {
@@ -1323,6 +1323,8 @@ const Som = {
           this.yt = new YT.Player(alvo, { videoId: inf.id, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
             playerVars: { autoplay: adiantado ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
             events: {
+              /* 25/12: vídeo que o dono não deixa tocar fora do YouTube (erro 101/150) ou que sumiu: avisa e toca a instrumental do site, para a carta não ficar muda */
+              onError: e => { if (this.semVideo) return; this.semVideo = true; etapa('musica-bloqueada-' + e.data); this.falhou(!/\/c\//.test(location.pathname) ? 'Esta versão da música não deixa tocar fora do YouTube. Volte em "Cor e música" e escolha outra versão (a com "letra" ou "lyrics" costuma funcionar).' : 'Tocando uma música instrumental.'); try { if (!Music.playing) Music.start(); } catch (err) {} },
               onReady: e => { this.pronto = true; if (!this.quer) return; try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (err) {} setTimeout(() => this.conferir(), 1600); },
               onStateChange: e => { this.mudou(e.data === 1); if (e.data === 1 && this.yt && !this.yt.isMuted() && this.aviso) this.aviso.hidden = true;
                 /* 24/12: a música acabava antes do fim da carta e ficava em silêncio: volta do começo enquanto a carta está aberta */
@@ -1364,7 +1366,7 @@ const Som = {
   toggle() { if (this.tocando) this.pausar(); else this.tocar(true); },
   mudou(on) { this.tocando = on; this.subs.forEach(f => f(on)); },
   onChange(f) { this.subs.add(f); return () => this.subs.delete(f); },
-  falhou() { if (this.box) this.box.insertAdjacentHTML('afterend', '<p class="l-sub">Não foi possível carregar a música agora.</p>'); },
+  falhou(t) { if (this.box) this.box.insertAdjacentHTML('afterend', `<p class="l-sub">${t || 'Não foi possível carregar a música agora.'}</p>`); },
   parar(destruir) {
     this.pausar();
     if (destruir) { try { if (this.yt && this.yt.destroy) this.yt.destroy(); if (this.sp && this.sp.destroy) this.sp.destroy(); } catch (e) {} this.yt = this.sp = this.box = this.aviso = null; this.mudou(false); }
