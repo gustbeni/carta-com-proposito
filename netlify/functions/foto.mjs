@@ -14,7 +14,7 @@ const extDe = tipo => {
   if (t === "audio/webm" || t === "video/webm") return "webm";
   if (t === "audio/mp4" || t === "audio/x-m4a" || t === "audio/m4a") return "m4a";
   if (t === "video/mp4" || t === "video/quicktime") return "mp4";
-  if (t === "audio/ogg" || t === "video/ogg") return "ogg";
+  if (t === "audio/ogg" || t === "video/ogg" || t === "audio/opus") return "ogg";
   if (t === "audio/wav" || t === "audio/x-wav" || t === "audio/wave") return "wav";
   if (t === "audio/mpeg" || t === "audio/mp3") return "mp3";
   if (t === "audio/aac") return "aac";

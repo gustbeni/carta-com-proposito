@@ -2658,6 +2658,10 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 
 /* 18/12: gravar a voz pela câmera quando o microfone está bloqueado (Instagram/Facebook) */
 .vr-cam-box{display:grid;gap:12px}
+/* 25/12: enviar um áudio já gravado */
+.vr-arq{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;font-size:13.5px;cursor:pointer}
+.vr-cam-box .vr-arq{margin-top:0}
+.vr-arq input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .vr-cam-t{margin:0;font:400 14.5px/1.5 var(--f-ui);color:var(--ink)}
 .vr-cam-t b{color:#FFE08A}
 .vr-cam{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
