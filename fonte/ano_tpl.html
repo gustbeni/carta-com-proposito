@@ -1863,6 +1863,32 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .nt-btn.bl-ok{background:linear-gradient(180deg,#2B4CA0 0%,#1C3380 55%,#0F1F52 100%)!important;box-shadow:0 0 0 1px rgba(236,193,107,.85),0 0 0 3px rgba(28,51,128,.18),0 10px 20px -8px rgba(0,0,0,.6)!important}
 html.fixo .abl-sec .nt-sub,html.fixo #ablConta{display:none!important}
 @media (prefers-reduced-motion:reduce){.abl-glow,.abl-cx,.abl.aberta .balao.no-ar .bl-mexe{animation:none!important}.balao .bl-sobe{transition:opacity .3s}}
+
+/* 26/12 tarde (pedido do dono): taças de cristal mais elegantes e gloriosas: flauta alta com borda de ouro, ramos de louro gravados em ouro,
+   champanhe com bolhinhas subindo por dentro, haste de cristal com nó de ouro e laço de cetim azul-noite, pé com aro de ouro,
+   brilhos que cintilam no vidro, raios de luz girando devagar e luzinhas desfocadas atrás (só transform/opacidade) */
+.ant{width:min(330px,84vw)}
+.ant-taca svg{filter:drop-shadow(0 0 14px rgba(244,210,126,.35)) drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.ant-bolhas{display:none}
+.ant-b{fill:#FFFDF2;opacity:0;animation:antB var(--d) linear var(--dl) infinite}
+@keyframes antB{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}80%{opacity:.75}100%{opacity:0;transform:translate(var(--x),-118px)}}
+.ant.brinda .ant-b{animation-duration:1s}
+.ant-raios{position:absolute;left:50%;top:30%;width:150%;aspect-ratio:1;margin-left:-75%;margin-top:-75%;pointer-events:none;border-radius:50%;opacity:.55;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.16) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 68%);mask:radial-gradient(circle,#000 10%,transparent 68%);animation:antGira 40s linear infinite}
+@keyframes antGira{to{transform:rotate(360deg)}}
+.ant-bokeh{position:absolute;inset:-10% -14%;pointer-events:none}
+.ant-bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,232,170,.55),rgba(255,232,170,0) 70%);animation:antBok 5s ease-in-out var(--d) infinite}
+.ant-bokeh i:nth-child(3n){background:radial-gradient(circle,rgba(170,195,255,.5),rgba(170,195,255,0) 70%)}
+@keyframes antBok{50%{opacity:.25;transform:translateY(-8px) scale(.85)}}
+.ant-cint path{transform-box:fill-box;transform-origin:center;opacity:0;animation:antCint 2.8s ease-in-out infinite}
+.ant-cint .c2{animation-delay:.9s}.ant-cint .c3{animation-delay:1.6s}.ant-cint .c4{animation-delay:2.2s}
+.ant-taca.d .ant-cint path{animation-delay:-1.3s}
+@keyframes antCint{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.9}}
+.ant-laco{transform-box:fill-box;transform-origin:50% 30%;animation:antLaco 3.6s ease-in-out infinite}
+@keyframes antLaco{50%{transform:rotate(3deg)}}
+.ant.brinda .ant-cint path{animation:antCint .9s ease-out .3s}
+html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.parado .ant-b,html.parado .ant-laco{animation:none}
+@media (prefers-reduced-motion:reduce){.ant-raios,.ant-bokeh i,.ant-cint path,.ant-b,.ant-laco{animation:none!important}}
 </style>
 <style>
 /* Rascunho "Carta que só abre no Natal": o mesmo envelope de ouro do site, no tema Noite de Natal
@@ -3233,30 +3259,66 @@ html.trecho.por-partes:not(.com-barra) .nt-dentro > .nt-sec{padding-top:64px} /*
     <h3 class="an-tit"><span class="gold-t shine">Um brinde ao nosso 2027</span></h3>
     <p class="nt-sub">Toque numa taça para brindar e ler o meu desejo para você.</p>
     <div class="ant" id="ant">
-      <i class="ant-glow" aria-hidden="true"></i>
+      <i class="ant-glow" aria-hidden="true"></i><i class="ant-raios" aria-hidden="true"></i><span class="ant-bokeh" aria-hidden="true"><i style="--x:36%;--y:13%;--s:20px;--d:-5.0s"></i><i style="--x:46%;--y:41%;--s:7px;--d:-0.5s"></i><i style="--x:34%;--y:24%;--s:19px;--d:-0.8s"></i><i style="--x:4%;--y:76%;--s:14px;--d:-0.7s"></i><i style="--x:53%;--y:6%;--s:14px;--d:-4.9s"></i><i style="--x:83%;--y:57%;--s:10px;--d:-1.8s"></i><i style="--x:18%;--y:63%;--s:15px;--d:-3.9s"></i><i style="--x:33%;--y:21%;--s:19px;--d:-4.9s"></i><i style="--x:82%;--y:65%;--s:19px;--d:-3.7s"></i><i style="--x:23%;--y:43%;--s:12px;--d:-0.1s"></i><i style="--x:5%;--y:25%;--s:10px;--d:-3.5s"></i><i style="--x:92%;--y:38%;--s:21px;--d:-4.9s"></i></span>
       <button type="button" class="ant-taca e" id="antTaca" aria-label="Brindar e ler uma promessa">
         <svg viewBox="0 0 220 330" aria-hidden="true"><defs>
-          <linearGradient id="antVid" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
-          <linearGradient id="antEsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".5" stop-color="#F2C762"/><stop offset="1" stop-color="#C98F2E"/></linearGradient>
-          <linearGradient id="antHaste" x1="0" x2="1"><stop offset="0" stop-color="#B8A27A"/><stop offset=".5" stop-color="#FFF8E4"/><stop offset="1" stop-color="#B8A27A"/></linearGradient>
-          <clipPath id="antCopo"><path d="M62 20h96c0 70-8 128-48 150C70 148 62 90 62 20Z"/></clipPath>
+          <linearGradient id="antVid" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".14" stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#dfe8ff" stop-opacity=".04"/><stop offset=".86" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+          <linearGradient id="antEsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".18" stop-color="#F7DA8A"/><stop offset=".6" stop-color="#E8B54C"/><stop offset="1" stop-color="#B9802A"/></linearGradient>
+          <linearGradient id="antLuzL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DA" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="antOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".3" stop-color="#E9C066"/><stop offset=".55" stop-color="#9A6B1E"/><stop offset=".78" stop-color="#F6DB92"/><stop offset="1" stop-color="#B8862C"/></linearGradient>
+          <linearGradient id="antHaste" x1="0" x2="1"><stop offset="0" stop-color="#C9D2E6" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#E6ECFA" stop-opacity=".6"/><stop offset="1" stop-color="#9FB0D4" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="antFita" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D63C2"/><stop offset=".55" stop-color="#1C3380"/><stop offset="1" stop-color="#0A1640"/></linearGradient>
+          <radialGradient id="antPe" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#E6ECFA" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></radialGradient>
+          <clipPath id="antCopo"><path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z"/></clipPath>
         </defs>
-          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="58" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 58q17.5 -7 35 0t35 0t35 0t35 0t35 0t35 0v7H10Z" fill="#FFF8E2"/></g></g>
-          <path d="M62 20h96c0 70-8 128-48 150C70 148 62 90 62 20Z" fill="url(#antVid)" stroke="#F7EBCB" stroke-width="2.4"/>
-          <path d="M74 30c0 50 4 92 22 116" stroke="#fff" stroke-opacity=".55" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <path d="M110 170v118" stroke="#F1E6C8" stroke-width="6" stroke-linecap="round"/><path d="M108.6 176v106" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
-          <ellipse cx="110" cy="294" rx="54" ry="11" fill="rgba(255,248,228,.08)" stroke="url(#antHaste)" stroke-width="4"/>
-          <g class="ant-tim"><path d="M152 24l13-15M168 30l19-6M146 12l4-13" stroke="#F4D27E" stroke-width="2.6" stroke-linecap="round"/></g>
+          <ellipse class="ant-sombra" cx="110" cy="306" rx="62" ry="7" fill="rgba(0,0,0,.45)"/>
+          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="102.2" cy="176" r="1.2" style="--d:2.84s;--dl:-0.25s;--x:0.4px"/><circle class="ant-b" cx="104.1" cy="176" r="1.1" style="--d:2.61s;--dl:-0.13s;--x:-0.7px"/><circle class="ant-b" cx="91.1" cy="176" r="1.1" style="--d:2.48s;--dl:-2.81s;--x:-3.8px"/><circle class="ant-b" cx="97.8" cy="176" r="1.9" style="--d:3.32s;--dl:-1.96s;--x:-1.0px"/><circle class="ant-b" cx="131.0" cy="176" r="1.1" style="--d:3.17s;--dl:-0.98s;--x:-3.6px"/><circle class="ant-b" cx="93.2" cy="176" r="1.4" style="--d:3.11s;--dl:-0.61s;--x:0.8px"/><circle class="ant-b" cx="116.1" cy="176" r="1.5" style="--d:2.68s;--dl:-0.21s;--x:-4.4px"/><circle class="ant-b" cx="97.1" cy="176" r="2.0" style="--d:2.48s;--dl:-1.07s;--x:0.9px"/><circle class="ant-b" cx="107.9" cy="176" r="1.4" style="--d:3.07s;--dl:-2.38s;--x:-2.6px"/><circle class="ant-b" cx="113.3" cy="176" r="1.7" style="--d:3.20s;--dl:-2.48s;--x:-2.1px"/><circle class="ant-b" cx="131.1" cy="176" r="1.2" style="--d:2.47s;--dl:-2.57s;--x:-3.5px"/><circle class="ant-b" cx="109.5" cy="176" r="1.1" style="--d:2.87s;--dl:-2.60s;--x:0.7px"/><circle class="ant-b" cx="126.5" cy="176" r="1.4" style="--d:2.91s;--dl:-2.02s;--x:0.8px"/><circle class="ant-b" cx="108.1" cy="176" r="2.2" style="--d:3.31s;--dl:-1.61s;--x:1.6px"/>
+            <rect x="96" y="54" width="10" height="130" fill="url(#antLuzL)" opacity=".5"/></g>
+          <path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z" fill="url(#antVid)" stroke="#F4F0E6" stroke-opacity=".85" stroke-width="1.6"/>
+          <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          <path d="M86 30C86 58 87 80 90 98" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M140 30C140 70 137 104 129 132" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 140Q73 104 80 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="84.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(30 84.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="80.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(30 80.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="83.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(30 83.0 66.0)" fill="url(#antOuro)" opacity=".9"/><path d="M134 140Q147 104 140 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="136.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(-30 136.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="140.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(-30 140.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="137.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(-30 137.0 66.0)" fill="url(#antOuro)" opacity=".9"/>
+          <path d="M88 44Q110 50 132 44" stroke="url(#antOuro)" stroke-width=".9" fill="none" opacity=".8"/><path d="M104 47l6-4 6 4-6 4Z" fill="url(#antOuro)" opacity=".9"/>
+          <ellipse cx="110" cy="16" rx="38" ry="3.4" fill="none" stroke="url(#antOuro)" stroke-width="3.2"/>
+          <ellipse cx="110" cy="15" rx="37" ry="2.4" fill="none" stroke="#FFF8E0" stroke-opacity=".8" stroke-width=".8"/>
+          <path d="M104 178h12l-1.6 7h-8.8Z" fill="url(#antOuro)"/>
+          <path d="M106.6 185C106 214 105.6 250 104.6 286H115.4C114.4 250 114 214 113.4 185Z" fill="url(#antHaste)"/>
+          <path d="M108.4 188V284" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
+          <g fill="url(#antOuro)"><path d="M110 222l7 5-7 5-7-5Z"/><ellipse cx="110" cy="236" rx="6.5" ry="2"/><ellipse cx="110" cy="218" rx="6" ry="1.8"/></g>
+          <g class="ant-laco"><path d="M110 196C98 186 86 188 86 196 86 203 98 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/><path d="M110 196C122 186 134 188 134 196 134 203 122 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/>
+            <path d="M108 199C104 212 98 222 92 230L97 232C102 224 107 214 110 202ZM112 199C116 212 122 222 128 230L123 232C118 224 113 214 110 202Z" fill="url(#antFita)" stroke="#E9C066" stroke-width=".8"/><ellipse cx="110" cy="198" rx="4.4" ry="3.6" fill="url(#antOuro)"/></g>
+          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/>
+          <ellipse cx="110" cy="296" rx="52" ry="10" fill="none" stroke="url(#antOuro)" stroke-width="2.6"/>
+          <path d="M70 292Q110 284 150 292" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
+          <g class="ant-cint"><path class="c1" d="M82 70l2-7 2 7 7 2-7 2-2 7-2-7-7-2Z" fill="#fff"/><path class="c2" d="M139 108l1.4-5 1.4 5 5 1.4-5 1.4-1.4 5-1.4-5-5-1.4Z" fill="#fff"/><path class="c3" d="M110 12l1.6-6 1.6 6 6 1.6-6 1.6-1.6 6-1.6-6-6-1.6Z" fill="#FFF6D0"/><path class="c4" d="M146 294l1.2-4 1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2Z" fill="#fff"/></g>
+          <g class="ant-tim"><path d="M150 18l13-15M166 26l19-6M142 8l4-13" stroke="#F4D27E" stroke-width="2.6" stroke-linecap="round"/></g>
         </svg>
       </button>
       <button type="button" class="ant-taca d" aria-label="Brindar e ler uma promessa">
         <svg viewBox="0 0 220 330" aria-hidden="true">
-          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="58" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 58q17.5 -7 35 0t35 0t35 0t35 0t35 0t35 0v7H10Z" fill="#FFF8E2"/></g></g>
-          <path d="M62 20h96c0 70-8 128-48 150C70 148 62 90 62 20Z" fill="url(#antVid)" stroke="#F7EBCB" stroke-width="2.4"/>
-          <path d="M74 30c0 50 4 92 22 116" stroke="#fff" stroke-opacity=".55" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-          <path d="M110 170v118" stroke="#F1E6C8" stroke-width="6" stroke-linecap="round"/><path d="M108.6 176v106" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
-          <ellipse cx="110" cy="294" rx="54" ry="11" fill="rgba(255,248,228,.08)" stroke="url(#antHaste)" stroke-width="4"/>
-          <g class="ant-tim"><path d="M152 24l13-15M168 30l19-6M146 12l4-13" stroke="#F4D27E" stroke-width="2.6" stroke-linecap="round"/></g>
+          <ellipse class="ant-sombra" cx="110" cy="306" rx="62" ry="7" fill="rgba(0,0,0,.45)"/>
+          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="90.7" cy="176" r="2.0" style="--d:2.84s;--dl:-3.38s;--x:3.2px"/><circle class="ant-b" cx="100.5" cy="176" r="1.5" style="--d:2.87s;--dl:-0.08s;--x:-0.4px"/><circle class="ant-b" cx="95.4" cy="176" r="1.2" style="--d:1.89s;--dl:-2.61s;--x:-3.7px"/><circle class="ant-b" cx="98.9" cy="176" r="1.5" style="--d:3.19s;--dl:-0.27s;--x:-0.5px"/><circle class="ant-b" cx="112.2" cy="176" r="2.2" style="--d:3.11s;--dl:-2.94s;--x:-2.2px"/><circle class="ant-b" cx="106.3" cy="176" r="1.5" style="--d:3.21s;--dl:-3.26s;--x:-3.5px"/><circle class="ant-b" cx="95.8" cy="176" r="1.3" style="--d:2.17s;--dl:-1.65s;--x:0.9px"/><circle class="ant-b" cx="99.6" cy="176" r="1.0" style="--d:2.47s;--dl:-1.26s;--x:0.7px"/><circle class="ant-b" cx="129.9" cy="176" r="2.0" style="--d:2.62s;--dl:-2.10s;--x:1.8px"/><circle class="ant-b" cx="90.4" cy="176" r="2.3" style="--d:3.05s;--dl:-2.97s;--x:3.0px"/><circle class="ant-b" cx="105.3" cy="176" r="1.6" style="--d:1.97s;--dl:-2.16s;--x:-4.4px"/><circle class="ant-b" cx="91.0" cy="176" r="1.3" style="--d:2.06s;--dl:-1.16s;--x:-4.5px"/><circle class="ant-b" cx="88.0" cy="176" r="1.2" style="--d:1.96s;--dl:-1.24s;--x:-4.7px"/><circle class="ant-b" cx="126.5" cy="176" r="1.9" style="--d:2.04s;--dl:-0.86s;--x:-1.5px"/>
+            <rect x="96" y="54" width="10" height="130" fill="url(#antLuzL)" opacity=".5"/></g>
+          <path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z" fill="url(#antVid)" stroke="#F4F0E6" stroke-opacity=".85" stroke-width="1.6"/>
+          <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          <path d="M86 30C86 58 87 80 90 98" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M140 30C140 70 137 104 129 132" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 140Q73 104 80 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="84.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(30 84.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="80.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(30 80.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="83.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(30 83.0 66.0)" fill="url(#antOuro)" opacity=".9"/><path d="M134 140Q147 104 140 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="136.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(-30 136.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="140.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(-30 140.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="137.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(-30 137.0 66.0)" fill="url(#antOuro)" opacity=".9"/>
+          <path d="M88 44Q110 50 132 44" stroke="url(#antOuro)" stroke-width=".9" fill="none" opacity=".8"/><path d="M104 47l6-4 6 4-6 4Z" fill="url(#antOuro)" opacity=".9"/>
+          <ellipse cx="110" cy="16" rx="38" ry="3.4" fill="none" stroke="url(#antOuro)" stroke-width="3.2"/>
+          <ellipse cx="110" cy="15" rx="37" ry="2.4" fill="none" stroke="#FFF8E0" stroke-opacity=".8" stroke-width=".8"/>
+          <path d="M104 178h12l-1.6 7h-8.8Z" fill="url(#antOuro)"/>
+          <path d="M106.6 185C106 214 105.6 250 104.6 286H115.4C114.4 250 114 214 113.4 185Z" fill="url(#antHaste)"/>
+          <path d="M108.4 188V284" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
+          <g fill="url(#antOuro)"><path d="M110 222l7 5-7 5-7-5Z"/><ellipse cx="110" cy="236" rx="6.5" ry="2"/><ellipse cx="110" cy="218" rx="6" ry="1.8"/></g>
+          <g class="ant-laco"><path d="M110 196C98 186 86 188 86 196 86 203 98 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/><path d="M110 196C122 186 134 188 134 196 134 203 122 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/>
+            <path d="M108 199C104 212 98 222 92 230L97 232C102 224 107 214 110 202ZM112 199C116 212 122 222 128 230L123 232C118 224 113 214 110 202Z" fill="url(#antFita)" stroke="#E9C066" stroke-width=".8"/><ellipse cx="110" cy="198" rx="4.4" ry="3.6" fill="url(#antOuro)"/></g>
+          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/>
+          <ellipse cx="110" cy="296" rx="52" ry="10" fill="none" stroke="url(#antOuro)" stroke-width="2.6"/>
+          <path d="M70 292Q110 284 150 292" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
+          <g class="ant-cint"><path class="c1" d="M82 70l2-7 2 7 7 2-7 2-2 7-2-7-7-2Z" fill="#fff"/><path class="c2" d="M139 108l1.4-5 1.4 5 5 1.4-5 1.4-1.4 5-1.4-5-5-1.4Z" fill="#fff"/><path class="c3" d="M110 12l1.6-6 1.6 6 6 1.6-6 1.6-1.6 6-1.6-6-6-1.6Z" fill="#FFF6D0"/><path class="c4" d="M146 294l1.2-4 1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2Z" fill="#fff"/></g>
+          <g class="ant-tim"><path d="M150 18l13-15M166 26l19-6M142 8l4-13" stroke="#F4D27E" stroke-width="2.6" stroke-linecap="round"/></g>
         </svg>
       </button>
       <span class="ant-bolhas" id="antBolhas" aria-hidden="true"></span>
