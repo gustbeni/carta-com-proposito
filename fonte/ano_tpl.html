@@ -1933,6 +1933,14 @@ html.com-barra .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
 @keyframes rcRaiosF{to{opacity:1}}
 .rt-end.vira .v27{filter:drop-shadow(0 0 26px rgba(255,214,120,.8)) drop-shadow(0 0 60px rgba(255,190,90,.45));animation:rcPulsa 2.4s ease-in-out 1s infinite}
 @keyframes rcPulsa{50%{filter:drop-shadow(0 0 36px rgba(255,224,140,1)) drop-shadow(0 0 80px rgba(255,190,90,.6))}}
+/* 26/12 noite (pedido do dono): no fim da retrospectiva a frase desce (abaixo do coração de fogos), maior, em ouro brilhando */
+.rt-end{padding-top:30vh!important}
+.rt-end .fm-v{margin:0 0 26px;max-width:22ch;font:italic 600 clamp(26px,7.6vw,32px)/1.32 var(--f-display);
+  background:linear-gradient(100deg,#F6DB92 0%,#FFF6D6 22%,#E9C066 40%,#FFF8E2 50%,#E9C066 60%,#FFF1C2 80%,#F6DB92 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,214,120,.75)) drop-shadow(0 0 26px rgba(255,190,90,.4)) drop-shadow(0 2px 2px rgba(0,0,0,.6));animation:rtFrase 3.2s linear infinite,rtFraseEntra 1.2s ease .3s both}
+@keyframes rtFrase{to{background-position:-250% 0}}
+@keyframes rtFraseEntra{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.rt-end .fm-v{animation:none}}
 /* 26/12 noite (pedido do dono): abertura da retrospectiva como cinema */
 /* o texto fica centrado dentro do coração (pedido do dono): sem os traços, mais junto, e o coração maior */
 .film.rt .rt-tit .rt-traco{display:none}
