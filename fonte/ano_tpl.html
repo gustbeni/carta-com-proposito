@@ -4225,13 +4225,13 @@ Trilha.montar();
 /* ===== 26/12 Ano Novo: fogos de artifício com som (um canvas só, que dorme quando não há faíscas) ===== */
 window.Fogos = (() => {
   const reduz = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
-  let cv, cx, W = 0, H = 0, parts = [], fogs = [], rodando = false, ult = 0, alto = 1, MAX = 1200;
+  let cv, cx, W = 0, H = 0, parts = [], fogs = [], rodando = false, ult = 0, alto = 1, MAX = 650; /* 26/12 noite (pedido do dono): menos faíscas, mais leve (era 1200) */
   const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#FFF2C2', '#FFFFFF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
   function prep() {
     if (cv) return true; cv = document.createElement('canvas'); cv.id = 'anFx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     cx = cv.getContext('2d'); medir(); addEventListener('resize', medir); return !!cx;
   }
-  function medir() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function medir() { const d = Math.min(1.5, devicePixelRatio || 1); /* 26/12 noite: tela dos fogos em 1,5x (era 2x), bem mais leve e quase igual de nítida */ W = innerWidth; H = Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   /* ----- sons: assobio subindo, estouro grave com eco e estalinhos de purpurina ----- */
   const Som = (() => {
     let ac = null, out = null, nb = null;
@@ -4291,7 +4291,8 @@ window.Fogos = (() => {
   function estourar(x, y, n = 110, cor, forma) {
     if (reduz || !prep()) return;
     const c = cor || CORES[Math.floor(Math.random() * CORES.length)], tipo = forma || ['peonia', 'salgueiro', 'anel', 'peonia'][Math.floor(Math.random() * 4)];
-    n = Math.min(n, Math.max(40, MAX - parts.length));
+    n = Math.round(n * .6); /* 26/12 noite (pedido do dono): 40% menos faíscas em cada estouro */
+    n = Math.min(n, Math.max(24, MAX - parts.length));
     for (let i = 0; i < n; i++) {
       const a = (tipo === 'anel' ? i / n : Math.random()) * Math.PI * 2, v = tipo === 'anel' ? 4.2 : (tipo === 'salgueiro' ? 1.6 + Math.random() * 2.6 : 1.4 + Math.random() * 4.4);
       parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: 1, dv: tipo === 'salgueiro' ? .006 : .011 + Math.random() * .006, g: tipo === 'salgueiro' ? .035 : .05, c: Math.random() < .55 ? c[0] : c[1], s: 1.3 + Math.random() * 1.7, br: Math.random() < .3 });
@@ -4308,11 +4309,11 @@ window.Fogos = (() => {
     fogs = fogs.filter(f => {
       f.t = Math.min(1, f.t + f.dt * k); const e = 1 - Math.pow(1 - f.t, 2.4), x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e;
       cx.fillStyle = '#FFF0C0'; cx.beginPath(); cx.arc(x, y, 2.2, 0, 7); cx.fill();
-      if (parts.length < MAX) parts.push({ x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .8, v: .6, dv: .03, g: .02, c: '#F4C95D', s: 1.1 });
+      if (parts.length < MAX && (f.r = !f.r)) parts.push({ x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .8, v: .6, dv: .03, g: .02, c: '#F4C95D', s: 1.1 }); /* rastro do foguete: uma faísca a cada 2 quadros */
       if (f.t >= 1) { estourar(f.x1, f.y1, f.n || 120, f.cor, f.forma); if (f.depois) f.depois(); return false; } return true;
     });
     parts = parts.filter(p => {
-      if (p.flash) { const R = 110 * (1.25 - p.flash), g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, `rgba(255,246,220,${p.flash * .22})`); g.addColorStop(.4, `rgba(255,220,150,${p.flash * .08})`); g.addColorStop(1, 'rgba(255,220,150,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, R, 0, 7); cx.fill(); p.flash -= .1 * k; return p.flash > 0; }
+      if (p.flash) { const R = Math.max(1, 110 * (1.25 - p.flash)) || 1, g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, `rgba(255,246,220,${p.flash * .22})`); g.addColorStop(.4, `rgba(255,220,150,${p.flash * .08})`); g.addColorStop(1, 'rgba(255,220,150,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, R, 0, 7); cx.fill(); p.flash -= .1 * k; return p.flash > 0; }
       p.px = p.x; p.py = p.y; p.x += p.vx * k; p.y += p.vy * k; p.vx *= Math.pow(.972, k); p.vy = p.vy * Math.pow(.972, k) + p.g * k; p.v -= p.dv * k;
       const a = p.br ? (Math.random() < .5 ? 1 : .25) * p.v : p.v;
       cx.globalAlpha = Math.max(0, a); cx.strokeStyle = p.c; cx.lineWidth = p.s; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.px, p.py); cx.lineTo(p.x, p.y); cx.stroke();
@@ -4337,7 +4338,7 @@ window.Fogos = (() => {
       for (; feito < alvo; feito++) { for (const lado of [1, -1]) { const t = Math.PI + lado * (feito / 160) * Math.PI, [x, y] = P(t);
         for (let j = 0; j < 3; j++) parts.push({ nb: Math.random() < .8, x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 3, px: x, py: y, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, v: 1, dv: .0042 + Math.random() * .002, g: .0025, c: C[Math.floor(Math.random() * C.length)], s: 1.6 + Math.random() * 1.6, br: Math.random() < .5 }); } }
       if (pr < 1) { const [x, y] = P(Math.PI + pr * Math.PI), [x2, y2] = P(Math.PI - pr * Math.PI); parts.push({ x, y, flash: .5 }, { x: x2, y: y2, flash: .5 }); }
-      if (pr >= 1 && Date.now() < ate && parts.length < MAX) for (let j = 0; j < 12; j++) { const [x, y] = P(Math.random() * Math.PI * 2); parts.push({ nb: Math.random() < .7, x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .15 + Math.random() * .3, v: .9, dv: .022 + Math.random() * .02, g: .006, c: Math.random() < .3 ? '#FFE9C2' : C[Math.floor(Math.random() * C.length)], s: 1.4 + Math.random() * 1.4, br: true }); }
+      if (pr >= 1 && Date.now() < ate && parts.length < MAX) for (let j = 0; j < 7; j++) { const [x, y] = P(Math.random() * Math.PI * 2); parts.push({ nb: Math.random() < .7, x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .15 + Math.random() * .3, v: .9, dv: .022 + Math.random() * .02, g: .006, c: Math.random() < .3 ? '#FFE9C2' : C[Math.floor(Math.random() * C.length)], s: 1.4 + Math.random() * 1.4, br: true }); }
       ligar(); if (Date.now() < ate) requestAnimationFrame(tic);
     };
     requestAnimationFrame(tic);
