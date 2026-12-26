@@ -3937,7 +3937,7 @@ window.Fogos = (() => {
     let ac = null, out = null, nb = null;
     function pronto() {
       try {
-        if (!ac || ac.state === 'closed') { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; ac = new C(); out = ac.createGain(); out.gain.value = 1;
+        if (!ac || ac.state === 'closed') { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; let pai = null; try { pai = parent !== window && parent.__somAc && parent.__somAc(); } catch (e) {} /* 26/12: dentro da carta do site, usa o áudio da carta, já liberado; assim os fogos sempre têm som, mesmo sem tocar na parte */ ac = pai && pai.state === 'running' ? pai : new C(); out = ac.createGain(); out.gain.value = 1;
           const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 10; lim.attack.value = .002; lim.release.value = .3; out.connect(lim); lim.connect(ac.destination);
           const eco = ac.createDelay(1), ev = ac.createGain(), lp = ac.createBiquadFilter(); eco.delayTime.value = .19; ev.gain.value = .28; lp.type = 'lowpass'; lp.frequency.value = 1800; out.connect(eco); eco.connect(lp); lp.connect(ev); ev.connect(eco); ev.connect(lim);
           nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }

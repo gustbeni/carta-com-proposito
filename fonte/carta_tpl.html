@@ -1128,6 +1128,8 @@ const Sfx = (() => {
     agenda(); cLoop = setInterval(agenda, 400);
     return (t0 - ac.currentTime) * 1000;
   }
+  /* 26/12 (pedido do dono: fogos sempre com som): as partes de Ano Novo abertas por cima da carta usam este áudio, que já foi liberado pelos toques na carta */
+  window.__somAc = () => { try { pronto(); return ac; } catch (e) { return null; } };
   return {
     pronto,
     rodando: () => !!ac && ac.state === 'running',
