@@ -1688,6 +1688,58 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .an-final span{margin-top:10px;padding:0 20px;text-align:center;font:italic 500 clamp(24px,7.4vw,32px) "Playfair Display",Georgia,serif;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 html.parado .anf-toque,html.parado .ant-glow{animation:none}
 /* 26/12 Ano Novo: pergaminho, filme e despedida sem o vermelho e verde do Natal */
+/* ----- 26/12: Retrospectiva 2026 (no lugar do mini filme) ----- */
+.rt-card{background:radial-gradient(120% 80% at 50% 0%,#1B3276,#081233)}
+.rt-card .rt-fundo{filter:blur(14px) brightness(.45) saturate(1.1)!important;transform:scale(1.15);animation:none!important}
+.rt-mosaico{position:absolute;left:6%;right:6%;top:15%;height:44%;z-index:1;pointer-events:none}
+.rt-mosaico i{position:absolute;top:8%;width:40%}.rt-mosaico i:nth-child(1){left:0;top:14%}.rt-mosaico i:nth-child(2){left:19%;top:4%}.rt-mosaico i:nth-child(3){left:40%;top:4%}.rt-mosaico i:nth-child(4){left:60%;top:14%}
+.rt-mosaico i{display:block;background:#FDFBF6;padding:2.4% 2.4% 8%;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.5);transform:rotate(var(--r));animation:rtFlut 5s ease-in-out infinite;animation-delay:calc(var(--r) * .2s)}
+.rt-mosaico b{display:block;width:100%;aspect-ratio:1;background:#ccc center/cover no-repeat}
+@keyframes rtFlut{50%{transform:rotate(var(--r)) translateY(-4px)}}
+.rt-ano{position:absolute;left:0;right:0;top:61%;z-index:2;text-align:center;font:700 clamp(46px,17cqw,64px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;background:linear-gradient(180deg,#FFF8E0,#F4D27E 45%,#B8862C 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6));pointer-events:none}
+.rt-selo{position:absolute;left:50%;top:5%;z-index:3;transform:translateX(-50%);padding:5px 12px;border-radius:99px;background:rgba(4,9,24,.7);border:1px solid rgba(244,210,126,.6);font:700 9.5px var(--f-text);letter-spacing:.26em;text-transform:uppercase;color:#F4D27E;white-space:nowrap}
+.rt-card .fc-play{top:36%!important;bottom:auto!important}
+.rt-card .fc-t{font-size:clamp(24px,8cqw,32px)!important}
+.rt-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,51,.35),rgba(4,9,24,.85) 85%);z-index:0;pointer-events:none}
+.film.rt{background:#040918}
+.rt .rt-bg img{filter:blur(18px) brightness(.38) saturate(1.2)!important;transform:scale(1.2)!important;animation:none!important}
+.rt .rt-bg{transition:opacity 1.2s ease}.rt .rt-bg.on{opacity:1}.rt .rt-bg.sai{opacity:0}
+.rt-quadros{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rt-q{position:absolute;left:50%;top:44%;width:min(74vw,330px);margin:0;padding:10px 10px 38px;background:#FDFBF6;border-radius:4px;box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 40px rgba(244,210,126,.25);
+  transform:translate(-50%,-50%) translateX(var(--x0)) rotate(var(--r0)) scale(.9);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.25,1),opacity .6s}
+.rt-q.e{--x0:-70vw;--r0:-14deg;--r:-3deg}.rt-q.d{--x0:70vw;--r0:14deg;--r:3deg}
+.rt-q.on{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}
+.rt-q.sai{opacity:0;transform:translate(-50%,-50%) translateY(-30px) rotate(var(--r)) scale(.92);transition:transform .9s ease-in,opacity .7s}
+.rt-q img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;animation:rtKb 4s ease-out both}
+@keyframes rtKb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.rt-q figcaption{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:700 11px var(--f-text);letter-spacing:.24em;text-transform:uppercase;color:#1C3380}
+.rt-topo{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 18px);z-index:5;display:flex;align-items:center;justify-content:space-between;opacity:0;transition:opacity .6s}
+.film.rt:not(.titulo) .rt-topo,.film.rt.titulo .rt-topo{opacity:1}
+.rt-tag{font:700 10px var(--f-text);letter-spacing:.26em;text-transform:uppercase;color:#DCE3F5}.rt-tag b{color:#F4D27E}
+.rt-num{font:600 15px "Playfair Display",Georgia,serif;color:#F4D27E}
+.rt-num.pula,.rt-cont.pula{animation:rtPula .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rtPula{40%{transform:scale(1.25)}}
+.film.rt .fm-x{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:50%;transform:translateX(50%)}
+.rt-tit{gap:4px}.rt-tit .nf-k{font:700 12px var(--f-text);letter-spacing:.32em;text-transform:uppercase;color:#DCE3F5}
+.rt-cont{display:inline-block;font:700 clamp(78px,26vw,120px)/1 "Playfair Display",Georgia,serif}
+.rt-de{font:italic 500 22px "Playfair Display",Georgia,serif;color:#fff}
+.rt-txt.fm-txt{bottom:calc(env(safe-area-inset-bottom) + 112px);font:italic 600 clamp(21px,6vw,27px)/1.25 "Playfair Display",Georgia,serif;color:#fff}
+.rt-linha{position:absolute;left:28px;right:28px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:5;display:flex;align-items:center;gap:6px}
+.rt-linha::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,210,126,.3)}
+.rt-linha i{position:relative;flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.rt-linha i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#B8862C,#FFF2C2);transform:scaleX(0);transform-origin:0 50%}
+.rt-linha i.feito::after{transform:none}
+.rt-linha i.agora::after{animation:rtBarra 3.3s linear forwards}
+@keyframes rtBarra{to{transform:none}}
+.film.final .rt-linha,.film.final .rt-topo{opacity:0}
+.rt-end{background:radial-gradient(90% 60% at 50% 45%,rgba(18,36,98,.95),rgba(4,9,24,.98))!important}
+.rt-vira{position:relative;height:clamp(84px,26vw,120px);width:100%;margin:6px 0 4px}
+.rt-vira b{position:absolute;left:0;right:0;font:700 clamp(78px,26vw,120px)/1 "Playfair Display",Georgia,serif;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .7s}
+.rt-vira .v27{opacity:0;transform:translateY(60%) scale(.8)}
+.rt-end.vira .v26{opacity:0;transform:translateY(-60%) scale(.8)}
+.rt-end.vira .v27{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rt-mosaico i,.rt-q img,.rt-linha i.agora::after{animation:none!important}.rt-q{transition:none}}
+
 .rl-azev{display:none!important}
 .rl-luzes i:nth-child(odd),.nf-luzes i:nth-child(odd){--c:#F4D27E!important}
 .rl-luzes i:nth-child(even),.nf-luzes i:nth-child(even){--c:#DCE6FF!important}
@@ -3151,17 +3203,17 @@ html.trecho.por-partes:not(.com-barra) .nt-dentro > .nt-sec{padding-top:64px} /*
   <!-- 5. caixa de presente (23/11, igual ao vídeo do dono): vista de cima, o laço se desfaz, a tampa sobe e a foto está dentro -->
 
 
-  <!-- 17/12: mini filme do casal com clima de Natal (fotos de exemplo da prévia) -->
+  <!-- 26/12 (pedido do dono): o mini filme virou a "Retrospectiva 2026": as fotos do ano, uma a uma, como uma retrospectiva -->
   <section class="nt-sec nf-sec">
-    <p class="cv-kicker">O mini filme do casal</p>
-    <p class="nt-sub">Aperte o play: as nossas fotos viram um filminho.</p>
-    <button type="button" class="film-card nf-card" id="nfPlay" aria-label="Assistir ao mini filme">
-      <img id="nfCapa" src="" alt=""><span class="fc-bars" aria-hidden="true"></span>
-      <span class="nf-fio t" aria-hidden="true"><i style="--i:0;--c:#FF3355;left:3.57%"></i><i style="--i:1;--c:#FFD54F;left:10.71%"></i><i style="--i:2;--c:#FFF4D6;left:17.86%"></i><i style="--i:3;--c:#5BE38A;left:25.00%"></i><i style="--i:4;--c:#FF3355;left:32.14%"></i><i style="--i:5;--c:#FFD54F;left:39.29%"></i><i style="--i:6;--c:#FFF4D6;left:46.43%"></i><i style="--i:7;--c:#5BE38A;left:53.57%"></i><i style="--i:8;--c:#FF3355;left:60.71%"></i><i style="--i:9;--c:#FFD54F;left:67.86%"></i><i style="--i:10;--c:#FFF4D6;left:75.00%"></i><i style="--i:11;--c:#5BE38A;left:82.14%"></i><i style="--i:12;--c:#FF3355;left:89.29%"></i><i style="--i:13;--c:#FFD54F;left:96.43%"></i></span><span class="nf-fio b" aria-hidden="true"><i style="--i:0;--c:#FF3355;left:3.57%"></i><i style="--i:1;--c:#FFD54F;left:10.71%"></i><i style="--i:2;--c:#FFF4D6;left:17.86%"></i><i style="--i:3;--c:#5BE38A;left:25.00%"></i><i style="--i:4;--c:#FF3355;left:32.14%"></i><i style="--i:5;--c:#FFD54F;left:39.29%"></i><i style="--i:6;--c:#FFF4D6;left:46.43%"></i><i style="--i:7;--c:#5BE38A;left:53.57%"></i><i style="--i:8;--c:#FF3355;left:60.71%"></i><i style="--i:9;--c:#FFD54F;left:67.86%"></i><i style="--i:10;--c:#FFF4D6;left:75.00%"></i><i style="--i:11;--c:#5BE38A;left:82.14%"></i><i style="--i:12;--c:#FF3355;left:89.29%"></i><i style="--i:13;--c:#FFD54F;left:96.43%"></i></span>
-      <span class="nf-neve" aria-hidden="true"><i style="--x:4.0%;--d:0.00s;--du:5.0s;--s:8px">✦</i><i style="--x:13.1%;--d:5.10s;--du:6.3s;--s:13px">✦</i><i style="--x:22.2%;--d:4.20s;--du:7.6s;--s:10px">✦</i><i style="--x:31.3%;--d:3.30s;--du:8.9s;--s:15px">✦</i><i style="--x:40.4%;--d:2.40s;--du:6.2s;--s:12px">✦</i><i style="--x:49.5%;--d:1.50s;--du:7.5s;--s:9px">✦</i><i style="--x:58.6%;--d:0.60s;--du:8.8s;--s:14px">✦</i><i style="--x:67.7%;--d:5.70s;--du:6.1s;--s:11px">✦</i><i style="--x:76.8%;--d:4.80s;--du:7.4s;--s:8px">✦</i><i style="--x:85.9%;--d:3.90s;--du:8.7s;--s:13px">✦</i></span>
-      <span class="nf-azev e" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span><span class="nf-azev d" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span>
+    <p class="cv-kicker">A nossa retrospectiva</p>
+    <p class="nt-sub">Aperte o play e reviva o nosso 2026.</p>
+    <button type="button" class="nf-card rt-card" id="nfPlay" aria-label="Assistir à retrospectiva">
+      <img id="nfCapa" class="rt-fundo" src="" alt="">
+      <span class="rt-mosaico" id="rtMosaico" aria-hidden="true"></span>
+      <span class="rt-ano" aria-hidden="true">2026</span>
+      <span class="rt-selo">Retrospectiva</span>
       <span class="fc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-      <span class="fc-t gold-t shine" id="nfNomes">Ana &amp; Gabriel</span><span class="fc-s" id="nfCenas">6 cenas · toque para assistir</span>
+      <span class="fc-t gold-t shine" id="nfNomes">Ana &amp; Gabriel</span><span class="fc-s" id="nfCenas">6 momentos · toque para assistir</span>
     </button>
   </section>
 
@@ -3375,7 +3427,7 @@ const TIPOS_N = {
     oracao: 'Senhor, obrigado pela vida de {para} e pela nossa amizade. Abençoa o 2027 dela: guarda os seus caminhos, realiza os sonhos do seu coração e enche a sua casa de paz. Em nome de Jesus, amém.',
     desejo: 'Que neste novo ano Deus te surpreenda, realize os sonhos do seu coração e te dê muitos motivos para sorrir.',
     roleta: 'Versículos escolhidos por Deus para você.', pote: 'Toque na taça e leia as minhas promessas de amizade.',
-    filme: 'O nosso mini filme', frases: ['Tantos momentos juntos…', 'Deus colocou você no meu caminho', 'Cada lembrança é um presente', 'Obrigado por cada risada', 'Que venha 2027', 'E ainda vem muito mais…'], fim: 'Que Deus abençoe o seu 2027'
+    filme: 'A nossa retrospectiva', frases: ['Como foi o nosso 2026…', 'Tantas risadas juntos', 'Deus cuidou de cada detalhe', 'Obrigado por estar comigo', 'Que amizade abençoada', 'E 2027 vai ser ainda melhor…'], fim: 'Que Deus abençoe o seu 2027'
   },
   pais: {
     legendas: ['Meu lar é você', 'Obrigado por tudo', 'Você é meu exemplo', 'Nossos dias mais felizes', 'Seu colo é meu lugar favorito', 'Que venham muitos anos juntos', 'Presente de Deus pra mim'],
@@ -3384,7 +3436,7 @@ const TIPOS_N = {
     oracao: 'Senhor, obrigado pela vida de {para}. Abençoa o seu 2027 com saúde, alegria e paz, e retribui cada cuidado que teve comigo. Em nome de Jesus, amém.',
     desejo: 'Que neste novo ano Deus continue cuidando de você, te dê saúde e muitos anos ao nosso lado.',
     roleta: 'Uma bênção da Palavra, escolhida por Deus para você.', pote: 'Toque na taça e leia as minhas promessas pra você.',
-    filme: 'O nosso mini filme', frases: ['Tudo começou no seu colo…', 'Deus me deu você como lar', 'Cada lembrança é um presente', 'Obrigado por cada cuidado', 'Que venha 2027', 'E ainda vem muito mais…'], fim: 'Que Deus abençoe a nossa família em 2027'
+    filme: 'A nossa retrospectiva', frases: ['Como foi o nosso 2026…', 'Cada abraço seu', 'Deus cuidou de cada detalhe', 'Obrigado por cada cuidado', 'Que família abençoada', 'E 2027 vai ser ainda melhor…'], fim: 'Que Deus abençoe a nossa família em 2027'
   },
   mae: { oracao: 'Senhor, obrigado pela vida da minha mãe. Abençoa o 2027 dela com saúde, alegria e paz, e retribui cada colo e cada oração que ela fez por mim. Em nome de Jesus, amém.', desejo: 'Que neste novo ano Deus continue cuidando de você, mãe, te dê saúde e muitos anos ao nosso lado.' },
   pai: { oracao: 'Senhor, obrigado pela vida do meu pai. Abençoa o 2027 dele com saúde, alegria e paz, e retribui cada sacrifício que ele fez pela nossa família. Em nome de Jesus, amém.', desejo: 'Que neste novo ano Deus continue cuidando de você, pai, te dê saúde e muitos anos ao nosso lado.' },
@@ -3395,7 +3447,7 @@ const TIPOS_N = {
     oracao: 'Senhor, obrigado pela vida de {para}. Abençoa o seu 2027: guarda os seus caminhos, realiza os sonhos do seu coração e enche a sua vida da Tua paz. Em nome de Jesus, amém.',
     desejo: 'Que neste novo ano Deus continue cuidando de você e realize os sonhos do seu coração.',
     roleta: 'Uma bênção da Palavra, escolhida por Deus para você.', pote: 'Toque na taça e leia as minhas promessas pra você.',
-    filme: 'O nosso mini filme', frases: ['Desde o dia em que você chegou…', 'Deus me deu o maior presente', 'Cada lembrança é um presente', 'Que orgulho de você', 'Que venha 2027', 'E ainda vem muito mais…'], fim: 'Que Deus abençoe o seu 2027'
+    filme: 'A nossa retrospectiva', frases: ['Como foi o nosso 2026…', 'Cada passo seu', 'Deus cuidou de cada detalhe', 'Que orgulho de você', 'Você deixou o ano mais bonito', 'E 2027 vai ser ainda melhor…'], fim: 'Que Deus abençoe o seu 2027'
   }
 };
 /* 17/12: dados da carta. O site (página de cima) deixa a carta em window.__natalL antes de abrir esta página;
@@ -3566,7 +3618,7 @@ Trilha.montar();
   if (!N.fotos.length) { const a = $('anfCeu'); if (a) a.closest('section').remove(); }
   $('tinta').textContent = N.mensagem; if (N.mensagem.length > 900) $('tinta').classList.add('longo'); else if (N.mensagem.length > 600) $('tinta').classList.add('medio'); /* 25/12: mensagem de até 1500 letras */
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
-  if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' cenas' : ' cena') + ' · toque para assistir'; }
+  if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; $('rtMosaico').innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
   /* 22/12: Estética Natalina: esta página entra como uma parte da carta do site (árvore, álbum de Natal e pote); o resto fica com a carta do site */
@@ -3618,6 +3670,7 @@ window.Fogos = (() => {
       zero() { if (!pronto()) return; const t = ac.currentTime + .01; [523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => { tom(t + i * .04, f, .09, 2.2, 'triangle'); tom(t + i * .04, f * 2, .03, 1.6); }); },
       taca() { if (!pronto()) return; const t = ac.currentTime + .01, f = R(2050, 2250); [[1, .16, 2.4], [2.32, .07, 1.6], [3.98, .04, 1.1], [5.6, .02, .8]].forEach(([m, v, d]) => tom(t, f * m, v, d)); tom(t + .006, f * 1.012, .08, 2); ruido(t, .02, 7000, 2, .08); },
       bolhas() { if (!pronto()) return; const t = ac.currentTime + .01; for (let i = 0; i < 14; i++) { const q = t + i * R(.03, .09); tom(q, R(900, 2400), .025, .06, 'sine', R(2600, 4200)); } ruido(t, 1.2, 5000, .8, .02, 'highpass'); },
+      virar() { if (!pronto()) return; const t = ac.currentTime + .01; ruido(t, .35, 1200, .8, .05, 'bandpass', 5000); tom(t + .12, 1568, .05, .9); tom(t + .2, 2093, .035, .8); },
       guarda() { if (!pronto()) return; const t = ac.currentTime + .01; [1568, 2093, 2637].forEach((f, i) => { tom(t + i * .07, f, .06, 1.2); tom(t + i * .07, f * 2.01, .015, .6); }); ruido(t, .5, 4000, .6, .03, 'bandpass', 9000); },
       liberar: pronto,
     };
@@ -4048,44 +4101,60 @@ const Som = (() => {
 </script>
 
 <script>
-/* 17/12: mini filme de Natal (igual ao do site: 2,6 s de título, 3,3 s por cena, transições e movimento nas fotos, frases e tela final) */
+/* 26/12 (pedido do dono): Retrospectiva 2026 no lugar do mini filme. Abertura com o ano contando até 2026, depois cada foto entra
+   num quadro (fundo da mesma foto desfocado), com "Momento 01 / 06", a linha do tempo embaixo e uma frase; no fim o 2026 vira 2027 com fogos.
+   Só transform e opacidade; som em cada passo. */
 (() => {
   const FOTOS = NL.filme;
-  const FRASES = NL.T.frases || ['Tudo começou com um olhar…', 'E Deus foi escrevendo a nossa história', 'Cada momento com você é um presente', 'Você é a resposta das minhas orações', 'Com você, até os dias comuns brilham', 'E isso é só o começo…'];
-  const trans = ['fade', 'slide', 'zoom', 'flash', 'blur'];
-  const fio = '<i style="--i:0;--c:#FF3355;left:3.12%"></i><i style="--i:1;--c:#FFD54F;left:9.38%"></i><i style="--i:2;--c:#FFF4D6;left:15.62%"></i><i style="--i:3;--c:#5BE38A;left:21.88%"></i><i style="--i:4;--c:#FF3355;left:28.12%"></i><i style="--i:5;--c:#FFD54F;left:34.38%"></i><i style="--i:6;--c:#FFF4D6;left:40.62%"></i><i style="--i:7;--c:#5BE38A;left:46.88%"></i><i style="--i:8;--c:#FF3355;left:53.12%"></i><i style="--i:9;--c:#FFD54F;left:59.38%"></i><i style="--i:10;--c:#FFF4D6;left:65.62%"></i><i style="--i:11;--c:#5BE38A;left:71.88%"></i><i style="--i:12;--c:#FF3355;left:78.12%"></i><i style="--i:13;--c:#FFD54F;left:84.38%"></i><i style="--i:14;--c:#FFF4D6;left:90.62%"></i><i style="--i:15;--c:#5BE38A;left:96.88%"></i>', neve = '<i style="--x:2.0%;--d:0.00s;--du:6.0s;--s:9px">✦</i><i style="--x:7.3%;--d:6.29s;--du:7.7s;--s:14px">✦</i><i style="--x:12.6%;--d:5.58s;--du:9.4s;--s:9px">✦</i><i style="--x:17.9%;--d:4.87s;--du:6.1s;--s:14px">✦</i><i style="--x:23.2%;--d:4.16s;--du:7.8s;--s:9px">✦</i><i style="--x:28.5%;--d:3.45s;--du:9.5s;--s:14px">✦</i><i style="--x:33.8%;--d:2.74s;--du:6.2s;--s:9px">✦</i><i style="--x:39.1%;--d:2.03s;--du:7.9s;--s:14px">✦</i><i style="--x:44.4%;--d:1.32s;--du:9.6s;--s:9px">✦</i><i style="--x:49.7%;--d:0.61s;--du:6.3s;--s:14px">✦</i><i style="--x:55.0%;--d:6.90s;--du:8.0s;--s:9px">✦</i><i style="--x:60.3%;--d:6.19s;--du:9.7s;--s:14px">✦</i><i style="--x:65.6%;--d:5.48s;--du:6.4s;--s:9px">✦</i><i style="--x:70.9%;--d:4.77s;--du:8.1s;--s:14px">✦</i><i style="--x:76.2%;--d:4.06s;--du:9.8s;--s:9px">✦</i><i style="--x:81.5%;--d:3.35s;--du:6.5s;--s:14px">✦</i><i style="--x:86.8%;--d:2.64s;--du:8.2s;--s:9px">✦</i><i style="--x:92.1%;--d:1.93s;--du:9.9s;--s:14px">✦</i><i style="--x:97.4%;--d:1.22s;--du:6.6s;--s:9px">✦</i><i style="--x:2.7%;--d:0.51s;--du:8.3s;--s:14px">✦</i><i style="--x:8.0%;--d:6.80s;--du:10.0s;--s:9px">✦</i><i style="--x:13.3%;--d:6.09s;--du:6.7s;--s:14px">✦</i>', bokeh = '<i style="--x:5.0%;--y:12.0%;--s:30px;--d:-0.0s;--du:3.0s"></i><i style="--x:18.7%;--y:35.3%;--s:47px;--d:-0.6s;--du:4.3s"></i><i style="--x:32.4%;--y:58.6%;--s:64px;--d:-1.2s;--du:5.6s"></i><i style="--x:46.1%;--y:1.9%;--s:31px;--d:-1.8s;--du:3.0s"></i><i style="--x:59.8%;--y:25.2%;--s:48px;--d:-2.4s;--du:4.3s"></i><i style="--x:73.5%;--y:48.5%;--s:65px;--d:-3.0s;--du:5.6s"></i><i style="--x:87.2%;--y:71.8%;--s:32px;--d:-3.6s;--du:3.0s"></i><i style="--x:5.9%;--y:15.1%;--s:49px;--d:-4.2s;--du:4.3s"></i><i style="--x:19.6%;--y:38.4%;--s:66px;--d:-4.8s;--du:5.6s"></i>', azev = '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg>';
+  const FRASES = NL.T.frases || ['Como foi o nosso 2026…', 'Tantos momentos lindos', 'Deus cuidou de cada detalhe', 'Rimos, oramos e crescemos juntos', 'Cada dia com você valeu a pena', 'E 2027 vai ser ainda melhor…'];
   const bt = document.getElementById('nfPlay'); if (!bt) return;
+  const dd = n => String(n).padStart(2, '0'), S = () => Fogos.som;
   bt.addEventListener('click', () => {
-    const o = document.createElement('div'); o.className = 'film nf'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Mini filme');
-    o.innerHTML = `<div class="fm-stage"></div><div class="nf-bokeh" aria-hidden="true">${bokeh}</div><div class="nf-flneve" aria-hidden="true">${neve}</div><i class="fm-bar t"></i><i class="fm-bar b"></i>
-      <span class="nf-luzes t" aria-hidden="true">${fio}</span><span class="nf-luzes b" aria-hidden="true">${fio}</span>
-      <div class="fm-title">${azev}<span class="nf-k">Um filme de ${NL.deH} para</span><b class="gold-t shine">${NL.paraH}</b></div>
-      <p class="fm-txt"></p><div class="fm-prog"><i></i></div><button class="fm-x nf-seguir">Continuar ›</button>
-      <div class="fm-end" hidden><div class="nf-az">${azev}</div><p class="fm-k">Fim… ou melhor, o começo</p><b class="gold-t shine">${NL.paraH} &amp; ${NL.deH}</b>
-        <p class="fm-v">${NL.T.fim || 'Que Deus continue escrevendo a nossa história'}</p>
+    const tot = FOTOS.length;
+    const o = document.createElement('div'); o.className = 'film nf rt'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Retrospectiva 2026');
+    o.innerHTML = `<div class="fm-stage"></div><div class="rt-quadros"></div>
+      <div class="rt-topo"><span class="rt-tag">Retrospectiva <b>2026</b></span><span class="rt-num"></span></div>
+      <div class="fm-title rt-tit"><span class="nf-k">Retrospectiva</span><b class="rt-cont gold-t">2016</b><span class="rt-de">${NL.paraH} &amp; ${NL.deH}</span></div>
+      <p class="fm-txt rt-txt"></p>
+      <div class="rt-linha">${FOTOS.map(() => '<i></i>').join('')}</div>
+      <button class="fm-x nf-seguir">Continuar ›</button>
+      <div class="fm-end rt-end" hidden><p class="fm-k">Obrigado, 2026</p><div class="rt-vira"><b class="v26 gold-t">2026</b><b class="v27 gold-t">2027</b></div>
+        <p class="fm-v">${NL.T.fim || 'Que Deus continue escrevendo a nossa história em 2027'}</p>
         <div class="fm-btns"><button class="nt-btn" data-fim>Continuar a carta</button><button class="nt-btn sec" data-de-novo>Assistir de novo</button></div></div>`;
     document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
-    const stage = o.querySelector('.fm-stage'), txt = o.querySelector('.fm-txt'), prog = o.querySelector('.fm-prog i'), end = o.querySelector('.fm-end');
+    const stage = o.querySelector('.fm-stage'), quad = o.querySelector('.rt-quadros'), txt = o.querySelector('.rt-txt'), num = o.querySelector('.rt-num'), end = o.querySelector('.fm-end'), cont = o.querySelector('.rt-cont'), pontos = [...o.querySelectorAll('.rt-linha i')];
     let timers = [], acabou = false;
     const later = (f, ms) => timers.push(setTimeout(f, ms));
-    const DUR = 3300, T0 = 2600, total = T0 + FOTOS.length * DUR;
+    const DUR = 3300, T0 = 2600, total = T0 + tot * DUR;
     function cena(i) {
-      const sh = document.createElement('div'); sh.className = `fm-shot t-${trans[i % trans.length]} kb${i % 4}`;
-      sh.innerHTML = `<img src="${FOTOS[i]}" alt="">`; stage.appendChild(sh);
-      void sh.offsetWidth; sh.classList.add('on'); /* 17/12: sem sino a cada foto (pedido do dono) */
+      const u = FOTOS[i];
+      const sh = document.createElement('div'); sh.className = `fm-shot rt-bg on`; sh.innerHTML = `<img src="${u}" alt="">`; stage.appendChild(sh);
       const ant = stage.children[stage.children.length - 2]; if (ant) { ant.classList.add('sai'); setTimeout(() => ant.remove(), 1400); }
-      txt.classList.remove('on'); later(() => { txt.textContent = FRASES[i % FRASES.length]; txt.classList.add('on'); }, 500);
+      const q = document.createElement('figure'); q.className = 'rt-q ' + (i % 2 ? 'd' : 'e'); q.innerHTML = `<img src="${u}" alt=""><figcaption>Momento ${dd(i + 1)}</figcaption>`; quad.appendChild(q);
+      requestAnimationFrame(() => requestAnimationFrame(() => q.classList.add('on')));
+      const qa = quad.children[quad.children.length - 2]; if (qa) { qa.classList.add('sai'); setTimeout(() => qa.remove(), 1000); }
+      num.textContent = `${dd(i + 1)} / ${dd(tot)}`; num.classList.remove('pula'); void num.offsetWidth; num.classList.add('pula');
+      pontos.forEach((p, j) => { p.classList.toggle('feito', j < i); p.classList.toggle('agora', j === i); });
+      try { S().virar(); } catch (e) {}
+      txt.classList.remove('on'); later(() => { txt.textContent = FRASES[i % FRASES.length]; txt.classList.add('on'); }, 600);
     }
-    function fim() { if (acabou) return; acabou = true; window.ntFeito && ntFeito('filme'); timers.forEach(clearTimeout); timers = []; txt.classList.remove('on'); o.classList.add('final'); end.hidden = false; }
+    function fim() {
+      if (acabou) return; acabou = true; window.ntFeito && ntFeito('filme'); timers.forEach(clearTimeout); timers = []; txt.classList.remove('on');
+      pontos.forEach(p => { p.classList.add('feito'); p.classList.remove('agora'); });
+      o.classList.add('final'); end.hidden = false; end.classList.remove('vira'); void end.offsetWidth;
+      setTimeout(() => { end.classList.add('vira'); try { S().zero(); } catch (e) {} Fogos.estourar(innerWidth / 2, innerHeight * .3, 180, ['#FFF2C2', '#F4C95D'], 'peonia'); setTimeout(() => Fogos.estourar(innerWidth * .25, innerHeight * .22, 120, null, 'salgueiro'), 300); setTimeout(() => Fogos.estourar(innerWidth * .75, innerHeight * .24, 120, null, 'anel'), 550); }, 1100);
+    }
     function rodar() {
-      acabou = false; end.hidden = true; o.classList.remove('final'); stage.innerHTML = ''; txt.classList.remove('on');
-      prog.style.transition = 'none'; prog.style.width = '0'; void prog.offsetWidth; prog.style.transition = `width ${total}ms linear`; prog.style.width = '100%';
-      o.classList.remove('titulo'); void o.offsetWidth; o.classList.add('titulo'); Som.filme();
+      acabou = false; end.hidden = true; end.classList.remove('vira'); o.classList.remove('final'); stage.innerHTML = ''; quad.innerHTML = ''; txt.classList.remove('on'); num.textContent = '';
+      pontos.forEach(p => p.classList.remove('feito', 'agora'));
+      o.classList.remove('titulo'); void o.offsetWidth; o.classList.add('titulo');
+      /* o ano corre de 2016 até 2026 na abertura, com tiques */
+      let a = 2016; cont.textContent = a; try { Som.filme(); } catch (e) {}
+      for (let k = 1; k <= 10; k++) later(() => { cont.textContent = 2016 + k; try { S().tique(10 - k); } catch (e) {} if (k === 10) { cont.classList.remove('pula'); void cont.offsetWidth; cont.classList.add('pula'); } }, 300 + k * 110);
       FOTOS.forEach((_, i) => later(() => cena(i), T0 + i * DUR));
       later(fim, total + 300);
     }
     const fechar = () => { timers.forEach(clearTimeout); o.classList.add('fecha'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 500); };
-    /* 17/12: Continuar no filme: fecha e já vai para a próxima parte, sem precisar assistir inteiro (pedido do dono) */
     const seguir = () => { fechar(); window.ntFeito && ntFeito('filme'); setTimeout(() => window.ntSeguir && ntSeguir('filme'), 80); };
     o.querySelector('.fm-x').addEventListener('click', seguir);
     o.querySelector('[data-fim]').addEventListener('click', seguir);
