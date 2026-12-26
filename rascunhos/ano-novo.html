@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Carta de Ano Novo (rascunho)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Rascunho da Carta de Ano Novo (26/12, pedido do dono): contagem + fogos na abertura, fogos com fotos,
+   taça das promessas, oração da virada e trava até a meia-noite. Tudo leve: só transform/opacity e
+   um canvas de fogos que só roda enquanto há faíscas no ar. */
+:root{--ouro:#F1CF7A;--ouro2:#C9993A;--prata:#E4E9F4;--noite:#060B1E;--azul:#0E1B44;--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--noite);color:var(--prata);font-family:"DM Sans",system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(120% 70% at 50% 0%,#1B2E6B 0%,#0E1B44 38%,#060B1E 78%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.estrelas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.estrelas i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.1;transform:scale(.6)}}
+.tela{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;z-index:5;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.tela.fora{opacity:0;pointer-events:none;transform:scale(1.04)}
+.rot{font:700 11px "DM Sans";letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+.nome{font:italic 600 54px/1.05 "Playfair Display",serif;background:linear-gradient(180deg,#FFF3CF,#F1CF7A 45%,#B98A2E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(241,207,122,.35))}
+.btn{margin-top:26px;border:0;border-radius:99px;padding:15px 30px;font:700 15px "DM Sans";color:#1A1206;background:linear-gradient(180deg,#FBE3A0,#E2B656 55%,#B98A2E);box-shadow:0 8px 26px rgba(241,207,122,.3),inset 0 1px 0 rgba(255,255,255,.6);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ouro);border:1px solid rgba(241,207,122,.5);box-shadow:none}
+
+/* ---- trava até a virada ---- */
+.cad{font-size:44px;filter:drop-shadow(0 0 18px rgba(241,207,122,.5))}
+.trava h2{margin-top:16px;font:italic 500 26px/1.3 "Playfair Display";color:#fff}
+.trava p{margin-top:10px;font-size:14px;line-height:1.5;color:#B9C3DD;max-width:300px}
+.cont{display:flex;gap:10px;margin-top:26px}
+.cont div{width:68px;padding:12px 0 9px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(241,207,122,.3)}
+.cont b{display:block;font:600 28px "Playfair Display";color:var(--ouro)}
+.cont small{font:600 9px "DM Sans";letter-spacing:.18em;text-transform:uppercase;color:#9AA6C6}
+
+/* ---- abertura: envelope de meia-noite ---- */
+.env{position:relative;width:260px;height:172px;margin-top:34px;border-radius:12px;background:linear-gradient(160deg,#1E336F,#0C1838);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(241,207,122,.45),0 0 50px rgba(120,150,255,.15)}
+.env::before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(32deg,transparent 49.4%,rgba(241,207,122,.55) 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.4%,rgba(241,207,122,.55) 50%,transparent 50.6%);background-size:100% 100%;opacity:.8}
+.env::after{content:"";position:absolute;left:0;right:0;top:0;height:96px;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#26407F,#142656);border-radius:12px 12px 0 0;transform-origin:top;transition:transform .9s var(--ease)}
+.env.aberto::after{transform:rotateX(180deg)}
+.selo{position:absolute;left:50%;top:84px;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:0;z-index:2;cursor:pointer;
+ background:radial-gradient(circle at 38% 32%,#FFF1C4,#E8BE5C 40%,#9C6E1F 85%);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.25),0 0 0 6px rgba(241,207,122,.12);
+ font:italic 600 18px "Playfair Display";color:#5A3A08;animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 -3px 6px rgba(0,0,0,.25),0 0 0 14px rgba(241,207,122,0)}}
+.dica{margin-top:22px;font:italic 14px "DM Sans";color:#B9C3DD}
+.num{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:40;pointer-events:none}
+.num b{font:600 170px "Playfair Display";background:linear-gradient(180deg,#FFF6DA,#F1CF7A 50%,#A97A24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(241,207,122,.55));animation:numIn .9s var(--ease) both}
+@keyframes numIn{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(.97)}100%{opacity:0;transform:scale(.8)}}
+#tAbre.contando{opacity:.18;transform:scale(.96)}
+#carta.on.escuro{opacity:.06;transition:opacity .4s}
+.feliz{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:41;pointer-events:none;opacity:0}
+.feliz.on{animation:felizIn 3.4s var(--ease) both}
+@keyframes felizIn{0%{opacity:0;transform:scale(.8)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.feliz .ano{font:600 96px/1 "Playfair Display";background:linear-gradient(180deg,#FFF6DA,#F1CF7A 50%,#A97A24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(241,207,122,.6))}
+.feliz .fz{margin-top:8px;font:italic 500 30px "Playfair Display";color:#fff}
+
+/* ---- carta (partes, uma por vez) ---- */
+#carta{position:fixed;inset:0;overflow-y:auto;z-index:6;scroll-behavior:smooth;opacity:0;pointer-events:none;transition:opacity 1s}
+#carta.on{opacity:1;pointer-events:auto}
+.sec{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 22px;text-align:center;position:relative}
+.sec h3{margin-top:10px;font:italic 600 30px/1.2 "Playfair Display";color:#fff}
+.sec .sub{margin-top:8px;font-size:14px;color:#B9C3DD}
+.seguir{margin-top:28px;opacity:0;pointer-events:none;transition:opacity .6s}
+.seguir.on{opacity:1;pointer-events:auto}
+
+/* fogos com fotos */
+.ceu{position:relative;width:100%;max-width:400px;height:470px;margin-top:18px;border-radius:22px;overflow:hidden;cursor:pointer;
+ background:linear-gradient(180deg,#0A1436 0%,#13245A 60%,#1C2F6B 100%);box-shadow:inset 0 0 0 1px rgba(241,207,122,.25),0 20px 50px rgba(0,0,0,.45)}
+.ceu .cidade{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+.ceu .toque{position:absolute;left:0;right:0;bottom:84px;font:italic 14px "DM Sans";color:#DCE3F5;opacity:.9;animation:pisca 2.4s infinite;pointer-events:none}
+.foto{position:absolute;width:124px;padding:7px 7px 26px;background:#FDFBF6;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 30px rgba(241,207,122,.35);transform:translate(-50%,-50%) scale(.2) rotate(var(--r));opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .4s;pointer-events:none}
+.foto.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}
+.foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.foto span{position:absolute;left:4px;right:4px;bottom:5px;font:italic 500 11px "Playfair Display";color:#3B2A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{margin-top:14px;font:700 11px "DM Sans";letter-spacing:.2em;color:var(--ouro);text-transform:uppercase}
+
+/* taça das promessas */
+.taca-w{position:relative;width:220px;height:330px;margin-top:16px;cursor:pointer}
+.taca-w svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.taca-w.tim svg{animation:tim .5s ease}
+@keyframes tim{25%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+.bolha{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,240,200,.35) 45%,rgba(255,230,170,.08) 70%);pointer-events:none;animation:sobe var(--d) linear infinite;animation-delay:var(--dl);opacity:0}
+@keyframes sobe{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}90%{opacity:.8}100%{opacity:0;transform:translate(var(--x),-150px)}}
+.promessa{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(4,8,24,.86);opacity:0;pointer-events:none;transition:opacity .4s}
+.promessa.on{opacity:1;pointer-events:auto}
+.promessa .bb{width:290px;height:290px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px;
+ background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.35),rgba(60,80,150,.55) 38%,rgba(20,34,84,.85) 72%,rgba(241,207,122,.35));
+ border:1.5px solid rgba(255,240,205,.7);box-shadow:0 0 60px rgba(241,207,122,.35),inset 0 0 40px rgba(255,255,255,.15);transform:translateY(160px) scale(.2);transition:transform .9s cubic-bezier(.2,1.3,.4,1)}
+.promessa.on .bb{transform:none}
+.promessa .bb small{font:700 10px "DM Sans";letter-spacing:.24em;color:var(--ouro);text-transform:uppercase}
+.promessa .bb p{margin-top:12px;font:italic 500 21px/1.35 "Playfair Display";color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.promessa .bb button{margin-top:16px;padding:9px 18px;font-size:13px}
+
+/* oração da virada */
+.ora{max-width:340px;margin-top:16px;padding:26px 22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(241,207,122,.3)}
+.ora p{font:italic 17px/1.6 "Playfair Display";color:#E9EDF8}
+.ora .btn{margin-top:22px}
+.final{position:fixed;inset:0;z-index:42;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(closest-side,rgba(4,8,24,.88),rgba(4,8,24,.6))}
+.final.on{opacity:1}
+.final .ano{font:600 110px/1 "Playfair Display";background:linear-gradient(180deg,#FFF6DA,#F1CF7A 50%,#A97A24);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(241,207,122,.6))}
+.final .fz{margin-top:10px;font:italic 500 30px "Playfair Display";color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="estrelas" id="estrelas"></div>
+<canvas id="fx"></canvas>
+
+<!-- 1) trava até a virada -->
+<section class="tela trava" id="tTrava">
+  <div class="cad">🔒</div>
+  <p class="rot" style="margin-top:14px">Uma carta para</p>
+  <div class="nome">Ana</div>
+  <h2>Esta carta só abre na virada</h2>
+  <p>À meia-noite de 1º de janeiro ela se abre com fogos. Faltam:</p>
+  <div class="cont" id="cont"><div><b>0</b><small>dias</small></div><div><b>0</b><small>horas</small></div><div><b>0</b><small>min</small></div><div><b>0</b><small>seg</small></div></div>
+  <button class="btn ghost" id="verVirada">Ver como ela abre na virada</button>
+</section>
+
+<!-- 2) abertura: contagem + fogos -->
+<section class="tela fora" id="tAbre">
+  <p class="rot">Uma carta para</p>
+  <div class="nome">Ana</div>
+  <div class="env" id="env"><button class="selo" id="selo" aria-label="Abrir a carta">2027</button></div>
+  <p class="dica">Toque no selo para começar a contagem</p>
+</section>
+<div class="num" id="num"></div>
+<div class="feliz" id="feliz"><div class="ano">2027</div><div class="fz">Feliz Ano Novo, Ana!</div></div>
+
+<!-- 3) a carta -->
+<main id="carta">
+  <section class="sec" id="sFotos">
+    <p class="rot">Nossos momentos de 2026</p>
+    <h3>Cada fogo guarda uma lembrança</h3>
+    <p class="sub">Toque no céu para soltar os fogos.</p>
+    <div class="ceu" id="ceu">
+      <svg class="cidade" viewBox="0 0 400 70" preserveAspectRatio="none"><path fill="#050A1F" d="M0 70V44h18V30h14v14h10V20h16v24h12V36h20V14h10V6h6v8h10v30h14V28h18v16h12V24h22v20h10V34h16V18h8v-8h6v8h8v26h16V30h20v14h14V22h18v22h12V38h20v32Z"/><g fill="#F1CF7A" opacity=".55"><rect x="22" y="36" width="3" height="3"/><rect x="62" y="26" width="3" height="3"/><rect x="104" y="20" width="3" height="3"/><rect x="104" y="30" width="3" height="3"/><rect x="186" y="30" width="3" height="3"/><rect x="232" y="26" width="3" height="3"/><rect x="290" y="24" width="3" height="3"/><rect x="338" y="30" width="3" height="3"/></g></svg>
+      <div class="toque" id="toque">✨ Toque aqui no céu</div>
+    </div>
+    <p class="prog" id="progF">0 de 4 fotos</p>
+    <button class="btn seguir" data-ir="sTaca">Continuar</button>
+  </section>
+
+  <section class="sec" id="sTaca">
+    <p class="rot">A taça das promessas</p>
+    <h3>Um brinde ao nosso 2027</h3>
+    <p class="sub">Toque na taça e leia cada promessa.</p>
+    <div class="taca-w" id="taca">
+      <svg viewBox="0 0 220 330">
+        <defs>
+          <linearGradient id="vid" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+          <linearGradient id="esp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#D9A441"/></linearGradient>
+          <clipPath id="copo"><path d="M62 20h96c0 70-8 128-48 150C70 148 62 90 62 20Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#copo)"><rect x="40" y="58" width="140" height="130" fill="url(#esp)" opacity=".88"/><path d="M40 58q35 -8 70 0t70 0v6H40Z" fill="#FFF6D8" opacity=".9"/></g>
+        <path d="M62 20h96c0 70-8 128-48 150C70 148 62 90 62 20Z" fill="url(#vid)" stroke="#F4E6C4" stroke-width="2.2"/>
+        <path d="M74 30c0 50 4 92 22 116" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M110 170v118" stroke="#E9DCB8" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="110" cy="294" rx="52" ry="10" fill="none" stroke="#E9DCB8" stroke-width="4"/>
+        <path d="M150 26l12-14M166 30l18-6M146 14l4-14" stroke="#F1CF7A" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div id="bolhas"></div>
+    </div>
+    <p class="prog" id="progT">0 de 5 promessas</p>
+    <button class="btn seguir" data-ir="sOra">Continuar</button>
+  </section>
+
+  <section class="sec" id="sOra">
+    <p class="rot">Oração da virada</p>
+    <h3>Entregamos o novo ano a Deus</h3>
+    <div class="ora">
+      <p>Senhor, obrigado por cada dia de 2026 e por ter cuidado de nós até aqui. Abençoa o nosso 2027: que o Teu amor seja a base de tudo, que a Tua paz guarde o nosso coração e que a nossa história continue sendo escrita por Ti. Em nome de Jesus.</p>
+      <button class="btn" id="amem">Amém</button>
+    </div>
+  </section>
+</main>
+<div class="promessa" id="promessa"><div class="bb"><small id="pN">Promessa 1 de 5</small><p id="pT"></p><button class="btn" id="pOk">Guardar na taça</button></div></div>
+<div class="final" id="final"><div class="ano">2027</div><div class="fz">Feliz Ano Novo, Ana! ✨</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const FOTOS = [1, 2, 3, 5].map(n => '/img/exemplo/por-do-sol' + n + '.jpg?v=2');
+const LEGENDAS = ['Nosso primeiro pôr do sol', 'Seu abraço é meu lar', 'De mãos dadas até o fim', 'Amor que Deus escreveu'];
+const PROMESSAS = ['Te fazer sorrir todos os dias', 'Orar por nós todas as noites', 'Estar ao seu lado em tudo', 'Viver mais momentos só nossos', 'Te amar ainda mais em 2027'];
+const VIRADA = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+/* estrelas de fundo (poucas e leves) */
+(() => { let h = ''; for (let i = 0; i < 46; i++) h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:${(Math.random() * 3).toFixed(2)}s;opacity:${(.2 + Math.random() * .6).toFixed(2)}"></i>`; $('#estrelas').innerHTML = h; })();
+
+/* ===== Fogos: um canvas só, que dorme quando não há faíscas ===== */
+const Fogos = (() => {
+  const cv = $('#fx'), cx = cv.getContext('2d'); let W, H, dpr, parts = [], fogs = [], rodando = false;
+  const CORES = [['#FFE7A0', '#F1CF7A'], ['#FFFFFF', '#CFE0FF'], ['#FFD0E0', '#FF8FB5'], ['#C9F0FF', '#7FC8FF'], ['#FFE7A0', '#FFFFFF']];
+  const medir = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  medir(); addEventListener('resize', medir);
+  function estourar(x, y, n = 70, cor) {
+    const c = cor || CORES[Math.floor(Math.random() * CORES.length)];
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 1.6 + Math.random() * 3.6; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: 1, c: Math.random() < .5 ? c[0] : c[1], s: 1.2 + Math.random() * 1.8 }); }
+    parts.push({ x, y, flash: 1 }); ligar();
+  }
+  function soltar(x0, y0, x, y, depois, cor) { fogs.push({ x: x0, y: y0, x1: x, y1: y, t: 0, depois, cor }); ligar(); }
+  function ligar() { if (!rodando) { rodando = true; requestAnimationFrame(passo); } }
+  function passo() {
+    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    fogs = fogs.filter(f => { f.t += .028; const e = 1 - Math.pow(1 - Math.min(1, f.t), 3), x = f.x + (f.x1 - f.x) * e, y = f.y + (f.y1 - f.y) * e;
+      cx.fillStyle = '#FFE9B0'; cx.beginPath(); cx.arc(x, y, 2.4, 0, 7); cx.fill();
+      parts.push({ x, y, vx: (Math.random() - .5) * .4, vy: .6, v: .5, c: '#F1CF7A', s: 1.2 });
+      if (f.t >= 1) { estourar(f.x1, f.y1, 80, f.cor); if (f.depois) f.depois(); return false; } return true; });
+    parts = parts.filter(p => {
+      if (p.flash) { const R = 70 * (1.3 - p.flash), g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R); g.addColorStop(0, `rgba(255,244,210,${p.flash * .55})`); g.addColorStop(1, 'rgba(255,244,210,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, R, 0, 7); cx.fill(); p.flash -= .08; return p.flash > 0; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .975; p.vy = p.vy * .975 + .045; p.v -= .013;
+      cx.globalAlpha = Math.max(0, p.v); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); cx.globalAlpha = 1;
+      return p.v > 0; });
+    cx.globalCompositeOperation = 'source-over';
+    if (parts.length || fogs.length) requestAnimationFrame(passo); else { rodando = false; cx.clearRect(0, 0, W, H); }
+  }
+  function show(seg = 4, cada = 260) { const fim = Date.now() + seg * 1000; const um = () => { if (Date.now() > fim) return; soltar(W * (.15 + Math.random() * .7), H + 10, W * (.12 + Math.random() * .76), H * (.12 + Math.random() * .35)); setTimeout(um, cada + Math.random() * cada); }; um(); }
+  return { estourar, soltar, show };
+})();
+const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+/* ===== 1) trava ===== */
+function contar() {
+  let r = Math.max(0, VIRADA - Date.now()) / 1000; const d = Math.floor(r / 86400); r -= d * 86400; const h = Math.floor(r / 3600); r -= h * 3600; const m = Math.floor(r / 60), s = Math.floor(r - m * 60);
+  [d, h, m, s].forEach((v, i) => { $('#cont').children[i].firstElementChild.textContent = String(v).padStart(2, '0'); });
+}
+contar(); const relo = setInterval(contar, 1000);
+const ir = (de, para) => { $(de).classList.add('fora'); $(para).classList.remove('fora'); };
+$('#verVirada').onclick = () => { clearInterval(relo); ir('#tTrava', '#tAbre'); };
+if (Date.now() >= VIRADA || location.hash === '#abre') { $('#tTrava').classList.add('fora'); $('#tAbre').classList.remove('fora'); }
+
+/* ===== 2) contagem 10 → 0 e fogos ===== */
+$('#selo').onclick = () => {
+  $('#selo').disabled = true; $('#selo').style.animation = 'none'; $('.dica').style.opacity = 0; $('#tAbre').classList.add('contando');
+  let n = 10;
+  const um = () => {
+    if (n === 0) { $('#env').classList.add('aberto'); vib([30, 60, 60]); $('#tAbre').classList.remove('contando'); $('#tAbre').classList.add('fora'); Fogos.show(5, 200); Fogos.estourar(innerWidth / 2, innerHeight * .38, 140);
+      $('#feliz').classList.add('on'); setTimeout(() => { $('#carta').classList.add('on'); }, 3200); return; }
+    $('#num').innerHTML = `<b>${n}</b>`; vib(10); if (n <= 3) Fogos.estourar(innerWidth * (.2 + Math.random() * .6), innerHeight * (.15 + Math.random() * .2), 30); n--; setTimeout(um, 820);
+  };
+  um();
+};
+
+/* ===== 3a) fogos com fotos ===== */
+const ceu = $('#ceu'); let nf = 0;
+const LUGARES = [[.28, .22, -7], [.72, .3, 6], [.3, .62, 5], [.7, .66, -5]];
+ceu.onclick = e => {
+  if (nf >= FOTOS.length || ceu.dataset.busy) return; ceu.dataset.busy = 1; $('#toque').style.opacity = 0;
+  const r = ceu.getBoundingClientRect(), [lx, ly, rot] = LUGARES[nf], x = r.left + lx * r.width, y = r.top + ly * r.height, i = nf;
+  vib(12);
+  Fogos.soltar(e.clientX, r.bottom - 60, x, y, () => {
+    const f = document.createElement('div'); f.className = 'foto'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg`;
+    f.innerHTML = `<img src="${FOTOS[i]}" alt=""><span>${LEGENDAS[i]}</span>`; ceu.appendChild(f); requestAnimationFrame(() => f.classList.add('on'));
+    nf++; $('#progF').textContent = `${nf} de ${FOTOS.length} fotos`; delete ceu.dataset.busy; vib(20);
+    if (nf === FOTOS.length) { setTimeout(() => Fogos.show(2.2, 220), 500); $('#sFotos .seguir').classList.add('on'); }
+  });
+};
+
+/* ===== 3b) taça das promessas ===== */
+(() => { let h = ''; for (let i = 0; i < 16; i++) { const s = 3 + Math.random() * 5; h += `<i class="bolha" style="left:${80 + Math.random() * 60}px;top:${130 + Math.random() * 40}px;width:${s}px;height:${s}px;--d:${(2.4 + Math.random() * 2).toFixed(2)}s;--dl:${(Math.random() * 3).toFixed(2)}s;--x:${(Math.random() * 16 - 8).toFixed(0)}px"></i>`; } $('#bolhas').innerHTML = h; })();
+let np = 0, lidas = 0;
+$('#taca').onclick = () => {
+  if ($('#promessa').classList.contains('on')) return;
+  const t = $('#taca'); t.classList.remove('tim'); void t.offsetWidth; t.classList.add('tim'); vib(15);
+  const i = np % PROMESSAS.length; np++; lidas = Math.max(lidas, Math.min(np, PROMESSAS.length));
+  $('#pN').textContent = `Promessa ${i + 1} de ${PROMESSAS.length}`; $('#pT').textContent = PROMESSAS[i];
+  setTimeout(() => $('#promessa').classList.add('on'), 250);
+};
+$('#pOk').onclick = () => {
+  $('#promessa').classList.remove('on'); $('#progT').textContent = `${lidas} de ${PROMESSAS.length} promessas`;
+  if (lidas >= PROMESSAS.length) { $('#sTaca .seguir').classList.add('on'); const r = $('#taca').getBoundingClientRect(); Fogos.estourar(r.left + r.width / 2, r.top + 20, 60); }
+};
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => document.getElementById(b.dataset.ir).scrollIntoView({ behavior: 'smooth' }));
+
+/* ===== 3c) oração da virada ===== */
+$('#amem').onclick = () => { $('#amem').disabled = true; vib([20, 50, 40]); Fogos.show(6, 170); $('#final').classList.add('on'); $('#carta').classList.add('escuro'); setTimeout(() => { $('#final').classList.remove('on'); $('#carta').classList.remove('escuro'); }, 5200); };
+</script>
+</body>
+</html>
