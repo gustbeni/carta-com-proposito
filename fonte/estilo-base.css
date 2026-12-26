@@ -2806,4 +2806,38 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 
 /* 23/12: microfone negado dentro do app: como liberar */
 .vr-negado{margin:0;font:400 12.5px/1.45 var(--f-ui);color:rgba(255,241,220,.78);text-align:center}
+
+/* ===== 26/12: Carta de Ano Novo e Estética Ano Novo: azul-noite, ouro e prata (mesmas peças da Natalina, outras cores) ===== */
+.nc-card.ano{background:linear-gradient(150deg,#22408F,#0F1F52 55%,#050B22) padding-box,repeating-linear-gradient(45deg,#F4D27E 0 9px,#FFF6DA 9px 18px,#B8C8EE 18px 27px,#FFF6DA 27px 36px) border-box;box-shadow:0 14px 34px -14px rgba(0,0,0,.8),0 0 28px -6px rgba(244,210,126,.45)}
+.nc-card.ano .nt-sn b,.nt-thumb.ano .nt-sn b{color:#F6DB92}
+.nc-card.ano .nc-novo{color:#1C3380}
+.nt-mudar.ano{background:linear-gradient(150deg,#22408F,#0F1F52 55%,#050B22) padding-box,repeating-linear-gradient(45deg,#F4D27E 0 9px,#FFF6DA 9px 18px,#B8C8EE 18px 27px,#FFF6DA 27px 36px) border-box}
+.nt-thumb.ano{background:radial-gradient(90% 70% at 50% 25%,rgba(255,215,140,.22),transparent 70%),linear-gradient(160deg,#2B4CA0,#0F1F52 58%,#050B22)}
+.nt-plano.ano{border-color:rgba(244,210,126,.6)}
+.nt-frame.ano{background:#040918}
+body.ano{--paper:#060D26;--card:#0F1C46;--wash:#162A5E;--bg1:#1B3276;--bg2:#050B22;--bg3:#2B4CA0;--line:rgba(244,210,126,.18);--line-2:rgba(244,210,126,.36);background:radial-gradient(120% 70% at 50% 0%,#1B3276 0%,#081233 55%,#03061A 100%) fixed var(--paper)}
+body.ano::before{background:#0F1F52}
+body.ano .app::before{background:radial-gradient(120% 62% at 50% -8%,#2B4CA0 0%,#14286A 34%,#081233 66%,#03061A 100%)}
+body.ano .app::after{background:radial-gradient(28% 22% at 18% 28%,rgba(255,210,130,.12),transparent 70%),radial-gradient(30% 24% at 82% 70%,rgba(140,170,255,.14),transparent 70%)}
+body.ano::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#FFE9B0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 32% 42%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 58% 12%,#F6DB92 50%,transparent 51%),radial-gradient(1.2px 1.2px at 76% 36%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 90% 70%,#F6DB92 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 82%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 48% 66%,#FFE9B0 50%,transparent 51%);background-size:320px 360px;animation:anBrilhaF 4s ease-in-out infinite alternate}
+@keyframes anBrilhaF{from{opacity:.35}to{opacity:.7}}
+body.ano #screen{position:relative;z-index:1}
+body.ano .h1 em{background:linear-gradient(90deg,#ffd27a,#fff6dc,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.ano .top{background:linear-gradient(90deg,#1C3380,#0F1F52 50%,#B8862C)}
+body.ano .bar{background:linear-gradient(to top,rgba(5,11,34,.97) 64%,rgba(5,11,34,0))}
+body.ano .sheet-card{background:linear-gradient(180deg,#1B3276,#0A163E 70%,#050B22)}
+@media (prefers-reduced-motion:reduce){body.ano::after{animation:none}}
+[data-theme="ano"]{--bg1:#1B3276; --bg2:#050B22; --bg3:#2B4CA0; --seal:#B8862C; --seal-hi:#F4D27E; --seal-lo:#5E400F}
+[data-theme="ano"] ~ .est-camada,.est-camada:has(iframe[src^="/ano/"]){background:#040918}
+.bump.bump-est.ano{background:radial-gradient(120% 90% at 0% 0%,rgba(140,170,255,.35),transparent 60%),linear-gradient(160deg,#22408F,#0F1F52 70%,#050B22);box-shadow:0 0 0 1px rgba(243,213,138,.25),0 0 22px rgba(244,210,126,.35)}
+.bump.bump-est.ano.on{background:radial-gradient(120% 90% at 0% 0%,rgba(140,170,255,.5),transparent 60%),linear-gradient(160deg,#2B4CA0,#14286A 70%,#050B22)}
+.bump-est.ano .bump-novo{background:linear-gradient(180deg,#F4D27E,#B8862C);color:#14286A}
+.bump-est.ano.on .bump-txt b::after{color:#14286A}
+.ano-fio{border-top-color:#8A6A2A}.ano-fio::before{border-bottom-color:#B8862C}.ano-fio i::before{background:#B8862C}
+.ano-neve b{color:#F6DB92}
+.est-sh.ano .est-ico{filter:drop-shadow(0 0 12px rgba(244,210,126,.7))}
+.ntt.ano{background:radial-gradient(120% 70% at 50% 0%,#22408F 0%,#0F1F52 45%,#050B22 85%) #050B22}
+.ntt.ano .ntt-neve i{background:#F6DB92;border-radius:1px;transform-origin:center}
+.ntt.ano .ntt-cd span{background:rgba(8,18,51,.6)}
+.sem-natal .brand .gorro{display:none}
 .bt-leg:empty{min-height:1.1em}
