@@ -4166,9 +4166,7 @@ function contagem(pronto) {
           <g class="cn-tk">${tk}</g>${sg}${orn}</svg>
         <i class="cn-onda"></i><div class="cn-n"></div><div class="cn-fx"></div>
       </div>
-      ${nomeC ? `<p class="cn-para"><small>Feliz Ano Novo</small><b></b></p>` : ''}
     </div>`;
-  if (nomeC) box.querySelector('.cn-para b').textContent = nomeC;
   document.body.appendChild(box);
   const nEl = box.querySelector('.cn-n'), onda = box.querySelector('.cn-onda'), fx = box.querySelector('.cn-fx'), luzes = box.querySelectorAll('.cn-luz');
   /* 26/12 noite (pedido do dono): uma voz de mulher, suave e empolgada, narra a contagem ("Dez! Nove! … Um! Feliz Ano Novo!", ElevenLabs, voz "Alexa", /ano/contagem.mp3),
@@ -4234,7 +4232,7 @@ function virada(fim) {
   Fogos.ceu(.7);
   const W = () => Fogos.W, H = () => Fogos.H, tm = [];
   const sobe = (cor, forma, alt, n) => Fogos.soltar(W() * rnd(.12, .88), H() + 4, W() * rnd(.1, .9), H() * rnd(alt[0], alt[1]), null, cor, forma, n);
-  const K = .79; /* 26/12 noite (pedido do dono): a chuva de fogos depois da contagem 2 segundos mais curta (9,6 s → 7,6 s) */
+  const K = .53; /* 26/12 noite (pedido do dono): a chuva de fogos depois da contagem mais curta (9,6 s → 7,6 s) e depois 1,5x mais rápida (≈ 5,1 s) */
   const at = (ms, f) => tm.push(setTimeout(f, ms * K));
   const OURO = ['#FFE7A0', '#F4B83D'], AZUL = ['#7FB2FF', '#2F64FF'], VERM = ['#FF6B6B', '#FF1F3A'];
   for (let i = 0; i < 6; i++) at(150 + i * 170, () => sobe(OURO, i % 2 ? 'salgueiro' : 'peonia', [.14, .4], 120));
