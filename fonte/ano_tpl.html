@@ -4011,12 +4011,19 @@ window.Fogos = (() => {
   /* ----- sons: assobio subindo, estouro grave com eco e estalinhos de purpurina ----- */
   const Som = (() => {
     let ac = null, out = null, nb = null;
+    /* 26/12 tarde (pedido do dono, "opção 4"): som de fogo gravado (ElevenLabs): o assobio subindo e o estouro com estalinhos, em dois pedaços leves;
+       até chegarem (ou se não chegarem) fica o som feito no navegador */
+    const GRAV = {}, BRUTO = {};
+    try { ['sobe', 'estouro'].forEach(k => fetch('/ano/fogo-' + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => {})); } catch (e) {}
+    function decodifica() { if (!ac) return; Object.keys(BRUTO).forEach(k => { const b = BRUTO[k]; delete BRUTO[k]; try { const q = ac.decodeAudioData(b, x => { GRAV[k] = x; }, () => {}); if (q && q.catch) q.catch(() => {}); } catch (e) {} }); }
+    function toca(k, vol, taxa, t, de) { const x = GRAV[k]; if (!x) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = x; s.playbackRate.value = taxa; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t, Math.max(0, de || 0)); return true; }
     function pronto() {
       try {
         if (!ac || ac.state === 'closed') { const C = window.AudioContext || window.webkitAudioContext; if (!C) return false; let pai = null; try { pai = parent !== window && parent.__somAc && parent.__somAc(); } catch (e) {} /* 26/12: dentro da carta do site, usa o áudio da carta, já liberado; assim os fogos sempre têm som, mesmo sem tocar na parte */ ac = pai && pai.state === 'running' ? pai : new C(); out = ac.createGain(); out.gain.value = 1;
           const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 10; lim.attack.value = .002; lim.release.value = .3; out.connect(lim); lim.connect(ac.destination);
           const eco = ac.createDelay(1), ev = ac.createGain(), lp = ac.createBiquadFilter(); eco.delayTime.value = .19; ev.gain.value = .28; lp.type = 'lowpass'; lp.frequency.value = 1800; out.connect(eco); eco.connect(lp); lp.connect(ev); ev.connect(eco); ev.connect(lim);
           nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+        decodifica();
         if (ac.state !== 'running') ac.resume(); return ac.state === 'running' || ac.state === 'suspended';
       } catch (e) { return false; }
     }
@@ -4024,8 +4031,8 @@ window.Fogos = (() => {
     function ruido(t, dur, f, q, vol, tipo = 'bandpass', f2) { const s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; s.loop = true; s.playbackRate.value = R(.8, 1.2); fl.type = tipo; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = q; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t + dur + .05); }
     function tom(t, f, vol, dur, tipo = 'sine', f2) { const o = ac.createOscillator(), g = ac.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .05); }
     return {
-      sobe(dur) { if (!pronto()) return; const t = ac.currentTime + .01; ruido(t, dur, 1800, 6, .05, 'bandpass', 5200); tom(t, 900, .018, dur, 'sine', 2600); },
-      estouro(forca = 1) { if (!pronto()) return; const t = ac.currentTime + .01; tom(t, R(90, 120), .5 * forca, .7, 'sine', 38); ruido(t, .9, 900, .7, .45 * forca, 'lowpass', 160); ruido(t, .18, 3200, 1, .25 * forca, 'bandpass');
+      sobe(dur) { if (!pronto()) return; const t = ac.currentTime + .01; if (toca('sobe', .55, R(.96, 1.04), t, GRAV.sobe && dur ? GRAV.sobe.duration - dur : 0)) return; /* o assobio termina junto com a subida */ ruido(t, dur, 1800, 6, .05, 'bandpass', 5200); tom(t, 900, .018, dur, 'sine', 2600); },
+      estouro(forca = 1) { if (!pronto()) return; const t = ac.currentTime + .01; if (toca('estouro', .95 * forca, R(.9, 1.08), t)) return; tom(t, R(90, 120), .5 * forca, .7, 'sine', 38); ruido(t, .9, 900, .7, .45 * forca, 'lowpass', 160); ruido(t, .18, 3200, 1, .25 * forca, 'bandpass');
         for (let i = 0; i < 26; i++) ruido(t + .25 + i * R(.025, .06), .03, R(5000, 9000), 4, R(.03, .09) * forca, 'highpass'); },
       tique(n) { if (!pronto()) return; const t = ac.currentTime + .005, f = 880 + (10 - n) * 70; tom(t, f, .14, .16, 'triangle'); tom(t, f * 2, .05, .1); ruido(t, .03, 6000, 3, .05); },
       zero() { if (!pronto()) return; const t = ac.currentTime + .01; [523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => { tom(t + i * .04, f, .09, 2.2, 'triangle'); tom(t + i * .04, f * 2, .03, 1.6); }); },
