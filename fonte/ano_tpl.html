@@ -1915,7 +1915,8 @@ html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.
 .cn-onda.vai{animation:cnOnda .5s ease-out}
 @keyframes cnOnda{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.35)}}
 .cn-n{display:flex;align-items:center;justify-content:center}
-.cn .cn-n b{display:block;font:italic 600 calc(min(84vw,380px,56vh) * .5)/1 var(--f-script);margin-left:-.08em;padding:0 .1em .06em;background:linear-gradient(100deg,#B8862C 0%,#FFE9A8 30%,#FFFFFF 42%,#FFE9A8 54%,#C99A3E 80%,#FFF1C4 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(244,210,126,.75)) drop-shadow(0 5px 8px rgba(0,0,0,.6));animation:cnNum .46s cubic-bezier(.2,.8,.2,1) both,cnBrilho .46s linear both}
+.cn .cn-n b{display:block;font:italic 600 calc(min(84vw,380px,56vh) * .5)/1 var(--f-script);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;margin:0;padding:0 .1em .06em;background:linear-gradient(100deg,#B8862C 0%,#FFE9A8 30%,#FFFFFF 42%,#FFE9A8 54%,#C99A3E 80%,#FFF1C4 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(244,210,126,.75)) drop-shadow(0 5px 8px rgba(0,0,0,.6));animation:cnNum .46s cubic-bezier(.2,.8,.2,1) both,cnBrilho .46s linear both}
+.cn .cn-n b[data-n="7"]{margin-left:-.14em}
 .cn .cn-n b[data-n="10"]{font-size:calc(min(84vw,380px,56vh) * .38)}
 @keyframes cnNum{0%{opacity:0;transform:scale(2);filter:blur(8px)}24%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.72)}}
 @keyframes cnBrilho{from{background-position:100% 0}to{background-position:0 0}}
@@ -4114,7 +4115,7 @@ function virada(fim) {
   for (let i = 0; i < 7; i++) at(2300 + i * 160, () => sobe(AZUL, i % 3 ? 'peonia' : 'anel', [.12, .38], 130));
   for (let i = 0; i < 6; i++) at(3600 + i * 150, () => sobe(VERM, i % 2 ? 'salgueiro' : 'peonia', [.2, .45], 100));
   const FIM = 9600;
-  at(4700, () => { const e = Math.min(W() * .86, H() * 1.05) / 34; Fogos.coracao(W() / 2, H() * .43, e, Date.now() + (FIM - 4700) - 600); sh.style.setProperty('--cy', (H() * .43 - e * 1.5) + 'px'); });
+  at(4700, () => { const e = Math.min(W() * .86, H() * 1.05) / 34; Fogos.coracao(W() / 2, H() * .43, e, Date.now() + (FIM - 4700) - 600); sh.style.setProperty('--cy', (H() * .43 + e * 2.2) + 'px'); /* meio do coração (ele vai de -12 a +17 vezes e) */ });
   at(5600, () => sh.classList.add('txt'));
   for (let i = 0; i < 12; i++) at(5400 + i * 330, () => { const lado = i % 2 ? rnd(.04, .22) : rnd(.78, .96); Fogos.soltar(W() * lado, H() + 4, W() * lado, H() * rnd(.08, .5), null, i % 3 ? OURO : (i % 2 ? AZUL : ['#FFFFFF', '#FFE9C2']), 'peonia', 90); });
   let acabou = false;
