@@ -1625,9 +1625,28 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   transform:translate(-50%,-50%) scale(.15) rotate(calc(var(--r) * 3));opacity:0;transition:transform .9s cubic-bezier(.2,1.45,.4,1),opacity .35s;pointer-events:none}
 .anf-foto.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}
 .anf-foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
-.anf-foto span{position:absolute;left:5px;right:5px;bottom:5px;font:italic 500 10.5px/1.2 var(--f-verse);color:#3B2A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.anf-foto .anf-leg-antiga{position:absolute;left:5px;right:5px;bottom:5px;font:italic 500 10.5px/1.2 var(--f-verse);color:#3B2A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .anf-foto::after{content:"";position:absolute;inset:-6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,240,200,0));opacity:0;animation:anFlash .9s ease-out both}
 @keyframes anFlash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+/* 26/12 tarde (pedido do dono): polaroides 20% maiores, até 7, com moldura de ouro e balançando como se flutuassem no céu */
+.anf-ceu.muitas{height:clamp(660px,calc(100svh - 110px),780px)}
+.anf-foto{padding:0;background:none;box-shadow:none;border-radius:0}
+.anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
+  box-shadow:0 0 0 1.5px #D9AE4E,0 0 0 3px rgba(255,244,200,.55),0 14px 30px rgba(0,0,0,.55),0 0 38px rgba(244,201,93,.5);transform-origin:50% 0}
+.anf-in::before{content:"";position:absolute;inset:3px;border:1px solid rgba(201,154,58,.55);border-radius:2px;pointer-events:none}
+.anf-foto.on .anf-in{animation:anfBalanca 4.6s ease-in-out var(--bd) infinite}
+@keyframes anfBalanca{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-6px)}}
+.anf-img{display:block;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #B8862C,0 0 0 3px #FFF6DA,0 0 0 4px rgba(184,134,44,.6)}
+.anf-foto .anf-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.anf-foto .anf-leg{position:absolute;left:8px;right:8px;bottom:7px;font:italic 600 12px/1.2 var(--f-verse);color:#5A3A0C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.anf-fita{position:absolute;left:50%;top:-9px;width:42%;height:16px;translate:-50% 0;rotate:-3deg;z-index:2;border-radius:1px;
+  background:linear-gradient(90deg,rgba(255,236,170,.92),rgba(232,190,90,.92) 50%,rgba(255,236,170,.92));box-shadow:0 2px 6px rgba(0,0,0,.25);
+  -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
+.anf-luz{position:absolute;inset:0;overflow:hidden;border-radius:4px;pointer-events:none}
+.anf-luz::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.7),transparent);transform:skewX(-18deg);animation:anfVarre 5.5s ease-in-out var(--bd) infinite}
+@keyframes anfVarre{0%,62%{left:-60%}88%,100%{left:130%}}
+html.parado .anf-in,html.parado .anf-luz::before{animation:none}
+@media (prefers-reduced-motion:reduce){.anf-foto.on .anf-in,.anf-luz::before{animation:none!important}}
 /* taça das promessas */
 .ant{position:relative;width:min(310px,80vw);margin:12px auto 0;aspect-ratio:310/330}
 .ant-glow{position:absolute;inset:-20% -40%;background:radial-gradient(closest-side,rgba(244,210,126,.28),rgba(244,210,126,0));animation:anGlow 3.4s ease-in-out infinite;pointer-events:none}
@@ -1673,6 +1692,41 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .an-prom p{margin:12px 0 0;font:italic 500 clamp(18px,5.4vw,22px)/1.35 var(--f-verse);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .an-prom button{margin-top:16px}
 .an-prom.estoura .bb{transition:transform .45s ease-in,opacity .45s;transform:scale(.1);opacity:0}
+/* 26/12 tarde (pedido do dono): cartão do desejo encorpado: aro de ouro que gira, veludo azul e vinho, taças de ouro piscando, bolhas e confete */
+.an-prom{background:radial-gradient(70% 55% at 50% 50%,rgba(60,22,80,.55),rgba(4,8,24,.9))}
+.an-prom .bb{width:min(330px,86vw);aspect-ratio:auto;min-height:0;border-radius:30px;padding:26px 24px 24px;overflow:visible;isolation:isolate;
+  background:radial-gradient(120% 70% at 50% 0%,#4A2A9E 0%,#24206E 38%,#121652 70%,#3B0F3F 100%);border:0;
+  box-shadow:0 0 0 1px rgba(255,236,180,.35),0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(255,190,70,.35),0 0 140px rgba(200,80,180,.25);
+  transform:translateY(40vh) scale(.12) rotate(-8deg);animation:bbBrilha 3.6s ease-in-out infinite}
+.an-prom.on .bb{transform:none}
+.an-prom .bb::before{content:"";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;border-radius:inherit;filter:none;transform:none;z-index:-1;
+  background:radial-gradient(60% 40% at 50% 8%,rgba(255,220,130,.35),transparent 70%),radial-gradient(50% 40% at 85% 100%,rgba(255,92,150,.28),transparent 70%),radial-gradient(45% 35% at 10% 90%,rgba(90,150,255,.25),transparent 70%)}
+.an-prom .bb::after{content:"";position:absolute;inset:9px;border-radius:22px;border:1px solid rgba(255,226,150,.45);pointer-events:none;z-index:-1}
+.bb-aro{position:absolute;inset:-3px;border-radius:33px;padding:3px;z-index:-2;pointer-events:none;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.bb-aro::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#B9801C,#FFF4C4,#F4C24D,#FF7AA8,#FFE38A,#B9801C,#FFF4C4,#F4C24D,#B9801C);animation:bbGira 5s linear infinite}
+@keyframes bbGira{to{transform:rotate(1turn)}}
+@keyframes bbBrilha{50%{box-shadow:0 0 0 1px rgba(255,236,180,.5),0 24px 60px rgba(0,0,0,.6),0 0 120px rgba(255,200,80,.55),0 0 170px rgba(220,90,190,.38)}}
+.bb-tacas{display:block;width:92px;height:62px;margin:0 auto 6px;filter:drop-shadow(0 0 10px rgba(255,205,90,.7));transform-origin:50% 90%}
+.an-prom.on .bb-tacas{animation:bbTin 2.4s ease-in-out .9s infinite}
+@keyframes bbTin{0%,70%,100%{transform:none}78%{transform:rotate(-4deg) scale(1.05)}86%{transform:rotate(3deg) scale(1.05)}}
+.bb-tim{transform-box:fill-box;transform-origin:center;animation:bbPisca 1.6s ease-in-out infinite}.bb-tim.t2{animation-delay:-.5s}.bb-tim.t3{animation-delay:-1s}
+@keyframes bbPisca{50%{opacity:.2;transform:scale(.4)}}
+.an-prom small{display:block;font:700 10.5px/1.5 var(--f-ui);letter-spacing:.26em;background:linear-gradient(100deg,#E2A43A,#FFF6CF 40%,#F4C24D 60%,#E2A43A);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:bbOuro 3s linear infinite}
+@keyframes bbOuro{to{background-position:-220% 0}}
+.an-prom p{margin:14px 0 0;font:italic 600 clamp(21px,6vw,25px)/1.32 var(--f-verse);color:#FFF8E7;text-shadow:0 2px 14px rgba(0,0,0,.55),0 0 24px rgba(255,210,120,.25);text-wrap:balance}
+.an-prom.on p{animation:bbTexto .9s .35s both}
+@keyframes bbTexto{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.bb-fio{display:block;position:relative;width:62%;height:1px;margin:18px auto 2px;background:linear-gradient(90deg,transparent,#F4C24D,transparent)}
+.bb-fio b{position:absolute;left:50%;top:50%;width:9px;height:9px;translate:-50% -50%;rotate:45deg;background:linear-gradient(135deg,#FFF4C4,#E2A43A);box-shadow:0 0 10px #F4C24D}
+.an-prom button{margin-top:16px;position:relative;z-index:1}
+.bb-bol{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
+.bb-bol i{position:absolute;bottom:-12px;border-radius:50%;border:1px solid rgba(255,240,200,.7);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.8),rgba(255,220,140,.12) 60%);animation:bbSobe var(--d) linear var(--dl) infinite}
+@keyframes bbSobe{0%{transform:translate(0,0);opacity:0}12%{opacity:.85}100%{transform:translate(var(--x),-460px);opacity:0}}
+.bb-conf{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:3}
+.bb-conf i{position:absolute;width:var(--w);height:calc(var(--w) * .45);background:var(--c);border-radius:2px;opacity:0;animation:bbConf 1.8s cubic-bezier(.15,.7,.3,1) both}
+@keyframes bbConf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 120px)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.an-prom .bb,.bb-aro::before,.bb-tacas,.bb-tim,.an-prom small,.bb-bol i,.an-prom.on p{animation:none!important}}
 /* oração da virada */
 .aor-desejo{max-width:340px;margin:16px auto 0;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(244,210,126,.12),rgba(244,210,126,.04));border:1px solid rgba(244,210,126,.35);text-align:center}
 .aor-k{margin:0;font:700 10px var(--f-text);letter-spacing:.22em;text-transform:uppercase;color:#F4D27E}
@@ -1718,10 +1772,10 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .rt-quadros{position:absolute;inset:0;z-index:3;pointer-events:none;transform-style:preserve-3d}
 .rt-q{position:absolute;left:50%;top:43%;width:min(76vw,330px);margin:0;opacity:0;transform-style:preserve-3d;
   transition:transform 1.15s cubic-bezier(.16,.84,.24,1),opacity .7s ease}
-.rt-q.sobe{transform:translate(-50%,-50%) translateY(90px) translateZ(-260px) rotateX(18deg)}
-.rt-q.gira.e{transform:translate(-50%,-50%) translateX(-30vw) rotateY(-62deg) scale(.9)}
-.rt-q.gira.d{transform:translate(-50%,-50%) translateX(30vw) rotateY(62deg) scale(.9)}
-.rt-q.vem{transform:translate(-50%,-50%) scale(1.35) translateZ(120px)}
+.rt-q.sobe:not(.on,.sai){transform:translate(-50%,-50%) translateY(90px) translateZ(-260px) rotateX(18deg)}
+.rt-q.gira.e:not(.on,.sai){transform:translate(-50%,-50%) translateX(-30vw) rotateY(-62deg) scale(.9)}
+.rt-q.gira.d:not(.on,.sai){transform:translate(-50%,-50%) translateX(30vw) rotateY(62deg) scale(.9)}
+.rt-q.vem:not(.on,.sai){transform:translate(-50%,-50%) scale(1.35) translateZ(120px)}
 .rt-q.on{opacity:1;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
 .rt-q.e{--r:-1.6deg}.rt-q.d{--r:1.6deg}
 .rt-q.on .rt-mold{animation:rtFlutQ 3.4s ease-in-out .9s infinite}
@@ -1752,6 +1806,8 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .rt-topo{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 18px);z-index:5;display:flex;align-items:center;justify-content:space-between;transition:opacity .6s}
 .rt-tag{font:700 10px var(--f-text);letter-spacing:.3em;text-transform:uppercase;color:#DCE3F5}.rt-tag b{color:#F4D27E}
 .rt-num{font:italic 600 16px var(--f-script);color:#F4D27E;letter-spacing:.04em}
+/* 26/12 tarde: a foto que entrava girando ficava presa de lado, estreita e cortada (o "gira" ganhava do "on"); e na prévia do site o topo descia para baixo do Voltar */
+html.com-barra .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
 .rt-num.pula,.rt-cont.pula{animation:rtPula .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes rtPula{40%{transform:scale(1.22)}}
 .film.rt .fm-x{background:rgba(8,18,51,.72);border:1px solid rgba(244,210,126,.55);color:#F6DB92;backdrop-filter:blur(6px);top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:50%;transform:translateX(50%)}
@@ -1830,6 +1886,7 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .cx-cartao b{display:block;margin:3px 0 2px;font:italic 600 clamp(19px,5.6vw,24px)/1.1 var(--f-verse);color:#14286A;overflow-wrap:anywhere}
 .cx-cartao em{display:block;font:italic 500 clamp(11px,3.2vw,13px)/1.25 var(--f-verse);color:#6E4A0E}
 .abl.aberta .cx-cartao{opacity:1;transform:none}
+.cx-cartao{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px} /* 26/12: só "Para <nome>", no meio do cartão */
 .cx-laco{position:absolute;left:50%;top:-4%;width:66%;margin-left:-33%;z-index:6;overflow:visible;filter:drop-shadow(0 6px 6px rgba(60,40,0,.45));transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .5s .2s}
 .abl.aberta .cx-laco{transform:translateY(-40px) scale(.4) rotate(30deg);opacity:0}
 /* balões */
@@ -1845,7 +1902,7 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .bl-bola b small{display:block;margin-bottom:3px;font:700 calc(var(--D) * .085)/1 var(--f-ui);font-style:normal;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
 .balao .bl-mexe{position:absolute;left:0;bottom:0;width:0;height:0;transform-origin:0 0}
 .abl.aberta .balao.no-ar .bl-mexe{animation:blBalanca var(--t,4s) ease-in-out var(--d,0s) infinite}
-@keyframes blBalanca{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+@keyframes blBalanca{0%,100%{transform:rotate(-10deg) translateX(-4px)}50%{transform:rotate(10deg) translateX(4px)}} /* 26/12 (pedido do dono): os balões vão de um lado para o outro */
 .balao .bl-sobe{position:absolute;left:0;bottom:0;transform:translateY(calc(var(--ty0) * 1px)) scale(.15);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.25,1.08),opacity .35s}
 .balao.no-ar .bl-sobe{transform:none;opacity:1}
 .balao.estourou .bl-bola{animation:blPop .32s ease-out forwards}
@@ -2612,6 +2669,8 @@ body::before{background:#040918}
 .nt-festa span{opacity:.85}
 .cv.aberta .cv-motes,.cv.aberta .twinkle{z-index:0}
 .cv.aberta .nt-after{z-index:2}
+.cv.aberta .nt-after{display:none}
+.cv.sem-feliz{display:none}
 
 /* fundo da árvore: luzes desfocadas piscando */
 .nt-bokeh{position:absolute!important;inset:0;pointer-events:none;overflow:hidden}
@@ -3347,7 +3406,7 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
         <span class="cx-dentro" aria-hidden="true"></span>
         <span class="cx-aba e" aria-hidden="true"></span><span class="cx-aba d" aria-hidden="true"></span>
         <span class="cx-frente" aria-hidden="true"><i class="cx-orla"></i><b class="cx-t1">Feliz</b><b class="cx-t2">Ano Novo</b><i class="cx-orn"></i><b class="cx-t3">2027</b></span>
-        <span class="cx-cartao" aria-hidden="true"><i class="cx-orla"></i><small>Para</small><b id="ablPara">Ana</b><em>um 2027 lindo,<br>cheio de Deus</em></span>
+        <span class="cx-cartao" aria-hidden="true"><i class="cx-orla"></i><small>Para</small><b id="ablPara">Ana</b></span>
         <svg class="cx-laco" viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="cxFita" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".4" stop-color="#E9C066"/><stop offset=".75" stop-color="#B98A2C"/><stop offset="1" stop-color="#8E6418"/></linearGradient><linearGradient id="cxFita2" x1="0" x2="1"><stop offset="0" stop-color="#C99A3C"/><stop offset=".5" stop-color="#FFF0C2"/><stop offset="1" stop-color="#B8862C"/></linearGradient></defs>
           <path d="M100 74C78 40 34 22 22 46 12 66 52 84 100 78Z" fill="url(#cxFita)" stroke="#8E6418" stroke-width="1.2"/><path d="M100 74C122 40 166 22 178 46 188 66 148 84 100 78Z" fill="url(#cxFita)" stroke="#8E6418" stroke-width="1.2"/>
           <path d="M40 46C58 44 80 58 96 72M160 46C142 44 120 58 104 72" stroke="#FFF6D8" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -3758,7 +3817,7 @@ const NL = (() => {
   try { if (parent !== window && parent.__anoL) d = parent.__anoL; } catch (e) {}
   const EX = {
     to: 'Ana', from: 'Gabriel',
-    photos: [1, 2, 3, 5].map(n => '/img/exemplo/por-do-sol' + n + '.jpg'),
+    photos: [1, 2, 3, 5, 4, 6, 7].map(n => '/img/exemplo/por-do-sol' + n + '.jpg'), /* 26/12 tarde: 7 fotos (pedido do dono) */
     filme: [1, 2, 3, 4, 5, 6].map(n => '/img/exemplo/filme' + n + '.jpg'),
     captions: LEGENDAS,
     exemplo: true
@@ -4607,10 +4666,12 @@ const Som = (() => {
   if (ceu) {
     let es = ''; for (let i = 0; i < 26; i++) es += `<i style="left:${R(2, 98).toFixed(1)}%;top:${R(2, 70).toFixed(1)}%;--du:${R(2, 4.5).toFixed(1)}s;--dl:-${R(0, 4).toFixed(1)}s;opacity:${R(.3, .9).toFixed(2)}"></i>`;
     $('anfEst').innerHTML = es;
-    const FOT = N.fotos.slice(0, 6), tot = FOT.length;
+    /* 26/12 tarde (pedido do dono): até 7 fotos, 20% maiores, com moldura de ouro e balançando no céu */
+    const FOT = N.fotos.slice(0, 7), tot = FOT.length;
+    if (tot > 4) ceu.classList.add('muitas');
     const LUG = tot <= 4 ? [[.28, .2, -7], [.72, .28, 6], [.3, .6, 5], [.7, .64, -5]].slice(0, tot)
-      : [[.27, .15, -7], [.73, .2, 6], [.28, .43, 5], [.72, .48, -5], [.3, .71, -4], [.7, .74, 6]].slice(0, tot);
-    const w = tot <= 4 ? 'min(122px,31%)' : 'min(98px,26%)';
+      : [[.28, .11, -7], [.72, .21, 6], [.28, .36, 5], [.72, .46, -5], [.28, .61, -4], [.72, .71, 6], [.42, .87, -3]].slice(0, tot);
+    const w = tot <= 4 ? 'min(146px,37%)' : 'min(124px,34%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
     let n = 0, ocupado = false;
     const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
@@ -4622,7 +4683,7 @@ const Som = (() => {
       vib(12);
       Fogos.soltar(x0, r.bottom - 40, x, y, () => {
         const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
-        f.innerHTML = `<img src="${FOT[i].u}" alt=""><span></span>`; f.querySelector('span').textContent = FOT[i].c; ceu.appendChild(f);
+        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${FOT[i].u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = FOT[i].c; ceu.appendChild(f);
         requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
         n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; ocupado = false; vib([10, 30, 20]);
         if (n === tot) {
@@ -4643,7 +4704,12 @@ const Som = (() => {
     const PR = [N.desejo || 'Um brinde a nós e a tudo o que Deus vai fazer em 2027.'], tot = 1, meta = 1;
     $('antConta').textContent = 'Toque para brindar';
     const box = document.createElement('div'); box.className = 'an-prom'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<div class="bb"><small></small><p></p><button type="button" class="nt-btn">Guardar na taça</button></div>';
+    /* 26/12 tarde (pedido do dono): cartão do desejo mais elegante e encorpado: aro de ouro girando, veludo azul e vinho, taças de ouro, bolhas subindo e confete ao abrir */
+    box.innerHTML = '<div class="bb"><i class="bb-aro" aria-hidden="true"></i><span class="bb-bol" aria-hidden="true"></span><span class="bb-conf" aria-hidden="true"></span>'
+      + '<svg class="bb-tacas" viewBox="0 0 96 64" aria-hidden="true"><defs><linearGradient id="bbOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".45" stop-color="#F4C24D"/><stop offset="1" stop-color="#B9801C"/></linearGradient></defs><g fill="none" stroke="url(#bbOuro)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 14l14 5-4 14c-1.6 5.4-7.2 8.4-12.6 6.8S19 32.6 20.7 27.2z" fill="rgba(255,214,110,.28)"/><path d="M33.6 40.6L30 55M22 52.4l16 4.4"/><path d="M66 14l-14 5 4 14c1.6 5.4 7.2 8.4 12.6 6.8S77 32.6 75.3 27.2z" fill="rgba(255,214,110,.28)"/><path d="M62.4 40.6L66 55M74 52.4l-16 4.4"/></g><g fill="#FFF1B8"><path class="bb-tim" d="M48 2l1.6 5 5 1.6-5 1.6L48 15l-1.6-4.8-5-1.6 5-1.6z"/><circle class="bb-tim t2" cx="38" cy="7" r="1.6"/><circle class="bb-tim t3" cx="59" cy="9" r="1.4"/></g></svg>'
+      + '<small></small><p></p><i class="bb-fio" aria-hidden="true"><b></b></i><button type="button" class="nt-btn">Guardar na taça</button></div>';
+    { let h = ''; for (let i = 0; i < 14; i++) { const z = R(3, 9); h += `<i style="left:${R(6, 94).toFixed(0)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;--d:${R(3.5, 7).toFixed(1)}s;--dl:-${R(0, 7).toFixed(1)}s;--x:${R(-14, 14).toFixed(0)}px"></i>`; } box.querySelector('.bb-bol').innerHTML = h; }
+    const confete = () => { if (reduz) return; const c = box.querySelector('.bb-conf'), cs = ['#FFD54F', '#FFF3B0', '#FF5C8A', '#7FB2FF', '#F4B83D', '#FFFFFF', '#C77DFF']; let h = ''; for (let i = 0; i < 34; i++) { const a = R(0, Math.PI * 2), d = R(150, 270); h += `<i style="--c:${cs[i % cs.length]};--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d - 30).toFixed(0)}px;--r:${R(-540, 540).toFixed(0)}deg;--w:${R(5, 10).toFixed(0)}px;animation-delay:${R(0, .15).toFixed(2)}s"></i>`; } c.innerHTML = h; setTimeout(() => { if (c.innerHTML === h) c.innerHTML = ''; }, 2200); };
     document.body.appendChild(box);
     let k = 0; const lidas = new Set();
     const faiscas = () => { let h = ''; for (let i = 0; i < 18; i++) { const a = R(-2.6, -.5), d = R(50, 130); h += `<i style="--s:${R(4, 11).toFixed(0)}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;animation-delay:${R(0, .25).toFixed(2)}s"></i>`; } const f = $('antFaiscas'); f.innerHTML = h; setTimeout(() => { if (f.innerHTML === h) f.innerHTML = ''; }, 1700); };
@@ -4656,7 +4722,7 @@ const Som = (() => {
       setTimeout(() => S().bolhas(), 520);
       const i = k % tot; k++; lidas.add(i);
       box.querySelector('small').textContent = 'Meu desejo pra você em 2027'; box.querySelector('p').textContent = PR[i];
-      setTimeout(() => { box.classList.remove('estoura'); box.classList.add('on'); S().bolhas(); brindando = false; }, 950);
+      setTimeout(() => { box.classList.remove('estoura'); box.classList.add('on'); confete(); S().bolhas(); brindando = false; }, 950);
     };
     par.querySelectorAll('.ant-taca').forEach(b => b.addEventListener('click', brindar));
     box.querySelector('button').addEventListener('click', () => {
@@ -4862,6 +4928,7 @@ const Som = (() => {
   new MutationObserver(() => {
     if (!cv.classList.contains('aberta') || comeca || cur >= 0) return;
     comeca = 1;
+    if (!Trilha.depois) { setTimeout(() => { if (cur >= 0) return; cv.classList.add('sem-feliz'); mostrar(0); }, reduz ? 0 : 500); return; } /* 26/12 (pedido do dono): sem a tela "Feliz 2027 <nome>" depois da contagem; a carta vai direto para a 1ª parte (com música do YouTube/Spotify fica só o botão "Começar a música", que precisa do toque) */
     setTimeout(() => {
       if (cur >= 0) return;
       const ir = () => { if (Trilha.depois) { try { Trilha.iniciar(); } catch (e) {} } mostrar(0); };
