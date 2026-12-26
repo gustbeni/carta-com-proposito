@@ -65,3 +65,13 @@ if esb:
 os.makedirs(os.path.join(raiz, "public", "ano"), exist_ok=True)
 open(os.path.join(raiz, "public", "ano", "carta.html"), "w", encoding="utf-8").write(n)
 print("public/ano/carta.html montado:", len(n), "caracteres")
+
+# 26/12: música da virada sozinha, para a Estética Ano Novo da carta do site (carregada só quando a carta tem esse adicional)
+n0 = open(os.path.join(aqui, "ano_tpl.html"), encoding="utf-8").read()
+m = re.search(r"const Musica = \(\(\) => \{.*?\n\}\)\(\);", n0, flags=re.S)
+if not m: raise SystemExit("montar: não achei a Musica no ano_tpl.html")
+mus = m.group(0).replace("const Musica = ", "window.MusicaAno = ", 1)
+mus = "\n".join(l for l in mus.split("\n") if not l.startswith("  document.addEventListener('visibilitychange'"))
+if esb: mus = compactar(mus, "js")
+open(os.path.join(raiz, "public", "ano", "musica.js"), "w", encoding="utf-8").write(mus)
+print("public/ano/musica.js montado:", len(mus), "caracteres")
