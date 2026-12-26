@@ -712,3 +712,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite: PUBLICADO o bloqueio dos desejos depois de escolher.
 - 26/12 noite (guardado sem publicar): fogos mais leves: 40% menos faíscas em cada estouro, limite de 650 faíscas na tela (era 1200), rastro do foguete pela metade, coração com menos faíscas, tela dos fogos em 1,5x (era 2x). Corrigido um erro que às vezes parava os fogos no meio (clarão com raio negativo).
 - 26/12 noite: PUBLICADO fogos mais leves e correção do clarão.
+- 26/12 noite (guardado sem publicar): nomes das prévias trocados para Victoria e Gustavo (carta normal Premium/Padrão, Carta Natalina e Carta de Ano Novo; antes Ana e Gustavo / Ana e Gabriel).
