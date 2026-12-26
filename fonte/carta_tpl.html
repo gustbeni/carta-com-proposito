@@ -3522,7 +3522,7 @@ const VIEWS = {
     const k = S.oraN === 6 ? 6 : (S.oraN || 0);
     const ano = S.plano === 'ano';
     return `<p class="eyebrow">${ano ? 'Oração da virada 🙏' : 'Oração de Natal 🙏'}</p><h1 class="h1" tabindex="-1">Uma <em>oração</em> ${S.recipient === 'amor' || !REC[S.recipient] ? 'por vocês' : S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'pelo seu pai' : 'pela sua mãe') : 'por ' + esc(toName())}</h1>
-      <p class="sub">${ano ? 'Escolha uma oração ou escreva a sua. Na carta, ela aparece no fim, na oração da virada, com o desejo para 2027 e um Amém com fogos.' : 'Escolha uma oração ou escreva a sua. Na carta, ela aparece depois do desejo da estrela e sobe sozinha até o céu.'}</p>
+      <p class="sub">${ano ? 'Escolha uma oração ou escreva a sua. Na carta, ela aparece no fim, na oração da virada, com um Amém com fogos.' : 'Escolha uma oração ou escreva a sua. Na carta, ela aparece depois do desejo da estrela e sobe sozinha até o céu.'}</p>
       <div class="stack">
         ${oracoesNatal(S.recipient, S.occasion, S.plano).map((p, i) => `<button class="pcard" data-on="${i}" aria-pressed="${k === i}"><span class="radio"></span><span>${esc(p)}</span></button>`).join('')}
         <button class="pcard plain" data-on="6" aria-pressed="${k === 6}"><span class="radio"></span><span><b>Escrever a minha</b></span></button>
@@ -3561,7 +3561,7 @@ const VIEWS = {
   desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
     const d = (S.desejo || '').trim(), sugs = desejosNatal(S.recipient, S.occasion, S.plano).map((t, i) => [t, i]).filter(([t]) => t !== d), ano = S.plano === 'ano';
     return `<p class="eyebrow">${ano ? 'Desejo para 2027 ✨' : 'Estrela dos desejos ✨'}</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> ${S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'para o seu pai' : 'para a sua mãe') : 'para ' + esc(toName())}</h1>
-      <p class="sub">${ano ? 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, ele aparece na oração da virada.' : 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.'}</p>
+      <p class="sub">${ano ? 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, uma estrela cadente chega e revela o seu desejo para 2027.' : 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.'}</p>
       ${S.veioDaCarta && !editavel() ? `<button type="button" class="nt-trouxe-link" id="ntTrouxe">✓ Nomes, fotos, motivos, mensagem e música já vieram da sua carta · <u>ver ou mudar</u></button>` : ''}
       <div class="dj-escreve"><textarea class="input" id="fDesejo" maxlength="300" rows="2" placeholder="Escreva o seu desejo…"></textarea><button class="btn btn-dark" id="djAdd">Colocar na estrela ✨</button></div>
       ${d ? `<div class="dj-guardado"><span class="dj-g-t">✨ Desejo na estrela</span><p>${esc(d)}</p><button type="button" data-djx aria-label="Tirar o desejo da estrela">${ICON.x}</button></div>` : ''}
@@ -5216,7 +5216,30 @@ function back() {
 /* 04/12: pote dos motivos no passo dos motivos (balançando), e os bilhetes voando para dentro dele */
 function potePasso() {
   const n = S.reasons.length;
+  if (S.plano === 'ano') return caixaBaloesPasso(n); /* 26/12 noite (pedido do dono): na virada não é pote, é a caixa com os balões */
   return `<div class="mot-pote" id="motPote" aria-hidden="true"><div class="jar">${jarSVG(Math.max(n, 5))}</div><span class="mot-n">${n ? `${n} no pote` : 'Pote dos motivos'}</span></div>`;
+}
+/* 26/12 noite: miniatura da caixa de presente com balões (Carta de Ano Novo), no lugar do pote; balões balançando, um por motivo */
+const ABX_CORES = [['#FFF1B8','#E2B23C','#8A5E12'],['#5C7BE0','#1E2E86','#0A1240'],['#FFF6E2','#E9D2A4','#9C8152'],['#D9B8FF','#8B5FD6','#3E2276'],['#FFD9CC','#E39A86','#8E4A3C'],['#FFFFFF','#C9D0DC','#6B7484'],['#E98AA0','#9E1F3E','#4A0918']];
+function caixaBaloesPasso(n) {
+  const q = Math.min(7, Math.max(n, 3));
+  const pos = [[100,58],[62,80],[138,80],[80,36],[122,36],[44,46],[156,46]];
+  let defs = '', bal = '';
+  for (let i = 0; i < q; i++) {
+    const [x, y] = pos[i], c = ABX_CORES[i];
+    defs += `<radialGradient id="abx${i}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`;
+    bal += `<g class="abx-b${i >= n && n ? ' vazio' : ''}" style="--d:${(-i * .55).toFixed(2)}s;--t:${(3 + (i % 3) * .5).toFixed(1)}s"><path d="M${x} ${y + 24}Q${x + (100 - x) * .3 + 6} ${y + 60} ${100 + (x - 100) * .25} 150" fill="none" stroke="#F3D27A" stroke-width="1" opacity=".75"/><ellipse cx="${x}" cy="${y}" rx="19" ry="23" fill="url(#abx${i})" stroke="#FFE7A0" stroke-opacity=".55" stroke-width=".8"/><path d="M${x - 3} ${y + 22}h6l-3 5z" fill="${c[2]}"/><path d="M${x - 11} ${y - 8}q3-9 11-12" stroke="#fff" stroke-opacity=".75" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
+  }
+  const svg = `<svg viewBox="0 0 200 250" aria-hidden="true"><defs>${defs}<linearGradient id="abxO" x1="0" x2="1"><stop offset="0" stop-color="#8A5E12"/><stop offset=".5" stop-color="#FFE7A0"/><stop offset="1" stop-color="#9C6A18"/></linearGradient><linearGradient id="abxC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22357F"/><stop offset="1" stop-color="#0B1440"/></linearGradient></defs>
+    <radialGradient id="abxL"><stop offset="0" stop-color="#FFD27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient><ellipse cx="100" cy="180" rx="96" ry="70" fill="url(#abxL)" class="abx-luz"/>
+    <g class="abx-bs">${bal}</g>
+    <g class="abx-cx"><path d="M50 150l-6-22h112l-6 22z" fill="url(#abxC)" stroke="url(#abxO)" stroke-width="1.6" transform="rotate(-10 44 128)" class="abx-aba"/><path d="M150 150l6-22H44" fill="none"/>
+      <rect x="48" y="150" width="104" height="80" rx="4" fill="url(#abxC)" stroke="url(#abxO)" stroke-width="2"/>
+      <path d="M58 160l14 14M142 160l-14 14M58 220l14-14M142 220l-14-14" stroke="#F3D27A" stroke-opacity=".45" stroke-width="1"/>
+      <rect x="92" y="150" width="16" height="80" fill="url(#abxO)"/><rect x="48" y="182" width="104" height="12" fill="url(#abxO)" opacity=".95"/>
+      <circle cx="100" cy="188" r="8" fill="url(#abxO)" stroke="#7A4E10" stroke-width=".8"/><text x="100" y="191" text-anchor="middle" font-size="7" font-weight="700" fill="#5A3A08">2027</text></g>
+    <path class="abx-sp" d="M30 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE7A0"/><path class="abx-sp" style="--d:-1.2s" d="M172 128l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#FFE7A0"/></svg>`;
+  return `<div class="mot-pote abx" id="motPote" aria-hidden="true"><div class="jar">${svg}</div><span class="mot-n">${n ? `${n} ${n === 1 ? 'balão' : 'balões'} na caixa` : 'Caixa dos balões'}</span></div>`;
 }
 let voando = false;
 function voaProPote(de, txt, pronto) {

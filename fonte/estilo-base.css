@@ -2877,3 +2877,16 @@ body.ano .sheet-card{background:linear-gradient(180deg,#1B3276,#0A163E 70%,#050B
 .rc .fh{bottom:30%}
 html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rc-eng,.rc-pend,.rc-dia,.rc-est,.rc-brilho,.rc-s{animation:none!important}.rc .rc-cor,.rc .l-big{opacity:1;transform:none}}
+
+/* 26/12 noite: caixa com balões (Carta de Ano Novo) no passo dos motivos, no lugar do pote: os balões balançam e a caixa respira */
+.abx .jar svg{animation:abxRespira 3.6s ease-in-out infinite}
+@keyframes abxRespira{50%{transform:translateY(-4px)}}
+.abx .abx-b{transform-box:view-box;transform-origin:100px 150px;animation:abxBalanca var(--t,3.4s) ease-in-out var(--d,0s) infinite}
+@keyframes abxBalanca{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+.abx .abx-b.vazio{opacity:.28}
+.abx .abx-luz{transform-box:fill-box;transform-origin:center;animation:glowPulse 3.2s ease-in-out infinite}
+.abx .abx-sp{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out var(--d,0s) infinite}
+.abx .jar.recebe .abx-b:not(.vazio):last-of-type{animation:abxSobe .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes abxSobe{0%{transform:translateY(60px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.abx .jar{filter:drop-shadow(0 0 14px rgba(255,200,90,.35))}
+@media (prefers-reduced-motion:reduce){.abx .jar svg,.abx .abx-b,.abx .abx-luz,.abx .abx-sp{animation:none!important}}
