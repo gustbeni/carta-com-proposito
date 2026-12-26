@@ -652,3 +652,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 25/12: e-mail da cliente da carta 928YEgLB7byK (Pix de 28,98, 12h06 do dono) no `ACESSO_MANUAL`.
 - 25/12: música do YouTube que não deixa tocar fora do YouTube (erro 101/150 ou vídeo removido): o player avisa (na prévia: "escolha outra versão, com letra/lyrics"; na carta: "Tocando uma música instrumental") e toca a instrumental do site; funil `musica-bloqueada-<erro>`. Caso: cliente Android com "A Thousand Years" sem som na prévia.
 - 25/12: publicado o aviso de música bloqueada do YouTube (instrumental no lugar).
+- 25/12 23h (pedido do dono): Natal sai do site à meia-noite de 25 para 26/12 (antes, fim de 26/12): `NATAL_VENDA` até 2026-12-26T03:00Z. Carta Natalina e Estética Natalina saem de venda sozinhas; as pagas seguem abrindo. Publicado.
