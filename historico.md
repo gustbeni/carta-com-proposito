@@ -656,3 +656,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 00h (pedido do dono): Natal fica no site até as 4h de 26/12 (`NATAL_VENDA` até 2026-12-26T07:00Z); pausa das campanhas de Natal na Meta reagendada para 4h01. Publicado.
 - 26/12 00h20 (pedido do dono): Natal fica no site até o meio-dia de 26/12 (`NATAL_VENDA` até 2026-12-26T15:00Z). Campanhas de Natal na Meta pausadas (pedido do dono). Publicado.
 - 26/12 9h40 (pedido do dono, Natal vendendo bem): coisas de Natal ficam no site até o meio-dia de 27/12 (`NATAL_VENDA` até 2026-12-27T15:00Z). Publicado.
+- 26/12 manhã: dono despausou as campanhas de Natal na Meta (NATAL 1 e NATAL 2).
