@@ -3387,6 +3387,8 @@ const STEPS = [
 ];
 /* nem toda etapa vale para toda carta (Premium, carta já paga) */
 /* 17/12: a Carta Natalina tem só estes passos (um pacote só, sem Premium nem adicionais) */
+/* 26/12 noite (pedido do dono): na Carta de Ano Novo são até 7 motivos (7 balões); nas outras, até 15 bilhetes no pote */
+const MAX_MOT = () => S.plano === 'ano' ? 7 : 15;
 const NATAL_PASSOS = ['nomes', 'fotos', 'motivos', 'mensagem', 'desejo', 'oracaoNatal', 'musicaNatal', 'aberturaNatal'];
 const passoValido = i => !!STEPS[i] && (festa(S.plano) ? NATAL_PASSOS.includes(STEPS[i].id) && (STEPS[i].id !== 'aberturaNatal' || podeTravar(S.plano)) : (!STEPS[i].so || STEPS[i].so()));
 const passosValidos = () => STEPS.map((_, i) => i).filter(passoValido);
@@ -3438,7 +3440,7 @@ function iniciarNatal() {
    (nomes, fotos, motivos e mensagem continuam) e a pessoa segue pelos passos da Natalina, a partir das fotos */
 function mudarParaNatal() {
   const fp = FESTA_VENDA; if (!fp || editavel()) return;
-  if (!(S.reasons || []).length) S.reasons = motivosDe(REC[S.recipient] ? S.recipient : 'amor', curOcc()).slice(0, 5); /* 17/12: os motivos prontos que a carta comum mostrava vão para o pote da Natalina (pedido do dono) */
+  if (!(S.reasons || []).length) S.reasons = motivosDe(REC[S.recipient] ? S.recipient : 'amor', curOcc()).slice(0, S.plano === 'ano' ? 7 : 5); if (S.reasons.length > MAX_MOT()) S.reasons = S.reasons.slice(0, MAX_MOT()); /* 17/12: os motivos prontos que a carta comum mostrava vão para o pote da Natalina (pedido do dono) */
   S.plano = fp; natalOccOk(); /* 20/12: continua para quem a carta já era */
   /* 17/12 (pedido do dono): reaproveita tudo o que já foi feito e abre direto no que é novo da Natalina (o desejo),
      com a lista do que veio da carta para a pessoa só mudar o que quiser, sem refazer os passos */
@@ -3634,11 +3636,11 @@ const VIEWS = {
   motivos() {
     const C = copyFor(S.recipient, curOcc()), sugs = motivosDe(S.recipient, curOcc()).filter(x => !S.reasons.includes(x));
     return `<h1 class="h1" tabindex="-1">${fill(C.reasonsH, { to: esc(toName()), from: '' })}</h1>
-      <p class="sub">Cada motivo vira um bilhetinho no pote. Na carta, ${esc(toName())} tira um de cada vez.</p>
+      <p class="sub">${S.plano === 'ano' ? `Escolha até 7 motivos. Cada um vai num balão de ouro, e ${esc(toName())} toca em cada balão para ler.` : `Cada motivo vira um bilhetinho no pote. Na carta, ${esc(toName())} tira um de cada vez.`}</p>
       <div class="add-row"><input class="input" id="fReason" maxlength="70" autocomplete="off" enterkeyhint="done" placeholder="Escreva um motivo"><button class="btn btn-dark" id="addReason">Adicionar</button></div>
       <div class="notes" id="notes">${S.reasons.map((x, i) => `<span class="note"><span>${esc(x)}</span><button data-rmr="${i}" aria-label="Remover motivo">${ICON.x}</button></span>`).join('')}</div>
-      ${sugs.length && S.reasons.length < 15 ? `<p class="group-label">Toque para adicionar</p><div class="mot-area"><div class="sugs mot-sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>${potePasso()}</div>` : `<div class="mot-area so">${potePasso()}</div>`}
-      <p class="hint">${S.reasons.length ? `${S.reasons.length} de 15 bilhetes no pote.` : 'Se pular, colocamos 5 motivos lindos no pote.'}</p>`;
+      ${sugs.length && S.reasons.length < MAX_MOT() ? `<p class="group-label">Toque para adicionar</p><div class="mot-area"><div class="sugs mot-sugs">${sugs.map(x => `<button class="sug" data-sug="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>${potePasso()}</div>` : `<div class="mot-area so">${potePasso()}</div>`}
+      <p class="hint">${S.plano === 'ano' ? (S.reasons.length ? `${S.reasons.length} de 7 motivos, um em cada balão.` : 'Escolha até 7 motivos. Se pular, colocamos 7 motivos lindos.') : S.reasons.length ? `${S.reasons.length} de 15 bilhetes no pote.` : 'Se pular, colocamos 5 motivos lindos no pote.'}</p>`;
   },
   oracao() {
     const C = copyFor(S.recipient, curOcc()), names = { to: toName(), from: S.from || 'Você' };
@@ -4022,11 +4024,11 @@ const BIND = {
   motivos(el) {
     const inp = $('#fReason', el);
     const add = (txt, de) => {
-      const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= 15) { toast('O pote já está cheio: são até 15 bilhetes.'); return; }
+      const t = (txt || '').trim(); if (!t) return; if (S.reasons.length >= MAX_MOT()) { toast(S.plano === 'ano' ? 'Já estão os 7 motivos: um em cada balão.' : 'O pote já está cheio: são até 15 bilhetes.'); return; }
       if (S.reasons.includes(t)) return;
       if (de === inp) inp.value = '';
       /* 04/12: o bilhete voa até o pote e só depois entra na lista */
-      voaProPote(de, t, () => { if (!S.reasons.includes(t) && S.reasons.length < 15) S.reasons.push(t); save(); rerender(de === inp); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); poteRecebe(); });
+      voaProPote(de, t, () => { if (!S.reasons.includes(t) && S.reasons.length < MAX_MOT()) S.reasons.push(t); save(); rerender(de === inp); const last = $('#notes .note:last-child'); if (last) last.classList.add('new'); poteRecebe(); });
     };
     $('#addReason', el).addEventListener('click', () => add(inp.value, inp));
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(inp.value, inp); } });
