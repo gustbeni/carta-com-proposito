@@ -711,3 +711,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite (guardado sem publicar): passo do desejo: depois de escolher, os outros desejos, o campo e o botão ficam bloqueados (🔒), com aviso "Os outros desejos estão bloqueados porque você já escolheu o seu. Quer trocar? Toque no ✕"; tocar num bloqueado mostra o aviso e faz o desejo escolhido piscar.
 - 26/12 noite: PUBLICADO o bloqueio dos desejos depois de escolher.
 - 26/12 noite (guardado sem publicar): fogos mais leves: 40% menos faíscas em cada estouro, limite de 650 faíscas na tela (era 1200), rastro do foguete pela metade, coração com menos faíscas, tela dos fogos em 1,5x (era 2x). Corrigido um erro que às vezes parava os fogos no meio (clarão com raio negativo).
+- 26/12 noite: PUBLICADO fogos mais leves e correção do clarão.
