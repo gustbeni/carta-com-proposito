@@ -353,7 +353,7 @@ const PRICE_NATAL = 25.99, VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2
 /* 17/12 (pedido do dono): Carta Natalina fora de venda enquanto é arrumada. false = some o destaque da 1ª tela e o botão na oferta da Premium,
    e quem estava montando uma Natalina (sem pagamento começado) volta para a carta comum. Cartas Natalinas já pagas continuam abrindo e editando.
    Para colocar de volta: true. */
-const NATAL_VENDA = Date.now() < Date.parse('2026-12-26T07:00:00Z'); /* 25/12 (pedido do dono): à venda até as 4h de 26/12 (Brasília) e sai sozinha (antes: meia-noite; antes ainda, fim de 26/12); para tirar antes: false */
+const NATAL_VENDA = Date.now() < Date.parse('2026-12-26T15:00:00Z'); /* 26/12 (pedido do dono): à venda até o meio-dia de 26/12 (Brasília) e sai sozinha (antes: 4h; meia-noite; fim de 26/12); para tirar antes: false */
 const precoDe = plano => plano === 'natal' ? PRICE_NATAL : plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
