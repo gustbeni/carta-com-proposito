@@ -1821,7 +1821,12 @@ html.parado .anf-in,html.parado .anf-luz::before{animation:none}
 .aor-canto.a{top:9px;left:9px}.aor-canto.b{top:9px;right:9px;transform:scaleX(-1)}.aor-canto.c{bottom:9px;left:9px;transform:scaleY(-1)}.aor-canto.d{bottom:9px;right:9px;transform:scale(-1)}
 .aor-cruz{position:absolute;left:50%;top:12px;width:46px;height:46px;margin-left:-23px;overflow:visible;filter:drop-shadow(0 0 8px rgba(255,214,120,.9)) drop-shadow(0 0 22px rgba(255,214,120,.5));animation:aorCruz 3.6s ease-in-out infinite}
 @keyframes aorCruz{50%{filter:drop-shadow(0 0 12px rgba(255,230,160,1)) drop-shadow(0 0 34px rgba(255,214,120,.7))}}
-.aor-card .aor-ora{position:relative;font:italic 500 19px/1.72 var(--f-verse);color:#fff;text-shadow:0 0 10px rgba(190,170,255,.55),0 0 2px rgba(0,0,0,.6)}
+.aor-card .aor-ora{position:relative;font:italic 600 19.5px/1.72 var(--f-verse);color:#fff;
+  text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(6,8,40,.95),0 0 18px rgba(255,236,190,.55)} /* 26/12 noite (pedido do dono): letras mais fortes e brilhantes, com sombra escura em volta para nunca sumirem nos fogos */
+.aor-ora .w.ouro{color:#FFE08A!important;text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(6,8,40,.95),0 0 16px rgba(255,206,100,1)!important}
+/* enquanto a oração está na tela, os fogos ficam bem fracos, como se estivessem atrás dela */
+#anFx{transition:opacity .6s ease}
+html.ora-ve #anFx{opacity:.18}
 .aor-ora .w{display:inline;opacity:0;filter:blur(4px);transition:opacity .6s ease,filter .6s ease,color .6s;transition-delay:calc(var(--k) * 70ms)}
 .aor-card.escreve .aor-ora .w{opacity:1;filter:none}
 .aor-ora .w.ouro{color:#FFE7A6;text-shadow:0 0 12px rgba(255,214,120,.8)}
@@ -5087,6 +5092,7 @@ const Som = (() => {
       ora.textContent = ''; let k = 0; ws.forEach(w => { if (/^\s+$/.test(w) || !w) { ora.appendChild(document.createTextNode(w)); return; } const sp = document.createElement('span'); sp.className = 'w' + (/^(Deus|Senhor|Jesus|Pai|Amém|amém|Ti|Teu|Tua)\b/.test(w) ? ' ouro' : ''); sp.style.setProperty('--k', k++); sp.textContent = w; ora.appendChild(sp); });
       const est = card.querySelector('.aor-est'); if (est) { let h = ''; for (let i = 0; i < 12; i++) h += `<i style="left:${(i * 37 + 7) % 96}%;top:${(i * 53 + 11) % 92}%;--du:${(2 + i % 3).toFixed(1)}s;--dl:-${(i * .4).toFixed(1)}s"></i>`; est.innerHTML = h; }
       const vai = () => card.classList.add('escreve');
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => document.documentElement.classList.toggle('ora-ve', e.isIntersecting)), { threshold: .2 }).observe(card);
       if (document.documentElement.classList.contains('fixo') || !('IntersectionObserver' in window)) vai();
       else { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(vai, 250); } }, { threshold: .35 }); io.observe(card); } }
     const fin = document.createElement('div'); fin.className = 'an-final'; fin.setAttribute('aria-hidden', 'true');
