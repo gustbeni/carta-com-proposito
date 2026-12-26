@@ -715,3 +715,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite (guardado sem publicar): nomes das prévias trocados para Victoria e Gustavo (carta normal Premium/Padrão, Carta Natalina e Carta de Ano Novo; antes Ana e Gustavo / Ana e Gabriel).
 - 26/12 noite (guardado sem publicar): exemplo do campo do nome do amor trocado de "Ex.: Ana" para "Ex.: Victoria" (o de quem assina já era "Ex.: Gustavo").
 - 26/12 noite: PUBLICADO nomes Victoria e Gustavo nas prévias e no exemplo do campo.
+- 26/12 noite: dono pausou as campanhas de Natal na Meta (VENDA CARTA 2 - NATAL e NATAL 2), conferido: as duas pausadas.
