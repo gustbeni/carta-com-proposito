@@ -2893,7 +2893,7 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 
 /* 26/12 noite (pedido do dono): taças dos desejos elegantes e brilhando (Carta de Ano Novo), no passo do desejo, no lugar da estrela:
    balançam, as bolhas sobem, um brilho passa pelo vidro, estrelinhas piscam e a luz de trás pulsa; quando o desejo chega, elas brindam com um clarão */
-.djt .dj-st{width:136px;height:122px}
+.djt .dj-st{width:170px;height:152px} /* 26/12 noite (pedido do dono): taças 25% maiores */
 .djt .dj-st svg{filter:drop-shadow(0 0 6px rgba(255,220,140,.85)) drop-shadow(0 0 18px rgba(255,190,70,.45))!important;animation:djtBrilha 2.6s ease-in-out infinite!important}
 @keyframes djtBrilha{50%{filter:drop-shadow(0 0 9px rgba(255,236,170,1)) drop-shadow(0 0 28px rgba(255,200,80,.7))}}
 .djt .dj-luz{animation:djtLuz 2.6s ease-in-out infinite}
