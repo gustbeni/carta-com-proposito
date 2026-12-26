@@ -1889,6 +1889,55 @@ html.fixo .abl-sec .nt-sub,html.fixo #ablConta{display:none!important}
 .ant.brinda .ant-cint path{animation:antCint .9s ease-out .3s}
 html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.parado .ant-b,html.parado .ant-laco{animation:none}
 @media (prefers-reduced-motion:reduce){.ant-raios,.ant-bokeh i,.ant-cint path,.ant-b,.ant-laco{animation:none!important}}
+
+/* 26/12 tarde: contagem gloriosa */
+.an-num.cn{z-index:2147483001}
+.cn > *{position:absolute}
+.cn-fundo{inset:0;background:radial-gradient(circle at 50% 50%,rgba(20,34,90,.25),rgba(2,5,18,.82) 70%);animation:cnFundo .4s ease-out both}
+@keyframes cnFundo{from{opacity:0}}
+.cn-raios{left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,222,150,.14) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 42%);mask:radial-gradient(circle,#000 4%,transparent 42%);animation:spin 26s linear infinite}
+.cn-aro{left:50%;top:50%;width:min(84vw,380px);height:min(84vw,380px);margin:calc(min(84vw,380px) / -2) 0 0 calc(min(84vw,380px) / -2);overflow:visible;filter:drop-shadow(0 0 14px rgba(244,210,126,.45))}
+.cn-tk{transform-origin:100px 100px;animation:spin 40s linear infinite reverse}
+.cn-luz{fill:#FFF1C4;filter:drop-shadow(0 0 4px #F4C95D);transition:fill .3s,opacity .3s,r .3s}
+.cn-luz.off{fill:#5E400F;opacity:.45;r:3}
+.cn-onda{left:50%;top:50%;width:60vw;height:60vw;max-width:280px;max-height:280px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,226,160,.8);box-shadow:0 0 30px rgba(244,210,126,.6),inset 0 0 30px rgba(244,210,126,.4);opacity:0}
+.cn-onda.vai{animation:cnOnda .5s ease-out}
+@keyframes cnOnda{0%{opacity:.9;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.cn-k{left:0;right:0;top:calc(50% - min(42vw,190px) - 44px);margin:0;text-align:center;font:700 11px var(--f-ui);letter-spacing:.34em;text-transform:uppercase;color:#F4D27E;text-shadow:0 0 12px rgba(244,210,126,.6)}
+.cn-n{inset:0;display:flex;align-items:center;justify-content:center}
+.cn .cn-n b{position:relative;font:italic 600 clamp(130px,48vw,220px)/1 var(--f-script);padding:0 .12em;background:linear-gradient(100deg,#B8862C 0%,#FFE9A8 30%,#FFFFFF 42%,#FFE9A8 54%,#C99A3E 80%,#FFF1C4 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(244,210,126,.75)) drop-shadow(0 6px 10px rgba(0,0,0,.6));animation:cnNum .46s cubic-bezier(.2,.8,.2,1) both,cnBrilho .46s linear both}
+@keyframes cnNum{0%{opacity:0;transform:scale(2.2) rotateX(40deg);filter:blur(8px)}24%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 22px rgba(244,210,126,.75))}80%{opacity:1}100%{opacity:0;transform:scale(.7)}}
+@keyframes cnBrilho{from{background-position:100% 0}to{background-position:0 0}}
+.cn.final .cn-n b{font-size:clamp(170px,62vw,280px);background-image:linear-gradient(100deg,#C2410C 0%,#FFD27A 30%,#FFFFFF 42%,#FFD27A 54%,#E0742A 80%,#FFF1C4 100%);filter:drop-shadow(0 0 30px rgba(255,170,90,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.cn.bate .cn-fundo{animation:cnBate .45s ease-out}
+@keyframes cnBate{0%{background-color:rgba(255,220,160,.22)}100%{background-color:transparent}}
+.cn.final .cn-raios{animation-duration:9s}
+.cn-fx{left:50%;top:50%;width:0;height:0}
+.cn-fx i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#fff,#F4C95D 50%,transparent 72%);animation:cnFx .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cnFx{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.cn.fim{animation:cnFim .9s ease-out forwards}
+.cn.fim .cn-n b{display:none}
+@keyframes cnFim{0%{background:#fff}100%{background:transparent;opacity:0}}
+/* show da virada sobre a cidade */
+.an-show{position:fixed;inset:0;z-index:2147482999;overflow:hidden;opacity:0;transition:opacity .5s}
+.an-show.on{opacity:1}.an-show.sai{opacity:0;transition:opacity .9s}
+.an-show > *{position:absolute}
+.sh-ceu{inset:0;background:linear-gradient(180deg,#01030C 0%,#050B24 45%,#0E1A44 70%,#050A1E 72%,#02040E 100%)}
+.sh-est{inset:0}
+.sh-est i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out var(--d) infinite}
+.sh-brilho{left:-10%;right:-10%;top:52%;height:22%;background:radial-gradient(60% 100% at 50% 100%,rgba(255,170,90,.28),transparent 70%)}
+.sh-cid{left:0;right:0;top:calc(70% - 17vh);height:17vh}
+.sh-cid svg,.sh-ref svg{width:100%;height:100%;display:block}
+.sh-agua{left:0;right:0;top:70%;bottom:0;overflow:hidden;background:linear-gradient(180deg,rgba(14,26,68,.55),rgba(2,4,14,.95))}
+.sh-ref{left:0;right:0;position:absolute;top:0;height:17vh;transform:scaleY(-1);transform-origin:50% 0;opacity:.35;filter:blur(1.5px);-webkit-mask:linear-gradient(180deg,transparent,#000);mask:linear-gradient(180deg,transparent,#000)}
+.sh-ondas{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,220,160,.07) 5px 6px);animation:shOnda 2.4s ease-in-out infinite alternate}
+@keyframes shOnda{to{transform:translateX(-14px) scaleY(1.06)}}
+#anFx.reflete{height:70%;-webkit-box-reflect:below 0 linear-gradient(transparent 38%,rgba(255,255,255,.4))}
+.sh-txt{left:0;right:0;top:var(--cy,30%);display:flex;flex-direction:column;align-items:center;transform:translateY(-50%) scale(.6);opacity:0;transition:opacity .9s,transform 1.2s cubic-bezier(.2,.9,.25,1.15);z-index:2147483001;pointer-events:none}
+.an-show.txt .sh-txt{opacity:1;transform:translateY(-50%) scale(1)}
+.sh-txt span,.sh-txt b{background:linear-gradient(100deg,#B8862C,#FFE9A8 35%,#FFFFFF 45%,#FFE9A8 55%,#C99A3E);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,200,120,.75)) drop-shadow(0 3px 6px rgba(0,0,0,.7));animation:cnBrilho 2.6s linear infinite reverse}
+.sh-txt span{font:italic 600 clamp(30px,9.4vw,44px)/1.1 var(--f-script)}
+.sh-txt b{font:italic 600 clamp(56px,18vw,84px)/1 var(--f-script)}
 </style>
 <style>
 /* Rascunho "Carta que só abre no Natal": o mesmo envelope de ouro do site, no tema Noite de Natal
@@ -3838,13 +3887,13 @@ Trilha.montar();
 /* ===== 26/12 Ano Novo: fogos de artifício com som (um canvas só, que dorme quando não há faíscas) ===== */
 window.Fogos = (() => {
   const reduz = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
-  let cv, cx, W = 0, H = 0, parts = [], fogs = [], rodando = false, ult = 0;
+  let cv, cx, W = 0, H = 0, parts = [], fogs = [], rodando = false, ult = 0, alto = 1, MAX = 1200;
   const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#FFF2C2', '#FFFFFF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
   function prep() {
     if (cv) return true; cv = document.createElement('canvas'); cv.id = 'anFx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     cx = cv.getContext('2d'); medir(); addEventListener('resize', medir); return !!cx;
   }
-  function medir() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function medir() { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   /* ----- sons: assobio subindo, estouro grave com eco e estalinhos de purpurina ----- */
   const Som = (() => {
     let ac = null, out = null, nb = null;
@@ -3882,7 +3931,7 @@ window.Fogos = (() => {
   function estourar(x, y, n = 110, cor, forma) {
     if (reduz || !prep()) return;
     const c = cor || CORES[Math.floor(Math.random() * CORES.length)], tipo = forma || ['peonia', 'salgueiro', 'anel', 'peonia'][Math.floor(Math.random() * 4)];
-    n = Math.min(n, Math.max(40, 900 - parts.length));
+    n = Math.min(n, Math.max(40, MAX - parts.length));
     for (let i = 0; i < n; i++) {
       const a = (tipo === 'anel' ? i / n : Math.random()) * Math.PI * 2, v = tipo === 'anel' ? 4.2 : (tipo === 'salgueiro' ? 1.6 + Math.random() * 2.6 : 1.4 + Math.random() * 4.4);
       parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: 1, dv: tipo === 'salgueiro' ? .006 : .011 + Math.random() * .006, g: tipo === 'salgueiro' ? .035 : .05, c: Math.random() < .55 ? c[0] : c[1], s: 1.3 + Math.random() * 1.7, br: Math.random() < .3 });
@@ -3899,7 +3948,7 @@ window.Fogos = (() => {
     fogs = fogs.filter(f => {
       f.t = Math.min(1, f.t + f.dt * k); const e = 1 - Math.pow(1 - f.t, 2.4), x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e;
       cx.fillStyle = '#FFF0C0'; cx.beginPath(); cx.arc(x, y, 2.2, 0, 7); cx.fill();
-      if (parts.length < 900) parts.push({ x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .8, v: .6, dv: .03, g: .02, c: '#F4C95D', s: 1.1 });
+      if (parts.length < MAX) parts.push({ x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .8, v: .6, dv: .03, g: .02, c: '#F4C95D', s: 1.1 });
       if (f.t >= 1) { estourar(f.x1, f.y1, f.n || 120, f.cor, f.forma); if (f.depois) f.depois(); return false; } return true;
     });
     parts = parts.filter(p => {
@@ -3907,7 +3956,7 @@ window.Fogos = (() => {
       p.px = p.x; p.py = p.y; p.x += p.vx * k; p.y += p.vy * k; p.vx *= Math.pow(.972, k); p.vy = p.vy * Math.pow(.972, k) + p.g * k; p.v -= p.dv * k;
       const a = p.br ? (Math.random() < .5 ? 1 : .25) * p.v : p.v;
       cx.globalAlpha = Math.max(0, a); cx.strokeStyle = p.c; cx.lineWidth = p.s; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.px, p.py); cx.lineTo(p.x, p.y); cx.stroke();
-      if (p.v > .55) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.x, p.y, p.s * .5, 0, 7); cx.fill(); }
+      if (p.v > .55 && !p.nb) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(p.x, p.y, p.s * .5, 0, 7); cx.fill(); }
       cx.globalAlpha = 1; return p.v > 0;
     });
     cx.globalCompositeOperation = 'source-over';
@@ -3915,28 +3964,88 @@ window.Fogos = (() => {
   }
   /* show de fogos: vários foguetes subindo da parte de baixo da tela */
   function show(seg = 4, cada = 260) { if (reduz) return; const fim = Date.now() + seg * 1000; const um = () => { if (Date.now() > fim || document.hidden) return; soltar(W * (.12 + Math.random() * .76), H + 10, W * (.12 + Math.random() * .76), H * (.1 + Math.random() * .32)); setTimeout(um, cada * (.6 + Math.random() * .8)); }; prep(); um(); }
-  return { estourar, soltar, show, som: Som };
+  /* 26/12 (pedido do dono, vídeo dos fogos na cidade): o céu ocupa só a parte de cima e os fogos se refletem na água */
+  function ceu(fr) { if (!prep()) return; alto = fr; cv.classList.toggle('reflete', fr < 1); medir(); }
+  /* coração de fogos: uma faísca desenha o coração e ele fica cintilando até "ate" */
+  function coracao(x0, y0, esc, ate, cores) {
+    if (reduz || !prep()) return; const C = cores || ['#FF1F3A', '#FF4A5E', '#FF2B2B', '#FF7A7A', '#FFC2B8'];
+    const P = t => [x0 + esc * 16 * Math.pow(Math.sin(t), 3), y0 - esc * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
+    let ini = performance.now(), feito = 0; const DUR = 1100;
+    Som.sobe(.8); setTimeout(() => Som.estouro(.6), 700);
+    const tic = agora => {
+      const pr = Math.min(1, (agora - ini) / DUR), alvo = Math.floor(pr * 160);
+      for (; feito < alvo; feito++) { for (const lado of [1, -1]) { const t = Math.PI + lado * (feito / 160) * Math.PI, [x, y] = P(t);
+        for (let j = 0; j < 3; j++) parts.push({ nb: Math.random() < .8, x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 3, px: x, py: y, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, v: 1, dv: .0042 + Math.random() * .002, g: .0025, c: C[Math.floor(Math.random() * C.length)], s: 1.6 + Math.random() * 1.6, br: Math.random() < .5 }); } }
+      if (pr < 1) { const [x, y] = P(Math.PI + pr * Math.PI), [x2, y2] = P(Math.PI - pr * Math.PI); parts.push({ x, y, flash: .5 }, { x: x2, y: y2, flash: .5 }); }
+      if (pr >= 1 && Date.now() < ate && parts.length < MAX) for (let j = 0; j < 12; j++) { const [x, y] = P(Math.random() * Math.PI * 2); parts.push({ nb: Math.random() < .7, x, y, px: x, py: y, vx: (Math.random() - .5) * .5, vy: .15 + Math.random() * .3, v: .9, dv: .022 + Math.random() * .02, g: .006, c: Math.random() < .3 ? '#FFE9C2' : C[Math.floor(Math.random() * C.length)], s: 1.4 + Math.random() * 1.4, br: true }); }
+      ligar(); if (Date.now() < ate) requestAnimationFrame(tic);
+    };
+    requestAnimationFrame(tic);
+  }
+  return { estourar, soltar, show, ceu, coracao, som: Som, get W() { return W; }, get H() { return H; } };
 })();
-/* contagem regressiva da abertura: de 10 até o Ano Novo em 5 segundos (pedido do dono: rápida, sem deixar esperando) */
+/* contagem regressiva da abertura: de 10 até o Ano Novo em 5 segundos (pedido do dono: rápida, sem deixar esperando).
+   26/12 tarde (pedido do dono: bem mais gloriosa): número de ouro com brilho que passa, aro de 10 luzes que vão apagando,
+   raios de luz girando, onda de luz e faíscas a cada número; nos 3 últimos o número cresce e a tela pulsa */
 function contagem(pronto) {
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
-  const box = document.createElement('div'); box.className = 'an-num'; box.setAttribute('aria-hidden', 'true'); document.body.appendChild(box);
+  const box = document.createElement('div'); box.className = 'an-num cn'; box.setAttribute('aria-hidden', 'true');
+  let tk = '', sg = '';
+  for (let k = 0; k < 60; k++) tk += `<path d="M100 6V${k % 5 ? 10 : 13}" transform="rotate(${k * 6} 100 100)" stroke="#F6DB92" stroke-opacity="${k % 5 ? .35 : .8}" stroke-width="${k % 5 ? .6 : 1.4}"/>`;
+  for (let k = 0; k < 10; k++) sg += `<circle class="cn-luz" cx="${(100 + 84 * Math.sin(k * Math.PI / 5)).toFixed(1)}" cy="${(100 - 84 * Math.cos(k * Math.PI / 5)).toFixed(1)}" r="4.6"/>`;
+  box.innerHTML = `<i class="cn-fundo"></i><i class="cn-raios"></i><svg class="cn-aro" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="url(#cnOuro)" stroke-width="1.6"/><circle cx="100" cy="100" r="74" fill="none" stroke="url(#cnOuro)" stroke-width=".8" stroke-opacity=".6"/><defs><linearGradient id="cnOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".45" stop-color="#C99A3E"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient></defs><g class="cn-tk">${tk}</g>${sg}</svg><i class="cn-onda"></i><p class="cn-k">Contagem para 2027</p><div class="cn-n"></div><div class="cn-fx"></div>`;
+  document.body.appendChild(box);
+  const nEl = box.querySelector('.cn-n'), onda = box.querySelector('.cn-onda'), fx = box.querySelector('.cn-fx'), luzes = box.querySelectorAll('.cn-luz');
   const passo = 5000 / 11; let n = 10;
+  const faiscas = q => { let h = ''; for (let i = 0; i < q; i++) { const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120; h += `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--s:${(3 + Math.random() * 4).toFixed(1)}px"></i>`; } fx.innerHTML = h; };
   const um = () => {
     if (n < 0) {
-      box.innerHTML = '<b class="ano">2027</b>'; Fogos.som.zero(); try { navigator.vibrate && navigator.vibrate([40, 40, 80]); } catch (e) {}
-      Fogos.estourar(innerWidth / 2, innerHeight * .36, 220, ['#FFF2C2', '#F4C95D'], 'peonia');
-      setTimeout(() => Fogos.estourar(innerWidth * .22, innerHeight * .22, 140, null, 'salgueiro'), 260);
-      setTimeout(() => Fogos.estourar(innerWidth * .78, innerHeight * .24, 140, null, 'anel'), 480);
-      Fogos.show(6, 230);
+      box.classList.add('fim'); Fogos.som.zero(); try { navigator.vibrate && navigator.vibrate([40, 40, 80]); } catch (e) {}
       if (cvEl) cvEl.classList.remove('contando');
-      setTimeout(() => box.remove(), 1700); pronto(); return;
+      setTimeout(() => box.remove(), 900); virada(pronto); return;
     }
-    box.innerHTML = n === 0 ? '<b>0</b>' : `<b>${n}</b>`; Fogos.som.tique(n); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
-    if (n <= 3) Fogos.estourar(innerWidth * (.18 + Math.random() * .64), innerHeight * (.12 + Math.random() * .2), 60);
+    nEl.innerHTML = `<b data-n="${n}">${n}</b>`; if (n < 10 && luzes[9 - n]) luzes[9 - n].classList.add('off');
+    onda.classList.remove('vai'); void onda.offsetWidth; onda.classList.add('vai'); faiscas(n <= 3 ? 26 : 14);
+    if (n <= 3) { box.classList.add('final'); box.classList.remove('bate'); void box.offsetWidth; box.classList.add('bate'); }
+    Fogos.som.tique(n); try { navigator.vibrate && navigator.vibrate(n <= 3 ? 20 : 8); } catch (e) {}
+    if (n <= 3) Fogos.estourar(innerWidth * (.18 + Math.random() * .64), innerHeight * (.12 + Math.random() * .2), 70);
     n--; setTimeout(um, passo);
   };
   um();
+}
+/* 26/12 tarde (pedido do dono, vídeo dos fogos na cidade): depois do zero, show de fogos sobre a cidade à beira d'água:
+   dourados, depois azuis, depois vermelhos; no fim um coração de fogos vermelho com "Feliz Ano Novo 2027" em ouro.
+   Um toque pula para a carta. */
+function virada(fim) {
+  const reduz = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+  if (reduz) { fim(); return; }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let pr = '', jan = '', x = 0;
+  while (x < 400) { const w = rnd(10, 26), h = rnd(18, 92) * (Math.abs(x - 200) < 90 ? 1.15 : .8); pr += `M${x.toFixed(0)} 120V${(120 - h).toFixed(0)}h${w.toFixed(0)}V120Z`; if (Math.random() < .25) pr += `M${(x + w / 2 - 1).toFixed(0)} ${(120 - h).toFixed(0)}v-${rnd(6, 18).toFixed(0)}h2V${(120 - h).toFixed(0)}Z`;
+    for (let yy = 120 - h + 5; yy < 116; yy += 5) for (let xx = x + 2.5; xx < x + w - 2.5; xx += 4) if (Math.random() < .38) jan += `<rect x="${xx.toFixed(1)}" y="${yy.toFixed(0)}" width="1.8" height="2.4" fill="${Math.random() < .7 ? '#FFD98A' : '#CFE0FF'}" opacity="${rnd(.45, 1).toFixed(2)}"/>`;
+    x += w + rnd(0, 3); }
+  const cid = `<svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="${pr}" fill="#050A1E"/>${jan}</svg>`;
+  let est = ''; for (let i = 0; i < 40; i++) est += `<i style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(0, 60).toFixed(1)}%;--s:${rnd(1, 2.6).toFixed(1)}px;--d:-${rnd(0, 3).toFixed(1)}s"></i>`;
+  const sh = document.createElement('div'); sh.className = 'an-show'; sh.setAttribute('aria-hidden', 'true');
+  sh.innerHTML = `<i class="sh-ceu"></i><span class="sh-est">${est}</span><i class="sh-brilho"></i><div class="sh-cid">${cid}</div><div class="sh-agua"><div class="sh-ref">${cid}</div><i class="sh-ondas"></i></div><div class="sh-txt"><span>Feliz Ano Novo</span><b>2027</b></div>`;
+  document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add('on'));
+  Fogos.ceu(.7);
+  const W = () => Fogos.W, H = () => Fogos.H, tm = [];
+  const sobe = (cor, forma, alt, n) => Fogos.soltar(W() * rnd(.12, .88), H() + 4, W() * rnd(.1, .9), H() * rnd(alt[0], alt[1]), null, cor, forma, n);
+  const at = (ms, f) => tm.push(setTimeout(f, ms));
+  const OURO = ['#FFE7A0', '#F4B83D'], AZUL = ['#7FB2FF', '#2F64FF'], VERM = ['#FF6B6B', '#FF1F3A'];
+  for (let i = 0; i < 6; i++) at(150 + i * 170, () => sobe(OURO, i % 2 ? 'salgueiro' : 'peonia', [.14, .4], 120));
+  for (let i = 0; i < 4; i++) at(1300 + i * 200, () => sobe(OURO, 'peonia', [.1, .3], 140));
+  for (let i = 0; i < 7; i++) at(2300 + i * 160, () => sobe(AZUL, i % 3 ? 'peonia' : 'anel', [.12, .38], 130));
+  for (let i = 0; i < 6; i++) at(3600 + i * 150, () => sobe(VERM, i % 2 ? 'salgueiro' : 'peonia', [.2, .45], 100));
+  const FIM = 9600;
+  at(4700, () => { const e = Math.min(W() * .86, H() * 1.05) / 34; Fogos.coracao(W() / 2, H() * .43, e, Date.now() + (FIM - 4700) - 600); sh.style.setProperty('--cy', (H() * .43 - e * 1.5) + 'px'); });
+  at(5600, () => sh.classList.add('txt'));
+  for (let i = 0; i < 12; i++) at(5400 + i * 330, () => { const lado = i % 2 ? rnd(.04, .22) : rnd(.78, .96); Fogos.soltar(W() * lado, H() + 4, W() * lado, H() * rnd(.08, .5), null, i % 3 ? OURO : (i % 2 ? AZUL : ['#FFFFFF', '#FFE9C2']), 'peonia', 90); });
+  let acabou = false;
+  const sair = () => { if (acabou) return; acabou = true; tm.forEach(clearTimeout); sh.classList.add('sai'); fim(); setTimeout(() => { sh.remove(); Fogos.ceu(1); }, 1000); };
+  at(FIM, sair);
+  setTimeout(() => sh.addEventListener('pointerdown', sair, { once: true }), 1200);
 }
 </script>
 <script>
