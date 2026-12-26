@@ -3554,7 +3554,7 @@ const VIEWS = {
       <p class="hint">${d ? 'Para trocar, toque em outro desejo ou escreva um novo.' : 'Se deixar em branco, vai o primeiro desejo da lista.'}</p>`;
   },
   versiculos() {
-    const occ = curOcc(), ids = ui.moreVerses ? occ.verses : occ.verses.slice(0, 5), rest = occ.verses.length - 5;
+    const occ = curOcc(), lista = [...new Set(S.verses.filter(id => VERSES[id]).concat(occ.verses))], ids = ui.moreVerses ? lista : lista.slice(0, Math.max(5, S.verses.length)), rest = lista.length - ids.length; /* 26/12: os versículos já escolhidos aparecem sempre, mesmo de outra ocasião */
     return `<h1 class="h1" tabindex="-1">Escolha até 3 <em>versículos</em></h1>
       <p class="sub">Separamos os que combinam com ${esc(occ.label.toLowerCase())}.</p>
       <p class="counter" id="vCount"><b>${S.verses.length}</b> de 3 escolhidos</p>
@@ -3928,7 +3928,7 @@ const BIND = {
     el.querySelectorAll('[data-rec]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.rec;
       if (festa(S.plano) && !editavel()) { S.plano = 'padrao'; S.extras = []; } /* 17/12: saiu da Carta Natalina (ou de Ano Novo) para uma carta comum */
-      if (S.recipient !== id) { S.recipient = id; S.occasion = null; S.verses = []; S.prayer = 0; S.reasons = []; S.message = ''; if (!S.themeTouched) S.theme = null; }
+      if (S.recipient !== id) { S.recipient = id; S.occasion = null; if (!editavel()) { S.verses = []; S.prayer = 0; S.reasons = []; S.message = ''; } if (!S.themeTouched) S.theme = null; } /* 26/12 (pedido do dono): carta paga sendo editada não perde versículos, mensagem, motivos nem oração */
       el.querySelectorAll('[data-rec]').forEach(x => x.setAttribute('aria-pressed', x === b));
       save(); track('escolheu_destinatario', { tipo: id });
       setTimeout(() => go(1), 240);
@@ -3940,7 +3940,7 @@ const BIND = {
   ocasiao(el) {
     el.querySelectorAll('[data-occ]').forEach(b => b.addEventListener('click', () => {
       const o = OCC[b.dataset.occ];
-      if (S.occasion !== o.id) { S.occasion = o.id; S.verses = o.verses.slice(0, 2); S.message = ''; ui.moreVerses = false; }
+      if (S.occasion !== o.id) { S.occasion = o.id; if (!editavel() || !S.verses.length) S.verses = o.verses.slice(0, 2); if (!editavel()) S.message = ''; ui.moreVerses = false; } /* 26/12: editando, os versículos e a mensagem ficam */
       el.querySelectorAll('[data-occ]').forEach(x => x.setAttribute('aria-pressed', x === b));
       save(); setTimeout(() => go(idxPasso('ocasiao') + 1), 240);
     }));
@@ -3949,7 +3949,7 @@ const BIND = {
   nomes(el) {
     el.querySelectorAll('[data-nrec]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.nrec, oc = b.dataset.noc; if (S.recipient === id && S.occasion === oc) return;
-      S.recipient = id; S.occasion = oc; S.verses = []; if (!S.themeTouched) S.theme = null;
+      S.recipient = id; S.occasion = oc; if (!editavel()) S.verses = []; if (!S.themeTouched) S.theme = null;
       save(); track('escolheu_destinatario', { tipo: id }); etapa((S.plano === 'ano' ? 'ano-para-' : 'natal-para-') + id); rerender();
     }));
     const to = $('#fTo', el), from = $('#fFrom', el);

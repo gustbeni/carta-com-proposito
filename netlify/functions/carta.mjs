@@ -7,6 +7,8 @@ async function pgDaCarta(id, pg) {
   try { const p = await mp("/v1/payments/" + pg); return p.status === "approved" && String(p.external_reference || "").replace(/[._](voz|renova)$/, "") === id; } catch { return false; }
 }
 
+const VERSOS_DONO = { ICbDjSQ1UJ6C: ["co13_4", "co13_7", "cl3_14"] };
+
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
   if (!idValido(id)) return resposta({ erro: "id" }, 404);
@@ -15,6 +17,8 @@ export default async (req) => {
   let pago = reg.pago;
   if (!pago) { try { pago = await confirmarPagamento(id, reg); } catch {} }
   if (!pago) return resposta({ erro: "nao-paga" }, 404);
+  // 26/12 (pedido do dono): versículos que a cliente escolheu e que mudaram depois; volta uma vez (se ela editar de novo, vale a edição dela)
+  if (VERSOS_DONO[id] && reg.carta && !reg.versosDono) { reg.carta.v = VERSOS_DONO[id]; reg.versosDono = Date.now(); try { await loja().setJSON("c/" + id, reg); } catch (e) {} }
   const c = reg.carta || {};
   // carta Padrão: fica no ar por 7 dias depois do pagamento desde 01/12 (15 de 26/11 a 01/12; 30 dias de 10/11 a 26/11; 3 meses antes de 10/11)
   if (expirou(reg)) return resposta({ expirada: true, p: c.p, d: c.d });
