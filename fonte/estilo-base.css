@@ -2891,19 +2891,32 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .abx .jar{filter:drop-shadow(0 0 14px rgba(255,200,90,.35))}
 @media (prefers-reduced-motion:reduce){.abx .jar svg,.abx .abx-b,.abx .abx-luz,.abx .abx-sp{animation:none!important}}
 
-/* 26/12 noite: taças dos desejos (Carta de Ano Novo) no passo do desejo, no lugar da estrela: balançam de um lado para o outro e brindam quando o desejo chega */
-.djt .dj-st{width:124px;height:116px}
-.djt .dj-st svg{filter:drop-shadow(0 0 8px rgba(255,214,130,.75))!important;animation:none!important}
+/* 26/12 noite (pedido do dono): taças dos desejos elegantes e brilhando (Carta de Ano Novo), no passo do desejo, no lugar da estrela:
+   balançam, as bolhas sobem, um brilho passa pelo vidro, estrelinhas piscam e a luz de trás pulsa; quando o desejo chega, elas brindam com um clarão */
+.djt .dj-st{width:136px;height:122px}
+.djt .dj-st svg{filter:drop-shadow(0 0 6px rgba(255,220,140,.85)) drop-shadow(0 0 18px rgba(255,190,70,.45))!important;animation:djtBrilha 2.6s ease-in-out infinite!important}
+@keyframes djtBrilha{50%{filter:drop-shadow(0 0 9px rgba(255,236,170,1)) drop-shadow(0 0 28px rgba(255,200,80,.7))}}
+.djt .dj-luz{animation:djtLuz 2.6s ease-in-out infinite}
+@keyframes djtLuz{50%{opacity:.6;transform:scale(.9)}}
 .djt .djt-e,.djt .djt-d{transform-box:fill-box;transform-origin:50% 100%}
-.djt .djt-e{animation:djtE 2.8s ease-in-out infinite}
-.djt .djt-d{animation:djtD 2.8s ease-in-out infinite}
-@keyframes djtE{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg)}}
-@keyframes djtD{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg)}}
-.djt .djt-faiscas{opacity:.5;transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
-.djt .dj-st.recebe .djt-e{animation:djtBrindaE .8s cubic-bezier(.3,1.4,.5,1)}
-.djt .dj-st.recebe .djt-d{animation:djtBrindaD .8s cubic-bezier(.3,1.4,.5,1)}
-.djt .dj-st.recebe .djt-faiscas{animation:djtFa .8s ease-out}
-@keyframes djtBrindaE{40%{transform:rotate(14deg) translateX(4px)}100%{transform:rotate(-12deg)}}
-@keyframes djtBrindaD{40%{transform:rotate(-14deg) translateX(-4px)}100%{transform:rotate(12deg)}}
-@keyframes djtFa{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.3)}100%{opacity:.5;transform:none}}
-@media (prefers-reduced-motion:reduce){.djt .djt-e,.djt .djt-d,.djt .djt-faiscas{animation:none!important}}
+.djt .djt-e{animation:djtE 3s ease-in-out infinite}
+.djt .djt-d{animation:djtD 3s ease-in-out infinite}
+@keyframes djtE{0%,100%{transform:rotate(9deg)}50%{transform:rotate(3deg)}}
+@keyframes djtD{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-3deg)}}
+.djt .djt-bol{fill:#FFFBEA;opacity:0;transform-box:fill-box;animation:djtBol 2.1s ease-in infinite;animation-delay:var(--d)}
+@keyframes djtBol{0%{opacity:0;transform:translateY(0)}15%{opacity:.95}85%{opacity:.7}100%{opacity:0;transform:translateY(-24px)}}
+.djt .djt-reflexo{animation:djtRef 3.4s ease-in-out infinite}
+.djt .djt-d .djt-reflexo{animation-delay:.5s}
+@keyframes djtRef{0%,55%{transform:translateX(0);opacity:0}65%{opacity:1}100%{transform:translateX(34px);opacity:0}}
+.djt .djt-est{transform-box:fill-box;transform-origin:center;animation:djtEst 2.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes djtEst{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+.djt .djt-laco{transform-box:fill-box;transform-origin:50% 20%;animation:djtLaco 3s ease-in-out infinite}
+@keyframes djtLaco{50%{transform:rotate(4deg) scale(1.04)}}
+.djt .djt-tim{opacity:0;transform-box:fill-box;transform-origin:center}
+.djt .dj-st.recebe .djt-e{animation:djtBrindaE .9s cubic-bezier(.3,1.4,.5,1)}
+.djt .dj-st.recebe .djt-d{animation:djtBrindaD .9s cubic-bezier(.3,1.4,.5,1)}
+.djt .dj-st.recebe .djt-tim{animation:djtTim .9s ease-out}
+@keyframes djtBrindaE{0%{transform:rotate(9deg)}40%{transform:rotate(17deg)}100%{transform:rotate(9deg)}}
+@keyframes djtBrindaD{0%{transform:rotate(-9deg)}40%{transform:rotate(-17deg)}100%{transform:rotate(-9deg)}}
+@keyframes djtTim{0%,30%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(5)}100%{opacity:0;transform:scale(8)}}
+@media (prefers-reduced-motion:reduce){.djt .dj-st svg,.djt .dj-luz,.djt .djt-e,.djt .djt-d,.djt .djt-bol,.djt .djt-reflexo,.djt .djt-est,.djt .djt-laco{animation:none!important}.djt .djt-bol{opacity:.8}}
