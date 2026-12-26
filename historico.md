@@ -658,3 +658,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 9h40 (pedido do dono, Natal vendendo bem): coisas de Natal ficam no site até o meio-dia de 27/12 (`NATAL_VENDA` até 2026-12-27T15:00Z). Publicado.
 - 26/12 manhã: dono despausou as campanhas de Natal na Meta (NATAL 1 e NATAL 2).
 - 26/12 tarde: Carta de Ano Novo (R$ 25,99; para sempre + 3,99; voz 3,99) e Estética Ano Novo (`esa`: 4,99 Padrão, 2,99 Premium) ligadas no site; entram sozinhas quando a Natalina sai (27/12 meio-dia) e saem ao meio-dia de 01/01 (`ANO_VENDA`). Retrospectiva refeita (molduras de ouro, fotos entrando de 3 jeitos, clarão e faíscas na troca, frase palavra por palavra). Guardado sem publicar.
+- 26/12: e-mail da cliente do Pix de 30,98 (25/12 14h24 Brasília, pagamento 197446152518) no `ACESSO_MANUAL` (`mp:`), a pedido do dono. Guardado sem publicar (ela já entra pelo número do comprovante).
