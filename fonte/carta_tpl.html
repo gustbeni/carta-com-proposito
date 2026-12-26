@@ -3573,11 +3573,12 @@ const VIEWS = {
     return `<p class="eyebrow">${ano ? 'Desejo para 2027 🥂' : 'Estrela dos desejos ✨'}</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> ${S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'para o seu pai' : 'para a sua mãe') : 'para ' + esc(toName())}</h1>
       <p class="sub">${ano ? 'Toque num desejo ou escreva o seu: ele vai para dentro das taças. Na carta, ' + esc(toName()) + ' toca nas taças, elas brindam e o seu desejo para 2027 aparece.' : 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.'}</p>
       ${S.veioDaCarta && !editavel() ? `<button type="button" class="nt-trouxe-link" id="ntTrouxe">✓ Nomes, fotos, motivos, mensagem e música já vieram da sua carta · <u>ver ou mudar</u></button>` : ''}
-      <div class="dj-escreve"><label class="dj-escreve-k" for="fDesejo">✍️ Escreva o seu próprio desejo</label><textarea class="input dj-campo" id="fDesejo" maxlength="300" rows="4" placeholder="Toque aqui e escreva com as suas palavras o seu desejo${ano ? ' para 2027' : ''}…"></textarea><button class="btn btn-dark" id="djAdd">${ano ? 'Colocar na taça 🥂' : 'Colocar na estrela ✨'}</button></div>
-      ${d ? `<div class="dj-guardado"><span class="dj-g-t">${ano ? '🥂 Desejo na taça' : '✨ Desejo na estrela'}</span><p>${esc(d)}</p><button type="button" data-djx aria-label="Tirar o desejo da estrela">${ICON.x}</button></div>` : ''}
-      <p class="group-label">${d ? 'Trocar por outro desejo' : ano ? 'Toque para colocar na taça' : 'Toque para colocar na estrela'}</p>
-      <div class="mot-area dj-area"><div class="sugs mot-sugs">${sugs.map(([t, i]) => `<button class="sug" data-dj="${i}">+ ${esc(t)}</button>`).join('')}</div>${estrelaPasso()}</div>
-      <p class="hint">${d ? 'Para trocar, toque em outro desejo ou escreva um novo.' : 'Se deixar em branco, vai o primeiro desejo da lista.'}</p>`;
+      <div class="dj-escreve"><label class="dj-escreve-k" for="fDesejo">✍️ Escreva o seu próprio desejo</label><textarea class="input dj-campo${d ? ' trancado' : ''}" id="fDesejo" maxlength="300" rows="4" ${d ? 'disabled ' : ''}placeholder="${d ? '🔒 Você já escolheu o seu desejo' : 'Toque aqui e escreva com as suas palavras o seu desejo' + (ano ? ' para 2027' : '') + '…'}"></textarea><button class="btn btn-dark${d ? ' trancado' : ''}" id="djAdd"${d ? ' aria-disabled="true"' : ''}>${d ? '🔒 Desejo já escolhido' : ano ? 'Colocar na taça 🥂' : 'Colocar na estrela ✨'}</button></div>
+      ${d ? `<div class="dj-guardado"><span class="dj-g-t">${ano ? '🥂 Desejo na taça' : '✨ Desejo na estrela'}</span><p>${esc(d)}</p><button type="button" data-djx aria-label="${ano ? 'Tirar o desejo da taça' : 'Tirar o desejo da estrela'}">${ICON.x}</button></div>
+      <p class="dj-trava" role="status">🔒 Os outros desejos estão bloqueados porque você já escolheu o seu. Quer trocar? Toque no <b>✕</b> do desejo escolhido.</p>` : ''}
+      <p class="group-label">${d ? '🔒 Bloqueados: você já escolheu' : ano ? 'Toque para colocar na taça' : 'Toque para colocar na estrela'}</p>
+      <div class="mot-area dj-area"><div class="sugs mot-sugs">${sugs.map(([t, i]) => `<button class="sug${d ? ' trancado' : ''}" data-dj="${i}"${d ? ' aria-disabled="true"' : ''}>${d ? '🔒' : '+'} ${esc(t)}</button>`).join('')}</div>${estrelaPasso()}</div>
+      <p class="hint">${d ? 'Para escolher outro, primeiro tire o seu desejo tocando no ✕.' : 'Se deixar em branco, vai o primeiro desejo da lista.'}</p>`;
   },
   versiculos() {
     const occ = curOcc(), lista = [...new Set(S.verses.filter(id => VERSES[id]).concat(occ.verses))], ids = ui.moreVerses ? lista : lista.slice(0, Math.max(5, S.verses.length)), rest = lista.length - ids.length; /* 26/12: os versículos já escolhidos aparecem sempre, mesmo de outra ocasião */
@@ -3958,10 +3959,12 @@ const BIND = {
       if (de === ta || de === $('#djAdd', el)) ta.value = '';
       voaProEstrela(de, t, () => { S.desejo = t; changed(); rerender(); estrelaRecebe(); });
     };
-    $('#djAdd', el).addEventListener('click', e => por(ta.value, e.currentTarget));
+    /* 26/12 noite (pedido do dono): com um desejo escolhido, os outros ficam bloqueados; tocar num deles avisa por quê */
+    const trava = () => { if (!(S.desejo || '').trim()) return false; toast('Você já escolheu o seu desejo. Para trocar, toque no ✕ do desejo escolhido.'); const g = $('.dj-guardado', el); if (g) { g.classList.remove('pisca'); void g.offsetWidth; g.classList.add('pisca'); } return true; };
+    $('#djAdd', el).addEventListener('click', e => { if (trava()) return; por(ta.value, e.currentTarget); });
     /* se escreveu e seguiu sem tocar no botão, o desejo escrito vale do mesmo jeito */
     ta.addEventListener('blur', () => { const t = ta.value.normalize('NFC').trim(); if (t) { S.desejo = t.slice(0, 300); changed(); } });
-    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { ta.value = ''; por(desejosNatal(S.recipient, S.occasion, S.plano)[+b.dataset.dj], b); }));
+    el.querySelectorAll('[data-dj]').forEach(b => b.addEventListener('click', () => { if (trava()) return; ta.value = ''; por(desejosNatal(S.recipient, S.occasion, S.plano)[+b.dataset.dj], b); }));
     const x = $('[data-djx]', el); if (x) x.addEventListener('click', () => { S.desejo = ''; changed(); rerender(); });
   },
   quem(el) {

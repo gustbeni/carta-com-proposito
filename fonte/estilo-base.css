@@ -2928,3 +2928,10 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .dj-campo:focus{animation:none;border-color:#F6D88A!important;box-shadow:0 0 0 3px rgba(246,216,138,.3),0 0 22px rgba(246,216,138,.3)}
 @keyframes djCampo{50%{box-shadow:0 0 0 3px rgba(236,193,107,.26),0 0 26px rgba(236,193,107,.32)}}
 @media (prefers-reduced-motion:reduce){.dj-campo{animation:none}}
+
+/* 26/12 noite (pedido do dono): desejo escolhido, os outros ficam bloqueados com aviso */
+.dj-trava{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:rgba(236,193,107,.12);border:1px solid rgba(236,193,107,.45);font:500 14px/1.4 var(--f-ui);color:#FBE7B8}
+.sug.trancado,#djAdd.trancado{opacity:.4;filter:grayscale(.5);cursor:not-allowed}
+.dj-campo.trancado{opacity:.45;animation:none;cursor:not-allowed}
+.dj-guardado.pisca{animation:djPisca .9s ease}
+@keyframes djPisca{30%{transform:scale(1.03);box-shadow:0 0 0 3px rgba(246,216,138,.8),0 0 26px rgba(246,216,138,.6)}}
