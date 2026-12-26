@@ -657,3 +657,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 00h20 (pedido do dono): Natal fica no site até o meio-dia de 26/12 (`NATAL_VENDA` até 2026-12-26T15:00Z). Campanhas de Natal na Meta pausadas (pedido do dono). Publicado.
 - 26/12 9h40 (pedido do dono, Natal vendendo bem): coisas de Natal ficam no site até o meio-dia de 27/12 (`NATAL_VENDA` até 2026-12-27T15:00Z). Publicado.
 - 26/12 manhã: dono despausou as campanhas de Natal na Meta (NATAL 1 e NATAL 2).
+- 26/12 tarde: Carta de Ano Novo (R$ 25,99; para sempre + 3,99; voz 3,99) e Estética Ano Novo (`esa`: 4,99 Padrão, 2,99 Premium) ligadas no site; entram sozinhas quando a Natalina sai (27/12 meio-dia) e saem ao meio-dia de 01/01 (`ANO_VENDA`). Retrospectiva refeita (molduras de ouro, fotos entrando de 3 jeitos, clarão e faíscas na troca, frase palavra por palavra). Guardado sem publicar.
