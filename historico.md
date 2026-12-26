@@ -709,3 +709,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite (guardado sem publicar): campo "escreva o seu desejo" maior (4 linhas, letra 17 px), com título "✍️ Escreva o seu próprio desejo", texto "Toque aqui e escreva com as suas palavras…" e borda dourada pulsando.
 - 26/12 noite: PUBLICADO (motivos de Ano Novo, 3 desejos a mais, taças maiores, campo do desejo maior).
 - 26/12 noite (guardado sem publicar): passo do desejo: depois de escolher, os outros desejos, o campo e o botão ficam bloqueados (🔒), com aviso "Os outros desejos estão bloqueados porque você já escolheu o seu. Quer trocar? Toque no ✕"; tocar num bloqueado mostra o aviso e faz o desejo escolhido piscar.
+- 26/12 noite: PUBLICADO o bloqueio dos desejos depois de escolher.
