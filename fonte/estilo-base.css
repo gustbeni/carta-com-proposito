@@ -2890,3 +2890,20 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 @keyframes abxSobe{0%{transform:translateY(60px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
 .abx .jar{filter:drop-shadow(0 0 14px rgba(255,200,90,.35))}
 @media (prefers-reduced-motion:reduce){.abx .jar svg,.abx .abx-b,.abx .abx-luz,.abx .abx-sp{animation:none!important}}
+
+/* 26/12 noite: taças dos desejos (Carta de Ano Novo) no passo do desejo, no lugar da estrela: balançam de um lado para o outro e brindam quando o desejo chega */
+.djt .dj-st{width:124px;height:116px}
+.djt .dj-st svg{filter:drop-shadow(0 0 8px rgba(255,214,130,.75))!important;animation:none!important}
+.djt .djt-e,.djt .djt-d{transform-box:fill-box;transform-origin:50% 100%}
+.djt .djt-e{animation:djtE 2.8s ease-in-out infinite}
+.djt .djt-d{animation:djtD 2.8s ease-in-out infinite}
+@keyframes djtE{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg)}}
+@keyframes djtD{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg)}}
+.djt .djt-faiscas{opacity:.5;transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+.djt .dj-st.recebe .djt-e{animation:djtBrindaE .8s cubic-bezier(.3,1.4,.5,1)}
+.djt .dj-st.recebe .djt-d{animation:djtBrindaD .8s cubic-bezier(.3,1.4,.5,1)}
+.djt .dj-st.recebe .djt-faiscas{animation:djtFa .8s ease-out}
+@keyframes djtBrindaE{40%{transform:rotate(14deg) translateX(4px)}100%{transform:rotate(-12deg)}}
+@keyframes djtBrindaD{40%{transform:rotate(-14deg) translateX(-4px)}100%{transform:rotate(12deg)}}
+@keyframes djtFa{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.3)}100%{opacity:.5;transform:none}}
+@media (prefers-reduced-motion:reduce){.djt .djt-e,.djt .djt-d,.djt .djt-faiscas{animation:none!important}}
