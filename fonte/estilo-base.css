@@ -2840,3 +2840,4 @@ body.ano .sheet-card{background:linear-gradient(180deg,#1B3276,#0A163E 70%,#050B
 .ntt.ano .ntt-neve i{background:#F6DB92;border-radius:1px;transform-origin:center}
 .ntt.ano .ntt-cd span{background:rgba(8,18,51,.6)}
 .sem-natal .brand .gorro{display:none}
+.bt-leg:empty{min-height:1.1em}

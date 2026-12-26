@@ -2430,8 +2430,11 @@ function fotosCabine(L) {
   const f = mix.concat(resto).slice(0, 8);
   return f.length ? [...Array(8).keys()].map(k => f[k % f.length]) : [];
 }
+/* 26/12 (pedido do dono): frase no pé da 2ª tira só em cartas pedidas pelo dono */
+const LEG_CABINE = { ICbDjSQ1UJ6C: 'Vamos recomeçar?' };
 function boothHTML(fotos, L, pronta) {
   const ini = s => (s || '').trim().charAt(0).toUpperCase();
+  /* 26/12 (pedido do dono): sem as iniciais do casal e sem "Para sempre" no pé das tiras; fica só o papel em branco, como numa cabine de verdade */
   const tira = (fs, leg, c) => `<div class="bt-tira ${c}">${fs.map(u => `<div class="bt-f"><img src="${u}" alt="" loading="lazy"></div>`).join('')}<p class="bt-leg">${leg}</p></div>`;
   const luzes = n => '<i></i>'.repeat(n);
   return `<div class="bt${pronta ? ' bt-pronta bt-foi bt-abre bt-a bt-b bt-rev bt-final' : ''}">
@@ -2448,7 +2451,7 @@ function boothHTML(fotos, L, pronta) {
             <svg class="bt-sil" viewBox="0 0 120 120"><g fill="currentColor"><ellipse cx="41" cy="50" rx="13" ry="15" transform="rotate(14 41 50)"/><path d="M12 120c0-28 13-48 30-48 9 0 16 5 21 14l-6 34z"/><ellipse cx="77" cy="45" rx="14" ry="16.5" transform="rotate(-12 77 45)"/><path d="M50 120c3-30 13-50 29-50 18 0 29 20 29 50z"/></g></svg>
           </div>
           <i class="bt-valance" aria-hidden="true"></i><i class="bt-fenda" aria-hidden="true"></i>
-          <div class="bt-tiras">${tira(fotos.slice(0, 4), `${esc(ini(L.to))} &amp; ${esc(ini(L.from))}`, 'a')}${tira(fotos.slice(4, 8), 'Para sempre', 'b')}</div>
+          <div class="bt-tiras">${tira(fotos.slice(0, 4), '', 'a')}${tira(fotos.slice(4, 8), esc(LEG_CABINE[(location.pathname.match(/\/c\/([\w-]+)/) || [])[1]] || ''), 'b')}</div>
           <div class="bt-conta" aria-hidden="true"><b></b></div><i class="bt-flash" aria-hidden="true"></i>
         </div>
       </div>
