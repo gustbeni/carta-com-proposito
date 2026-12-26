@@ -5,7 +5,6 @@ import { emailLigado, enviarCartaPorEmail, enviarParaDono } from "./correio.mjs"
 
 export const PRECO = Number(process.env.PRECO || "24.99"); // valor cobrado de verdade (carta Padrão); 24,99 desde 18/12 noite (23,99 de 09/12 17h a 18/12; 24,99 de 08/12 18h a 09/12; 22,99 antes)
 export const PRECO_NATAL = Number(process.env.PRECO_NATAL || "25.99"); // 17/12: Carta Natalina (pacote único, 7 dias; voz 2,99 e para sempre 1,99)
-export const PRECO_ANO = Number(process.env.PRECO_ANO || "25.99"); // 26/12: Carta de Ano Novo (pacote único, 7 dias; voz 3,99 e para sempre 3,99, como a Natalina)
 export const PRECO_PREMIUM = Number(process.env.PRECO_PREMIUM || "27.99"); // carta Premium; 27,99 desde 09/12 17h (era 29,99 e vitalícia)
 // Premium por 27,99 de 26/11 até domingo 29/11 (meia-noite de MS); volta sozinha a 29,99.
 // Promoções com hora marcada (horário de MS = UTC-4); as mesmas janelas ficam em PROMOS no carta_tpl.html (texto do site).
@@ -29,22 +28,19 @@ export const precoPadrao = () => (promoAgora() || {}).padrao || PRECO;
 export const precoPremium = () => (promoAgora() || {}).premium || PRECO_PREMIUM;
 export const DIAS_PADRAO = 7; // a carta Padrão fica no ar por 7 dias depois do pagamento (pedidos desde 01/12; de 26/11 a 01/12 guardam 15; de 10/11 a 26/11 guardam 30; os anteriores, 90); a Premium é vitalícia
 export const diasDe = reg => (reg && reg.diasPadrao) || 90; // pedido sem diasPadrao é de antes de 10/11: 3 meses, como foi vendido
-export const planoDe = p => p === "premium" ? "premium" : p === "natal" ? "natal" : p === "ano" ? "ano" : "padrao";
-export const festa = p => p === "natal" || p === "ano"; // 26/12: Natalina e Carta de Ano Novo funcionam igual (7 fotos, desejo, oração)
+export const planoDe = p => p === "premium" ? "premium" : p === "natal" ? "natal" : "padrao";
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { esa: 4.99, est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
-export const EXTRAS_PREMIUM = ["audio", "vit", "est", "esa"], EXTRAS_NATAL = ["audio", "vit", "album"], EXTRAS_ANO = ["audio", "vit"]; // 26/12: esa = Estética Ano Novo (4,99 na Padrão, 2,99 na Premium) // 09/12: "para sempre" virou adicional também na Premium
-export const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99, ESA_PREMIUM = 2.99; // 22/12: Estética Natalina (carta abre como a Carta de Natal): 4,99 na Padrão (EXTRAS.est), 2,99 na Premium
+export const EXTRAS_PREMIUM = ["audio", "vit", "est"], EXTRAS_NATAL = ["audio", "vit", "album"]; // 09/12: "para sempre" virou adicional também na Premium
+export const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99; // 22/12: Estética Natalina (carta abre como a Carta de Natal): 4,99 na Padrão (EXTRAS.est), 2,99 na Premium
 export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
 export const VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2.99; // 21/12: álbum de Natal 2,99 (pedido do dono); // 20/12: para sempre 3,99 (era 2,99 desde 17/12) e voz 3,99 (pedido do dono) // 17/12: adicionais da Carta Natalina
-export const VIT_ANO = 3.99, AUDIO_ANO = 3.99; // 26/12: adicionais da Carta de Ano Novo
-export const precoExtra = (k, plano) => planoDe(plano) === "ano" ? (k === "vit" ? VIT_ANO : k === "audio" ? AUDIO_ANO : 0) : planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : planoDe(plano) === "premium" && k === "est" ? EST_PREMIUM : planoDe(plano) === "premium" && k === "esa" ? ESA_PREMIUM : EXTRAS[k];
+export const precoExtra = (k, plano) => planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : planoDe(plano) === "premium" && k === "est" ? EST_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
-  if (planoDe(plano) === "ano") return EXTRAS_ANO.filter(k => lista.includes(k));
   if (planoDe(plano) === "natal") return EXTRAS_NATAL.filter(k => lista.includes(k)); // 21/12: Natalina: voz, para sempre e álbum de Natal
   if (planoDe(plano) === "premium") return EXTRAS_PREMIUM.filter(k => lista.includes(k)); // a Natalina tem os mesmos adicionais da Premium (voz e para sempre)
   const v = Object.keys(EXTRAS).filter(k => lista.includes(k));
@@ -55,8 +51,8 @@ export const extrasDe = (lista, plano) => {
 export const DESCONTO_VOLTA = 4;
 export const VOLTA_ATE = Date.parse("2027-01-02T03:59:59Z"); // 15/12 (pedido do dono): desconto do remarketing vale até o fim de 1º/01 (MS), mesmo passadas as 48 h
 export const voltaValida = t => { const n = Number(t); return n > 0 && n <= Date.now() + 10 * 60e3 && (Date.now() - n < 48 * 3600e3 || Date.now() < VOLTA_ATE); };
-export const valorDo = (plano, extras = [], volta = false) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : planoDe(plano) === "natal" ? PRECO_NATAL : planoDe(plano) === "ano" ? PRECO_ANO : precoPadrao())
-  - (volta && !festa(plano) ? DESCONTO_VOLTA : 0)
+export const valorDo = (plano, extras = [], volta = false) => Math.round(((planoDe(plano) === "premium" ? precoPremium() : planoDe(plano) === "natal" ? PRECO_NATAL : precoPadrao())
+  - (volta && planoDe(plano) !== "natal" ? DESCONTO_VOLTA : 0)
   + extrasDe(extras, plano).reduce((s, k) => s + precoExtra(k, plano), 0)) * 100) / 100;
 // o pedido tem este recurso? (Premium tem tudo; Padrão só os adicionais que comprou)
 // brindes dados pelo dono a pedidos específicos (adicional liberado sem cobrar)
@@ -68,7 +64,6 @@ export function cartaEntregue(reg, carta = reg.carta) {
   const ex = extrasDe(reg.extras, reg.plano);
   if (reg.plano === "premium") return ex.length ? { ...carta, pl: "p", ex } : { ...carta, pl: "p" };
   if (reg.plano === "natal") return ex.length ? { ...carta, pl: "n", ex } : { ...carta, pl: "n" };
-  if (reg.plano === "ano") return ex.length ? { ...carta, pl: "a", ex } : { ...carta, pl: "a" };
   return ex.length ? { ...carta, ex } : carta;
 }
 // a carta Padrão (só pedidos com plano, feitos depois que os pacotes existiram) expira em 7 dias desde 01/12 (15 de 26/11 a 01/12; 30 nos pedidos de 10/11 a 26/11; 90 nos de antes) depois do pagamento,
@@ -81,7 +76,7 @@ export function expirou(reg) {
 // 17/12: carta trancada até uma data (Carta Natalina só no Natal): os dias no ar começam a contar quando ela abre
 export const inicioPrazo = reg => { const pg = reg.pagoEm || reg.criado || 0, ab = reg.carta && typeof reg.carta.ab === "string" ? Date.parse(reg.carta.ab) : NaN; return ab > pg ? ab : pg; };
 // pedidos que ficam 7 dias no ar (a não ser com "para sempre"): Padrão, Premium nova (premiumExpira) e Natalina
-export const temPrazo = reg => !!reg && (reg.plano === "padrao" || festa(reg.plano) || (reg.plano === "premium" && !!reg.premiumExpira));
+export const temPrazo = reg => !!reg && (reg.plano === "padrao" || reg.plano === "natal" || (reg.plano === "premium" && !!reg.premiumExpira));
 export const DESCRICAO = "Carta com Propósito";
 export const DIAS_PARA_EDITAR = 7;
 // cartas que o dono liberou para editar sem prazo (06/12: carta do Mauricio, a da música cortada)
@@ -128,7 +123,7 @@ export function limparCarta(c, plano, extras = []) {
   if (texto.length > 20000) return "grande";
   const limpa = JSON.parse(texto);
   delete limpa.pl; delete limpa.ex; // quem diz o que está liberado é o pedido, nunca a carta
-  const premium = planoDe(plano) === "premium", natal = festa(planoDe(plano)), ex = extrasDe(extras, plano); // 26/12: a Carta de Ano Novo segue a Natalina
+  const premium = planoDe(plano) === "premium", natal = planoDe(plano) === "natal", ex = extrasDe(extras, plano);
   // 17/12: Carta Natalina: 7 fotos na árvore (reaproveitadas no presente e no filme) e o desejo da estrela (dj)
   if (natal) { if (typeof limpa.dj === "string") limpa.dj = limpa.dj.slice(0, 300); else delete limpa.dj; } else delete limpa.dj;
   const nfu = natal ? 7 : premium ? 6 : ex.includes("cine") ? 7 : ex.includes("fotos") ? 6 : 3;
@@ -318,7 +313,7 @@ export async function cartaoRecusado(id) {
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
-const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo" };
+const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes" };
 async function avisarDono(id, reg, tok) {
   const topico = (process.env.NTFY_TOPICO || "").trim();
   if (!topico) return;
@@ -336,7 +331,7 @@ async function avisarDono(id, reg, tok) {
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
     // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
-    body: `${reg.plano === "ano" ? "🎆 Ano Novo" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}\nToque para ver 👀`,
+    body: `${reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}\nToque para ver 👀`,
   }), 5000);
 }
 
@@ -386,7 +381,7 @@ async function avisarZap(id, reg, topico) {
   await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
     method: "POST",
     headers: { Actions: "view, Mandar WhatsApp, " + link },
-    body: `Carta ${reg.plano === "ano" ? "de Ano Novo" : reg.plano === "natal" ? "Natalina" : premium ? "Premium" : "Padrão"} · R$ ${valor} · Pix gerado às ${hora} (Brasília) e ainda não pago. Ele vale até ${vale}.\nToque em "Mandar WhatsApp" para lembrar a pessoa.`,
+    body: `Carta ${reg.plano === "natal" ? "Natalina" : premium ? "Premium" : "Padrão"} · R$ ${valor} · Pix gerado às ${hora} (Brasília) e ainda não pago. Ele vale até ${vale}.\nToque em "Mandar WhatsApp" para lembrar a pessoa.`,
   }), 5000);
 }
 
@@ -403,7 +398,7 @@ async function emailDono(id, reg) {
     const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
     const link = site + "/c/" + id, ct = reg.carta || {};
     let cartao = null; /* o cartão bonito (selo, nome e QR em coração); se não der para desenhar, vai só o QR */
-    try { const { cartaoPNG } = await import("./cartao.mjs"); cartao = cartaoPNG({ link, para: ct.p, tema: ct.th, natal: reg.plano === "natal" || temRecurso(reg, "est"), ano: reg.plano === "ano" || temRecurso(reg, "esa") }); } catch (e) { console.error("cartao-dono falhou", e.message); }
+    try { const { cartaoPNG } = await import("./cartao.mjs"); cartao = cartaoPNG({ link, para: ct.p, tema: ct.th, natal: reg.plano === "natal" || temRecurso(reg, "est") }); } catch (e) { console.error("cartao-dono falhou", e.message); }
     await prazo(enviarParaDono({ link, para: ct.p, valor: reg.valor, plano: reg.plano, cartao }), 15000);
     const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null);
     const r = atual || reg; r.donoEmailOk = Date.now(); reg.donoEmailOk = r.donoEmailOk;
