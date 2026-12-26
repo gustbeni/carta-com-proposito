@@ -1890,31 +1890,48 @@ html.fixo .abl-sec .nt-sub,html.fixo #ablConta{display:none!important}
 html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.parado .ant-b,html.parado .ant-laco{animation:none}
 @media (prefers-reduced-motion:reduce){.ant-raios,.ant-bokeh i,.ant-cint path,.ant-b,.ant-laco{animation:none!important}}
 
-/* 26/12 tarde: contagem gloriosa */
-.an-num.cn{z-index:2147483001}
-.cn > *{position:absolute}
-.cn-fundo{inset:0;background:radial-gradient(circle at 50% 50%,rgba(20,34,90,.25),rgba(2,5,18,.82) 70%);animation:cnFundo .4s ease-out both}
+/* 26/12 tarde: contagem gloriosa (2ª versão: tudo num palco centralizado; disco azul de vidro, aro duplo de ouro com diamantes,
+   arco de ouro que vai se esvaziando, luzes que apagam, poeira de ouro subindo e o nome de quem recebe embaixo) */
+.an-num.cn{z-index:2147483001;display:block}
+.cn > i,.cn > span{position:absolute}
+.cn-fundo{inset:0;background:radial-gradient(circle at 50% 48%,rgba(30,52,130,.35),rgba(2,5,18,.9) 68%);animation:cnFundo .4s ease-out both}
 @keyframes cnFundo{from{opacity:0}}
-.cn-raios{left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,222,150,.14) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 42%);mask:radial-gradient(circle,#000 4%,transparent 42%);animation:spin 26s linear infinite}
-.cn-aro{left:50%;top:50%;width:min(84vw,380px);height:min(84vw,380px);margin:calc(min(84vw,380px) / -2) 0 0 calc(min(84vw,380px) / -2);overflow:visible;filter:drop-shadow(0 0 14px rgba(244,210,126,.45))}
+.cn-raios{left:50%;top:48%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,222,150,.16) 0 3deg,transparent 3deg 10deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 40%);mask:radial-gradient(circle,#000 6%,transparent 40%);animation:spin 30s linear infinite}
+.cn-pó{inset:0;overflow:hidden}
+.cn-pó i{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFF4CC,#F4C95D 45%,transparent 72%);animation:cnPo var(--d) linear var(--dl) infinite}
+@keyframes cnPo{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
+.cn-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.4vh,26px);padding-bottom:2vh}
+.cn-k{margin:0;font:700 11px var(--f-ui);letter-spacing:.36em;padding-left:.36em;text-transform:uppercase;color:#F4D27E;text-shadow:0 0 12px rgba(244,210,126,.6)}
+.cn-palco{position:relative;width:min(84vw,380px,56vh);aspect-ratio:1;flex:none}
+.cn-palco > *{position:absolute;inset:0}
+.cn-aro{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px rgba(244,210,126,.5)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
 .cn-tk{transform-origin:100px 100px;animation:spin 40s linear infinite reverse}
-.cn-luz{fill:#FFF1C4;filter:drop-shadow(0 0 4px #F4C95D);transition:fill .3s,opacity .3s,r .3s}
-.cn-luz.off{fill:#5E400F;opacity:.45;r:3}
-.cn-onda{left:50%;top:50%;width:60vw;height:60vw;max-width:280px;max-height:280px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,226,160,.8);box-shadow:0 0 30px rgba(244,210,126,.6),inset 0 0 30px rgba(244,210,126,.4);opacity:0}
+.cn-dia{transform-origin:100px 100px;animation:spin 60s linear infinite}
+.cn-arco{filter:drop-shadow(0 0 3px #F4C95D);animation:cnArco 5s linear forwards}
+@keyframes cnArco{to{stroke-dasharray:0 100}}
+.cn-luz{fill:#FFF1C4;filter:drop-shadow(0 0 4px #F4C95D);transition:fill .3s,opacity .3s}
+.cn-luz.off{fill:#3E2A08;opacity:.6}
+.cn-onda{inset:12%;border-radius:50%;border:2px solid rgba(255,226,160,.85);box-shadow:0 0 30px rgba(244,210,126,.6),inset 0 0 30px rgba(244,210,126,.4);opacity:0}
 .cn-onda.vai{animation:cnOnda .5s ease-out}
-@keyframes cnOnda{0%{opacity:.9;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
-.cn-k{left:0;right:0;top:calc(50% - min(42vw,190px) - 44px);margin:0;text-align:center;font:700 11px var(--f-ui);letter-spacing:.34em;text-transform:uppercase;color:#F4D27E;text-shadow:0 0 12px rgba(244,210,126,.6)}
-.cn-n{inset:0;display:flex;align-items:center;justify-content:center}
-.cn .cn-n b{position:relative;font:italic 600 clamp(130px,48vw,220px)/1 var(--f-script);padding:0 .12em;background:linear-gradient(100deg,#B8862C 0%,#FFE9A8 30%,#FFFFFF 42%,#FFE9A8 54%,#C99A3E 80%,#FFF1C4 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(244,210,126,.75)) drop-shadow(0 6px 10px rgba(0,0,0,.6));animation:cnNum .46s cubic-bezier(.2,.8,.2,1) both,cnBrilho .46s linear both}
-@keyframes cnNum{0%{opacity:0;transform:scale(2.2) rotateX(40deg);filter:blur(8px)}24%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 22px rgba(244,210,126,.75))}80%{opacity:1}100%{opacity:0;transform:scale(.7)}}
+@keyframes cnOnda{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.35)}}
+.cn-n{display:flex;align-items:center;justify-content:center}
+.cn .cn-n b{display:block;font:italic 600 calc(min(84vw,380px,56vh) * .5)/1 var(--f-script);margin-left:-.08em;padding:0 .1em .06em;background:linear-gradient(100deg,#B8862C 0%,#FFE9A8 30%,#FFFFFF 42%,#FFE9A8 54%,#C99A3E 80%,#FFF1C4 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(244,210,126,.75)) drop-shadow(0 5px 8px rgba(0,0,0,.6));animation:cnNum .46s cubic-bezier(.2,.8,.2,1) both,cnBrilho .46s linear both}
+.cn .cn-n b[data-n="10"]{font-size:calc(min(84vw,380px,56vh) * .38)}
+@keyframes cnNum{0%{opacity:0;transform:scale(2);filter:blur(8px)}24%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.72)}}
 @keyframes cnBrilho{from{background-position:100% 0}to{background-position:0 0}}
-.cn.final .cn-n b{font-size:clamp(170px,62vw,280px);background-image:linear-gradient(100deg,#C2410C 0%,#FFD27A 30%,#FFFFFF 42%,#FFD27A 54%,#E0742A 80%,#FFF1C4 100%);filter:drop-shadow(0 0 30px rgba(255,170,90,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.cn.final .cn-n b{font-size:calc(min(84vw,380px,56vh) * .6);background-image:linear-gradient(100deg,#C2410C 0%,#FFD27A 30%,#FFFFFF 42%,#FFD27A 54%,#E0742A 80%,#FFF1C4 100%);filter:drop-shadow(0 0 28px rgba(255,170,90,.9)) drop-shadow(0 5px 8px rgba(0,0,0,.6))}
 .cn.bate .cn-fundo{animation:cnBate .45s ease-out}
 @keyframes cnBate{0%{background-color:rgba(255,220,160,.22)}100%{background-color:transparent}}
+.cn.bate .cn-palco{animation:cnPalco .45s ease-out}
+@keyframes cnPalco{30%{transform:scale(1.05)}}
 .cn.final .cn-raios{animation-duration:9s}
-.cn-fx{left:50%;top:50%;width:0;height:0}
+.cn-fx{inset:50% auto auto 50%!important;width:0;height:0}
 .cn-fx i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#fff,#F4C95D 50%,transparent 72%);animation:cnFx .6s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes cnFx{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.cn-para{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;animation:cnPara .8s .2s both}
+@keyframes cnPara{from{opacity:0;transform:translateY(10px)}}
+.cn-para small{font:700 10.5px var(--f-ui);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:rgba(244,210,126,.85)}
+.cn .cn-para b{animation:none;transform:none;opacity:1;margin-top:4px;padding:0 .15em;font:italic 600 clamp(30px,9vw,42px)/1.15 var(--f-script);overflow-wrap:anywhere;background:linear-gradient(180deg,#FFF8E0,#F4D27E 50%,#C99A3E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(244,210,126,.55))}
 .cn.fim{animation:cnFim .9s ease-out forwards}
 .cn.fim .cn-n b{display:none}
 @keyframes cnFim{0%{background:#fff}100%{background:transparent;opacity:0}}
@@ -3991,9 +4008,26 @@ function contagem(pronto) {
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
   const box = document.createElement('div'); box.className = 'an-num cn'; box.setAttribute('aria-hidden', 'true');
   let tk = '', sg = '';
-  for (let k = 0; k < 60; k++) tk += `<path d="M100 6V${k % 5 ? 10 : 13}" transform="rotate(${k * 6} 100 100)" stroke="#F6DB92" stroke-opacity="${k % 5 ? .35 : .8}" stroke-width="${k % 5 ? .6 : 1.4}"/>`;
-  for (let k = 0; k < 10; k++) sg += `<circle class="cn-luz" cx="${(100 + 84 * Math.sin(k * Math.PI / 5)).toFixed(1)}" cy="${(100 - 84 * Math.cos(k * Math.PI / 5)).toFixed(1)}" r="4.6"/>`;
-  box.innerHTML = `<i class="cn-fundo"></i><i class="cn-raios"></i><svg class="cn-aro" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="url(#cnOuro)" stroke-width="1.6"/><circle cx="100" cy="100" r="74" fill="none" stroke="url(#cnOuro)" stroke-width=".8" stroke-opacity=".6"/><defs><linearGradient id="cnOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".45" stop-color="#C99A3E"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient></defs><g class="cn-tk">${tk}</g>${sg}</svg><i class="cn-onda"></i><p class="cn-k">Contagem para 2027</p><div class="cn-n"></div><div class="cn-fx"></div>`;
+  for (let k = 0; k < 60; k++) tk += `<path d="M100 23V${k % 5 ? 25.5 : 28}" transform="rotate(${k * 6} 100 100)" stroke="#F6DB92" stroke-opacity="${k % 5 ? .35 : .8}" stroke-width="${k % 5 ? .6 : 1.4}"/>`;
+  for (let k = 0; k < 10; k++) sg += `<circle class="cn-luz" cx="${(100 + 95 * Math.sin((k + .5) * Math.PI / 5)).toFixed(1)}" cy="${(100 - 95 * Math.cos((k + .5) * Math.PI / 5)).toFixed(1)}" r="4.2"/>`;
+  const nomeC = ((document.querySelector('.cv-name') || {}).textContent || '').trim();
+  let est = ''; for (let k = 0; k < 22; k++) est += `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--d:${(3 + Math.random() * 4).toFixed(1)}s;--dl:-${(Math.random() * 6).toFixed(1)}s;--s:${(2 + Math.random() * 4).toFixed(1)}px"></i>`;
+  let orn = ''; for (let k = 0; k < 4; k++) orn += `<path transform="rotate(${k * 90} 100 100)" d="M100 -1l2.6 6.4 6.4 2.6-6.4 2.6L100 18l-2.6-6.4-6.4-2.6 6.4-2.6Z" fill="url(#cnOuro)" stroke="#5E400F" stroke-width=".4"/>`;
+  let dia = ''; for (let k = 0; k < 24; k++) dia += `<path transform="rotate(${k * 15 + 7.5} 100 100)" d="M100 1.5l1.6 2.4-1.6 2.4-1.6-2.4Z" fill="#fff" opacity=".85"/>`;
+  box.innerHTML = `<i class="cn-fundo"></i><i class="cn-raios"></i><span class="cn-pó">${est}</span>
+    <div class="cn-centro"><p class="cn-k">Contagem para 2027</p>
+      <div class="cn-palco">
+        <svg class="cn-aro" viewBox="0 0 200 200"><defs><linearGradient id="cnOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".3" stop-color="#E9C066"/><stop offset=".55" stop-color="#9A6B1E"/><stop offset=".78" stop-color="#F6DB92"/><stop offset="1" stop-color="#B8862C"/></linearGradient><radialGradient id="cnDisco" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#1E3A8A" stop-opacity=".85"/><stop offset=".7" stop-color="#0A1640" stop-opacity=".92"/><stop offset="1" stop-color="#040A24" stop-opacity=".95"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="70" fill="url(#cnDisco)"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(#cnOuro)" stroke-width="1.2"/>
+          <path d="M44 66A64 64 0 0 1 116 37" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="95" fill="none" stroke="url(#cnOuro)" stroke-width="3.4"/><circle cx="100" cy="100" r="91" fill="none" stroke="url(#cnOuro)" stroke-width=".7"/>
+          <g class="cn-dia">${dia}</g><circle class="cn-arco" cx="100" cy="100" r="82" fill="none" stroke="url(#cnOuro)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/>
+          <g class="cn-tk">${tk}</g>${sg}${orn}</svg>
+        <i class="cn-onda"></i><div class="cn-n"></div><div class="cn-fx"></div>
+      </div>
+      ${nomeC ? `<p class="cn-para"><small>Feliz Ano Novo</small><b></b></p>` : ''}
+    </div>`;
+  if (nomeC) box.querySelector('.cn-para b').textContent = nomeC;
   document.body.appendChild(box);
   const nEl = box.querySelector('.cn-n'), onda = box.querySelector('.cn-onda'), fx = box.querySelector('.cn-fx'), luzes = box.querySelectorAll('.cn-luz');
   const passo = 5000 / 11; let n = 10;
@@ -4027,7 +4061,8 @@ function virada(fim) {
   const cid = `<svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="${pr}" fill="#050A1E"/>${jan}</svg>`;
   let est = ''; for (let i = 0; i < 40; i++) est += `<i style="left:${rnd(0, 100).toFixed(1)}%;top:${rnd(0, 60).toFixed(1)}%;--s:${rnd(1, 2.6).toFixed(1)}px;--d:-${rnd(0, 3).toFixed(1)}s"></i>`;
   const sh = document.createElement('div'); sh.className = 'an-show'; sh.setAttribute('aria-hidden', 'true');
-  sh.innerHTML = `<i class="sh-ceu"></i><span class="sh-est">${est}</span><i class="sh-brilho"></i><div class="sh-cid">${cid}</div><div class="sh-agua"><div class="sh-ref">${cid}</div><i class="sh-ondas"></i></div><div class="sh-txt"><span>Feliz Ano Novo</span><b>2027</b></div>`;
+  sh.innerHTML = `<i class="sh-ceu"></i><span class="sh-est">${est}</span><i class="sh-brilho"></i><div class="sh-cid">${cid}</div><div class="sh-agua"><div class="sh-ref">${cid}</div><i class="sh-ondas"></i></div><div class="sh-txt"><span>Feliz Ano Novo</span><b class="sh-nome"></b></div>`;
+  { const nm = ((document.querySelector('.cv-name') || {}).textContent || '').trim() || '2027', b = sh.querySelector('.sh-nome'); b.textContent = nm; b.style.fontSize = `min(${Math.max(34, Math.min(84, 300 / Math.max(3, nm.length) * 1.9)).toFixed(0)}px, ${Math.max(9, Math.min(18, 70 / Math.max(3, nm.length) * 1.9)).toFixed(1)}vw)`; }
   document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add('on'));
   Fogos.ceu(.7);
   const W = () => Fogos.W, H = () => Fogos.H, tm = [];
