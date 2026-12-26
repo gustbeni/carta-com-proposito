@@ -1641,6 +1641,11 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-img{display:block;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #B8862C,0 0 0 3px #FFF6DA,0 0 0 4px rgba(184,134,44,.6)}
 .anf-foto .anf-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
 .anf-foto.on{pointer-events:auto;cursor:zoom-in}
+/* 26/12 noite: enquanto a foto chega (internet ruim), um brilho dourado no lugar dela; quando chega, ela aparece suave */
+.anf-img{background:linear-gradient(110deg,#E9D9AE 30%,#FFF6DA 50%,#E9D9AE 70%) 0 0/250% 100%;animation:anfEspera 1.2s linear infinite}
+.anf-foto.carregou .anf-img{animation:none;background:#E9D9AE}
+.anf-foto .anf-img img{opacity:0;transition:opacity .45s}.anf-foto.carregou .anf-img img{opacity:1}
+@keyframes anfEspera{to{background-position:-250% 0}}
 /* 26/12 tarde (pedido do dono): tocar na polaroide abre a foto grande na tela, com X para sair */
 .anf-zoom{position:fixed;inset:0;z-index:2147483002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(3,7,22,.92);opacity:0;pointer-events:none;transition:opacity .3s}
 .anf-zoom.on{opacity:1;pointer-events:auto}
@@ -3990,7 +3995,7 @@ Trilha.montar();
   if (!N.fotos.length) { const a = $('anfCeu'); if (a) a.closest('section').remove(); }
   $('tinta').textContent = N.mensagem; if (N.mensagem.length > 900) $('tinta').classList.add('longo'); else if (N.mensagem.length > 600) $('tinta').classList.add('medio'); /* 25/12: mensagem de até 1500 letras */
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
-  if (N.filme.length) { $('nfCapa').src = N.capa || N.filme[0]; $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; $('rtMosaico').innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b class="rt-mfoto" style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }
+  if (N.filme.length) { (window.__depoisVoz = window.__depoisVoz || []).push(() => { $('nfCapa').src = N.capa || N.filme[0]; const m = $('rtMosaico'); if (m) m.innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b class="rt-mfoto" style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }); /* 26/12 noite: as fotos da retrospectiva baixam depois da voz da contagem (internet ruim) */ $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
   /* 22/12: Estética Natalina: esta página entra como uma parte da carta do site (árvore, álbum de Natal e pote); o resto fica com a carta do site */
@@ -4026,7 +4031,7 @@ window.Fogos = (() => {
     /* 26/12 tarde (pedido do dono, "opção 4"): som de fogo gravado (ElevenLabs): o assobio subindo e o estouro com estalinhos, em dois pedaços leves;
        até chegarem (ou se não chegarem) fica o som feito no navegador */
     const GRAV = {}, BRUTO = {};
-    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem.mp3']].forEach(([k, u]) => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => {})); } catch (e) {}
+    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
     function decodifica() { if (!ac) return; Object.keys(BRUTO).forEach(k => { const b = BRUTO[k]; delete BRUTO[k]; try { const q = ac.decodeAudioData(b, x => { GRAV[k] = x; }, () => {}); if (q && q.catch) q.catch(() => {}); } catch (e) {} }); }
     function toca(k, vol, taxa, t, de) { const x = GRAV[k]; if (!x) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = x; s.playbackRate.value = taxa; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t, Math.max(0, de || 0)); return true; }
     function pronto() {
@@ -4124,7 +4129,22 @@ window.Fogos = (() => {
 /* contagem regressiva da abertura: de 10 até o Ano Novo em 5 segundos (pedido do dono: rápida, sem deixar esperando).
    26/12 tarde (pedido do dono: bem mais gloriosa): número de ouro com brilho que passa, aro de 10 luzes que vão apagando,
    raios de luz girando, onda de luz e faíscas a cada número; nos 3 últimos o número cresce e a tela pulsa */
-try { window.VOZ_CONTAGEM = new Audio('/ano/contagem.mp3'); window.VOZ_CONTAGEM.preload = 'auto'; } catch (e) {}
+/* 26/12 noite (pedido do dono: internet ruim): as fotos da carta começam a baixar logo depois que a página abre (bem antes de aparecerem),
+   e quem mostra uma foto pode esperar por ela um pouco (anoFoto) em vez de mostrar o quadro vazio */
+(() => {
+  const mem = {};
+  window.anoFoto = (u, ms) => new Promise(ok => {
+    if (!u) return ok(false);
+    let im = mem[u]; if (!im) { im = mem[u] = new Image(); im.decoding = 'async'; im.src = u; }
+    if (im.complete && im.naturalWidth) return ok(true);
+    const t = setTimeout(() => ok(false), ms || 0);
+    im.addEventListener('load', () => { clearTimeout(t); ok(true); }, { once: true }); im.addEventListener('error', () => { clearTimeout(t); ok(false); }, { once: true });
+  });
+  const todas = () => { try { const L = typeof NL !== 'undefined' ? NL : {}; [...new Set([...(L.fotos || []).map(f => f.u), ...(L.filme || [])])].forEach(u => anoFoto(u, 1)); } catch (e) {} };
+  /* a voz da contagem baixa primeiro (é a primeira coisa que toca); as fotos começam quando ela chega, ou depois de 5 s */
+  let foi = false; const vai = () => { if (!foi) { foi = true; (window.__depoisVoz || []).forEach(f => { try { f(); } catch (e) {} }); todas(); } }; window.anoVozChegou = vai; setTimeout(vai, 5000);
+})();
+try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
 function contagem(pronto) {
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
   const box = document.createElement('div'); box.className = 'an-num cn'; box.setAttribute('aria-hidden', 'true');
@@ -4174,11 +4194,12 @@ function contagem(pronto) {
   const arco = box.querySelector('.cn-arco');
   const semVoz = () => { if (comVoz || n < 10) return; um(); };
   let espera = 0;
-  if (Fogos.som.voz && Fogos.som.voz()) { /* voz já pronta: os números seguem a voz, sem engasgar */
-    comVoz = true; if (arco) arco.style.animationDuration = VOZ_T[11] + 's';
-    VOZ_T.forEach(t => setTimeout(um, t * 1000 + 30));
-    return;
-  }
+  /* voz já pronta: os números seguem a voz, sem engasgar. Com internet ruim, espera a voz chegar até 3 s (o aro já está na tela) */
+  const comecaVoz = () => { if (!(Fogos.som.voz && Fogos.som.voz())) return false; comVoz = true; if (arco) arco.style.animationDuration = VOZ_T[11] + 's'; VOZ_T.forEach(t => setTimeout(um, t * 1000 + 30)); return true; };
+  if (comecaVoz()) return;
+  const t0v = Date.now(), aguarda = () => { if (comecaVoz()) return; if (Date.now() - t0v < 3000) { setTimeout(aguarda, 100); return; } reserva(); };
+  setTimeout(aguarda, 100);
+  function reserva() {
   espera = setTimeout(semVoz, 1500); /* sem internet boa, não deixa a pessoa esperando */
   try {
     const v = window.VOZ_CONTAGEM; if (!v) throw 0;
@@ -4191,6 +4212,7 @@ function contagem(pronto) {
     });
     const p = v.play(); if (p && p.catch) p.catch(() => { clearTimeout(espera); semVoz(); });
   } catch (e) { clearTimeout(espera); semVoz(); }
+  }
 }
 /* 26/12 tarde (pedido do dono, vídeo dos fogos na cidade): depois do zero, show de fogos sobre a cidade à beira d'água:
    dourados, depois azuis, depois vermelhos; no fim um coração de fogos vermelho com "Feliz Ano Novo 2027" em ouro.
@@ -4323,7 +4345,7 @@ function virada(fim) {
     };
     /* os fogos do selo aparecem por cima do envelope antes de a contagem tomar a tela;
        a voz da contagem é destravada aqui, no toque (no iPhone o som só toca se começar no toque) */
-    try { const v = window.VOZ_CONTAGEM; if (v) { v.muted = true; const q = v.play(); const volta = () => { try { v.pause(); v.currentTime = 0; v.muted = false; } catch (e) {} }; if (q && q.then) q.then(volta, volta); else volta(); } } catch (e) {}
+    /* 26/12 noite: a voz não é mais destravada por aqui (baixava o áudio duas vezes com internet ruim); ela toca pelo áudio da página */
     try { Fogos.som.prepara(); } catch (e) {} /* o áudio da página nasce no toque (iPhone) e a voz da contagem já decodifica */
     seal.classList.add('fogo');
     setTimeout(() => contagem(abrirTudo), reduced() ? 0 : 1700);
@@ -4620,7 +4642,7 @@ const Som = (() => {
         <div class="fm-btns"><button class="nt-btn" data-fim>Continuar a carta</button><button class="nt-btn sec" data-de-novo>Assistir de novo</button></div></div>`;
     document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
     const stage = o.querySelector('.fm-stage'), quad = o.querySelector('.rt-quadros'), txt = o.querySelector('.rt-txt'), num = o.querySelector('.rt-num'), end = o.querySelector('.fm-end'), cont = o.querySelector('.rt-cont'), pontos = [...o.querySelectorAll('.rt-linha i')];
-    let timers = [], acabou = false;
+    let timers = [], acabou = false, rodada = 0;
     const later = (f, ms) => timers.push(setTimeout(f, ms));
     const DUR = 3300, T0 = 2600, total = T0 + tot * DUR, ESTILOS = ['sobe', 'gira', 'vem'];
     const brilho = o.querySelector('.rt-brilho');
@@ -4653,10 +4675,11 @@ const Som = (() => {
       /* o ano corre de 2016 até 2026 na abertura, com tiques */
       let a = 2016; cont.textContent = a; try { Som.filme(); } catch (e) {}
       for (let k = 1; k <= 10; k++) later(() => { cont.textContent = 2016 + k; try { S().tique(10 - k); } catch (e) {} if (k === 10) { cont.classList.remove('pula'); void cont.offsetWidth; cont.classList.add('pula'); } }, 300 + k * 110);
-      FOTOS.forEach((_, i) => later(() => cena(i), T0 + i * DUR));
-      later(fim, total + 300);
+      /* 26/12 noite: com internet ruim, cada foto espera chegar (até 2,5 s) antes de entrar, em vez de aparecer o quadro vazio */
+      const vez = ++rodada, prox = i => { if (vez !== rodada) return; if (i >= tot) { later(fim, 300); return; } anoFoto(FOTOS[i], 2500).then(() => { if (vez !== rodada || acabou) return; cena(i); later(() => prox(i + 1), DUR); }); };
+      later(() => prox(0), T0);
     }
-    const fechar = () => { timers.forEach(clearTimeout); o.classList.add('fecha'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 500); };
+    const fechar = () => { rodada++; timers.forEach(clearTimeout); o.classList.add('fecha'); document.documentElement.style.overflow = ''; setTimeout(() => o.remove(), 500); };
     const seguir = () => { fechar(); window.ntFeito && ntFeito('filme'); setTimeout(() => window.ntSeguir && ntSeguir('filme'), 80); };
     o.querySelector('.fm-x').addEventListener('click', seguir);
     o.querySelector('[data-fim]').addEventListener('click', seguir);
@@ -4720,7 +4743,7 @@ const Som = (() => {
       vib(12);
       Fogos.soltar(x0, r.bottom - 40, x, y, () => {
         const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
-        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${FOT[i].u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = FOT[i].c; ceu.appendChild(f);
+        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${FOT[i].u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = FOT[i].c; { const im = f.querySelector('.anf-img img'), ok = () => f.classList.add('carregou'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); } } ceu.appendChild(f);
         requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
         f.addEventListener('click', e => { e.stopPropagation(); zoom(i); });
         n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; ocupado = false; vib([10, 30, 20]);
