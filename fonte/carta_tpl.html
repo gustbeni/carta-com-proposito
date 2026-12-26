@@ -726,8 +726,18 @@ const REASONS = {
   filhos: ['Seu sorriso que ilumina a casa', 'Seu abraço apertado', 'Seu coração bondoso', 'Como você me faz rir', 'Sua coragem', 'Sua fé que me inspira', 'Cada conquista sua', 'Seu jeito único de ser', 'Ser quem você é', 'Você me faz querer ser melhor']
 };
 
+/* 26/12 noite (pedido do dono): na Carta de Ano Novo os motivos prontos têm cara de virada e de esperança */
+const REASONS_ANO = {
+  amor: ['Você deixou o meu 2026 mais bonito', 'Com você eu não tenho medo do ano novo', 'Seu sorriso é a minha esperança', 'Você me faz sonhar com o futuro', 'Deus me deu você como resposta', 'Ao seu lado todo ano é recomeço', 'Sua fé renova a minha', 'Quero viver 2027 de mãos dadas com você', 'Você é a melhor parte de cada ano', 'Com você eu acredito em dias melhores', 'Seu abraço é onde eu quero começar o ano', 'Os nossos sonhos para 2027'],
+  amigo: ['Você deixou o meu 2026 mais leve', 'Suas orações por mim este ano', 'Você esteve comigo nos dias difíceis', 'Com você eu acredito em dias melhores', 'Suas risadas que salvaram o meu ano', 'Seus conselhos que me fizeram crescer', 'Quero mais um ano da nossa amizade', 'Sua fé que me dá esperança', 'Você é um presente de Deus na minha vida', 'Os sonhos que vamos realizar em 2027'],
+  mae: ['Cada oração sua que me trouxe até aqui', 'Seu colo que renova as minhas forças', 'Com você eu começo o ano em paz', 'Sua fé que me ensina a esperar em Deus', 'Seu cuidado em cada dia de 2026', 'Você é a minha maior bênção', 'Seu abraço que é casa', 'Quero te dar mais alegrias em 2027', 'Seu amor que nunca desiste de mim', 'Você me ensinou a recomeçar'],
+  pai: ['Seu exemplo que me guia a cada ano', 'Cada sacrifício seu em 2026', 'Sua fé que me dá esperança', 'Com você eu me sinto seguro para recomeçar', 'Seus conselhos que me fizeram crescer', 'Você é a minha maior bênção', 'Seu abraço forte', 'Quero te dar mais orgulho em 2027', 'Seu amor que sustenta a nossa casa', 'Você me ensinou a nunca desistir'],
+  filhos: ['Você deixou o meu 2026 mais feliz', 'Cada conquista sua este ano', 'Seu sorriso é a minha esperança', 'Você é a resposta das minhas orações', 'Que orgulho de quem você está se tornando', 'Seu abraço apertado', 'Os sonhos que Deus tem para você em 2027', 'Você ilumina a nossa casa todo ano', 'Seu coração bondoso', 'Quero estar com você em cada passo de 2027']
+};
+REASONS_ANO.pais = REASONS_ANO.mae;
 /* 20/12: motivos prontos da ocasião (mãe ou pai têm os seus) */
-const motivosDe = (r, occ) => (occ && occ.reasons) || REASONS[(occ && occ.parent) || r] || REASONS[r] || REASONS.amor;
+const ehPlanoAno = () => { try { return S.plano === 'ano'; } catch (e) { return false; } };
+const motivosDe = (r, occ) => (ehPlanoAno() && (REASONS_ANO[(occ && occ.parent) || r] || REASONS_ANO.amor)) || (occ && occ.reasons) || REASONS[(occ && occ.parent) || r] || REASONS[r] || REASONS.amor;
 const THEMES = [
   { id: 'rosa', label: 'Vinho', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'dourado', label: 'Púrpura', bg1: '#53164C', bg2: '#24092A', bg3: '#8A2E7A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
