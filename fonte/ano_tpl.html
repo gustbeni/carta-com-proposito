@@ -1928,12 +1928,19 @@ html.com-barra .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
 .film.final .rt-linha,.film.final .rt-topo{opacity:0}
 .rt-end{background:radial-gradient(90% 60% at 50% 45%,rgba(18,36,98,.95),rgba(4,9,24,.98))!important}
 .rt-end::before{content:"";position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;z-index:-1;opacity:0;
-  background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.08) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 55%);mask:radial-gradient(closest-side,#000 10%,transparent 55%)}
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.045) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 55%);mask:radial-gradient(closest-side,#000 10%,transparent 55%)}
 .rt-end.vira::before{animation:rcRaiosF 1.2s ease-out forwards,rcGira 40s linear infinite}
 @keyframes rcRaiosF{to{opacity:1}}
 .rt-end.vira .v27{filter:drop-shadow(0 0 26px rgba(255,214,120,.8)) drop-shadow(0 0 60px rgba(255,190,90,.45));animation:rcPulsa 2.4s ease-in-out 1s infinite}
 @keyframes rcPulsa{50%{filter:drop-shadow(0 0 36px rgba(255,224,140,1)) drop-shadow(0 0 80px rgba(255,190,90,.6))}}
 /* 26/12 noite (pedido do dono): abertura da retrospectiva como cinema */
+/* o texto fica centrado dentro do coração (pedido do dono): sem os traços, mais junto, e o coração maior */
+.film.rt .rt-tit .rt-traco{display:none}
+.film.rt .rt-tit{gap:2px}
+.film.rt .fm-title b.rt-cont{font-size:clamp(76px,23vw,108px)!important;margin:2px 0}
+.film.rt .rt-de{font-size:22px!important}
+.rc-ret{letter-spacing:.3em!important;font-size:10px!important}
+.rt-tit .nf-k{font-size:10.5px!important;letter-spacing:.38em!important}
 .rt-cine{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
 .film.titulo .rt-cine{animation:rcCine 5.2s ease both}
 @keyframes rcCine{0%{opacity:0}6%,84%{opacity:1}100%{opacity:0}}
@@ -1953,7 +1960,7 @@ html.com-barra .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
 .rc-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(60% 45% at 50% 46%,rgba(255,244,210,.95),rgba(255,206,120,.35) 40%,transparent 75%)}
 .film.auge .rc-flash{animation:rcFlash 1.1s ease-out both}
 @keyframes rcFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
-.rc-cor{position:absolute;left:50%;top:46%;width:min(88vw,400px);translate:-50% -54%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,214,120,.7))}
+.rc-cor{position:absolute;left:50%;top:50%;width:min(104vw,470px);translate:-50% -45%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,214,120,.7))}
 .rc-cor path{stroke-dasharray:100;stroke-dashoffset:100}
 .film.titulo .rc-cor path{animation:rcDesenha 2.2s cubic-bezier(.5,0,.3,1) .5s forwards}
 @keyframes rcDesenha{to{stroke-dashoffset:0}}
@@ -4809,7 +4816,7 @@ const Som = (() => {
       <p class="fm-txt rt-txt"></p>
       <div class="rt-linha">${FOTOS.map(() => '<i></i>').join('')}</div>
       <button class="fm-x nf-seguir">Continuar ›</button>
-      <div class="fm-end rt-end" hidden><p class="fm-k">Obrigado, 2026</p><div class="rt-vira"><b class="v26 gold-t">2026</b><b class="v27 gold-t">2027</b></div>
+      <div class="fm-end rt-end" hidden><!-- 26/12 noite (pedido do dono): sem o "Obrigado, 2026" e o 2027 no fim; fica a frase e os fogos -->
         <p class="fm-v">${NL.T.fim || 'Que Deus continue escrevendo a nossa história em 2027'}</p>
         <div class="fm-btns"><button class="nt-btn" data-fim>Continuar a carta</button><button class="nt-btn sec" data-de-novo>Assistir de novo</button></div></div>`;
     document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
