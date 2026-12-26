@@ -1631,7 +1631,7 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-foto::after{content:"";position:absolute;inset:-6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,240,200,0));opacity:0;animation:anFlash .9s ease-out both}
 @keyframes anFlash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 /* 26/12 tarde (pedido do dono): polaroides 20% maiores, até 7, com moldura de ouro e balançando como se flutuassem no céu */
-.anf-ceu.muitas{height:clamp(660px,calc(100svh - 110px),780px)}
+.anf-ceu.muitas{height:880px} /* 26/12: fotos em pé (4:5), sem cortar cabeça; cabem as 7 sem sair do céu */
 .anf-foto{padding:0;background:none;box-shadow:none;border-radius:0}
 .anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
   box-shadow:0 0 0 1.5px #D9AE4E,0 0 0 3px rgba(255,244,200,.55),0 14px 30px rgba(0,0,0,.55),0 0 38px rgba(244,201,93,.5);transform-origin:50% 0}
@@ -1639,7 +1639,16 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-foto.on .anf-in{animation:anfBalanca 4.6s ease-in-out var(--bd) infinite}
 @keyframes anfBalanca{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-6px)}}
 .anf-img{display:block;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #B8862C,0 0 0 3px #FFF6DA,0 0 0 4px rgba(184,134,44,.6)}
-.anf-foto .anf-img img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.anf-foto .anf-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.anf-foto.on{pointer-events:auto;cursor:zoom-in}
+/* 26/12 tarde (pedido do dono): tocar na polaroide abre a foto grande na tela, com X para sair */
+.anf-zoom{position:fixed;inset:0;z-index:2147483002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(3,7,22,.92);opacity:0;pointer-events:none;transition:opacity .3s}
+.anf-zoom.on{opacity:1;pointer-events:auto}
+.anf-zoom img{max-width:100%;max-height:72svh;object-fit:contain;border-radius:4px;border:6px solid #FFFDF7;box-shadow:0 0 0 1.5px #D9AE4E,0 20px 50px rgba(0,0,0,.6),0 0 50px rgba(244,201,93,.35);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.anf-zoom.on img{transform:none}
+.anf-zoom p{margin:0;max-width:30ch;text-align:center;font:italic 600 20px/1.3 var(--f-verse);color:#FFF3D0}
+.anf-zoom button{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,210,126,.7);background:rgba(10,18,52,.85);color:#F4D27E;font:400 30px/1 var(--f-ui);display:grid;place-items:center;cursor:pointer}
+html.com-barra .anf-zoom button{top:calc(env(safe-area-inset-top) + 84px)}
 .anf-foto .anf-leg{position:absolute;left:8px;right:8px;bottom:7px;font:italic 600 12px/1.2 var(--f-verse);color:#5A3A0C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .anf-fita{position:absolute;left:50%;top:-9px;width:42%;height:16px;translate:-50% 0;rotate:-3deg;z-index:2;border-radius:1px;
   background:linear-gradient(90deg,rgba(255,236,170,.92),rgba(232,190,90,.92) 50%,rgba(255,236,170,.92));box-shadow:0 2px 6px rgba(0,0,0,.25);
@@ -3993,8 +4002,9 @@ Trilha.montar();
     document.querySelectorAll('.nt-dentro > .nt-sec').forEach(x => { if (!fica.includes(x)) x.classList.add('trecho-fora'); });
     /* 22/12: os desenhos (caixa de presente, filigranas…) moram num svg dentro do envelope, que fica escondido aqui; no iPhone o que está
        escondido perde as cores (a caixa aparecia só com o contorno). O svg sai do envelope e fica no começo da página */
-    document.querySelectorAll('.lt.nt:not(.nt-dentro) svg[width="0"]').forEach(sp => document.body.prepend(sp));
   }
+  /* 26/12 tarde: sempre (não só no trecho): desde que o envelope some depois da contagem, no iPhone a caixa do pergaminho ficava só com o contorno */
+  document.querySelectorAll('.lt.nt:not(.nt-dentro) svg[width="0"]').forEach(sp => document.body.prepend(sp));
   if (N.voz) { $('nvAudio').src = N.voz; troca(document.querySelector('.nv-info b'), 'Gabriel', N.deH); $('nvPlay').setAttribute('aria-label', 'Ouvir a voz de ' + N.de); }
   else { const v = $('nv'); if (v) v.remove(); }
 })();
@@ -4679,10 +4689,16 @@ const Som = (() => {
     const FOT = N.fotos.slice(0, 7), tot = FOT.length;
     if (tot > 4) ceu.classList.add('muitas');
     const LUG = tot <= 4 ? [[.28, .2, -7], [.72, .28, 6], [.3, .6, 5], [.7, .64, -5]].slice(0, tot)
-      : [[.28, .11, -7], [.72, .21, 6], [.28, .36, 5], [.72, .46, -5], [.28, .61, -4], [.72, .71, 6], [.42, .87, -3]].slice(0, tot);
+      : [[.28, .12, -7], [.72, .25, 6], [.28, .38, 5], [.72, .51, -5], [.28, .64, -4], [.72, .76, 6], [.3, .885, -3]].slice(0, tot);
     const w = tot <= 4 ? 'min(146px,37%)' : 'min(124px,34%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
     let n = 0, ocupado = false;
+    const zb = document.createElement('div'); zb.className = 'anf-zoom'; zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true');
+    zb.innerHTML = '<button type="button" aria-label="Fechar a foto">×</button><img alt=""><p></p>'; document.body.appendChild(zb);
+    const fecha = () => zb.classList.remove('on');
+    zb.addEventListener('click', e => { if (e.target.tagName !== 'IMG') fecha(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
+    const zoom = i => { zb.querySelector('img').src = FOT[i].u; zb.querySelector('p').textContent = FOT[i].c || ''; zb.classList.add('on'); vib(8); };
     const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
     const soltar = ev => {
       if (n >= tot) { /* depois de todas, cada toque ainda solta um fogo bonito */ const r = ceu.getBoundingClientRect(); Fogos.soltar((ev && ev.clientX) || r.left + r.width / 2, r.bottom - 50, r.left + R(.2, .8) * r.width, r.top + R(.12, .45) * r.height); vib(10); return; }
@@ -4694,6 +4710,7 @@ const Som = (() => {
         const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
         f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${FOT[i].u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = FOT[i].c; ceu.appendChild(f);
         requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
+        f.addEventListener('click', e => { e.stopPropagation(); zoom(i); });
         n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; ocupado = false; vib([10, 30, 20]);
         if (n === tot) {
           setTimeout(() => { const r2 = ceu.getBoundingClientRect(); [.25, .5, .75].forEach((k, j) => setTimeout(() => Fogos.soltar(r2.left + k * r2.width, r2.bottom - 30, r2.left + k * r2.width, r2.top + R(.1, .3) * r2.height, null, null, j === 1 ? 'salgueiro' : 'peonia', 150), j * 260)); }, 600);
