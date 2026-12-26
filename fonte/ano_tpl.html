@@ -444,8 +444,10 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 .cv{position:relative;min-height:var(--cover-h,100vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:76px 22px 58px;overflow:hidden;background:radial-gradient(85% 55% at 50% 50%,var(--bg3) 0%,var(--bg1) 48%,var(--bg2) 100%)}
 .cv::before{content:"";position:absolute;left:-30%;right:-30%;top:-18%;height:72%;background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.2),rgba(255,214,150,0) 64%);pointer-events:none}
 .cv > *{position:relative}
-.cv-rays{position:absolute!important;left:50%;top:52%;width:170vmax;height:170vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,222,150,.10) 0deg 5deg,rgba(255,222,150,0) 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:raysSpin 90s linear infinite;pointer-events:none}
+.cv-rays{position:absolute!important;left:50%;top:52%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,222,150,.10) 0deg 5deg,rgba(255,222,150,0) 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 70%);mask:radial-gradient(closest-side,#000,transparent 70%);animation:raysSpin 90s linear infinite;pointer-events:none}
 @keyframes raysSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cv-rays{will-change:transform} /* 26/12: mais leve: os raios giram numa camada própria */
+.pata{animation:none!important} /* 26/12: as patas da rena do Natal não aparecem na carta de Ano Novo */
 .cv-motes{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}
 .cv-motes i{position:absolute;bottom:-12px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:var(--mote);box-shadow:0 0 8px 1px var(--mote);opacity:0;animation:mote var(--d) linear var(--dl) infinite}
 @keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-104vh,0);opacity:0}}
@@ -1644,7 +1646,7 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
   -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
 .anf-luz{position:absolute;inset:0;overflow:hidden;border-radius:4px;pointer-events:none}
 .anf-luz::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.7),transparent);transform:skewX(-18deg);animation:anfVarre 5.5s ease-in-out var(--bd) infinite}
-@keyframes anfVarre{0%,62%{left:-60%}88%,100%{left:130%}}
+@keyframes anfVarre{0%,62%{transform:translateX(0) skewX(-18deg)}88%,100%{transform:translateX(500%) skewX(-18deg)}} /* 26/12: só transform (mais leve) */
 html.parado .anf-in,html.parado .anf-luz::before{animation:none}
 @media (prefers-reduced-motion:reduce){.anf-foto.on .anf-in,.anf-luz::before{animation:none!important}}
 /* taça das promessas */
@@ -1697,7 +1699,8 @@ html.parado .anf-in,html.parado .anf-luz::before{animation:none}
 .an-prom .bb{width:min(330px,86vw);aspect-ratio:auto;min-height:0;border-radius:30px;padding:26px 24px 24px;overflow:visible;isolation:isolate;
   background:radial-gradient(120% 70% at 50% 0%,#4A2A9E 0%,#24206E 38%,#121652 70%,#3B0F3F 100%);border:0;
   box-shadow:0 0 0 1px rgba(255,236,180,.35),0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(255,190,70,.35),0 0 140px rgba(200,80,180,.25);
-  transform:translateY(40vh) scale(.12) rotate(-8deg);animation:bbBrilha 3.6s ease-in-out infinite}
+  transform:translateY(40vh) scale(.12) rotate(-8deg)}
+.an-prom:not(.on) *,.an-prom:not(.on) *::before{animation-play-state:paused!important} /* fechado, nada gira por trás (mais leve) */
 .an-prom.on .bb{transform:none}
 .an-prom .bb::before{content:"";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;border-radius:inherit;filter:none;transform:none;z-index:-1;
   background:radial-gradient(60% 40% at 50% 8%,rgba(255,220,130,.35),transparent 70%),radial-gradient(50% 40% at 85% 100%,rgba(255,92,150,.28),transparent 70%),radial-gradient(45% 35% at 10% 90%,rgba(90,150,255,.25),transparent 70%)}
@@ -1706,7 +1709,6 @@ html.parado .anf-in,html.parado .anf-luz::before{animation:none}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .bb-aro::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#B9801C,#FFF4C4,#F4C24D,#FF7AA8,#FFE38A,#B9801C,#FFF4C4,#F4C24D,#B9801C);animation:bbGira 5s linear infinite}
 @keyframes bbGira{to{transform:rotate(1turn)}}
-@keyframes bbBrilha{50%{box-shadow:0 0 0 1px rgba(255,236,180,.5),0 24px 60px rgba(0,0,0,.6),0 0 120px rgba(255,200,80,.55),0 0 170px rgba(220,90,190,.38)}}
 .bb-tacas{display:block;width:92px;height:62px;margin:0 auto 6px;filter:drop-shadow(0 0 10px rgba(255,205,90,.7));transform-origin:50% 90%}
 .an-prom.on .bb-tacas{animation:bbTin 2.4s ease-in-out .9s infinite}
 @keyframes bbTin{0%,70%,100%{transform:none}78%{transform:rotate(-4deg) scale(1.05)}86%{transform:rotate(3deg) scale(1.05)}}
@@ -1726,7 +1728,7 @@ html.parado .anf-in,html.parado .anf-luz::before{animation:none}
 .bb-conf{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:3}
 .bb-conf i{position:absolute;width:var(--w);height:calc(var(--w) * .45);background:var(--c);border-radius:2px;opacity:0;animation:bbConf 1.8s cubic-bezier(.15,.7,.3,1) both}
 @keyframes bbConf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--tx),calc(var(--ty) + 120px)) rotate(var(--r))}}
-@media (prefers-reduced-motion:reduce){.an-prom .bb,.bb-aro::before,.bb-tacas,.bb-tim,.an-prom small,.bb-bol i,.an-prom.on p{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.bb-aro::before,.bb-tacas,.bb-tim,.an-prom small,.bb-bol i,.an-prom.on p{animation:none!important}}
 /* oração da virada */
 .aor-desejo{max-width:340px;margin:16px auto 0;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(244,210,126,.12),rgba(244,210,126,.04));border:1px solid rgba(244,210,126,.35);text-align:center}
 .aor-k{margin:0;font:700 10px var(--f-text);letter-spacing:.22em;text-transform:uppercase;color:#F4D27E}
@@ -1798,7 +1800,7 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .rt-luz{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:3px}
 .rt-luz::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.55),transparent);transform:skewX(-18deg);opacity:0}
 .rt-q.on .rt-luz::before{animation:rtVarre 1.5s ease-in-out .75s}
-@keyframes rtVarre{0%{opacity:1;left:-60%}100%{opacity:1;left:130%}}
+@keyframes rtVarre{0%{opacity:1;transform:translateX(0) skewX(-18deg)}100%{opacity:1;transform:translateX(480%) skewX(-18deg)}}
 .rt-q figcaption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font:600 11px var(--f-text);letter-spacing:.34em;text-transform:uppercase;color:#E8EEFF;opacity:0;transform:translateY(8px);transition:opacity .6s ease .7s,transform .6s ease .7s}
 .rt-q figcaption b{font:italic 600 15px var(--f-script);letter-spacing:.06em;color:#F4D27E}
 .rt-q figcaption i{width:34px;height:1px;background:linear-gradient(90deg,transparent,#F4D27E)}.rt-q figcaption i:last-child{transform:scaleX(-1)}
@@ -3435,7 +3437,7 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
           <clipPath id="antCopo"><path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z"/></clipPath>
         </defs>
           <ellipse class="ant-sombra" cx="110" cy="306" rx="62" ry="7" fill="rgba(0,0,0,.45)"/>
-          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="102.2" cy="176" r="1.2" style="--d:2.84s;--dl:-0.25s;--x:0.4px"/><circle class="ant-b" cx="104.1" cy="176" r="1.1" style="--d:2.61s;--dl:-0.13s;--x:-0.7px"/><circle class="ant-b" cx="91.1" cy="176" r="1.1" style="--d:2.48s;--dl:-2.81s;--x:-3.8px"/><circle class="ant-b" cx="97.8" cy="176" r="1.9" style="--d:3.32s;--dl:-1.96s;--x:-1.0px"/><circle class="ant-b" cx="131.0" cy="176" r="1.1" style="--d:3.17s;--dl:-0.98s;--x:-3.6px"/><circle class="ant-b" cx="93.2" cy="176" r="1.4" style="--d:3.11s;--dl:-0.61s;--x:0.8px"/><circle class="ant-b" cx="116.1" cy="176" r="1.5" style="--d:2.68s;--dl:-0.21s;--x:-4.4px"/><circle class="ant-b" cx="97.1" cy="176" r="2.0" style="--d:2.48s;--dl:-1.07s;--x:0.9px"/><circle class="ant-b" cx="107.9" cy="176" r="1.4" style="--d:3.07s;--dl:-2.38s;--x:-2.6px"/><circle class="ant-b" cx="113.3" cy="176" r="1.7" style="--d:3.20s;--dl:-2.48s;--x:-2.1px"/><circle class="ant-b" cx="131.1" cy="176" r="1.2" style="--d:2.47s;--dl:-2.57s;--x:-3.5px"/><circle class="ant-b" cx="109.5" cy="176" r="1.1" style="--d:2.87s;--dl:-2.60s;--x:0.7px"/><circle class="ant-b" cx="126.5" cy="176" r="1.4" style="--d:2.91s;--dl:-2.02s;--x:0.8px"/><circle class="ant-b" cx="108.1" cy="176" r="2.2" style="--d:3.31s;--dl:-1.61s;--x:1.6px"/>
+          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="102.2" cy="176" r="1.2" style="--d:2.84s;--dl:-0.25s;--x:0.4px"/><circle class="ant-b" cx="91.1" cy="176" r="1.1" style="--d:2.48s;--dl:-2.81s;--x:-3.8px"/><circle class="ant-b" cx="131.0" cy="176" r="1.1" style="--d:3.17s;--dl:-0.98s;--x:-3.6px"/><circle class="ant-b" cx="116.1" cy="176" r="1.5" style="--d:2.68s;--dl:-0.21s;--x:-4.4px"/><circle class="ant-b" cx="107.9" cy="176" r="1.4" style="--d:3.07s;--dl:-2.38s;--x:-2.6px"/><circle class="ant-b" cx="131.1" cy="176" r="1.2" style="--d:2.47s;--dl:-2.57s;--x:-3.5px"/><circle class="ant-b" cx="126.5" cy="176" r="1.4" style="--d:2.91s;--dl:-2.02s;--x:0.8px"/>
             <rect x="96" y="54" width="10" height="130" fill="url(#antLuzL)" opacity=".5"/></g>
           <path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z" fill="url(#antVid)" stroke="#F4F0E6" stroke-opacity=".85" stroke-width="1.6"/>
           <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>
@@ -3461,7 +3463,7 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
       <button type="button" class="ant-taca d" aria-label="Brindar e ler uma promessa">
         <svg viewBox="0 0 220 330" aria-hidden="true">
           <ellipse class="ant-sombra" cx="110" cy="306" rx="62" ry="7" fill="rgba(0,0,0,.45)"/>
-          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="90.7" cy="176" r="2.0" style="--d:2.84s;--dl:-3.38s;--x:3.2px"/><circle class="ant-b" cx="100.5" cy="176" r="1.5" style="--d:2.87s;--dl:-0.08s;--x:-0.4px"/><circle class="ant-b" cx="95.4" cy="176" r="1.2" style="--d:1.89s;--dl:-2.61s;--x:-3.7px"/><circle class="ant-b" cx="98.9" cy="176" r="1.5" style="--d:3.19s;--dl:-0.27s;--x:-0.5px"/><circle class="ant-b" cx="112.2" cy="176" r="2.2" style="--d:3.11s;--dl:-2.94s;--x:-2.2px"/><circle class="ant-b" cx="106.3" cy="176" r="1.5" style="--d:3.21s;--dl:-3.26s;--x:-3.5px"/><circle class="ant-b" cx="95.8" cy="176" r="1.3" style="--d:2.17s;--dl:-1.65s;--x:0.9px"/><circle class="ant-b" cx="99.6" cy="176" r="1.0" style="--d:2.47s;--dl:-1.26s;--x:0.7px"/><circle class="ant-b" cx="129.9" cy="176" r="2.0" style="--d:2.62s;--dl:-2.10s;--x:1.8px"/><circle class="ant-b" cx="90.4" cy="176" r="2.3" style="--d:3.05s;--dl:-2.97s;--x:3.0px"/><circle class="ant-b" cx="105.3" cy="176" r="1.6" style="--d:1.97s;--dl:-2.16s;--x:-4.4px"/><circle class="ant-b" cx="91.0" cy="176" r="1.3" style="--d:2.06s;--dl:-1.16s;--x:-4.5px"/><circle class="ant-b" cx="88.0" cy="176" r="1.2" style="--d:1.96s;--dl:-1.24s;--x:-4.7px"/><circle class="ant-b" cx="126.5" cy="176" r="1.9" style="--d:2.04s;--dl:-0.86s;--x:-1.5px"/>
+          <g clip-path="url(#antCopo)"><g class="ant-mar"><rect class="ant-liq" x="10" y="54" width="200" height="150" fill="url(#antEsp)"/><path class="ant-espuma" d="M10 54q17.5 -6 35 0t35 0t35 0t35 0t35 0t35 0v6H10Z" fill="#FFF8E2"/></g><circle class="ant-b" cx="90.7" cy="176" r="2.0" style="--d:2.84s;--dl:-3.38s;--x:3.2px"/><circle class="ant-b" cx="95.4" cy="176" r="1.2" style="--d:1.89s;--dl:-2.61s;--x:-3.7px"/><circle class="ant-b" cx="112.2" cy="176" r="2.2" style="--d:3.11s;--dl:-2.94s;--x:-2.2px"/><circle class="ant-b" cx="95.8" cy="176" r="1.3" style="--d:2.17s;--dl:-1.65s;--x:0.9px"/><circle class="ant-b" cx="129.9" cy="176" r="2.0" style="--d:2.62s;--dl:-2.10s;--x:1.8px"/><circle class="ant-b" cx="105.3" cy="176" r="1.6" style="--d:1.97s;--dl:-2.16s;--x:-4.4px"/><circle class="ant-b" cx="88.0" cy="176" r="1.2" style="--d:1.96s;--dl:-1.24s;--x:-4.7px"/>
             <rect x="96" y="54" width="10" height="130" fill="url(#antLuzL)" opacity=".5"/></g>
           <path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z" fill="url(#antVid)" stroke="#F4F0E6" stroke-opacity=".85" stroke-width="1.6"/>
           <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>

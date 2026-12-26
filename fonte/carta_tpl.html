@@ -354,7 +354,7 @@ const PRICE_NATAL = 25.99, VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2
    e quem estava montando uma Natalina (sem pagamento começado) volta para a carta comum. Cartas Natalinas já pagas continuam abrindo e editando.
    Para colocar de volta: true. */
 /* 26/12 noite (pedido do dono): na prévia fechada do Netlify (endereço <ramo>--carta-com-proposito.netlify.app, só abre com o login do dono) já mostra a virada */
-const PREVIA_DONO = /--carta-com-proposito\.netlify\.app$/.test(location.hostname) && !/^main--/.test(location.hostname);
+const PREVIA_DONO = (/--carta-com-proposito\.netlify\.app$/.test(location.hostname) && !/^main--/.test(location.hostname)) || (() => { try { if (/[?&]virada=1/.test(location.search)) sessionStorage.setItem('cp:virada', '1'); return sessionStorage.getItem('cp:virada') === '1'; } catch (e) { return /[?&]virada=1/.test(location.search); } })(); /* 26/12: com ?virada=1 o dono vê a virada no site de verdade antes da hora (só nesta aba) */
 const NATAL_VENDA = !PREVIA_DONO && Date.now() < Date.parse('2026-12-27T15:00:00Z'); /* 26/12 manhã (pedido do dono, vendendo bem): à venda até o meio-dia de 27/12 (Brasília) e sai sozinha (antes: meio-dia de 26/12; 4h; meia-noite); para tirar antes: false */
 /* 26/12 (pedido do dono): Carta de Ano Novo (pacote único, igual à Natalina) e Estética Ano Novo (adicional esa: 4,99 na Padrão, 2,99 na Premium).
    Só o texto; o cobrado de verdade é PRECO_ANO, VIT_ANO, AUDIO_ANO, EXTRAS.esa e ESA_PREMIUM em netlify/lib/comum.mjs.
@@ -371,7 +371,7 @@ const precoDe = plano => plano === 'ano' ? PRICE_ANO : plano === 'natal' ? PRICE
    A Premium já vem com todos. */
 const EXTRAS = [
   /* 26/12 (pedido do dono): Estética Ano Novo: a carta abre como a Carta de Ano Novo (fogos com as fotos, taça das promessas, pergaminho e retrospectiva). Sai de venda junto com ela (ANO_VENDA) */
-  { id: 'esa', preco: 4.99, t: 'Estética Ano Novo 🎆', d: 'A carta vira uma carta de Ano Novo: as fotos explodem em fogos de artifício, os motivos viram promessas numa taça de champanhe que brinda, com pergaminho e música da virada.', novo: true, oculto: !ANO_VENDA },
+  { id: 'esa', preco: 4.99, t: 'Estética Ano Novo 🎆', d: 'A carta vira uma carta de Ano Novo: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, com pergaminho e música da virada.', novo: true, oculto: !ANO_VENDA },
   /* 22/12 (pedido do dono): Estética Natalina: a carta abre como a Carta de Natal (árvore de fotos, pote de Natal, álbum de Natal e música de Natal). Sai de venda junto com a Natalina (NATAL_VENDA) */
   { id: 'est', preco: 4.99, t: 'Estética Natalina 🎄', d: 'A carta vira uma carta de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, e o pote dos motivos ganha neve, luzes e música de Natal.', novo: true, oculto: !NATAL_VENDA },
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
@@ -3421,7 +3421,7 @@ document.addEventListener('click', e => {
 /* 17/12: Carta Natalina em destaque no começo do site (pedido do dono) */
 const natalDestaque = () => FESTA_VENDA === 'ano' ? `<div class="nc-wrap"><div class="nc-card ano"><i class="nt-sn" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i>
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎆</span>Carta de Ano Novo</span>
-  <span class="nc-s">Contagem para a virada, fogos com as fotos de vocês, taça das promessas, retrospectiva, música e oração da virada</span>
+  <span class="nc-s">Contagem para a virada, fogos com as fotos de vocês, balões com os motivos, brinde com taças, retrospectiva, música e oração da virada</span>
   <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div></div>` : !NATAL_VENDA ? '' : `<div class="nc-wrap"><div class="nc-card"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎄</span>Carta Natalina</span>
   <span class="nc-s">Árvore de Natal com foto de vocês, estrela dos desejos, mini filme, pote de motivos especiais, música, oração</span>
@@ -4153,7 +4153,7 @@ const estPreco = () => S.plano === 'premium' ? (EST_K === 'esa' ? ESA_PREMIUM : 
 function estCardHTML() {
   const on = (S.extras || []).includes(EST_K), ano = EST_K === 'esa';
   return `<label class="bump bump-est est-card${ano ? ' ano' : ''}${on ? ' on' : ''}"><input type="checkbox" id="estChk"${on ? ' checked' : ''}>${festaLuzes()}<span class="check-box" aria-hidden="true">${ICON.check}</span>
-    <span class="bump-txt"><i class="bump-novo">Novidade</i><b>${ano ? 'Estética Ano Novo 🎆' : 'Estética Natalina 🎄'}</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + (ano ? ' agora é de Ano Novo.' : ' agora é de Natal.') + ' Toque na carta acima para ver.' : ano ? 'A carta vira uma carta de Ano Novo, com fogos de artifício revelando as fotos, taça das promessas que brinda e música da virada.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
+    <span class="bump-txt"><i class="bump-novo">Novidade</i><b>${ano ? 'Estética Ano Novo 🎆' : 'Estética Natalina 🎄'}</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + (ano ? ' agora é de Ano Novo.' : ' agora é de Natal.') + ' Toque na carta acima para ver.' : ano ? 'A carta vira uma carta de Ano Novo, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música da virada.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
     ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span><strong>+ ${brl(estPreco())}</strong></label>`;
 }
 function previaEst() {
@@ -5006,7 +5006,7 @@ function esaPremiumSheet(seguir) {
   const card = openSheet(`<div class="vit-sh est-sh ano">${ANO_LUZES}<p class="eyebrow">Sua carta agora é Premium ✨</p>
     <span class="vit-ico est-ico" aria-hidden="true">🎆</span>
     <h2 class="h2">Quer a Premium <em>versão Ano Novo</em>?</h2>
-    <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos viram promessas numa taça de champanhe que brinda, e o pergaminho, a retrospectiva e a música são de Ano Novo. O resto da Premium continua igual.</p>
+    <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho, a retrospectiva e a música são de Ano Novo. O resto da Premium continua igual.</p>
     <p class="vit-preco">+ ${brl(ESA_PREMIUM)}</p>
     <button class="btn btn-primary w vit-sim" id="epSim">🎆 Sim, quero a versão Ano Novo</button>
     <button class="btn btn-ghost w" id="epVer">${ICON.eye}Ver como fica</button>
