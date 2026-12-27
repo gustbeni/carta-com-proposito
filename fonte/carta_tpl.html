@@ -3965,7 +3965,10 @@ const BIND = {
       voaProEstrela(de, t, () => { S.desejo = t; changed(); rerender(); estrelaRecebe(); });
     };
     /* 26/12 noite (pedido do dono): com um desejo escolhido, os outros ficam bloqueados; tocar num deles avisa por quê */
-    const trava = () => { if (!(S.desejo || '').trim()) return false; toast('Você já escolheu o seu desejo. Para trocar, toque no ✕ do desejo escolhido.'); const g = $('.dj-guardado', el); if (g) { g.classList.remove('pisca'); void g.offsetWidth; g.classList.add('pisca'); } return true; };
+    /* 27/12 (bug visto pelo dono): ao tocar em "Colocar na taça", o campo perdia o foco primeiro e já guardava o texto como desejo,
+       e aí o botão achava que já tinha desejo e travava. A trava agora vale só para o desejo que já estava escolhido quando o passo abriu */
+    const tinha = !!(S.desejo || '').trim() && !!$('.dj-guardado', el);
+    const trava = () => { if (!tinha) return false; toast('Você já escolheu o seu desejo. Para trocar, toque no ✕ do desejo escolhido.'); const g = $('.dj-guardado', el); if (g) { g.classList.remove('pisca'); void g.offsetWidth; g.classList.add('pisca'); } return true; };
     $('#djAdd', el).addEventListener('click', e => { if (trava()) return; por(ta.value, e.currentTarget); });
     /* se escreveu e seguiu sem tocar no botão, o desejo escrito vale do mesmo jeito */
     ta.addEventListener('blur', () => { const t = ta.value.normalize('NFC').trim(); if (t) { S.desejo = t.slice(0, 300); changed(); } });
