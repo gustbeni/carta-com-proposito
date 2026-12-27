@@ -5420,7 +5420,10 @@ const Som = (() => {
   new MutationObserver(() => {
     if (!cv.classList.contains('aberta') || comeca || cur >= 0) return;
     comeca = 1;
-    if (!Trilha.depois) { setTimeout(() => { if (cur >= 0) return; cv.classList.add('sem-feliz'); mostrar(0); }, reduz ? 0 : 500); return; } /* 26/12 (pedido do dono): sem a tela "Feliz 2027 <nome>" depois da contagem; a carta vai direto para a 1ª parte (com música do YouTube/Spotify fica só o botão "Começar a música", que precisa do toque) */
+    /* 27/12 noite (pedido do dono): depois da contagem vai direto para a 1ª parte, sempre (sem "Feliz 2027 <nome>" e sem a tela do botão "Começar a música");
+       com música do YouTube/Spotify, o 1º toque em qualquer lugar liga a música */
+    if (Trilha.depois) { const toque = () => { removeEventListener('pointerup', toque, true); try { Trilha.ligar(); } catch (e) {} }; addEventListener('pointerup', toque, true); }
+    setTimeout(() => { if (cur >= 0) return; cv.classList.add('sem-feliz'); mostrar(0); }, reduz ? 0 : 500); return; /* 26/12 (pedido do dono): sem a tela "Feliz 2027 <nome>" depois da contagem; a carta vai direto para a 1ª parte (com música do YouTube/Spotify fica só o botão "Começar a música", que precisa do toque) */
     setTimeout(() => {
       if (cur >= 0) return;
       const ir = () => { if (Trilha.depois) { try { Trilha.iniciar(); } catch (e) {} } mostrar(0); };
