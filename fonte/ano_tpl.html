@@ -1693,6 +1693,10 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-zoom button{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,210,126,.7);background:rgba(10,18,52,.85);color:#F4D27E;font:400 30px/1 var(--f-ui);display:grid;place-items:center;cursor:pointer}
 html.com-barra .anf-zoom button{top:calc(env(safe-area-inset-top) + 84px)}
 .anf-foto .anf-leg{position:absolute;left:8px;right:8px;bottom:7px;font:italic 600 12px/1.2 var(--f-verse);color:#5A3A0C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+/* 27/12 (pedido do dono): a legenda aparece inteira, em quantas linhas precisar (nada escondido com reticências) */
+.anf-foto .anf-in{padding-bottom:8px}
+.anf-foto .anf-leg{position:static;display:block;margin-top:7px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;font-size:11.5px;line-height:1.25}
+.anf-foto .anf-leg:empty{min-height:15px}
 .anf-fita{position:absolute;left:50%;top:-9px;width:42%;height:16px;translate:-50% 0;rotate:-3deg;z-index:2;border-radius:1px;
   background:linear-gradient(90deg,rgba(255,236,170,.92),rgba(232,190,90,.92) 50%,rgba(255,236,170,.92));box-shadow:0 2px 6px rgba(0,0,0,.25);
   -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}

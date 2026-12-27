@@ -736,3 +736,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12: publicado (partes paradas de Natal e Ano Novo respondendo ao toque, fotos reveladas, pergaminho aberto).
 - 27/12 (manhã, pedido do dono): fogos com fotos da Carta de Ano Novo (e da Estética Ano Novo), com 3 ou 4 fotos: fotos maiores (até 172 px, eram 146) e mais separadas, num céu mais alto (700 px). Guardado sem publicar.
 - 27/12: publicado (fotos maiores e mais separadas no céu dos fogos de Ano Novo).
+- 27/12 (pedido do dono): fogos com fotos de Ano Novo (carta, estética e prévias): a legenda de cada polaroide aparece inteira, em quantas linhas precisar (antes era cortada com reticências). Guardado sem publicar.
