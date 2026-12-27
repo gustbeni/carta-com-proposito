@@ -721,3 +721,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12: faixa de comentários ajustada para 10% mais rápida (55 px/s, era 50), a pedido do dono (guardado sem publicar).
 - 27/12: PUBLICADO feedback novo e faixa 10% mais rápida.
 - 27/12: comentário do direct agora com o @ e a foto do perfil do cliente (pedido do dono; foto em public/img/clientes/marcelo.jpg). Guardado sem publicar.
+- 27/12: PUBLICADO @ e foto do cliente no comentário.
