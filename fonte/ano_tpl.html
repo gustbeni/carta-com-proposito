@@ -3384,14 +3384,9 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
 html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rc-eng,.rc-pend,.rc-dia,.rc-est,.rc-brilho,.rc-s{animation:none!important}.rc .rc-cor,.rc .l-big{opacity:1;transform:none}}
 .anj-sec{text-align:center}
-.anj-in{display:contents} /* cada pedaço conta sozinho para caber na tela: só o relógio e os quadros diminuem, os textos não */
-.anj-sec .l-rows{width:100%;max-width:440px}
+.anj-in{width:100%;max-width:440px;margin:0 auto} /* 27/12 (pedido do dono): mesmo tamanho do "Juntos desde" da carta Padrão; não diminui para caber, a tela rola como na carta do site */
+.anj-sec .heart-count{width:min(80vw,300px)}
 .anj-sec .rc-luz{inset:-2% -4% 18%} /* a luz atrás do relógio fica dentro dele (passando da borda aparecia um quadrado) */
-.anj-sec .heart-count.rc{width:min(66cqw,250px);margin-top:8px}
-.anj-sec .l-rows{margin-top:4px}.anj-sec .l-row{padding:12px 8px 10px}.anj-sec .l-row b{font-size:27px}.anj-sec .r-ic{width:30px;height:30px;margin-bottom:6px}.anj-sec .r-l{font-size:15px}
-.anj-sec{gap:10px}.anj-sec .l-label{margin:0}
-.anj-sec .since-k{font-size:clamp(34px,10cqw,44px)}.anj-sec .since-d{font-size:clamp(18px,5.2cqw,22px)}
-.anj-sec .l-bigl{margin-top:0;font-size:clamp(18px,5.2cqw,22px)}.anj-sec .l-tick{margin-top:0}
 
 /* 27/12 (pedido do dono: sem engasgar no celular, principalmente depois de mudar para a Carta de Ano Novo):
    contagem, show de fogos e abertura mais leves. Nada de desfoque animado; o que mexe a cada quadro só usa transform e opacidade */
@@ -5283,7 +5278,7 @@ const Som = (() => {
   /* 17/12: em celular de tela pequena, o que aparece na parte diminui até caber inteiro na tela, sem cortar (pedido do dono).
      Só mexe no que já está visível quando a parte entra; o que aparece depois (pergaminho, voz, resultado) fica no tamanho normal. */
   /* 17/12: na roleta, o versículo não conta para diminuir a roda (pedido do dono: a roleta fica grande); só o versículo se ajusta embaixo dela */
-  function caber(s) { if (!s.classList.contains('rl-sec') && !s.classList.contains('anf-sec')) caberParte(s); } /* 18/12: a roleta fica sempre do tamanho da Premium; o versículo aparece embaixo e a tela desce até ele, como na Premium */
+  function caber(s) { if (!s.classList.contains('rl-sec') && !s.classList.contains('anf-sec') && !s.classList.contains('anj-sec')) caberParte(s); } /* 18/12: a roleta fica sempre do tamanho da Premium; o versículo aparece embaixo e a tela desce até ele, como na Premium */
   function caberParte(s) {
     const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.classList.contains('nt-fim') || s.querySelector(':scope > .l-next-wrap') ? 0 : 68); /* 68: lugar do Continuar, que aparece depois */
     const kids = [...s.children].flatMap(c => getComputedStyle(c).display === 'contents' ? [...c.children] : [c]).filter(c => { /* 27/12: caixa com display:contents (Juntos desde) conta pelos pedaços de dentro */ if (c.hidden || c.classList.contains('np-brilho') || c.id === 'rlRes') return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
