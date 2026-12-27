@@ -3426,6 +3426,8 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .aor-sec .an-tit .gold-t.shine{background-image:linear-gradient(100deg,#C99A3E 0%,#F4D27E 30%,#FFF6D8 45%,#FFFFFF 50%,#FFF6D8 55%,#F4D27E 70%,#C99A3E 100%);background-size:300% 100%;animation:luzPassa 3.6s linear infinite}
 .aor-emo{-webkit-text-fill-color:initial;color:#FFE08A;background:none}
 @keyframes luzPassa{from{background-position:100% 0}to{background-position:-50% 0}}
+html.fixo .anf-sec .nt-sub{display:none!important} /* 27/12: fotos já reveladas na parte parada */
+html.fixo .nt-ov{position:absolute;inset:auto 0 auto 0;top:var(--ovt,0);height:var(--ovh,100vh)} /* 27/12: o bilhete do balão na parte parada aparece onde a pessoa está olhando */
 </style>
 
 
@@ -5121,6 +5123,12 @@ const Som = (() => {
       }, CORES[i % CORES.length], i % 2 ? 'anel' : 'peonia', 150);
     };
     ceu.addEventListener('click', soltar);
+    /* 27/12 (pedido do dono): na parte que fica parada na carta (modo fixo), as fotos já aparecem reveladas no céu */
+    if (document.documentElement.classList.contains('fixo')) {
+      FOT.forEach((ft, i) => { const [lx, ly, rot] = LUG[i], f = document.createElement('div'); f.className = 'anf-foto on carregou'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
+        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || ''; ceu.appendChild(f); });
+      n = tot; $('anfConta').textContent = `${tot} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; $('anfToque').style.display = 'none';
+    }
     ceu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soltar(); } });
   }
   /* ---------- taça das promessas ---------- */
@@ -5359,11 +5367,30 @@ const Som = (() => {
     if (window.ngPronto) window.ngPronto();
     /* 22/12 (pedido do dono: leve e fluido): depois que tudo apareceu (árvore com as fotos, álbum na 1ª foto, pote), a parte congela como uma
        foto: param as animações, as luzes, a árvore girando e as páginas virando, e o celular não gasta nada com ela enquanto a carta rola */
-    setTimeout(() => {
-      document.documentElement.classList.add('parado');
+    const RAF = window.requestAnimationFrame, ST = window.setTimeout, SI = window.setInterval, CT = window.clearTimeout;
+    let congelada = false, tCong = 0;
+    const congelar = () => {
+      const ov = document.getElementById('ov'); if (ov && !ov.hidden) { tCong = ST(congelar, 2000); return; } /* com um bilhete aberto, espera fechar */
+      congelada = true; document.documentElement.classList.add('parado');
       try { document.getAnimations().forEach(x => x.pause()); } catch (e) {}
       if (NL.parte !== 'perg') { const nada = () => 0; window.requestAnimationFrame = nada; window.setTimeout = nada; window.setInterval = nada; } /* no pergaminho a voz continua tocando */
-    }, 3000);
+    };
+    tCong = ST(congelar, 3000);
+    /* 27/12 (pedido do dono): na parte parada, os balões (e a taça) voltam a responder ao toque. A carta do site não deixa o dedo
+       entrar aqui (para a rolagem ficar lisa); ela manda o lugar do toque e esta página toca no que está ali. Ao tocar, a parte acorda,
+       e volta a congelar alguns segundos depois de o bilhete fechar. O bilhete aparece no meio da tela que a pessoa está vendo */
+    if (NL.parte === '1') {
+      try { Fogos.estourar = () => {}; Fogos.soltar = () => {}; } catch (e) {} /* sem o céu de fogos gigante dentro da moldura alta */
+      addEventListener('message', e => {
+        const d = e.data; if (!d || d.natal !== 'toque') return;
+        if (congelada) { congelada = false; window.requestAnimationFrame = RAF; window.setTimeout = ST; window.setInterval = SI; document.documentElement.classList.remove('parado'); try { document.getAnimations().forEach(x => x.play()); } catch (er) {} }
+        CT(tCong);
+        const ov = document.getElementById('ov'); if (ov && d.vh) { ov.style.setProperty('--ovt', Math.max(0, d.vy - d.vh / 2) + 'px'); ov.style.setProperty('--ovh', d.vh + 'px'); }
+        const el = document.elementFromPoint(d.x, d.y);
+        if (el && el.closest('.abl-sec,.ant-sec,.nt-ov')) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: d.x, clientY: d.y }));
+        tCong = ST(congelar, 6000);
+      });
+    }
     let hAnt = 0; const alt = () => { const h = Math.ceil(box.getBoundingClientRect().height); if (Math.abs(h - hAnt) > 2) { hAnt = h; try { parent.postMessage({ natal: 'altura', h }, '*'); } catch (e) {} } };
     try { new ResizeObserver(alt).observe(box); } catch (e) { setInterval(alt, 1000); } alt();
     return;

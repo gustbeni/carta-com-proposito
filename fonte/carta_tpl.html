@@ -2922,6 +2922,11 @@ function bindLetter(root, L, mode, hooks = {}) {
     lg.innerHTML = `<iframe class="est-fixo" src="/${lg.dataset.pg === 'ano' ? 'ano' : 'natal'}/carta.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte especial da carta" scrolling="no" tabindex="-1"></iframe>`;
     return lg;
   }
+  /* 27/12 (pedido do dono): os balões da parte parada de Ano Novo voltam a responder ao toque. A moldura não pega o dedo (a carta rola lisa);
+     o toque na parte é mandado para a página dela, com o pedaço da tela que a pessoa está vendo (para o bilhete abrir ali) */
+  if (full) { const toqueParte = e => { const lg = e.target.closest && e.target.closest('.est-lugar[data-parte="1"][data-pg="ano"]'); if (!lg) return; const f = lg.querySelector('iframe.est-fixo'); if (!f) return;
+      const r = f.getBoundingClientRect(); try { f.contentWindow.postMessage({ natal: 'toque', x: e.clientX - r.left, y: e.clientY - r.top, vy: innerHeight / 2 - r.top, vh: innerHeight }, '*'); } catch (er) {} };
+    root.addEventListener('click', toqueParte); cleanups.push(() => root.removeEventListener('click', toqueParte)); }
   function estComecar(s, rever) {
     const c = estCarregar(s); if (!c) return;
     c.quer = true; c.rever = !!rever;
