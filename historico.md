@@ -744,3 +744,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12 16h30: publicado (nome depois da contagem com música do YouTube; 1 foto grande no centro).
 - 27/12 17h: Estética Ano Novo/Natal: depois da Retrospectiva (mini filme) a carta voltava ao começo no iPhone (memória estourava e a página recarregava). Agora a parte parada do filme só é montada depois que a camada fecha, e as partes paradas de trás não são pintadas enquanto uma camada está aberta.
 - 27/12 17h10: publicado (carta não volta ao começo depois da retrospectiva).
+- 27/12 19h25: Carta de Ano Novo e de Natal: foto sem legenda fica sem legenda (antes entravam frases prontas como "Seu abraço é o meu lar"); as frases ficam só no exemplo.
