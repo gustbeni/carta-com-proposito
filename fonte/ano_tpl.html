@@ -3402,6 +3402,30 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 @keyframes cnNumL{0%{opacity:0;transform:scale(1.8)}24%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.72)}}
 .sh-txt{will-change:transform,opacity}
 .sh-txt span,.sh-txt b{animation:none;background-position:35% 0}
+/* 27/12 (pedido do dono): Retrospectiva mais gloriosa: play de ouro pulsando com ondas de luz (só transform e opacidade),
+   "Toque no play" piscando, uma faixa de luz passando pelo cartão e estrelinhas de ouro cintilando */
+.rt-card .rt-play{width:88px;height:88px;margin:-44px;background:radial-gradient(circle at 35% 30%,#FFF7D6 0%,#F4D27E 38%,#C9932F 75%,#8C5E14 100%)!important;border:2px solid #FFF1C4;color:#0B1638;box-shadow:0 0 26px 6px rgba(244,201,93,.55),inset 0 -4px 8px rgba(90,55,10,.45);animation:rtBate 1.6s ease-in-out infinite;will-change:transform}
+.rt-card .rt-play svg{width:34px;height:34px;margin-left:6px;position:relative;z-index:1}
+.rt-onda{position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,226,150,.9);animation:rtOnda 2s ease-out infinite;pointer-events:none;will-change:transform,opacity}
+.rt-onda.b{animation-delay:1s}
+@keyframes rtBate{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+@keyframes rtOnda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.rt-toque{position:absolute;left:50%;top:calc(36% + 56px);z-index:3;transform:translateX(-50%);white-space:nowrap;padding:6px 14px 6px 17px;border-radius:99px;background:rgba(4,9,24,.82);border:1px solid rgba(244,210,126,.7);text-align:center;font:700 10.5px var(--f-text);letter-spacing:.32em;text-transform:uppercase;color:#FFE9A8;text-shadow:0 0 10px rgba(244,201,93,.8),0 2px 4px rgba(0,0,0,.8);animation:rtPisca 1.6s ease-in-out infinite}
+@keyframes rtPisca{0%,100%{opacity:.6}50%{opacity:1}}
+.rt-varre{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit}
+.rt-varre::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.16) 40%,rgba(255,250,230,.32) 50%,rgba(255,240,200,.16) 60%,transparent);transform:translateX(-120%) skewX(-12deg);animation:rtVarre 4.2s ease-in-out 1s infinite;will-change:transform}
+@keyframes rtVarre{0%{transform:translateX(-120%) skewX(-12deg)}45%,100%{transform:translateX(320%) skewX(-12deg)}}
+.rt-brilhos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rt-brilhos i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px;background:radial-gradient(circle,#FFF8E0 0 18%,transparent 20%),linear-gradient(0deg,transparent 45%,#FFE6A0 50%,transparent 55%),linear-gradient(90deg,transparent 45%,#FFE6A0 50%,transparent 55%);opacity:0;animation:rtEst 2.4s ease-in-out var(--d) infinite;will-change:transform,opacity}
+@keyframes rtEst{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.nf-sec .cv-kicker{font-size:13px}
+.nf-sec .nt-sub{font-size:19px;color:#FFF1C4}
+.nf-sec.nt-fora .rt-card *{animation-play-state:paused!important}
+/* 27/12 (pedido do dono): "Que Deus abençoe o nosso 2027" maior e com luz passando por dentro das letras */
+.aor-ok{font-size:clamp(24px,7.2vw,30px);line-height:1.25;padding:0 14px;color:transparent;background:linear-gradient(100deg,#C99A3E 0%,#F4D27E 30%,#FFF6D8 45%,#FFFFFF 50%,#FFF6D8 55%,#F4D27E 70%,#C99A3E 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:luzPassa 3.2s linear infinite;filter:drop-shadow(0 0 10px rgba(244,201,93,.35))}
+.aor-sec .an-tit .gold-t.shine{background-image:linear-gradient(100deg,#C99A3E 0%,#F4D27E 30%,#FFF6D8 45%,#FFFFFF 50%,#FFF6D8 55%,#F4D27E 70%,#C99A3E 100%);background-size:300% 100%;animation:luzPassa 3.6s linear infinite}
+.aor-emo{-webkit-text-fill-color:initial;color:#FFE08A;background:none}
+@keyframes luzPassa{from{background-position:100% 0}to{background-position:-50% 0}}
 </style>
 
 
@@ -3849,7 +3873,10 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
       <span class="rt-mosaico" id="rtMosaico" aria-hidden="true"></span>
       <span class="rt-ano" aria-hidden="true">2026</span>
       <span class="rt-selo">Retrospectiva</span>
-      <span class="fc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span class="rt-varre" aria-hidden="true"></span>
+      <span class="rt-brilhos" aria-hidden="true"><i style="--x:12%;--y:22%;--d:0s"></i><i style="--x:86%;--y:18%;--d:.8s"></i><i style="--x:20%;--y:58%;--d:1.6s"></i><i style="--x:80%;--y:55%;--d:.4s"></i><i style="--x:50%;--y:10%;--d:1.2s"></i><i style="--x:8%;--y:86%;--d:2s"></i><i style="--x:92%;--y:84%;--d:1s"></i></span>
+      <span class="fc-play rt-play"><i class="rt-onda" aria-hidden="true"></i><i class="rt-onda b" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span class="rt-toque" aria-hidden="true">Toque no play</span>
       <span class="fc-t gold-t shine" id="nfNomes">Victoria &amp; Gustavo</span><span class="fc-s" id="nfCenas">6 momentos · toque para assistir</span>
     </button>
   </section>
@@ -3867,7 +3894,7 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
       <p class="aor-ora" id="aorOra"></p>
       <button type="button" class="nt-btn aor-amem" id="aorAmem">Amém</button>
     </div>
-    <p class="aor-ok" id="aorOk" hidden>Que Deus abençoe o nosso 2027 ✨</p>
+    <p class="aor-ok" id="aorOk" hidden>Que Deus abençoe o nosso 2027 <span class="aor-emo">✨</span></p>
   </section>
 
   <!-- 6. despedida -->
@@ -3877,7 +3904,7 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
     <span class="fim-azev e" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span><span class="fim-azev d" aria-hidden="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 16C22 6 10 4 2 8 8 10 9 14 6 18 12 16 16 19 16 24 20 18 26 18 30 16Z" fill="#2E7D4A" stroke="#E9C468" stroke-width=".8"/><path d="M30 16C38 6 50 4 58 8 52 10 51 14 54 18 48 16 44 19 44 24 40 18 34 18 30 16Z" fill="#3A9A5C" stroke="#E9C468" stroke-width=".8"/><circle cx="26" cy="18" r="4" fill="#D61F3A"/><circle cx="34" cy="18" r="4" fill="#E8324A"/><circle cx="30" cy="12.5" r="4" fill="#C8102E"/><circle cx="29" cy="11" r="1.2" fill="#FFB3BE"/></svg></span>
     <div class="nt-chuva" id="chuva" aria-hidden="true"></div>
     <div class="fim-conteudo">
-      <div class="orn fim-orn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M6.5 9h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      <!-- 27/12 (pedido do dono): sem a cruz e os riscos no fim -->
       <p class="nt-comamor">Com amor,</p>
       <p class="nt-assina gold-t shine" id="fimNome">Gustavo</p>
       <button type="button" class="nt-btn sec fim-denovo" id="fimDeNovo">Ler de novo</button>
@@ -4317,11 +4344,11 @@ window.Fogos = (() => {
   function medir() { const d = Math.min(1.5, devicePixelRatio || 1); /* 26/12 noite: tela dos fogos em 1,5x (era 2x), bem mais leve e quase igual de nítida */ W = innerWidth; H = Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
   /* ----- sons: assobio subindo, estouro grave com eco e estalinhos de purpurina ----- */
   const Som = (() => {
-    let ac = null, out = null, nb = null;
+    let ac = null, out = null, nb = null, mudo = 0;
     /* 26/12 tarde (pedido do dono, "opção 4"): som de fogo gravado (ElevenLabs): o assobio subindo e o estouro com estalinhos, em dois pedaços leves;
        até chegarem (ou se não chegarem) fica o som feito no navegador */
     const GRAV = {}, BRUTO = {};
-    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
+    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem.mp3'], ['final', '/ano/fogo-final.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
     function decodifica() { if (!ac) return; Object.keys(BRUTO).forEach(k => { const b = BRUTO[k]; delete BRUTO[k]; try { const q = ac.decodeAudioData(b, x => { GRAV[k] = x; }, () => {}); if (q && q.catch) q.catch(() => {}); } catch (e) {} }); }
     function toca(k, vol, taxa, t, de) { const x = GRAV[k]; if (!x) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = x; s.playbackRate.value = taxa; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t, Math.max(0, de || 0)); return true; }
     function pronto() {
@@ -4341,9 +4368,14 @@ window.Fogos = (() => {
       /* 26/12 noite (pedido do dono: a voz às vezes não falava ou parava no meio): a voz da contagem toca já decodificada no áudio da página,
          sem depender de baixar durante a contagem; devolve false se ainda não estiver pronta */
       prepara() { pronto(); },
+      /* 27/12 (pedido do dono): no fim da carta, um som de fogos mais glorioso e forte (gravado no ElevenLabs: estrondos graves juntos e a cascata de ouro);
+         enquanto ele toca, os estouros de cada foguete ficam mudos para não embolar */
+      final() { if (!pronto()) return; mudo = Date.now() + 5600; const t = ac.currentTime + .02; if (toca('final', 1, 1, t)) return;
+        [0, .12, .3].forEach(d => { tom(t + d, R(60, 80), .7, 1.6, 'sine', 28); ruido(t + d, 1.6, 700, .7, .55, 'lowpass', 120); ruido(t + d, .25, 3000, 1, .3, 'bandpass'); });
+        for (let i = 0; i < 60; i++) ruido(t + .5 + i * R(.03, .07), .035, R(4500, 9500), 4, R(.04, .11), 'highpass'); },
       voz() { if (!pronto() || !GRAV.voz || ac.state !== 'running') return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = GRAV.voz; g.gain.value = 1; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + .03); return true; },
-      sobe(dur) { if (!pronto()) return; const t = ac.currentTime + .01; if (toca('sobe', .55, R(.96, 1.04), t, GRAV.sobe && dur ? GRAV.sobe.duration - dur : 0)) return; /* o assobio termina junto com a subida */ ruido(t, dur, 1800, 6, .05, 'bandpass', 5200); tom(t, 900, .018, dur, 'sine', 2600); },
-      estouro(forca = 1) { if (!pronto()) return; const t = ac.currentTime + .01; if (toca('estouro', .95 * forca, R(.9, 1.08), t)) return; tom(t, R(90, 120), .5 * forca, .7, 'sine', 38); ruido(t, .9, 900, .7, .45 * forca, 'lowpass', 160); ruido(t, .18, 3200, 1, .25 * forca, 'bandpass');
+      sobe(dur) { if (Date.now() < mudo || !pronto()) return; const t = ac.currentTime + .01; if (toca('sobe', .55, R(.96, 1.04), t, GRAV.sobe && dur ? GRAV.sobe.duration - dur : 0)) return; /* o assobio termina junto com a subida */ ruido(t, dur, 1800, 6, .05, 'bandpass', 5200); tom(t, 900, .018, dur, 'sine', 2600); },
+      estouro(forca = 1) { if (Date.now() < mudo || !pronto()) return; const t = ac.currentTime + .01; if (toca('estouro', .95 * forca, R(.9, 1.08), t)) return; tom(t, R(90, 120), .5 * forca, .7, 'sine', 38); ruido(t, .9, 900, .7, .45 * forca, 'lowpass', 160); ruido(t, .18, 3200, 1, .25 * forca, 'bandpass');
         for (let i = 0; i < 26; i++) ruido(t + .25 + i * R(.025, .06), .03, R(5000, 9000), 4, R(.03, .09) * forca, 'highpass'); },
       /* 26/12 noite (pedido do dono): som de abertura de cinema: harpa subindo, cordas e coro crescendo, e no auge (ano 2026) um boom grave com sinos de ouro */
       cinema() { if (!pronto()) return; const t = ac.currentTime + .03;
@@ -5248,7 +5280,10 @@ const Som = (() => {
   }
   /* ---------- despedida com fogos ---------- */
   const fim = $('fim');
-  if (fim) new MutationObserver(() => { if (!fim.classList.contains('np-espera') && !fim.dataset.fogos) { fim.dataset.fogos = 1; setTimeout(() => Fogos.show(4.5, 280), 900); } }).observe(fim, { attributes: true, attributeFilter: ['class'] });
+  if (fim) new MutationObserver(() => { if (!fim.classList.contains('np-espera') && !fim.dataset.fogos) { fim.dataset.fogos = 1; setTimeout(() => { /* 27/12: abre com três estouros grandes juntos, no tempo do estrondo do som final */
+    try { Fogos.som.final(); } catch (e) {} const W = Fogos.W || innerWidth, H = Fogos.H || innerHeight;
+    Fogos.estourar(W * .5, H * .22, 160, ['#FFF2C2', '#F4C95D', '#FFE08A'], 'peonia'); setTimeout(() => Fogos.estourar(W * .22, H * .3, 110, ['#FF5A7A', '#FFD0DA']), 120); setTimeout(() => Fogos.estourar(W * .78, H * .28, 110, ['#7FB2FF', '#E2ECFF']), 300);
+    setTimeout(() => Fogos.show(4.2, 260), 500); }, 900); } }).observe(fim, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 <script>
