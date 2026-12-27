@@ -284,7 +284,7 @@ function faixaComentarios() {
    A lista vem 3 vezes e a rolagem fica sempre na cópia do meio, então nunca bate no fim e a volta é invisível. */
 function fbFaixa(raiz) {
   const tr = raiz.querySelector('.fb-trilho'), fita = tr && tr.querySelector('.fb-fita'); if (!fita) return;
-  const VEL = 75; /* px por segundo (27/12, pedido do dono: 50% mais rápido; era 50) */
+  const VEL = 55; /* px por segundo (27/12, pedido do dono: 10% mais rápido; era 50) */
   let copia = 0, anim = null, tempo = 0, dedo = false;
   const medir = () => { const n = FEEDBACKS.length, c = fita.children; copia = c[n] ? c[n].offsetLeft - c[0].offsetLeft : 0; };
   const meio = x => { if (!copia) return x; while (x < copia) x += copia; while (x >= 2 * copia) x -= copia; return x; };
