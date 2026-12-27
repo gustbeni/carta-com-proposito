@@ -1668,7 +1668,8 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-foto::after{content:"";position:absolute;inset:-6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,240,200,0));opacity:0;animation:anFlash .9s ease-out both}
 @keyframes anFlash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 /* 26/12 tarde (pedido do dono): polaroides 20% maiores, até 7, com moldura de ouro e balançando como se flutuassem no céu */
-.anf-ceu.quatro{height:700px} /* 27/12: 3 ou 4 fotos maiores, sem encostar uma na outra */
+.anf-ceu.quatro{height:700px}
+.anf-ceu.uma{height:500px} .anf-ceu.duas{height:640px} /* 27/12: 3 ou 4 fotos maiores, sem encostar uma na outra */
 .anf-ceu.muitas{height:880px} /* 26/12: fotos em pé (4:5), sem cortar cabeça; cabem as 7 sem sair do céu */
 .anf-foto{padding:0;background:none;box-shadow:none;border-radius:0}
 .anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
@@ -2897,6 +2898,7 @@ body::before{background:#040918}
 .cv.aberta .cv-motes,.cv.aberta .twinkle{z-index:0}
 .cv.aberta .nt-after{z-index:2}
 .cv.aberta .nt-after{display:none}
+.cv.aberta.fica .nt-after{display:flex} /* 27/12 (pedido do dono): com música do YouTube/Spotify, a tela depois da contagem mostra "Feliz 2027 <nome>" acima do botão */
 .cv.sem-feliz{display:none}
 
 /* fundo da árvore: luzes desfocadas piscando */
@@ -5096,10 +5098,10 @@ const Som = (() => {
     $('anfEst').innerHTML = es;
     /* 26/12 tarde (pedido do dono): até 7 fotos, 20% maiores, com moldura de ouro e balançando no céu */
     const FOT = N.fotos.slice(0, 7), tot = FOT.length;
-    if (tot > 4) ceu.classList.add('muitas'); else if (tot > 2) ceu.classList.add('quatro');
-    const LUG = tot <= 4 ? [[.27, .19, -6], [.73, .31, 6], [.27, .63, 5], [.73, .76, -5]].slice(0, tot) /* 27/12 (pedido do dono): fotos maiores e mais separadas, num céu mais alto */
+    if (tot > 4) ceu.classList.add('muitas'); else if (tot > 2) ceu.classList.add('quatro'); else if (tot === 2) ceu.classList.add('duas'); else ceu.classList.add('uma');
+    const LUG = tot === 1 ? [[.5, .47, -3]] : tot === 2 ? [[.3, .27, -5], [.7, .7, 5]] /* 27/12 (pedido do dono): uma foto só fica bem grande no centro; duas, grandes e separadas */ : tot <= 4 ? [[.27, .19, -6], [.73, .31, 6], [.27, .63, 5], [.73, .76, -5]].slice(0, tot) /* 27/12 (pedido do dono): fotos maiores e mais separadas, num céu mais alto */
       : [[.28, .12, -7], [.72, .25, 6], [.28, .38, 5], [.72, .51, -5], [.28, .64, -4], [.72, .76, 6], [.3, .885, -3]].slice(0, tot);
-    const w = tot <= 4 ? 'min(172px,43%)' : 'min(124px,34%)';
+    const w = tot === 1 ? 'min(250px,68%)' : tot === 2 ? 'min(190px,50%)' : tot <= 4 ? 'min(172px,43%)' : 'min(124px,34%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
     let n = 0, ocupado = false;
     const zb = document.createElement('div'); zb.className = 'anf-zoom'; zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true');
@@ -5422,7 +5424,7 @@ const Som = (() => {
     setTimeout(() => {
       if (cur >= 0) return;
       const ir = () => { if (Trilha.depois) { try { Trilha.iniciar(); } catch (e) {} } mostrar(0); };
-      comeca = botao(cv, ir, 'nt-comeca');
+      cv.classList.add('fica'); comeca = botao(cv, ir, 'nt-comeca');
       /* 18/12: com música do YouTube/Spotify, este Continuar vira o botão dourado "Começar a música", igual à carta Padrão (pedido do dono) */
       if (Trilha.depois) { const b = comeca.querySelector('.l-next'); b.classList.add('l-next-musica'); b.innerHTML = '<b class="lnm-brilho" aria-hidden="true"><i></i><i></i><i></i></b>' + Trilha.NOTA + '<span>Começar a música</span>'; }
       /* 18/12: depois do som da abertura, um toque em qualquer lugar já começa a música (pedido do dono) */
