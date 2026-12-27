@@ -1668,6 +1668,7 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-foto::after{content:"";position:absolute;inset:-6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,240,200,0));opacity:0;animation:anFlash .9s ease-out both}
 @keyframes anFlash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 /* 26/12 tarde (pedido do dono): polaroides 20% maiores, até 7, com moldura de ouro e balançando como se flutuassem no céu */
+.anf-ceu.quatro{height:700px} /* 27/12: 3 ou 4 fotos maiores, sem encostar uma na outra */
 .anf-ceu.muitas{height:880px} /* 26/12: fotos em pé (4:5), sem cortar cabeça; cabem as 7 sem sair do céu */
 .anf-foto{padding:0;background:none;box-shadow:none;border-radius:0}
 .anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
@@ -5091,10 +5092,10 @@ const Som = (() => {
     $('anfEst').innerHTML = es;
     /* 26/12 tarde (pedido do dono): até 7 fotos, 20% maiores, com moldura de ouro e balançando no céu */
     const FOT = N.fotos.slice(0, 7), tot = FOT.length;
-    if (tot > 4) ceu.classList.add('muitas');
-    const LUG = tot <= 4 ? [[.28, .2, -7], [.72, .28, 6], [.3, .6, 5], [.7, .64, -5]].slice(0, tot)
+    if (tot > 4) ceu.classList.add('muitas'); else if (tot > 2) ceu.classList.add('quatro');
+    const LUG = tot <= 4 ? [[.27, .19, -6], [.73, .31, 6], [.27, .63, 5], [.73, .76, -5]].slice(0, tot) /* 27/12 (pedido do dono): fotos maiores e mais separadas, num céu mais alto */
       : [[.28, .12, -7], [.72, .25, 6], [.28, .38, 5], [.72, .51, -5], [.28, .64, -4], [.72, .76, 6], [.3, .885, -3]].slice(0, tot);
-    const w = tot <= 4 ? 'min(146px,37%)' : 'min(124px,34%)';
+    const w = tot <= 4 ? 'min(172px,43%)' : 'min(124px,34%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
     let n = 0, ocupado = false;
     const zb = document.createElement('div'); zb.className = 'anf-zoom'; zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true');
