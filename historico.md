@@ -746,3 +746,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12 17h10: publicado (carta não volta ao começo depois da retrospectiva).
 - 27/12 19h25: Carta de Ano Novo e de Natal: foto sem legenda fica sem legenda (antes entravam frases prontas como "Seu abraço é o meu lar"); as frases ficam só no exemplo.
 - 27/12 19h35: Carta de Ano Novo: depois da contagem vai sempre direto para a roleta (sem "Feliz 2027 <nome>" e sem a tela "Começar a música"); com música do YouTube/Spotify o 1º toque liga a música.
+- 27/12 19h40: publicado (sem legendas automáticas; Ano Novo direto para a roleta depois da contagem).
