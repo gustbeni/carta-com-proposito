@@ -741,3 +741,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12 (pedido do dono, iPhone: tocou para ouvir a música escolhida, não tocou, apareceu 'Toque para ouvir com som' e precisou tocar de novo): música do YouTube começa sem som e liga o som no mesmo toque; o 'toque em qualquer lugar' só para quando a música toca com som de verdade; o botão Música/'Nossa música' com a música tocando muda liga o som em vez de pausar, e o toque nele não é mais pego duas vezes (antes ligava e logo pausava). Guardado sem publicar.
 - 27/12: publicado (música escolhida com um toque só).
 - 27/12 16h20: Carta de Ano Novo com música do YouTube/Spotify volta a mostrar "Feliz 2027 <nome>" acima do botão "Começar a música" depois da contagem (a tela ficava vazia); céu dos fogos com 1 foto: foto bem grande no centro; com 2: grandes e separadas.
+- 27/12 16h30: publicado (nome depois da contagem com música do YouTube; 1 foto grande no centro).
