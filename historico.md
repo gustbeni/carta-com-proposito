@@ -722,3 +722,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12: PUBLICADO feedback novo e faixa 10% mais rápida.
 - 27/12: comentário do direct agora com o @ e a foto do perfil do cliente (pedido do dono; foto em public/img/clientes/marcelo.jpg). Guardado sem publicar.
 - 27/12: PUBLICADO @ e foto do cliente no comentário.
+- 27/12 (noite): tirado do passo do desejo (Natalina/Ano) o quadro "✓ Nomes, fotos, motivos, mensagem e música já vieram da sua carta · ver ou mudar" (pedido do dono).
