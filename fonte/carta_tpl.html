@@ -2927,6 +2927,7 @@ function bindLetter(root, L, mode, hooks = {}) {
   /* 27/12 (pedido do dono: nada de Ano Novo nem de Natal fica parado sem responder ao toque): as partes paradas de Natal (todas) e as de
      Ano Novo que não são a primeira (pergaminho, retrospectiva e oração), ao tocar, abrem de novo em tela cheia, para fazer tudo de novo */
   if (full) { const toqueParte = e => { const lg0 = e.target.closest && e.target.closest('.est-lugar'); if (!lg0 || !lg0.querySelector('iframe.est-fixo')) return;
+      if (lg0.dataset.parte === 'perg') return; /* 27/12 (pedido do dono): o pergaminho fica aberto com a escrita; não volta para a caixa fechada */
       if (lg0.dataset.pg !== 'ano' || lg0.dataset.parte !== '1') { const sec = lg0.closest('.lsec'); const c0 = sec && camadas.get(estParte(sec)); if (sec && !(c0 && c0.classList.contains('on'))) estComecar(sec, true); return; }
       const lg = lg0, f = lg.querySelector('iframe.est-fixo');
       const r = f.getBoundingClientRect(); try { f.contentWindow.postMessage({ natal: 'toque', x: e.clientX - r.left, y: e.clientY - r.top, vy: innerHeight / 2 - r.top, vh: innerHeight }, '*'); } catch (er) {} };
