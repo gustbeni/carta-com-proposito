@@ -4153,7 +4153,7 @@ const NL = (() => {
   const motivos = (Array.isArray(L.reasons) ? L.reasons : []).map(x => t(x, 120)).filter(Boolean);
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3').replace(/\/video\/upload\/(?!br_)/, '/video/upload/br_128k/') : '';
   return {
-    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
+    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, semConta: !!L.semConta, /* 27/12: quem deu escolheu começar sem a contagem regressiva */ preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
@@ -4496,6 +4496,7 @@ window.Fogos = (() => {
 })();
 try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
 function contagem(pronto) {
+  if (NL.semConta) { virada(pronto); return; } /* 27/12 (pedido do dono): sem a contagem de 10 a 0; o selo abre direto nos fogos com o coração e o nome */
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
   const box = document.createElement('div'); box.className = 'an-num cn'; box.setAttribute('aria-hidden', 'true');
   let tk = '', sg = '';

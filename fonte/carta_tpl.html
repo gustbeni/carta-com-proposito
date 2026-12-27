@@ -1722,6 +1722,7 @@ function resolveLetter(src) {
     message: (src.message || '').trim() || (festa(src.plano) ? '' : fill(messageOptions(r, occ.id)[0].text, names)),
     reasons: festa(src.plano) ? (src.reasons || []) : reasons, prayer,
     natal: festa(src.plano), ano: src.plano === 'ano', /* 26/12: natal = carta de página própria (Natalina ou Ano Novo); ano = Carta de Ano Novo */
+    semConta: src.plano === 'ano' && !!src.semConta, /* 27/12: Carta de Ano Novo sem a contagem regressiva no começo */
     desejo: festa(src.plano) ? (src.desejo || '').trim().slice(0, 300) : '', oracaoNatal: festa(src.plano) ? oraNatalTxt(src) : '',
     photos: src.photos || [], captions: src.captions || [],
     date: validDate(src.date) ? src.date : '', stats: validDate(src.date) ? calcStats(src.date) : null,
@@ -1765,7 +1766,7 @@ function cartaParaServidor(fotos) {
   if (L.music === 'instrumental') P.mu = 1; else if (L.ml) { P.ml = L.ml; if (L.mt) P.mt = L.mt; }
   const pol = polIdx(S).filter(i => S.photos[i] && fotos[i]);
   if (pol.length) { P.fu = pol.map(i => fotos[i]); if (pol.some(i => (S.captions[i] || '').trim())) P.fc = pol.map(i => (S.captions[i] || '').trim()); }
-  if (L.natal) { delete P.ora; if (S.travaNatal && podeTravar(S.plano)) P.ab = new Date(festaAlvo(S.plano)).toISOString(); /* 26/12: Ano Novo: só na virada */ /* 17/12: só abre no Natal */ if (L.music === 'none') P.mu = 0; /* 17/12: na Natalina, sem mu é a Música de Natal (cartas já salvas) */ if (L.desejo) P.dj = L.desejo; if (L.oracaoNatal) P.ora = L.oracaoNatal; } /* 17/12: Carta Natalina: 7 fotos em fu/fc e o desejo da estrela */
+  if (L.natal) { delete P.ora; if (S.travaNatal && podeTravar(S.plano)) P.ab = new Date(festaAlvo(S.plano)).toISOString(); /* 26/12: Ano Novo: só na virada */ /* 17/12: só abre no Natal */ if (L.music === 'none') P.mu = 0; /* 17/12: na Natalina, sem mu é a Música de Natal (cartas já salvas) */ if (L.desejo) P.dj = L.desejo; if (L.oracaoNatal) P.ora = L.oracaoNatal; if (L.semConta) P.sc = 1; } /* 17/12: Carta Natalina: 7 fotos em fu/fc e o desejo da estrela */
   else if (S.photos[3] && fotos[3]) { P.ffu = fotos[3]; if ((S.captions[3] || '').trim()) P.ffc = S.captions[3].trim(); }
   if (temRec(S, 'filme')) { const mf = (S.plano === 'premium' ? [7, 8, 9, 10, 11, 12, 13] : [7, 8, 9]).filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (mf.length) P.mf = mf; }
   if (temRec(S, 'cabine')) { const cb = CAB.filter(i => S.photos[i] && fotos[i]).map(i => fotos[i]); if (cb.length) P.cb = cb; }
@@ -1790,7 +1791,7 @@ function cartaDoServidor(P) {
     music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1,
     au: audioOk(P.au) ? P.au : '', auSo: !!P.sa
   };
-  if (natalP) Object.assign(base, { plano: P.pl === 'a' ? 'ano' : 'natal', extras: (Array.isArray(P.ex) ? P.ex : []).filter(k => k === 'vit' || k === 'audio' || (k === 'album' && P.pl === 'n')), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), music: infoMusica(P.ml) ? 'link' : P.mu === 0 ? 'none' : 'instrumental',
+  if (natalP) Object.assign(base, { semConta: P.pl === 'a' && P.sc === 1, plano: P.pl === 'a' ? 'ano' : 'natal', extras: (Array.isArray(P.ex) ? P.ex : []).filter(k => k === 'vit' || k === 'audio' || (k === 'album' && P.pl === 'n')), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), music: infoMusica(P.ml) ? 'link' : P.mu === 0 ? 'none' : 'instrumental',
     photos: fu.concat(Array(NFOTOS).fill(null)).slice(0, NFOTOS), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)) });
   let L;
   if (P.x === 2) {
@@ -3296,7 +3297,7 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
-const dadosNatal = (L, mode) => L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+const dadosNatal = (L, mode) => L ? { semConta: !!L.semConta, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
 /* 27/12 (pedido do dono): o "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo. A carta do site monta a parte
    (mesmos textos, números e relógio da carta Padrão) e a página da Carta de Ano Novo só mostra e anima */
 function numerosAno(L) { try { return numbersHTML({ ...L, esa: true }, L.C || copyFor(L.r || 'amor', L.occ), false); } catch (e) { return ''; } }
@@ -3415,14 +3416,14 @@ const STEPS = [
   { id: 'oracaoNatal', label: 'Oração', sec: 's-cover', so: () => festa(S.plano), ok: () => S.oraN !== 6 || !!(S.oraNPropria || '').trim(), summary: () => S.oraN === 6 ? 'Oração própria' : `Oração ${(S.oraN || 0) + 1}` },
   { id: 'extras', label: 'Fotos a mais', sec: 's-photos', so: () => temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'), optional: true, empty: () => ![4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].some(i => S.photos[i]), ok: () => true, summary: () => { const n = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].filter(i => S.photos[i]).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos a mais'; } },
   /* 17/12: Carta Natalina: abrir agora ou só no Natal, à meia-noite (pedido do dono). No fim da lista para não mudar o número das outras etapas */
-  { id: 'aberturaNatal', label: 'Quando abrir', sec: 's-cover', so: () => festa(S.plano) && podeTravar(S.plano), ok: () => true, summary: () => S.travaNatal ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : 'Pode abrir agora' }
+  { id: 'aberturaNatal', label: 'Quando abrir', sec: 's-cover', so: () => festa(S.plano) && (podeTravar(S.plano) || S.plano === 'ano'), ok: () => true, summary: () => (S.travaNatal && podeTravar(S.plano) ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : 'Pode abrir agora') + (S.plano === 'ano' ? (S.semConta ? ' · sem contagem' : ' · com contagem') : '') }
 ];
 /* nem toda etapa vale para toda carta (Premium, carta já paga) */
 /* 17/12: a Carta Natalina tem só estes passos (um pacote só, sem Premium nem adicionais) */
 /* 26/12 noite (pedido do dono): na Carta de Ano Novo são até 7 motivos (7 balões); nas outras, até 15 bilhetes no pote */
 const MAX_MOT = () => S.plano === 'ano' ? 7 : 15;
 const NATAL_PASSOS = ['nomes', 'fotos', 'motivos', 'mensagem', 'desejo', 'oracaoNatal', 'musicaNatal', 'aberturaNatal'];
-const passoValido = i => !!STEPS[i] && (festa(S.plano) ? (NATAL_PASSOS.includes(STEPS[i].id) || (STEPS[i].id === 'data' && S.plano === 'ano')) && (STEPS[i].id !== 'aberturaNatal' || podeTravar(S.plano)) : /* 27/12: a Carta de Ano Novo também pergunta a data (Juntos desde) */ (!STEPS[i].so || STEPS[i].so()));
+const passoValido = i => !!STEPS[i] && (festa(S.plano) ? (NATAL_PASSOS.includes(STEPS[i].id) || (STEPS[i].id === 'data' && S.plano === 'ano')) && (STEPS[i].id !== 'aberturaNatal' || podeTravar(S.plano) || S.plano === 'ano') : /* 27/12: a Carta de Ano Novo também pergunta a data (Juntos desde) */ (!STEPS[i].so || STEPS[i].so()));
 const passosValidos = () => STEPS.map((_, i) => i).filter(passoValido);
 const ultimoPasso = () => passosValidos().pop();
 const idxPasso = id => STEPS.findIndex(x => x.id === id);
@@ -3563,13 +3564,18 @@ const VIEWS = {
   },
   aberturaNatal() { /* 17/12: abrir agora ou só no Natal, à meia-noite (pedido do dono) */
     const t = !!S.travaNatal, nm = esc(toName());
-    if (S.plano === 'ano') return `<p class="eyebrow">Quando abrir 🎆</p><h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
+    if (S.plano === 'ano') return `<p class="eyebrow">Quando abrir 🎆</p>${podeTravar(S.plano) ? `<h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
       <p class="sub">A carta pode abrir assim que chegar, ou ficar trancada até a virada do ano, para ${nm} abrir junto com os fogos.</p>
       <div class="stack">
         <button class="pcard ab-op" data-ab="0" aria-pressed="${!t}"><span class="radio"></span><span><b>Pode abrir agora</b><small>Abre assim que ${nm} tocar no link.</small></span></button>
         <button class="pcard ab-op" data-ab="1" aria-pressed="${t}"><span class="radio"></span><span><b>🔒 Só na virada, à meia-noite</b><small>Até lá, ${nm} vê a carta trancada, com o seu nome e a contagem regressiva até a meia-noite do dia 1º.</small></span></button>
       </div>
-      ${t ? `<p class="hint">Abre à meia-noite do dia 1º no horário de Brasília. Onde o relógio está atrasado, como no Mato Grosso do Sul, ela espera a meia-noite de lá.</p>` : ''}`; /* 26/12: Carta de Ano Novo */
+      ${t ? `<p class="hint">Abre à meia-noite do dia 1º no horário de Brasília. Onde o relógio está atrasado, como no Mato Grosso do Sul, ela espera a meia-noite de lá.</p>` : ''}
+      <h2 class="h2 ab-conta-tit">Começar com a contagem regressiva?</h2>` : `<h1 class="h1" tabindex="-1">Começar com a <em>contagem regressiva</em>?</h1>`}
+      <div class="stack">
+        <button class="pcard ab-op sc-op" data-sc="0" aria-pressed="${!S.semConta}"><span class="radio"></span><span><b>⏳ Sim, com a contagem</b><small>Ao abrir, ${nm} vê a contagem de 10 a 0 com voz, e depois os fogos com o nome.</small></span></button>
+        <button class="pcard ab-op sc-op" data-sc="1" aria-pressed="${!!S.semConta}"><span class="radio"></span><span><b>🎆 Não, direto nos fogos</b><small>Ao abrir, a carta já começa nos fogos com o coração e o nome de ${nm}.</small></span></button>
+      </div>`; /* 26/12: Carta de Ano Novo */ /* 27/12 (pedido do dono): escolher se começa com a contagem regressiva */
     return `<p class="eyebrow">Quando abrir 🎁</p><h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
       <p class="sub">A carta pode abrir assim que chegar, ou ficar trancada como um presente debaixo da árvore até o Natal.</p>
       <div class="stack">
@@ -4091,7 +4097,7 @@ const BIND = {
     el.querySelectorAll('[data-rmr]').forEach(b => b.addEventListener('click', () => { S.reasons.splice(+b.dataset.rmr, 1); save(); rerender(); }));
   },
   musicaNatal(el) { BIND.final(el); },
-  aberturaNatal(el) { el.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => { S.travaNatal = b.dataset.ab === '1'; save(); rerender(); })); },
+  aberturaNatal(el) { el.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => { S.travaNatal = b.dataset.ab === '1'; save(); rerender(); })); el.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { S.semConta = b.dataset.sc === '1'; save(); rerender(); })); },
   oracaoNatal(el) {
     el.querySelectorAll('[data-on]').forEach(b => b.addEventListener('click', () => { S.oraN = +b.dataset.on; save(); rerender(); if (S.oraN === 6) setTimeout(() => { const t = $('#fOraN'); if (t) t.focus(); }, 60); }));
     const ta = $('#fOraN', el); if (ta) { autoGrow(ta, 160); ta.addEventListener('input', () => { S.oraNPropria = ta.value; autoGrow(ta, 160); changed(); }); }
@@ -4572,7 +4578,7 @@ function rascunhoDoServidor(P, plano, extras) {
   };
   if (festa(plano)) { /* 17/12: Carta Natalina: as 7 fotos ficam nas posições 0 a 6 (26/12: Ano Novo também) */
     caminhos.fill(null); fu.slice(0, 7).forEach((u, j) => { caminhos[j] = ok(u); });
-    Object.assign(campos, { plano, extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio' || (k === 'album' && plano === 'natal')), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1, music: mus ? 'link' : P.mu === 0 ? 'none' : 'instrumental', travaNatal: ehTravaNatal(P.ab) && Date.parse(P.ab) > Date.now() });
+    Object.assign(campos, { plano, extras: (extras || P.ex || []).filter(k => k === 'vit' || k === 'audio' || (k === 'album' && plano === 'natal')), captions: [0, 1, 2, 3, 4, 5, 6].map(i => txt(fc[i], 100)), desejo: txt(P.dj, 300), ...oraNatalDe(txt(P.ora, 420)), prayer: -1, music: mus ? 'link' : P.mu === 0 ? 'none' : 'instrumental', travaNatal: ehTravaNatal(P.ab) && Date.parse(P.ab) > Date.now(), semConta: plano === 'ano' && P.sc === 1 });
   }
   return { campos, caminhos, fotos: caminhos.map(u => u ? fotoUrl(u) : null) };
 }
