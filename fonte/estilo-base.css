@@ -2802,7 +2802,8 @@ body.natal .sheet-card{background:linear-gradient(180deg,#5A0D1A,#2A0710 70%,#0F
 .est-lugar.pre{height:0;overflow:hidden;visibility:hidden} /* montada escondida, já no tamanho certo */
 .est-lugar.aparece{animation:estAparece .8s ease both}
 @keyframes estAparece{from{opacity:0}to{opacity:1}}
-.est-lugar[data-parte="1"] .est-fixo,.est-lugar[data-parte="filme"] .est-fixo{pointer-events:none} /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */
+.est-lugar[data-parte="1"] .est-fixo,.est-lugar[data-parte="filme"] .est-fixo{pointer-events:none}
+.est-lugar .est-fixo{pointer-events:none} .est-lugar{cursor:pointer} /* 27/12: Natal e Ano Novo: a carta recebe o toque e manda para a parte (ou abre ela de novo em tela cheia) */ /* a parte alta (árvore, álbum e pote) não segura o dedo: a carta rola lisa por cima dela */
 
 /* 23/12: microfone negado dentro do app: como liberar */
 .vr-negado{margin:0;font:400 12.5px/1.45 var(--f-ui);color:rgba(255,241,220,.78);text-align:center}
@@ -2935,3 +2936,5 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .dj-campo.trancado{opacity:.45;animation:none;cursor:not-allowed}
 .dj-guardado.pisca{animation:djPisca .9s ease}
 @keyframes djPisca{30%{transform:scale(1.03);box-shadow:0 0 0 3px rgba(246,216,138,.8),0 0 26px rgba(246,216,138,.6)}}
+
+.est-camada .est-fechar{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:5;transform:translateX(-50%);padding:8px 16px;border-radius:99px;border:1px solid rgba(244,210,126,.7);background:rgba(4,9,24,.78);color:#FFE9A8;font:700 13px var(--f-text,sans-serif);letter-spacing:.04em;cursor:pointer} /* 27/12: fechar a parte vista de novo */

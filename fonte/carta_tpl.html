@@ -2924,12 +2924,17 @@ function bindLetter(root, L, mode, hooks = {}) {
   }
   /* 27/12 (pedido do dono): os balões da parte parada de Ano Novo voltam a responder ao toque. A moldura não pega o dedo (a carta rola lisa);
      o toque na parte é mandado para a página dela, com o pedaço da tela que a pessoa está vendo (para o bilhete abrir ali) */
-  if (full) { const toqueParte = e => { const lg = e.target.closest && e.target.closest('.est-lugar[data-parte="1"][data-pg="ano"]'); if (!lg) return; const f = lg.querySelector('iframe.est-fixo'); if (!f) return;
+  /* 27/12 (pedido do dono: nada de Ano Novo nem de Natal fica parado sem responder ao toque): as partes paradas de Natal (todas) e as de
+     Ano Novo que não são a primeira (pergaminho, retrospectiva e oração), ao tocar, abrem de novo em tela cheia, para fazer tudo de novo */
+  if (full) { const toqueParte = e => { const lg0 = e.target.closest && e.target.closest('.est-lugar'); if (!lg0 || !lg0.querySelector('iframe.est-fixo')) return;
+      if (lg0.dataset.pg !== 'ano' || lg0.dataset.parte !== '1') { const sec = lg0.closest('.lsec'); const c0 = sec && camadas.get(estParte(sec)); if (sec && !(c0 && c0.classList.contains('on'))) estComecar(sec, true); return; }
+      const lg = lg0, f = lg.querySelector('iframe.est-fixo');
       const r = f.getBoundingClientRect(); try { f.contentWindow.postMessage({ natal: 'toque', x: e.clientX - r.left, y: e.clientY - r.top, vy: innerHeight / 2 - r.top, vh: innerHeight }, '*'); } catch (er) {} };
     root.addEventListener('click', toqueParte); cleanups.push(() => root.removeEventListener('click', toqueParte)); }
   function estComecar(s, rever) {
     const c = estCarregar(s); if (!c) return;
     c.quer = true; c.rever = !!rever;
+    if (rever && !c.querySelector('.est-fechar')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'est-fechar'; b.innerHTML = '✕ Fechar'; b.addEventListener('click', () => estFechar(c)); c.appendChild(b); } /* 27/12: vendo de novo, dá para sair a qualquer hora */
     if (!rever) setTimeout(() => estFixo(s), 2500); /* depois que a camada já abriu (não disputa o carregamento com ela) */
     requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa'); if (fx) fx.classList.add('pausa'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
     if (c.pronto) estMandar(c);
@@ -2949,6 +2954,7 @@ function bindLetter(root, L, mode, hooks = {}) {
       if (e.data.natal === 'baixo') Voz.baixo(!!e.data.on);
       if (e.data.natal === 'trechoPronto') { c.pronto = true; if (c.quer) estMandar(c); }
       if (e.data.natal === 'trechoFim') {
+        if (c.rever) { setTimeout(() => estFechar(c), 220); return; } /* 27/12: vendo de novo uma parte já lida: só fecha, a carta fica onde estava */
         const s = c.sec; rolarJa = true; setTimeout(() => estFechar(c), 220);
         /* 22/12 (pedido do dono): nada some da carta: a parte de Natal fica nela, parada e inteira, com a cara de Natal (a mesma página, em modo fixo) */
         const lg = estFixo(s); if (lg) { lg.removeAttribute('aria-hidden'); lg.classList.remove('pre'); lg.classList.add('aparece'); }

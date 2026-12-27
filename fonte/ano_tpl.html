@@ -3427,7 +3427,7 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .aor-emo{-webkit-text-fill-color:initial;color:#FFE08A;background:none}
 @keyframes luzPassa{from{background-position:100% 0}to{background-position:-50% 0}}
 html.fixo .anf-sec .nt-sub{display:none!important} /* 27/12: fotos já reveladas na parte parada */
-html.fixo .nt-ov{position:absolute;inset:auto 0 auto 0;top:var(--ovt,0);height:var(--ovh,100vh)} /* 27/12: o bilhete do balão na parte parada aparece onde a pessoa está olhando */
+html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:auto 0 auto 0;top:var(--ovt,0);height:var(--ovh,100vh)} /* 27/12: o bilhete do balão na parte parada aparece onde a pessoa está olhando */
 </style>
 
 
@@ -4337,13 +4337,15 @@ Trilha.montar();
 /* ===== 26/12 Ano Novo: fogos de artifício com som (um canvas só, que dorme quando não há faíscas) ===== */
 window.Fogos = (() => {
   const reduz = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
-  let cv, cx, W = 0, H = 0, parts = [], fogs = [], rodando = false, ult = 0, alto = 1, MAX = 650; /* 26/12 noite (pedido do dono): menos faíscas, mais leve (era 1200) */
+  let cv, cx, W = 0, H = 0, vT = 0, vH = 0, parts = [], fogs = [], rodando = false, ult = 0, alto = 1, MAX = 650; /* 26/12 noite (pedido do dono): menos faíscas, mais leve (era 1200) */
   const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#FFF2C2', '#FFFFFF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
   function prep() {
     if (cv) return true; cv = document.createElement('canvas'); cv.id = 'anFx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
     cx = cv.getContext('2d'); medir(); addEventListener('resize', medir); return !!cx;
   }
-  function medir() { const d = Math.min(1.5, devicePixelRatio || 1); /* 26/12 noite: tela dos fogos em 1,5x (era 2x), bem mais leve e quase igual de nítida */ W = innerWidth; H = Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+  function medir() { const d = Math.min(1.5, devicePixelRatio || 1); /* 26/12 noite: tela dos fogos em 1,5x (era 2x), bem mais leve e quase igual de nítida */ W = innerWidth; H = vH || Math.round(innerHeight * alto); cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, -vT * d); }
+  /* 27/12: na parte parada dentro da carta (página alta), o céu dos fogos fica só no pedaço que a pessoa está vendo */
+  function vista(t, h) { if (!prep()) return; vT = Math.max(0, t); vH = h; cv.style.position = 'absolute'; cv.style.top = vT + 'px'; cv.style.height = h + 'px'; cv.style.bottom = 'auto'; medir(); }
   /* ----- sons: assobio subindo, estouro grave com eco e estalinhos de purpurina ----- */
   const Som = (() => {
     let ac = null, out = null, nb = null, mudo = 0;
@@ -4421,7 +4423,7 @@ window.Fogos = (() => {
   function ligar() { if (!rodando) { rodando = true; ult = performance.now(); requestAnimationFrame(passo); } }
   function passo(agora) {
     const k = Math.min(2.2, (agora - ult) / 16.7 || 1); ult = agora;
-    cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fillRect(0, 0, W, H); /* rastro curto e brilhante */
+    cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fillRect(0, vT, W, H); /* rastro curto e brilhante */
     cx.globalCompositeOperation = 'lighter';
     fogs = fogs.filter(f => {
       f.t = Math.min(1, f.t + f.dt * k); const e = 1 - Math.pow(1 - f.t, 2.4), x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e;
@@ -4438,7 +4440,7 @@ window.Fogos = (() => {
       cx.globalAlpha = 1; return p.v > 0;
     });
     cx.globalCompositeOperation = 'source-over';
-    if (parts.length || fogs.length) requestAnimationFrame(passo); else { rodando = false; cx.clearRect(0, 0, W, H); }
+    if (parts.length || fogs.length) requestAnimationFrame(passo); else { rodando = false; cx.clearRect(0, vT, W, H); }
   }
   /* show de fogos: vários foguetes subindo da parte de baixo da tela */
   function show(seg = 4, cada = 260) { if (reduz) return; const fim = Date.now() + seg * 1000; const um = () => { if (Date.now() > fim || document.hidden) return; soltar(W * (.12 + Math.random() * .76), H + 10, W * (.12 + Math.random() * .76), H * (.1 + Math.random() * .32)); setTimeout(um, cada * (.6 + Math.random() * .8)); }; prep(); um(); }
@@ -4460,7 +4462,7 @@ window.Fogos = (() => {
     };
     requestAnimationFrame(tic);
   }
-  return { estourar, soltar, show, ceu, coracao, som: Som, get W() { return W; }, get H() { return H; } };
+  return { estourar, soltar, show, ceu, coracao, vista, som: Som, get W() { return W; }, get H() { return H; }, get vT() { return vT; }, get vH() { return vH; } };
 })();
 /* contagem regressiva da abertura: de 10 até o Ano Novo em 5 segundos (pedido do dono: rápida, sem deixar esperando).
    26/12 tarde (pedido do dono: bem mais gloriosa): número de ouro com brilho que passa, aro de 10 luzes que vão apagando,
@@ -5126,7 +5128,7 @@ const Som = (() => {
     /* 27/12 (pedido do dono): na parte que fica parada na carta (modo fixo), as fotos já aparecem reveladas no céu */
     if (document.documentElement.classList.contains('fixo')) {
       FOT.forEach((ft, i) => { const [lx, ly, rot] = LUG[i], f = document.createElement('div'); f.className = 'anf-foto on carregou'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
-        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || ''; ceu.appendChild(f); });
+        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || ''; f.addEventListener('click', e => { e.stopPropagation(); zoom(i); }); ceu.appendChild(f); });
       n = tot; $('anfConta').textContent = `${tot} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; $('anfToque').style.display = 'none';
     }
     ceu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soltar(); } });
@@ -5167,8 +5169,8 @@ const Som = (() => {
     par.addEventListener('pointerleave', () => par.style.removeProperty('--inc'));
     const SHOW = [['#FFF2C2', '#F4C95D'], ['#FFD6E6', '#FF5C9A'], ['#D8F6FF', '#3FA9FF'], ['#E9D8FF', '#A46CFF'], ['#DFFFE6', '#3EDC7A'], ['#FFE0D6', '#FF4D3D'], ['#FFFFFF', '#FFD36B']];
     const show = () => {
-      const W = innerWidth, H = innerHeight, at = (ms, f) => setTimeout(f, ms);
-      const sobe = (ms, fx, fy, c, f, n) => at(ms, () => Fogos.soltar(W * fx, H + 10, W * fx, H * fy, null, c, f, n));
+      const W = innerWidth, H = Fogos.vH || innerHeight, T = Fogos.vT || 0, at = (ms, f) => setTimeout(f, ms); /* 27/12: T e H: o pedaço visível na parte parada */
+      const sobe = (ms, fx, fy, c, f, n) => at(ms, () => Fogos.soltar(W * fx, T + H + 10, W * fx, T + H * fy, null, c, f, n));
       sobe(0, .18, .22, SHOW[0], 'peonia', 120); sobe(180, .82, .2, SHOW[1], 'anel', 120); sobe(380, .5, .14, SHOW[2], 'peonia', 130);
       sobe(650, .3, .32, SHOW[3], 'anel', 110); sobe(820, .7, .3, SHOW[4], 'peonia', 110); sobe(1050, .12, .4, SHOW[5], 'peonia', 100);
       sobe(1200, .88, .38, SHOW[1], 'peonia', 100); sobe(1450, .5, .26, SHOW[6], 'anel', 140);
@@ -5370,7 +5372,7 @@ const Som = (() => {
     const RAF = window.requestAnimationFrame, ST = window.setTimeout, SI = window.setInterval, CT = window.clearTimeout;
     let congelada = false, tCong = 0;
     const congelar = () => {
-      const ov = document.getElementById('ov'); if (ov && !ov.hidden) { tCong = ST(congelar, 2000); return; } /* com um bilhete aberto, espera fechar */
+      const ov = document.getElementById('ov'); if ((ov && !ov.hidden) || document.querySelector('.an-prom.on,.anf-zoom.on')) { tCong = ST(congelar, 2000); return; } /* com um bilhete, o desejo ou uma foto aberta, espera fechar */
       congelada = true; document.documentElement.classList.add('parado');
       try { document.getAnimations().forEach(x => x.pause()); } catch (e) {}
       if (NL.parte !== 'perg') { const nada = () => 0; window.requestAnimationFrame = nada; window.setTimeout = nada; window.setInterval = nada; } /* no pergaminho a voz continua tocando */
@@ -5380,14 +5382,13 @@ const Som = (() => {
        entrar aqui (para a rolagem ficar lisa); ela manda o lugar do toque e esta página toca no que está ali. Ao tocar, a parte acorda,
        e volta a congelar alguns segundos depois de o bilhete fechar. O bilhete aparece no meio da tela que a pessoa está vendo */
     if (NL.parte === '1') {
-      try { Fogos.estourar = () => {}; Fogos.soltar = () => {}; } catch (e) {} /* sem o céu de fogos gigante dentro da moldura alta */
       addEventListener('message', e => {
         const d = e.data; if (!d || d.natal !== 'toque') return;
         if (congelada) { congelada = false; window.requestAnimationFrame = RAF; window.setTimeout = ST; window.setInterval = SI; document.documentElement.classList.remove('parado'); try { document.getAnimations().forEach(x => x.play()); } catch (er) {} }
         CT(tCong);
-        const ov = document.getElementById('ov'); if (ov && d.vh) { ov.style.setProperty('--ovt', Math.max(0, d.vy - d.vh / 2) + 'px'); ov.style.setProperty('--ovh', d.vh + 'px'); }
+        if (d.vh) { const t = Math.max(0, d.vy - d.vh / 2); document.documentElement.style.setProperty('--ovt', t + 'px'); document.documentElement.style.setProperty('--ovh', d.vh + 'px'); try { Fogos.vista(t, d.vh); } catch (er) {} }
         const el = document.elementFromPoint(d.x, d.y);
-        if (el && el.closest('.abl-sec,.ant-sec,.nt-ov')) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: d.x, clientY: d.y }));
+        if (el && el.closest('.anf-sec,.abl-sec,.ant-sec,.nt-ov,.an-prom,.anf-zoom')) el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: d.x, clientY: d.y }));
         tCong = ST(congelar, 6000);
       });
     }
