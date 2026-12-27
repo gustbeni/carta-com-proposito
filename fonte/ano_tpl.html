@@ -4368,9 +4368,9 @@ window.Fogos = (() => {
       /* 26/12 noite (pedido do dono: a voz às vezes não falava ou parava no meio): a voz da contagem toca já decodificada no áudio da página,
          sem depender de baixar durante a contagem; devolve false se ainda não estiver pronta */
       prepara() { pronto(); },
-      /* 27/12 (pedido do dono): no fim da carta, um som de fogos mais glorioso e forte (gravado no ElevenLabs: estrondos graves juntos e a cascata de ouro);
+      /* 27/12 (pedido do dono): no fim da carta, um som de vários fogos, glorioso e forte (gravado no ElevenLabs: ~9 s de estouros um atrás do outro, perto e longe, com estalinhos);
          enquanto ele toca, os estouros de cada foguete ficam mudos para não embolar */
-      final() { if (!pronto()) return; mudo = Date.now() + 5600; const t = ac.currentTime + .02; if (toca('final', 1, 1, t)) return;
+      final() { if (!pronto()) return; mudo = Date.now() + 8800; const t = ac.currentTime + .02; if (toca('final', 1, 1, t)) return;
         [0, .12, .3].forEach(d => { tom(t + d, R(60, 80), .7, 1.6, 'sine', 28); ruido(t + d, 1.6, 700, .7, .55, 'lowpass', 120); ruido(t + d, .25, 3000, 1, .3, 'bandpass'); });
         for (let i = 0; i < 60; i++) ruido(t + .5 + i * R(.03, .07), .035, R(4500, 9500), 4, R(.04, .11), 'highpass'); },
       voz() { if (!pronto() || !GRAV.voz || ac.state !== 'running') return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = GRAV.voz; g.gain.value = 1; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + .03); return true; },
@@ -5283,7 +5283,7 @@ const Som = (() => {
   if (fim) new MutationObserver(() => { if (!fim.classList.contains('np-espera') && !fim.dataset.fogos) { fim.dataset.fogos = 1; setTimeout(() => { /* 27/12: abre com três estouros grandes juntos, no tempo do estrondo do som final */
     try { Fogos.som.final(); } catch (e) {} const W = Fogos.W || innerWidth, H = Fogos.H || innerHeight;
     Fogos.estourar(W * .5, H * .22, 160, ['#FFF2C2', '#F4C95D', '#FFE08A'], 'peonia'); setTimeout(() => Fogos.estourar(W * .22, H * .3, 110, ['#FF5A7A', '#FFD0DA']), 120); setTimeout(() => Fogos.estourar(W * .78, H * .28, 110, ['#7FB2FF', '#E2ECFF']), 300);
-    setTimeout(() => Fogos.show(4.2, 260), 500); }, 900); } }).observe(fim, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(() => Fogos.show(7.6, 230), 500); }, 900); /* o show dura o som inteiro (vários fogos, ~9 s) */ } }).observe(fim, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 <script>
