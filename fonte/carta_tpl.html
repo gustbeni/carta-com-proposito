@@ -258,6 +258,7 @@ const PROMO_AGORA = PROMOS.find(p => Date.now() >= Date.parse(p.de) && Date.now(
    (Padrão e Premium, não nos adicionais) por 48 h contadas da 1ª entrada pelo link. O servidor confere de novo (voltaValida em comum.mjs). */
 /* 15/12: comentários reais de clientes (prints do Instagram do dono), sem mudar as frases. Mostrados na faixa do "Finalizar presente". */
 const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @ e foto; são comentários públicos no Instagram dele) */
+  ['Queria deixar o meu feedback muito positivo sobre a carta. Foi excepcional e muito marcante. Quero agradecer pela atenção e profissionalismo de vcs.', 'Cliente · pelo direct', 'direct'], /* 27/12: pedido do dono (mensagem real no direct) */
   ['Fiz ontem e minha namorada amou', 'Cliente · pelo direct', 'direct'],
   ['Tive uns probleminhas, porém a pós venda deles está de parabéns, tudo com caprinho e com atendimento excelente. Perfeito!', '@mecontatarot', 'mecontatarot'], /* 23/12: pedido do dono, segundo da lista */
   ['Melhor carta da Internet, feito com muito capricho e excelente suporte, estão de parabéns 👏👏👏', '@luca_williams', 'luca'],
@@ -283,7 +284,7 @@ function faixaComentarios() {
    A lista vem 3 vezes e a rolagem fica sempre na cópia do meio, então nunca bate no fim e a volta é invisível. */
 function fbFaixa(raiz) {
   const tr = raiz.querySelector('.fb-trilho'), fita = tr && tr.querySelector('.fb-fita'); if (!fita) return;
-  const VEL = 50; /* px por segundo */
+  const VEL = 75; /* px por segundo (27/12, pedido do dono: 50% mais rápido; era 50) */
   let copia = 0, anim = null, tempo = 0, dedo = false;
   const medir = () => { const n = FEEDBACKS.length, c = fita.children; copia = c[n] ? c[n].offsetLeft - c[0].offsetLeft : 0; };
   const meio = x => { if (!copia) return x; while (x < copia) x += copia; while (x >= 2 * copia) x -= copia; return x; };

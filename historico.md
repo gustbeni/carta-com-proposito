@@ -717,3 +717,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite: PUBLICADO nomes Victoria e Gustavo nas prévias e no exemplo do campo.
 - 26/12 noite: dono pausou as campanhas de Natal na Meta (VENDA CARTA 2 - NATAL e NATAL 2), conferido: as duas pausadas.
 - 27/12 (21h27 Brasília de 26/12): e-mail do comprador do Pix de 28,98 (26/12 21h00 Brasília, carta 1z8M6BVftj99) no `ACESSO_MANUAL` (só o hash), a pedido do dono. PUBLICADO.
+- 27/12 (noite de 26/12 no Brasil, guardado sem publicar): novo comentário real de cliente (direct) no começo da faixa do "Finalizar presente"; faixa 50% mais rápida (75 px/s, era 50).
