@@ -739,3 +739,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12 (pedido do dono): fogos com fotos de Ano Novo (carta, estética e prévias): a legenda de cada polaroide aparece inteira, em quantas linhas precisar (antes era cortada com reticências). Guardado sem publicar.
 - 27/12: publicado (legendas inteiras nas polaroides dos fogos de Ano Novo).
 - 27/12 (pedido do dono, iPhone: tocou para ouvir a música escolhida, não tocou, apareceu 'Toque para ouvir com som' e precisou tocar de novo): música do YouTube começa sem som e liga o som no mesmo toque; o 'toque em qualquer lugar' só para quando a música toca com som de verdade; o botão Música/'Nossa música' com a música tocando muda liga o som em vez de pausar, e o toque nele não é mais pego duas vezes (antes ligava e logo pausava). Guardado sem publicar.
+- 27/12: publicado (música escolhida com um toque só).
