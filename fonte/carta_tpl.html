@@ -2939,7 +2939,7 @@ function bindLetter(root, L, mode, hooks = {}) {
     const c = estCarregar(s); if (!c) return;
     c.quer = true; c.rever = !!rever;
     if (rever && !c.querySelector('.est-fechar')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'est-fechar'; b.innerHTML = '✕ Fechar'; b.addEventListener('click', () => estFechar(c)); c.appendChild(b); } /* 27/12: vendo de novo, dá para sair a qualquer hora */
-    if (!rever) setTimeout(() => estFixo(s), 2500); /* depois que a camada já abriu (não disputa o carregamento com ela) */
+    if (!rever && estParte(s) !== 'filme') setTimeout(() => estFixo(s), 2500); /* 27/12: a retrospectiva/mini filme é pesada: a parte parada dela só entra depois que a camada sai (no iPhone, as duas juntas estouravam a memória e a carta recarregava do começo) */ /* depois que a camada já abriu (não disputa o carregamento com ela) */
     requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa'); if (fx) fx.classList.add('pausa'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
     if (c.pronto) estMandar(c);
   }
@@ -2961,7 +2961,8 @@ function bindLetter(root, L, mode, hooks = {}) {
         if (c.rever) { setTimeout(() => estFechar(c), 220); return; } /* 27/12: vendo de novo uma parte já lida: só fecha, a carta fica onde estava */
         const s = c.sec; rolarJa = true; setTimeout(() => estFechar(c), 220);
         /* 22/12 (pedido do dono): nada some da carta: a parte de Natal fica nela, parada e inteira, com a cara de Natal (a mesma página, em modo fixo) */
-        const lg = estFixo(s); if (lg) { lg.removeAttribute('aria-hidden'); lg.classList.remove('pre'); lg.classList.add('aparece'); }
+        const mostra = () => { const lg = estFixo(s); if (lg) { lg.removeAttribute('aria-hidden'); lg.classList.remove('pre'); lg.classList.add('aparece'); } };
+        if (estParte(s) === 'filme') setTimeout(mostra, 1200); else mostra();
         s.classList.add('est-lido');
         done(s, 0);
       }
