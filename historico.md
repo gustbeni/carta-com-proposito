@@ -716,3 +716,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 26/12 noite (guardado sem publicar): exemplo do campo do nome do amor trocado de "Ex.: Ana" para "Ex.: Victoria" (o de quem assina já era "Ex.: Gustavo").
 - 26/12 noite: PUBLICADO nomes Victoria e Gustavo nas prévias e no exemplo do campo.
 - 26/12 noite: dono pausou as campanhas de Natal na Meta (VENDA CARTA 2 - NATAL e NATAL 2), conferido: as duas pausadas.
+- 27/12 (21h27 Brasília de 26/12): e-mail do comprador do Pix de 28,98 (26/12 21h00 Brasília, carta 1z8M6BVftj99) no `ACESSO_MANUAL` (só o hash), a pedido do dono. PUBLICADO.

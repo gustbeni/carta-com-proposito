@@ -25,7 +25,8 @@ const ACESSO_MANUAL = {
   "f06580ebe3d5b9c5935e9f2a32576abfff84df8a9b0215f2b4df882119264387": ["afOzfzNbag9y"], // 23/12: carta do Jadiel (Pix de 35,96, 20/12 11h31 Brasília)
   "ba6d819569e8bea1729a2dedbdfe60782112c64b4cecb29501bf94fc60f4e60a": ["vga9m2DHUPJJ"], // 24/12: carta Premium do Guilherme (Pix de 29,97, 24/12 04h26 Brasília)
   "fef7839726d84be4c6488057b9141ef8b3bc8008e9a53ba56675220f688c12ba": ["928YEgLB7byK"], // 25/12: Pix de 28,98 (12h06 do dono)
-  "09b57801ac5b07044477cbd5ad6cee8200e018bc53174be642634585b5787e67": ["mp:197446152518"], // 26/12: Pix de 30,98 (25/12 14h24 Brasília); o id da carta vem do pagamento no Mercado Pago
+  "09b57801ac5b07044477cbd5ad6cee8200e018bc53174be642634585b5787e67": ["mp:197446152518"], // 26/12: Pix de 30,98 (25/12 14h24 Brasília); o id da carta vem do pagamento no Mercado Pago,
+  "2264a7dc5138d85eee081a08b52e0c2a0aebe6011556fcceb10b256a8f369b81": ["1z8M6BVftj99"] // 27/12: carta da Juliane (Pix de 28,98, 21h00 Brasília de 26/12)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
