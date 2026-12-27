@@ -3280,11 +3280,16 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
-const dadosNatal = (L, mode) => L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+const dadosNatal = (L, mode) => L ? { album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+/* 27/12 (pedido do dono): o "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo. A carta do site monta a parte
+   (mesmos textos, números e relógio da carta Padrão) e a página da Carta de Ano Novo só mostra e anima */
+function numerosAno(L) { try { return numbersHTML({ ...L, esa: true }, L.C || copyFor(L.r || 'amor', L.occ), false); } catch (e) { return ''; } }
+const NUM_EXEMPLO = '2023-02-14'; /* exemplo da Victoria e do Gustavo */
 function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview', ano = L ? !!L.ano : !!opt.ano; /* 26/12: Carta de Ano Novo: /ano/carta.html, dados em __anoL */
   window[ano ? '__anoL' : '__natalL'] = dadosNatal(L, mode);
+  window.__anoNumEx = ano && !L ? numerosAno({ date: NUM_EXEMPLO, stats: calcStats(NUM_EXEMPLO), r: 'amor' }) : '';
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">${ano ? '🎆 Fazer a minha carta de Ano Novo' : '🎄 Fazer o meu presente natalino'}</button></div></div>`;
@@ -3296,7 +3301,7 @@ function abrirNatal(L, opt = {}) {
   const fr = v.querySelector('.nt-frame');
   const aoAbrir = e => { if (e.source !== fr.contentWindow || !e.data || e.data.natal !== 'abriu') return; const b = v.querySelector('.vw-bottom'); if (b) setTimeout(() => b.classList.remove('wait'), 4000); };
   window.addEventListener('message', aoAbrir);
-  viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; window.__anoL = null; };
+  viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; window.__anoL = null; window.__anoNumEx = ''; };
   const c = $('#vwClose'); if (c) c.addEventListener('click', () => { closeViewer(); if (opt.onClose) opt.onClose(); });
   const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { closeViewer(); opt.onBuy && opt.onBuy(); });
   const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { closeViewer(); opt.onEdit && opt.onEdit(); });
@@ -3401,7 +3406,7 @@ const STEPS = [
 /* 26/12 noite (pedido do dono): na Carta de Ano Novo são até 7 motivos (7 balões); nas outras, até 15 bilhetes no pote */
 const MAX_MOT = () => S.plano === 'ano' ? 7 : 15;
 const NATAL_PASSOS = ['nomes', 'fotos', 'motivos', 'mensagem', 'desejo', 'oracaoNatal', 'musicaNatal', 'aberturaNatal'];
-const passoValido = i => !!STEPS[i] && (festa(S.plano) ? NATAL_PASSOS.includes(STEPS[i].id) && (STEPS[i].id !== 'aberturaNatal' || podeTravar(S.plano)) : (!STEPS[i].so || STEPS[i].so()));
+const passoValido = i => !!STEPS[i] && (festa(S.plano) ? (NATAL_PASSOS.includes(STEPS[i].id) || (STEPS[i].id === 'data' && S.plano === 'ano')) && (STEPS[i].id !== 'aberturaNatal' || podeTravar(S.plano)) : /* 27/12: a Carta de Ano Novo também pergunta a data (Juntos desde) */ (!STEPS[i].so || STEPS[i].so()));
 const passosValidos = () => STEPS.map((_, i) => i).filter(passoValido);
 const ultimoPasso = () => passosValidos().pop();
 const idxPasso = id => STEPS.findIndex(x => x.id === id);
@@ -3474,7 +3479,7 @@ function natalTrouxe() {
   if (!festa(S.plano) || editavel()) return;
   const card = openSheet(`<p class="eyebrow">${ft(S.plano).nome} ${ft(S.plano).emo}</p><h2 class="h2">Já trouxemos o que você fez</h2>
     <p class="sub nt-trouxe-sub">Nada se perdeu. Toque no que quiser mudar, ou siga para o que é novo: ${S.plano === 'ano' ? 'o desejo para 2027' : 'o desejo da estrela'} e a oração.</p>
-    <ul class="edit-list">${NATAL_TROUXE.map(id => { const i = idxPasso(id), st = STEPS[i]; return `<li><button data-go="${i}"><span style="min-width:0"><b>✓ ${st.label}</b><small>${esc(st.summary())}</small></span>${ICON.next}</button></li>`; }).join('')}</ul>
+    <ul class="edit-list">${(S.plano === 'ano' ? [...NATAL_TROUXE.slice(0, 3), 'data', ...NATAL_TROUXE.slice(3)] : NATAL_TROUXE).map(id => { const i = idxPasso(id), st = STEPS[i]; return `<li><button data-go="${i}"><span style="min-width:0"><b>✓ ${st.label}</b><small>${esc(st.summary())}</small></span>${ICON.next}</button></li>`; }).join('')}</ul>
     <button class="btn btn-primary w nt-trouxe-ok" id="ntTrouxeOk">Seguir para o desejo ✨</button>`);
   const volta = S.step;
   card.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { closeSheet(); ui.editando = true; ui.voltaNatal = volta; go(+b.dataset.go, 'back'); }));

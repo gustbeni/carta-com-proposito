@@ -3346,6 +3346,67 @@ html body .nt .env-ribbon i{background:linear-gradient(90deg,#8A5E12 0 8%,#F6D98
 html body .nt .env-ribbon{filter:drop-shadow(0 2px 2px rgba(0,0,20,.6))}
 html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
 @keyframes selFogo{0%{transform:translate(-50%,-50%) scale(1);filter:brightness(1)}12%{transform:translate(-50%,-50%) scale(1.22);filter:brightness(1.8) drop-shadow(0 0 18px #FFE9A8)}40%{transform:translate(-50%,-50%) scale(1.06);filter:brightness(1.3) drop-shadow(0 0 12px #FFE9A8)}100%{transform:translate(-50%,-50%) scale(1.1);filter:brightness(1.5) drop-shadow(0 0 22px #FFE9A8)}}
+/* 27/12 (pedido do dono): "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo (cópia do estilo do site;
+   sem a sombra desfocada no desenho do relógio: com as engrenagens girando, o celular refazia o desfoque a cada quadro) */
+/* 26/12 (pedido do dono): relógio de cristal do "Juntos desde" na Estética Ano Novo */
+.heart-count.rc{width:min(78cqw,290px);aspect-ratio:200/262;margin-top:14px}
+.rc > *{position:absolute}
+.rc-luz{inset:-14% -22% 20%;border-radius:50%;background:radial-gradient(closest-side,rgba(170,196,255,.3),rgba(244,210,126,.12) 55%,transparent);pointer-events:none}
+.rc-svg{inset:0;width:100%;height:100%;overflow:visible}
+.rc-nums{font:italic 600 15px "Q Bonito","Playfair Display",Georgia,serif;fill:#F6DB92;text-anchor:middle;paint-order:stroke;stroke:#3A2608;stroke-width:.6}
+.rc-eng{transform-box:view-box}
+.rc-eng.g1{animation:spin 24s linear infinite}.rc-eng.g2{animation:spin 16s linear infinite reverse}.rc-eng.g3{animation:spin 18s linear infinite}
+.rc-pend{transform-box:view-box;transform-origin:100px 150px;animation:rcPend 2s ease-in-out infinite alternate}
+@keyframes rcPend{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.rc-pont{transform-box:view-box;transform-origin:100px 100px}
+.rc-h{transform:rotate(-60deg)}.rc-m{transform:rotate(-150deg)}.rc-s{animation:spin 6s steps(60) infinite}
+.rc.vai .rc-h{animation:rcH 2.3s cubic-bezier(.45,.05,.2,1) forwards}
+.rc.vai .rc-m{animation:rcM 2.3s cubic-bezier(.45,.05,.2,1) forwards}
+@keyframes rcH{from{transform:rotate(-60deg)}to{transform:rotate(0)}}
+@keyframes rcM{from{transform:rotate(-150deg)}to{transform:rotate(720deg)}}
+.rc-dia{animation:rcDia 3s ease-in-out var(--d) infinite}
+@keyframes rcDia{50%{opacity:.55}}
+.rc-est{transform-box:fill-box;transform-origin:center;animation:rcEst 2.6s ease-in-out var(--d) infinite}
+@keyframes rcEst{50%{opacity:.5;scale:.75}}
+.rc-brilho{transform-box:fill-box;transform-origin:center;animation:rcBr 2.2s ease-in-out infinite}
+@keyframes rcBr{0%,100%{opacity:0;scale:.3}45%{opacity:1;scale:1}}
+.rc-flash{left:50%;top:38%;width:64%;aspect-ratio:1;margin:-32% 0 0 -32%;border-radius:50%;background:radial-gradient(circle,#fff,rgba(255,240,200,.6) 30%,transparent 70%);opacity:0;pointer-events:none}
+.rc.doze .rc-flash{animation:rcFlash 1.1s ease-out}
+@keyframes rcFlash{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.rc-meio{left:50%;top:38.2%;width:50%;aspect-ratio:1;margin:-25% 0 0 -25%;display:grid;place-items:center}
+.rc-meio > *{grid-area:1/1}
+.rc-cor{width:100%;height:auto;overflow:visible;opacity:0;transform:scale(.2);filter:drop-shadow(0 0 14px rgba(200,220,255,.75))}
+.rc.doze .rc-cor{animation:rcCor .9s cubic-bezier(.3,1.5,.5,1) forwards,heartBeat 1.6s ease-in-out .9s infinite}
+@keyframes rcCor{to{opacity:.96;transform:scale(1)}}
+.rc .l-big{font-size:clamp(30px,10cqw,42px);margin-top:-8%;filter:drop-shadow(0 1px 0 #3A2608) drop-shadow(0 0 6px rgba(10,22,64,.9));opacity:0;transition:opacity .5s .3s}
+.rc.doze .l-big{opacity:1}
+.rc .fh{bottom:30%}
+html.reduz .rc *,.rc.parado *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.rc-eng,.rc-pend,.rc-dia,.rc-est,.rc-brilho,.rc-s{animation:none!important}.rc .rc-cor,.rc .l-big{opacity:1;transform:none}}
+.anj-sec{text-align:center}
+.anj-in{display:contents} /* cada pedaço conta sozinho para caber na tela: só o relógio e os quadros diminuem, os textos não */
+.anj-sec .l-rows{width:100%;max-width:440px}
+.anj-sec .rc-luz{inset:-2% -4% 18%} /* a luz atrás do relógio fica dentro dele (passando da borda aparecia um quadrado) */
+.anj-sec .heart-count.rc{width:min(66cqw,250px);margin-top:8px}
+.anj-sec .l-rows{margin-top:4px}.anj-sec .l-row{padding:12px 8px 10px}.anj-sec .l-row b{font-size:27px}.anj-sec .r-ic{width:30px;height:30px;margin-bottom:6px}.anj-sec .r-l{font-size:15px}
+.anj-sec{gap:10px}.anj-sec .l-label{margin:0}
+.anj-sec .since-k{font-size:clamp(34px,10cqw,44px)}.anj-sec .since-d{font-size:clamp(18px,5.2cqw,22px)}
+.anj-sec .l-bigl{margin-top:0;font-size:clamp(18px,5.2cqw,22px)}.anj-sec .l-tick{margin-top:0}
+
+/* 27/12 (pedido do dono: sem engasgar no celular, principalmente depois de mudar para a Carta de Ano Novo):
+   contagem, show de fogos e abertura mais leves. Nada de desfoque animado; o que mexe a cada quadro só usa transform e opacidade */
+.cv.contando *,.cv.atras *{animation-play-state:paused!important}
+.cv.atras{visibility:hidden}
+.cn-raios{will-change:transform}
+.cn-aro{filter:none}
+.cn-palco::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 0 34px 4px rgba(244,210,126,.38),0 12px 26px rgba(0,0,0,.5);pointer-events:none}
+.cn-aro2{width:100%;height:100%;overflow:visible}
+.cn-tk,.cn-dia{animation:none}
+.cn-arco,.cn-luz{filter:none}
+.cn .cn-n b{animation-name:cnNumL;background-position:35% 0;will-change:transform,opacity}
+@keyframes cnNumL{0%{opacity:0;transform:scale(1.8)}24%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.72)}}
+.sh-txt{will-change:transform,opacity}
+.sh-txt span,.sh-txt b{animation:none;background-position:35% 0}
 </style>
 
 
@@ -3781,6 +3842,9 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
   <!-- 5. caixa de presente (23/11, igual ao vídeo do dono): vista de cima, o laço se desfaz, a tampa sobe e a foto está dentro -->
 
 
+  <!-- 27/12 (pedido do dono): Juntos desde, com o relógio de cristal (a carta do site manda a parte pronta; sem data, a parte sai) -->
+  <section class="nt-sec anj-sec" id="anjSec"><div class="l-numbers anj-in" id="anjBox"></div></section>
+
   <!-- 26/12 (pedido do dono): o mini filme virou a "Retrospectiva 2026": as fotos do ano, uma a uma, como uma retrospectiva -->
   <section class="nt-sec nf-sec">
     <p class="cv-kicker">A nossa retrospectiva</p>
@@ -4204,6 +4268,30 @@ Trilha.montar();
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
   if (N.filme.length) { (window.__depoisVoz = window.__depoisVoz || []).push(() => { $('nfCapa').src = N.capa || N.filme[0]; const m = $('rtMosaico'); if (m) m.innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b class="rt-mfoto" style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }); /* 26/12 noite: as fotos da retrospectiva baixam depois da voz da contagem (internet ruim) */ $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
+  /* 27/12 (pedido do dono): Juntos desde com o relógio de cristal: os ponteiros correm até meia-noite, brilha, nasce o coração de diamante
+     com os dias juntos e os números sobem; depois o Continuar */
+  { const sec = $('anjSec'); let h = '';
+    try { if (parent !== window) h = (parent.__anoL ? parent.__anoL.numeros : parent.__anoNumEx) || ''; } catch (e) {}
+    if (!h || N.trecho || !sec) { if (sec) sec.remove(); }
+    else {
+      $('anjBox').innerHTML = h;
+      const fmtN = n => n.toLocaleString('pt-BR'), pad = n => String(n).padStart(2, '0');
+      const tk = sec.querySelector('[data-tick]'), d0 = tk ? new Date(tk.dataset.tick + 'T00:00:00') : null;
+      const tique = () => { if (!tk || !d0 || isNaN(d0)) return; const ms = (Date.now() - d0) % 864e5; tk.textContent = `${pad(Math.floor(ms / 36e5))}h ${pad(Math.floor(ms / 6e4) % 60)}m ${pad(Math.floor(ms / 1e3) % 60)}s`; };
+      const subir = () => sec.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = 2200;
+        const st = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+      const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let iv = 0, foi = false;
+      const comecar = () => {
+        if (foi) return; foi = true;
+        const rc = sec.querySelector('.rc'); if (rc) { rc.classList.add('vai'); setTimeout(() => { rc.classList.add('doze'); try { Som.acende(); } catch (e) {} try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} }, reduz ? 0 : 2300); }
+        setTimeout(subir, reduz ? 0 : 2700);
+        tique(); iv = setInterval(() => { if (!sec.classList.contains('nt-fora')) tique(); }, 1000);
+        setTimeout(() => window.ntFeito && ntFeito('juntos'), reduz ? 0 : 4200);
+      };
+      new MutationObserver(() => { if (!sec.classList.contains('np-espera')) comecar(); }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+      if (!document.documentElement.classList.contains('por-partes')) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); comecar(); } }, { threshold: .3 }); io.observe(sec); }
+    } }
   document.querySelectorAll('.nt-assina').forEach(el => el.textContent = N.de);
   /* 22/12: Estética Natalina: esta página entra como uma parte da carta do site (árvore, álbum de Natal e pote); o resto fica com a carta do site */
   if (N.trecho) {
@@ -4386,8 +4474,9 @@ function contagem(pronto) {
           <circle cx="100" cy="100" r="70" fill="url(#cnDisco)"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(#cnOuro)" stroke-width="1.2"/>
           <path d="M44 66A64 64 0 0 1 116 37" stroke="#fff" stroke-opacity=".22" stroke-width="5" fill="none" stroke-linecap="round"/>
           <circle cx="100" cy="100" r="95" fill="none" stroke="url(#cnOuro)" stroke-width="3.4"/><circle cx="100" cy="100" r="91" fill="none" stroke="url(#cnOuro)" stroke-width=".7"/>
-          <g class="cn-dia">${dia}</g><circle class="cn-arco" cx="100" cy="100" r="82" fill="none" stroke="url(#cnOuro)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/>
-          <g class="cn-tk">${tk}</g>${sg}${orn}</svg>
+          <g class="cn-dia">${dia}</g>
+          <g class="cn-tk">${tk}</g>${orn}</svg>
+        <svg class="cn-aro2" viewBox="0 0 200 200" aria-hidden="true"><circle class="cn-arco" cx="100" cy="100" r="82" fill="none" stroke="url(#cnOuro)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 100 100)"/>${sg}</svg>
         <i class="cn-onda"></i><div class="cn-n"></div><div class="cn-fx"></div>
       </div>
     </div>`;
@@ -4453,6 +4542,7 @@ function virada(fim) {
   sh.innerHTML = `<i class="sh-ceu"></i><span class="sh-est">${est}</span><i class="sh-brilho"></i><div class="sh-cid">${cid}</div><div class="sh-agua"><div class="sh-ref">${cid}</div><i class="sh-ondas"></i></div><div class="sh-txt"><span>Feliz Ano Novo</span><b class="sh-nome"></b></div>`;
   { const nm = ((document.querySelector('.cv-name') || {}).textContent || '').trim() || '2027', b = sh.querySelector('.sh-nome'); b.textContent = nm; b.style.fontSize = `min(${Math.max(34, Math.min(84, 300 / Math.max(3, nm.length) * 1.9)).toFixed(0)}px, ${Math.max(9, Math.min(18, 70 / Math.max(3, nm.length) * 1.9)).toFixed(1)}vw)`; }
   document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add('on'));
+  const cvA = document.getElementById('cv'); setTimeout(() => cvA && cvA.classList.add('atras'), 600); /* 27/12: o envelope e o céu de trás param (ficam cobertos pelo show) */
   Fogos.ceu(.7);
   const W = () => Fogos.W, H = () => Fogos.H, tm = [];
   const sobe = (cor, forma, alt, n) => Fogos.soltar(W() * rnd(.12, .88), H() + 4, W() * rnd(.1, .9), H() * rnd(alt[0], alt[1]), null, cor, forma, n);
@@ -4468,7 +4558,7 @@ function virada(fim) {
   at(5600, () => sh.classList.add('txt'));
   for (let i = 0; i < 12; i++) at(5400 + i * 330, () => { const lado = i % 2 ? rnd(.04, .22) : rnd(.78, .96); Fogos.soltar(W() * lado, H() + 4, W() * lado, H() * rnd(.08, .5), null, i % 3 ? OURO : (i % 2 ? AZUL : ['#FFFFFF', '#FFE9C2']), 'peonia', 90); });
   let acabou = false;
-  const sair = () => { if (acabou) return; acabou = true; tm.forEach(clearTimeout); sh.classList.add('sai'); fim(); setTimeout(() => { sh.remove(); Fogos.ceu(1); }, 1000); };
+  const sair = () => { if (acabou) return; acabou = true; tm.forEach(clearTimeout); if (cvA) cvA.classList.remove('atras'); sh.classList.add('sai'); fim(); setTimeout(() => { sh.remove(); Fogos.ceu(1); }, 1000); };
   at(FIM, sair);
   setTimeout(() => sh.addEventListener('pointerdown', sair, { once: true }), 1200);
 }
@@ -4554,8 +4644,8 @@ function virada(fim) {
       /* explosão de ouro e luzes coloridas saindo do selo */
       const cores = ['#FFD54F','#FFF3B0','#FF2E4D','#3DFF7A','#3AB8FF','#FF8A1F','#B05CFF','#FFFFFF'];
       let luzes = '';
-      for (let i = 0; i < 60; i++) { const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 300; luzes += `<i class="gs cor" style="--c:${cores[i % cores.length]};--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--r:0deg;--s:${(.8 + Math.random() * 1.8).toFixed(2)};--dl:${(Math.random() * .25).toFixed(2)}s;--du:${(1.4 + Math.random() * 1.4).toFixed(2)}s"></i>`; }
-      g.innerHTML = '<i class="g-ceu"></i><i class="g-rays"></i><i class="g-flash"></i><i class="g-flash f2"></i><i class="g-ring"></i><i class="g-ring r2"></i><i class="g-ring r3"></i>' + faiscas(70, 100, 320) + luzes;
+      for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 300; luzes += `<i class="gs cor" style="--c:${cores[i % cores.length]};--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--r:0deg;--s:${(.8 + Math.random() * 1.8).toFixed(2)};--dl:${(Math.random() * .25).toFixed(2)}s;--du:${(1.4 + Math.random() * 1.4).toFixed(2)}s"></i>`; }
+      g.innerHTML = '<i class="g-ceu"></i><i class="g-rays"></i><i class="g-flash"></i><i class="g-flash f2"></i><i class="g-ring"></i><i class="g-ring r2"></i><i class="g-ring r3"></i>' + faiscas(30, 100, 320) + luzes;
       void g.offsetWidth; g.classList.add('on');
     }
     cv.classList.add('explode');
@@ -5196,7 +5286,7 @@ const Som = (() => {
   function caber(s) { if (!s.classList.contains('rl-sec') && !s.classList.contains('anf-sec')) caberParte(s); } /* 18/12: a roleta fica sempre do tamanho da Premium; o versículo aparece embaixo e a tela desce até ele, como na Premium */
   function caberParte(s) {
     const css = getComputedStyle(s), disp = innerHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - (s.classList.contains('nt-fim') || s.querySelector(':scope > .l-next-wrap') ? 0 : 68); /* 68: lugar do Continuar, que aparece depois */
-    const kids = [...s.children].filter(c => { if (c.hidden || c.classList.contains('np-brilho') || c.id === 'rlRes') return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
+    const kids = [...s.children].flatMap(c => getComputedStyle(c).display === 'contents' ? [...c.children] : [c]).filter(c => { /* 27/12: caixa com display:contents (Juntos desde) conta pelos pedaços de dentro */ if (c.hidden || c.classList.contains('np-brilho') || c.id === 'rlRes') return false; const k = getComputedStyle(c); return k.display !== 'none' && k.position !== 'absolute' && k.position !== 'fixed'; });
     kids.forEach(c => { c.style.zoom = ''; c.style.width = ''; c.style.marginLeft = ''; c.style.marginRight = ''; });
     let t = 1e9, b = -1e9;
     kids.forEach(c => { const k = getComputedStyle(c); if (!c.offsetHeight) return; t = Math.min(t, c.offsetTop - parseFloat(k.marginTop || 0)); b = Math.max(b, c.offsetTop + c.offsetHeight + parseFloat(k.marginBottom || 0)); });
@@ -5256,7 +5346,7 @@ const Som = (() => {
     addEventListener('message', e => { if (e.source === parent && e.data && e.data.natal === 'comecar' && cur < 0) mostrar(0); });
     try { parent.postMessage({ natal: 'trechoPronto' }, '*'); } catch (e) {}
   }
-  const achar = k => secs.find(x => k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', fogos: 'anf-sec', baloes: 'abl-sec', taca: 'ant-sec', ora: 'aor-sec' }[k]));
+  const achar = k => secs.find(x => k === 'perg' ? x.querySelector('#ng') : x.classList.contains({ rl: 'rl-sec', filme: 'nf-sec', fogos: 'anf-sec', baloes: 'abl-sec', taca: 'ant-sec', ora: 'aor-sec', juntos: 'anj-sec' }[k]));
   window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };
   window.ntDescer = (el, folga) => { const b = el.getBoundingClientRect(); if (b.bottom > innerHeight - folga) scrollBy({ top: b.bottom - (innerHeight - folga), behavior: reduz ? 'auto' : 'smooth' }); };
   window.ntFeito = k => { const s = achar(k); if (s) feito(s, k === 'rl' ? 0 : k === 'perg' ? 1400 : k === 'fogos' || k === 'taca' || k === 'baloes' ? 1500 : 700); };

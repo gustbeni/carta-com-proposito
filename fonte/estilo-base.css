@@ -2846,7 +2846,7 @@ body.ano .sheet-card{background:linear-gradient(180deg,#1B3276,#0A163E 70%,#050B
 .heart-count.rc{width:min(78cqw,290px);aspect-ratio:200/262;margin-top:14px}
 .rc > *{position:absolute}
 .rc-luz{inset:-14% -22% 20%;border-radius:50%;background:radial-gradient(closest-side,rgba(170,196,255,.3),rgba(244,210,126,.12) 55%,transparent);pointer-events:none}
-.rc-svg{inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 16px rgba(190,210,255,.28)) drop-shadow(0 16px 20px rgba(0,0,0,.5))}
+.rc-svg{inset:0;width:100%;height:100%;overflow:visible} /* 27/12: sem sombra desfocada (com as engrenagens girando o celular refazia o desfoque a cada quadro) */
 .rc-nums{font:italic 600 15px "Q Bonito","Playfair Display",Georgia,serif;fill:#F6DB92;text-anchor:middle;paint-order:stroke;stroke:#3A2608;stroke-width:.6}
 .rc-eng{transform-box:view-box}
 .rc-eng.g1{animation:spin 24s linear infinite}.rc-eng.g2{animation:spin 16s linear infinite reverse}.rc-eng.g3{animation:spin 18s linear infinite}
