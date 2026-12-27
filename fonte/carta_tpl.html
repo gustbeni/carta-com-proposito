@@ -1390,7 +1390,7 @@ const Som = {
   },
   /* se o aparelho bloqueou o som automático, toca sem som e mostra o botão */
   conferir() {
-    if (this.tocando && !(this.yt && this.yt.isMuted && this.yt.isMuted())) return;
+    if (this.yt) { try { if (this.yt.getPlayerState() === 1 && !this.yt.isMuted()) return; } catch (e) {} } else if (this.tocando) return;
     if (this.yt) { try { this.yt.mute(); this.yt.playVideo(); } catch (e) {} }
     if (this.aviso) this.aviso.hidden = false;
   },
@@ -1398,12 +1398,15 @@ const Som = {
     this.quer = true;
     if (this.pronto) { this.tocar(true); setTimeout(() => this.conferir(), 1600); }
     /* se o celular ainda segurar o som, o próximo toque em qualquer lugar da carta já liga (sem precisar achar o botão) */
-    const pega = () => { if (!this.yt && !this.sp) return; const mudo = this.yt && this.yt.isMuted && this.yt.isMuted(); if (!this.tocando || mudo) { this.tocar(true); if (this.aviso) this.aviso.hidden = true; } if (this.tocando && !mudo) document.removeEventListener('pointerup', pega, true); };
+    /* 27/12 (pedido do dono: um toque só): o aviso só some e o "pega" só para quando a música está tocando COM som de verdade (o celular às vezes aceita o
+       pedido e logo depois pausa ou deixa mudo; antes o pega parava na hora e a pessoa tinha que achar o botão) */
+    const tocandoComSom = () => { if (this.yt) { try { return this.yt.getPlayerState() === 1 && !this.yt.isMuted(); } catch (e) { return false; } } return this.tocando; };
+    const pega = e => { if (!this.yt && !this.sp) return; if (e && e.target && e.target.closest && e.target.closest('#vwMusic,.mp-info,.som-btn')) return; /* esses botões cuidam da música sozinhos (antes o pega ligava e o botão logo pausava) */ if (!tocandoComSom()) { this.tocar(true); setTimeout(() => { if (tocandoComSom()) { document.removeEventListener('pointerup', pega, true); if (this.aviso) this.aviso.hidden = true; } }, 1500); } else document.removeEventListener('pointerup', pega, true); };
     document.addEventListener('pointerup', pega, true);
   },
-  tocar(comSom) { try { if (this.yt) { if (comSom) { this.yt.unMute(); this.yt.setVolume(100); } this.yt.playVideo(); } else if (this.sp) { this.sp.resume ? this.sp.resume() : this.sp.play(); } } catch (e) {} },
+  tocar(comSom) { try { if (this.yt) { if (comSom) { let ja = 1; try { ja = this.yt.getPlayerState(); } catch (e) {} if (ja !== 1) { this.yt.mute(); this.yt.playVideo(); } this.yt.unMute(); this.yt.setVolume(100); } this.yt.playVideo(); } /* 27/12: começa sem som e já liga o som no mesmo toque: no iPhone o play com som direto às vezes não pegava */ else if (this.sp) { this.sp.resume ? this.sp.resume() : this.sp.play(); } } catch (e) {} },
   pausar() { try { if (this.yt) this.yt.pauseVideo(); else if (this.sp) this.sp.pause(); } catch (e) {} },
-  toggle() { if (this.tocando) this.pausar(); else this.tocar(true); },
+  toggle() { let mudo = false; try { mudo = !!(this.yt && this.yt.isMuted()); } catch (e) {} if (this.tocando && !mudo) this.pausar(); else this.tocar(true); if (this.aviso) this.aviso.hidden = true; }, /* 27/12: tocando sem som, o botão liga o som (antes pausava) */
   mudou(on) { this.tocando = on; this.subs.forEach(f => f(on)); },
   onChange(f) { this.subs.add(f); return () => this.subs.delete(f); },
   falhou(t) { if (this.box) this.box.insertAdjacentHTML('afterend', `<p class="l-sub">${t || 'Não foi possível carregar a música agora.'}</p>`); },
