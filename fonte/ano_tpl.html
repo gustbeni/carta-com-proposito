@@ -4435,7 +4435,7 @@ window.Fogos = (() => {
     /* 26/12 tarde (pedido do dono, "opção 4"): som de fogo gravado (ElevenLabs): o assobio subindo e o estouro com estalinhos, em dois pedaços leves;
        até chegarem (ou se não chegarem) fica o som feito no navegador */
     const GRAV = {}, BRUTO = {};
-    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem2.mp3'], ['final', '/ano/fogo-final.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
+    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem3.mp3'], ['final', '/ano/fogo-final.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
     function decodifica() { if (!ac) return; Object.keys(BRUTO).forEach(k => { const b = BRUTO[k]; delete BRUTO[k]; try { const q = ac.decodeAudioData(b, x => { GRAV[k] = x; }, () => {}); if (q && q.catch) q.catch(() => {}); } catch (e) {} }); }
     function toca(k, vol, taxa, t, de) { const x = GRAV[k]; if (!x) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = x; s.playbackRate.value = taxa; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t, Math.max(0, de || 0)); return true; }
     function pronto() {
@@ -4570,7 +4570,7 @@ window.Fogos = (() => {
   /* a voz da contagem baixa primeiro (é a primeira coisa que toca); as fotos começam quando ela chega, ou depois de 5 s */
   let foi = false; const vai = () => { if (!foi) { foi = true; (window.__depoisVoz || []).forEach(f => { try { f(); } catch (e) {} }); todas(); } }; window.anoVozChegou = vai; setTimeout(vai, 5000);
 })();
-try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem2.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
+try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem3.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
 function contagem(pronto) {
   if (NL.semConta) { virada(pronto); return; } /* 27/12 (pedido do dono): sem a contagem de 10 a 0; o selo abre direto nos fogos com o coração e o nome */
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
@@ -4600,7 +4600,7 @@ function contagem(pronto) {
   /* 26/12 noite (pedido do dono): uma voz de mulher, suave e empolgada, narra a contagem ("Dez! Nove! … Um! Feliz Ano Novo!", ElevenLabs, voz "Alexa", /ano/contagem.mp3),
      com uma multidão contando junto ao fundo e gritos de festa no "Feliz Ano Novo"; um número a cada 0,85 s.
      Cada número aparece junto com a voz; se o áudio não tocar, a contagem segue sozinha em 5 segundos como antes */
-  const VOZ_T = [0.17, 1.02, 1.87, 2.72, 3.57, 4.42, 5.27, 6.12, 6.97, 7.82, 8.67, 8.95].map(t => t + .5); /* 28/12 (pedido do dono: o "Dez" saía cortado): a voz agora tem meio segundo de silêncio antes (contagem2.mp3), para o celular já estar tocando quando ela fala o 10 */ /* 10…1, 0 e "Feliz Ano Novo" */
+  const VOZ_T = [0.17, 1.02, 1.87, 2.72, 3.57, 4.42, 5.27, 6.12, 6.97, 7.82, 8.67, 8.95].map((t, i) => i ? t + .793 : .6); /* 28/12 (2ª vez): contagem3.mp3 = meio segundo de silêncio + o "Dez" 25% mais devagar e um pouco mais alto, depois o resto igual */ /* 28/12 (pedido do dono: o "Dez" saía cortado): a voz agora tem meio segundo de silêncio antes (contagem2.mp3), para o celular já estar tocando quando ela fala o 10 */ /* 10…1, 0 e "Feliz Ano Novo" */
   let n = 10, comVoz = false;
   const faiscas = q => { let h = ''; for (let i = 0; i < q; i++) { const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120; h += `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--s:${(3 + Math.random() * 4).toFixed(1)}px"></i>`; } fx.innerHTML = h; };
   const um = () => {

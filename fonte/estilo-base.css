@@ -2941,3 +2941,16 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 
 .est-camada .est-fechar{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:5;transform:translateX(-50%);padding:8px 16px;border-radius:99px;border:1px solid rgba(244,210,126,.7);background:rgba(4,9,24,.78);color:#FFE9A8;font:700 13px var(--f-text,sans-serif);letter-spacing:.04em;cursor:pointer} /* 27/12: fechar a parte vista de novo */
 .ab-conta-tit{margin:26px 0 14px;font-size:26px}
+
+/* 28/12 (pedido do dono): envelope do começo com a Estética Ano Novo, igual ao da Carta de Ano Novo */
+[data-theme="ano"] .env-back{background:linear-gradient(180deg,#14275E,#050B22)}
+[data-theme="ano"] .env-pocket .l{background:linear-gradient(120deg,#13286A 0%,#2E4FA8 40%,#1A327A 70%,#0B1844 100%)}
+[data-theme="ano"] .env-pocket .r{background:linear-gradient(240deg,#0E1F55 0%,#2A4A9F 40%,#1A327A 70%,#0A163F 100%)}
+[data-theme="ano"] .env-pocket .b{background:linear-gradient(0deg,#08133A 0%,#1A327A 60%,#2B4CA0 100%)}
+[data-theme="ano"] .env-flap .out{background:linear-gradient(180deg,#3557B0 0%,#1E3A8A 45%,#0F2160 100%)}
+[data-theme="ano"] .env{filter:drop-shadow(0 0 18px rgba(244,201,93,.35))}
+[data-theme="ano"] .env-ribbon i{background:linear-gradient(90deg,#FFF1C4 0 10%,#B8862C 10% 22%,#F4D27E 50%,#C99A3C 78%,#FFF1C4 78% 100%)}
+.env-fogos{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease}
+.env[data-state="opening"] .env-fogos,.env[data-state="open"] .env-fogos{opacity:0}
+.seal > span .seal-ano{font:italic 700 calc(var(--s)*.26)/1 var(--f-verse);color:#4A2E06;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,246,214,.7)}
+[data-theme="ano"] .seal{background:radial-gradient(circle at 35% 30%,#FFF4CF,#F4D27E 30%,#C99A3C 62%,#8E6418 100%)}
