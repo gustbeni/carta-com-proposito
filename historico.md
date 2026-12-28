@@ -760,3 +760,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: Ano Novo: brinde das taças mais leve (sem sombras de filtro e sem reflexo nas taças, luz parada atrás de cada uma, raios parados, menos bolhas, taças como camadas próprias). Guardado sem publicar.
 - 28/12: Publicado: polaroides balançando com filetes de ouro sem cobrir legendas e brinde das taças mais leve.
 - 28/12: Estética Ano Novo: envelope do começo azul-noite com fios e fogos de ouro e selo "2027" (igual ao da Carta de Ano Novo; ENV_FOGOS/SEAL_ANO). Contagem: contagem3.mp3 (meio segundo de silêncio + "Dez" 25% mais devagar e mais alto); vale na carta e nas prévias. Guardado sem publicar.
+- 28/12: Publicado: envelope de Ano Novo na Estética Ano Novo e Dez mais claro na contagem.
