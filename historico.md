@@ -762,3 +762,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: Estética Ano Novo: envelope do começo azul-noite com fios e fogos de ouro e selo "2027" (igual ao da Carta de Ano Novo; ENV_FOGOS/SEAL_ANO). Contagem: contagem3.mp3 (meio segundo de silêncio + "Dez" 25% mais devagar e mais alto); vale na carta e nas prévias. Guardado sem publicar.
 - 28/12: Publicado: envelope de Ano Novo na Estética Ano Novo e Dez mais claro na contagem.
 - 28/12: Ano Novo: o X de fechar a foto grande desce para baixo do Fechar/Música da carta (estava escondido); foto grande um pouco menor para não encostar nele. Guardado sem publicar.
+- 28/12: Publicado: X da foto grande visível na carta de Ano Novo.
