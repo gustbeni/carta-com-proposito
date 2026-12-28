@@ -227,37 +227,41 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
 // ===== Renovar a carta Padrão que passou do prazo: "Tornar ela para sempre" (26/11) =====
 // Pix separado, com external_reference "<id>.renova". Pago: a carta ganha o "vit" e volta a abrir para sempre.
 export const PRECO_RENOVA = 9.97;
+export const ESA_RENOVA_ATE = Date.parse("2027-01-01T15:00:00Z"); // 28/12 (pedido do dono): renovar já com a Estética Ano Novo, enquanto ela está à venda
+export const podeEsaRenova = reg => !!reg && Date.now() < ESA_RENOVA_ATE && (planoDe(reg.plano) === "padrao" || planoDe(reg.plano) === "premium") && !temRecurso(reg, "esa");
+export const precoEsaRenova = reg => planoDe(reg.plano) === "premium" ? ESA_PREMIUM : EXTRAS.esa;
 export const refRenova = id => id + "_renova"; // 06/12: era ".renova", mas o Mercado Pago não aceita ponto na referência (só letras, números, - e _)
 export async function confirmarRenovacao(id, reg) {
   if (!reg || !temPrazo(reg)) return false;
   if (temRecurso(reg, "vit")) return true;
   const ref = refRenova(id);
-  let aprovado = null;
+  let aprovado = null, pago = 0;
   if (reg.renova && reg.renova.order) {
     try {
       const o = await mp("/v1/orders/" + encodeURIComponent(reg.renova.order));
-      if (o.external_reference === ref && o.status === "processed" && Number(o.total_amount) >= PRECO_RENOVA - 0.01) aprovado = o.id;
+      if (o.external_reference === ref && o.status === "processed" && Number(o.total_amount) >= PRECO_RENOVA - 0.01) { aprovado = o.id; pago = Number(o.total_amount); }
     } catch (e) {}
   }
   if (!aprovado) {
     try {
       const j = await mp("/v1/payments/search?sort=date_created&criteria=desc&external_reference=" + encodeURIComponent(ref));
       const ok = (j.results || []).find(p => p.status === "approved" && p.external_reference === ref && Number(p.transaction_amount) >= PRECO_RENOVA - 0.01);
-      if (ok) aprovado = ok.id;
+      if (ok) { aprovado = ok.id; pago = Number(ok.transaction_amount); }
     } catch (e) {}
   }
   if (!aprovado) return false;
   const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null) || reg;
   if (temRecurso(atual, "vit")) return true;
-  atual.extras = [...(Array.isArray(atual.extras) ? atual.extras : []), "vit"];
-  atual.renova = { ...(atual.renova || {}), pagoEm: Date.now(), mpId: aprovado, valor: PRECO_RENOVA };
+  const valorPago = pago || PRECO_RENOVA, comEsa = !!(atual.renova && atual.renova.esa) && !temRecurso(atual, "esa") && valorPago >= (atual.renova.valor || 0) - 0.01; // um Pix antigo sem a estética renova, mas não dá a estética
+  atual.extras = [...(Array.isArray(atual.extras) ? atual.extras : []), "vit", ...(comEsa ? ["esa"] : [])]; // 28/12: renovada com a Estética Ano Novo
+  atual.renova = { ...(atual.renova || {}), pagoEm: Date.now(), mpId: aprovado, valor: valorPago };
   await loja().setJSON("c/" + id, atual);
   try {
     const topico = (process.env.NTFY_TOPICO || "").trim();
     if (topico) {
       const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
       const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
-      await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", body: "Carta renovada para sempre 💰R$ " + PRECO_RENOVA.toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" }), 5000);
+      await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", body: "Carta renovada para sempre" + (comEsa ? " com a Estética Ano Novo 🎆" : "") + " 💰R$ " + Number(valorPago).toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" }), 5000);
     }
   } catch (e) { console.error("Aviso de renovação", e.message); }
   return true;

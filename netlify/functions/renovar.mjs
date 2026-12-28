@@ -1,26 +1,27 @@
 // "Tornar ela para sempre": quem abre uma carta Padrão que passou do prazo pode pagar R$ 9,97 no Pix
 // e a carta volta a abrir, agora para sempre. POST cria o Pix; GET pergunta se já caiu.
-import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, PRECO_RENOVA, refRenova, confirmarRenovacao, temPrazo } from "../lib/comum.mjs";
+import { DESCRICAO, loja, resposta, idValido, mp, temRecurso, PRECO_RENOVA, refRenova, confirmarRenovacao, temPrazo, podeEsaRenova, precoEsaRenova } from "../lib/comum.mjs";
 
 export default async (req) => {
   const u = new URL(req.url);
-  let id = u.searchParams.get("id");
-  if (req.method === "POST") { const b = await req.json().catch(() => ({})); id = b.id || id; }
+  let id = u.searchParams.get("id"), querEsa = false;
+  if (req.method === "POST") { const b = await req.json().catch(() => ({})); id = b.id || id; querEsa = b.esa === true; }
   if (!idValido(id)) return resposta({ erro: "id" }, 400);
   const reg = await loja().get("c/" + id, { type: "json" });
   if (!reg || !reg.pago || !temPrazo(reg)) return resposta({ erro: "nao-pode" }, 404);
+  if (req.method === "GET" && u.searchParams.get("opcoes")) return resposta({ esa: podeEsaRenova(reg) ? precoEsaRenova(reg) : 0 }); // 28/12: oferecer a Estética Ano Novo junto
   if (req.method !== "POST") {
     try { return resposta({ pago: await confirmarRenovacao(id, reg) }); } catch { return resposta({ pago: false }); }
   }
   if (temRecurso(reg, "vit")) return resposta({ pago: true });
-  const valor = PRECO_RENOVA.toFixed(2);
+  const comEsa = querEsa && podeEsaRenova(reg), total = Math.round((PRECO_RENOVA + (comEsa ? precoEsaRenova(reg) : 0)) * 100) / 100, valor = total.toFixed(2);
   const email = reg.email || "cliente." + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "@cartacomproposito.com.br";
   try {
     const pedir = min => mp("/v1/orders", {
       metodo: "POST", idem: refRenova(id) + "." + Date.now() + "." + min,
       corpo: {
         type: "online", processing_mode: "automatic", total_amount: valor, external_reference: refRenova(id),
-        description: DESCRICAO + " para sempre", payer: { email },
+        description: DESCRICAO + " para sempre" + (comEsa ? " com Estética Ano Novo" : ""), payer: { email },
         transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT" + min + "M" }] },
       },
     });
@@ -28,9 +29,9 @@ export default async (req) => {
     try { o = await pedir(7); } catch (e) { console.error("renovar 7min", e.message); minutos = 15; o = await pedir(15); }
     const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
     if (!pm.qr_code) return resposta({ erro: "pix_recusado" }, 402);
-    reg.renova = { order: o.id, criado: Date.now() };
+    reg.renova = { order: o.id, criado: Date.now(), valor: total, esa: comEsa };
     await loja().setJSON("c/" + id, reg);
-    return resposta({ pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos } });
+    return resposta({ pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos }, valor: total, esa: comEsa });
   } catch (e) {
     console.error("renovar", e.message);
     return resposta({ erro: "pagamento" }, 502);
