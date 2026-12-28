@@ -1691,11 +1691,11 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 /* 26/12 tarde (pedido do dono): tocar na polaroide abre a foto grande na tela, com X para sair */
 .anf-zoom{position:fixed;inset:0;z-index:2147483002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(3,7,22,.92);opacity:0;pointer-events:none;transition:opacity .3s}
 .anf-zoom.on{opacity:1;pointer-events:auto}
-.anf-zoom img{max-width:100%;max-height:72svh;object-fit:contain;border-radius:4px;border:6px solid #FFFDF7;box-shadow:0 0 0 1.5px #D9AE4E,0 20px 50px rgba(0,0,0,.6),0 0 50px rgba(244,201,93,.35);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.anf-zoom img{max-width:100%;max-height:64svh;margin-top:56px;object-fit:contain;border-radius:4px;border:6px solid #FFFDF7;box-shadow:0 0 0 1.5px #D9AE4E,0 20px 50px rgba(0,0,0,.6),0 0 50px rgba(244,201,93,.35);transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
 .anf-zoom.on img{transform:none}
 .anf-zoom p{margin:0;max-width:30ch;text-align:center;font:italic 600 20px/1.3 var(--f-verse);color:#FFF3D0}
 .anf-zoom button{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,210,126,.7);background:rgba(10,18,52,.85);color:#F4D27E;font:400 30px/1 var(--f-ui);display:grid;place-items:center;cursor:pointer}
-html.com-barra .anf-zoom button{top:calc(env(safe-area-inset-top) + 84px)}
+.anf-zoom button,html.com-barra .anf-zoom button,html.trecho .anf-zoom button{top:calc(env(safe-area-inset-top) + 84px)} /* 28/12: na carta com a Estética Ano Novo o Fechar e a Música da carta ficam por cima; o X desce para não ficar escondido */
 .anf-foto .anf-leg{position:absolute;left:8px;right:8px;bottom:7px;font:italic 600 12px/1.2 var(--f-verse);color:#5A3A0C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 /* 27/12 (pedido do dono): a legenda aparece inteira, em quantas linhas precisar (nada escondido com reticências) */
 .anf-foto .anf-in{padding-bottom:8px}
@@ -1919,7 +1919,7 @@ html.parado .anf-toque,html.parado .ant-glow{animation:none}
 .rt-tag{font:700 10px var(--f-text);letter-spacing:.3em;text-transform:uppercase;color:#DCE3F5}.rt-tag b{color:#F4D27E}
 .rt-num{font:italic 600 16px var(--f-script);color:#F4D27E;letter-spacing:.04em}
 /* 26/12 tarde: a foto que entrava girando ficava presa de lado, estreita e cortada (o "gira" ganhava do "on"); e na prévia do site o topo descia para baixo do Voltar */
-html.com-barra .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
+html.com-barra .rt-topo,html.trecho .rt-topo{top:calc(env(safe-area-inset-top) + 76px)}
 .rt-num.pula,.rt-cont.pula{animation:rtPula .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes rtPula{40%{transform:scale(1.22)}}
 .film.rt .fm-x{background:rgba(8,18,51,.72);border:1px solid rgba(244,210,126,.55);color:#F6DB92;backdrop-filter:blur(6px);top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:50%;transform:translateX(50%)}
