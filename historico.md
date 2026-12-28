@@ -758,3 +758,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: Publicado: Ano Novo com caixa de filetes de ouro, pena mais lenta, polaroides maiores e paradas, taças de cristal e voz do 10 sem corte.
 - 28/12: Ano Novo: polaroides voltam a balançar de leve (±1°) com filetes de ouro passando; espaço entre elas maior que o balanço (testado em 360/390/430 px com 2, 4 e 7 fotos: nenhuma encosta na outra). Guardado sem publicar.
 - 28/12: Ano Novo: brinde das taças mais leve (sem sombras de filtro e sem reflexo nas taças, luz parada atrás de cada uma, raios parados, menos bolhas, taças como camadas próprias). Guardado sem publicar.
+- 28/12: Publicado: polaroides balançando com filetes de ouro sem cobrir legendas e brinde das taças mais leve.
