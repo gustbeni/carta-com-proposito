@@ -2178,7 +2178,7 @@ html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.
 .ant-chao{position:absolute;left:-8%;right:-8%;bottom:-3%;height:16%;pointer-events:none;z-index:0;border-radius:50%;
   background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.42),rgba(255,214,120,.12) 55%,transparent 72%)}
 .ant-chao::after{content:"";position:absolute;left:12%;right:12%;top:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,200,.9),transparent);box-shadow:0 0 10px 1px rgba(255,214,120,.6)}
-.ant-taca{z-index:1;-webkit-box-reflect:below -6% linear-gradient(transparent 74%,rgba(255,255,255,.16))}
+.ant-taca{z-index:1}
 .ant-taca svg{filter:drop-shadow(0 0 10px rgba(255,236,190,.45)) drop-shadow(0 0 26px rgba(244,201,93,.35)) drop-shadow(0 14px 16px rgba(0,0,0,.45))}
 .ant-flash{position:absolute;left:50%;top:9%;width:0;height:0;pointer-events:none;z-index:3}
 .ant-flash i{position:absolute;left:-70px;top:-70px;width:140px;height:140px;opacity:0;
@@ -2197,6 +2197,16 @@ html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.
 .ant-faiscas .gt{position:absolute;left:50%;top:9%;width:var(--s);height:calc(var(--s) * 1.35);margin-left:calc(var(--s) / -2);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
   background:radial-gradient(circle at 35% 30%,#FFFDF2,#F7DA8A 45%,#C9902E 90%);box-shadow:0 0 6px rgba(255,214,120,.8);opacity:0;animation:antGota 1.15s cubic-bezier(.25,.6,.5,1) both}
 @keyframes antGota{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}55%{transform:translate(calc(var(--dx) * .75),var(--dy)) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) scale(.7)}}
+/* 28/12 (pedido do dono: o brinde engasgava): sem sombras de filtro nem reflexo nas taças (o celular redesenhava tudo a cada quadro);
+   o brilho agora é uma luz parada atrás de cada taça, as taças viram camadas próprias e só se movem por transform */
+.ant-taca svg{filter:none!important;will-change:transform}
+.ant-taca::before{content:"";position:absolute;left:12%;right:12%;top:2%;height:62%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,226,150,.34),rgba(255,214,120,.12) 60%,transparent)}
+.ant-taca::after{content:"";position:absolute;left:22%;right:22%;bottom:3%;height:5%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.ant-raios{animation:none}
+.ant-b:nth-of-type(n+5){display:none}
+.ant-flash i,.ant-flash b,.ant-flash em,.ant-faiscas i{will-change:transform,opacity}
+.ant-flash em{-webkit-mask:none;mask:none;background:radial-gradient(circle,transparent 20%,rgba(255,240,200,.28) 24%,transparent 46%)}
 html.parado .ant-flash *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.ant-flash,.ant-faiscas .gt{display:none}}
 
