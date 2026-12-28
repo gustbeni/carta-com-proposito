@@ -753,3 +753,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: medição da função foto (24 h): ≈ 2.355 envios de foto/voz (/api/foto) e ≈ 2.560 pedidos do som de abertura por /f/ que sempre chamavam a função (o iPhone pede o som em pedaços e o cache não pegava). Som de abertura passou para arquivos comuns `public/som/abertura-*.mp3`. Guardado sem publicar.
 - 28/12: carta vencida pode renovar já com a Estética Ano Novo (caixinha "Renovar carta com estética de Ano Novo", + 4,99 Padrão / 2,99 Premium, até 01/01 15h UTC; `/api/renovar` com `esa`, `?opcoes=1`; pago ganha `vit` e `esa`). Guardado sem publicar.
 - 28/12: publicado: renovar com a Estética Ano Novo e som de abertura como arquivo comum (`public/som/`).
+- 28/12: Ano Novo: caixa dos balões com mais filetes de ouro (frisos e brilho passando), pena 10% mais lenta (30→33 ms), polaroides do céu de fogos 10% maiores (céu mais alto). Guardado sem publicar.

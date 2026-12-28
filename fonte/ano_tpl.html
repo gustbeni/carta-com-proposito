@@ -1668,9 +1668,9 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-foto::after{content:"";position:absolute;inset:-6px;border-radius:6px;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,240,200,0));opacity:0;animation:anFlash .9s ease-out both}
 @keyframes anFlash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 /* 26/12 tarde (pedido do dono): polaroides 20% maiores, até 7, com moldura de ouro e balançando como se flutuassem no céu */
-.anf-ceu.quatro{height:700px}
-.anf-ceu.uma{height:500px} .anf-ceu.duas{height:640px} /* 27/12: 3 ou 4 fotos maiores, sem encostar uma na outra */
-.anf-ceu.muitas{height:880px} /* 26/12: fotos em pé (4:5), sem cortar cabeça; cabem as 7 sem sair do céu */
+.anf-ceu.quatro{height:770px}
+.anf-ceu.uma{height:550px} .anf-ceu.duas{height:700px} /* 27/12: 3 ou 4 fotos maiores, sem encostar uma na outra */
+.anf-ceu.muitas{height:960px} /* 26/12: fotos em pé (4:5), sem cortar cabeça; cabem as 7 sem sair do céu */
 .anf-foto{padding:0;background:none;box-shadow:none;border-radius:0}
 .anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
   box-shadow:0 0 0 1.5px #D9AE4E,0 0 0 3px rgba(255,244,200,.55),0 14px 30px rgba(0,0,0,.55),0 0 38px rgba(244,201,93,.5);transform-origin:50% 0}
@@ -2051,6 +2051,19 @@ html.rt-cheio .lt.nt{display:none!important}html.rt-cheio .lt.nt *,html.rt-cheio
   background:linear-gradient(115deg,#FFF0C4 0%,#E9C066 16%,#B98A2C 33%,#F7DE9C 50%,#C99A3C 66%,#FFF0C2 82%,#A8741A 100%);
   box-shadow:inset 0 0 0 1px rgba(255,248,224,.9),inset 0 -14px 30px rgba(120,80,10,.35),0 26px 40px -16px rgba(0,0,0,.8)}
 .cx-orla{position:absolute;inset:7px;border:1.5px solid rgba(120,80,14,.55);border-radius:2px;pointer-events:none}
+/* 28/12 (pedido do dono): mais filetes de ouro na caixa: frisos finos riscados no ouro e brilhos de ouro passando por cima (só transform, leve) */
+.cx-frente{overflow:hidden}
+.cx-frente::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.55;
+  background:repeating-linear-gradient(115deg,transparent 0 13px,rgba(255,246,210,.55) 13px 14px,transparent 14px 22px,rgba(120,80,14,.28) 22px 23px),
+  linear-gradient(90deg,transparent 7%,rgba(255,244,200,.9) 7% calc(7% + 1px),transparent calc(7% + 1px) calc(93% - 1px),rgba(255,244,200,.9) calc(93% - 1px) 93%,transparent 93%);mix-blend-mode:overlay}
+.cx-frente::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:46%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0 30%,rgba(255,250,225,.0) 34%,rgba(255,250,225,.75) 42%,rgba(255,236,170,.35) 46%,transparent 50%,transparent 62%,rgba(255,250,225,.55) 66%,transparent 70%);
+  transform:translateX(0) skewX(-12deg);animation:cxFilete 3.8s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes cxFilete{0%,12%{transform:translateX(0) skewX(-12deg)}70%,100%{transform:translateX(420%) skewX(-12deg)}}
+.cx-aba{overflow:hidden}
+.cx-aba::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(255,246,210,.5) 9px 10px)}
+html.parado .cx-frente::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cx-frente::after{animation:none;opacity:0}}
 .cx-orla::before{content:"";position:absolute;inset:4px;border:.8px solid rgba(255,250,230,.8)}
 .cx-orla::after{content:"✦  ✦";position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:9px;letter-spacing:.5em;color:rgba(120,80,14,.6)}
 .cx-t1,.cx-t2,.cx-t3{position:relative;color:#6E4A0E;text-shadow:0 1px 0 rgba(255,246,214,.85),0 -1px 0 rgba(90,60,8,.35);text-align:center}
@@ -4752,7 +4765,7 @@ function virada(fim) {
       if (vz++ % 3 === 0) Som.pena();
       const r = ls[Math.max(0, k - 1)].getBoundingClientRect(), p = perg.getBoundingClientRect();
       pena.style.transform = `translate(${(r.right - p.left - 2).toFixed(0)}px,${(r.top - p.top - 26).toFixed(0)}px)`;
-      if (k < ls.length) setTimeout(passo, 30); else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; setTimeout(() => { const nv = document.getElementById('nv'); if (nv && nv.hidden) { nv.hidden = false; } window.ntFeito && ntFeito('perg'); }, 500); }, 300);
+      if (k < ls.length) setTimeout(passo, 33); /* 28/12 (pedido do dono): 10% mais lenta (era 30) */ else setTimeout(() => { pena.classList.remove('on'); tinta.textContent = txt; setTimeout(() => { const nv = document.getElementById('nv'); if (nv && nv.hidden) { nv.hidden = false; } window.ntFeito && ntFeito('perg'); }, 500); }, 300);
     };
     passo();
   };
@@ -5102,7 +5115,7 @@ const Som = (() => {
     if (tot > 4) ceu.classList.add('muitas'); else if (tot > 2) ceu.classList.add('quatro'); else if (tot === 2) ceu.classList.add('duas'); else ceu.classList.add('uma');
     const LUG = tot === 1 ? [[.5, .47, -3]] : tot === 2 ? [[.3, .27, -5], [.7, .7, 5]] /* 27/12 (pedido do dono): uma foto só fica bem grande no centro; duas, grandes e separadas */ : tot <= 4 ? [[.27, .19, -6], [.73, .31, 6], [.27, .63, 5], [.73, .76, -5]].slice(0, tot) /* 27/12 (pedido do dono): fotos maiores e mais separadas, num céu mais alto */
       : [[.28, .12, -7], [.72, .25, 6], [.28, .38, 5], [.72, .51, -5], [.28, .64, -4], [.72, .76, 6], [.3, .885, -3]].slice(0, tot);
-    const w = tot === 1 ? 'min(250px,68%)' : tot === 2 ? 'min(190px,50%)' : tot <= 4 ? 'min(172px,43%)' : 'min(124px,34%)';
+    const w = tot === 1 ? 'min(275px,75%)' : tot === 2 ? 'min(209px,55%)' : tot <= 4 ? 'min(189px,47%)' : 'min(136px,37%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
     let n = 0, ocupado = false;
     const zb = document.createElement('div'); zb.className = 'anf-zoom'; zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true');
