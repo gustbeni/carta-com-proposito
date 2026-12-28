@@ -749,3 +749,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 27/12 19h40: publicado (sem legendas automáticas; Ano Novo direto para a roleta depois da contagem).
 - 27/12 noite: Carta de Ano Novo: no passo "Quando abrir" a pessoa escolhe se começa com a contagem regressiva (Sim / Não, direto nos fogos); sem ela, o selo abre direto nos fogos com o coração e o nome (carta guarda `sc: 1`). Publicado 27/12 noite.
 - 27/12 noite: Pix não pago subiu (≈ 55% pagos hoje contra ≈ 75% nos dias normais); suspeita de desconfiança no banco. Chave CPF trazida de volta da InfinitePay para o Mercado Pago (portabilidade confirmada 20h37); Pix de teste no site ok.
+- 27/12 noite: nome do exemplo trocado de Victoria para Ana em todo o site (criador, prévias, Carta de Natal e de Ano Novo). Publicado.
