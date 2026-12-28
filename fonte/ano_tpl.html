@@ -1675,7 +1675,7 @@ html.com-barra .nt-desce{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .anf-in{position:relative;padding:8px 8px 30px;border-radius:4px;background:linear-gradient(160deg,#FFFDF7 0%,#FBF3E1 55%,#F3E6C6 100%);
   box-shadow:0 0 0 1.5px #D9AE4E,0 0 0 3px rgba(255,244,200,.55),0 14px 30px rgba(0,0,0,.55),0 0 38px rgba(244,201,93,.5);transform-origin:50% 0}
 .anf-in::before{content:"";position:absolute;inset:3px;border:1px solid rgba(201,154,58,.55);border-radius:2px;pointer-events:none}
-.anf-foto.on .anf-in{animation:anfBalanca 4.6s ease-in-out var(--bd) infinite}
+.anf-foto.on .anf-in{animation:none} /* 28/12 (pedido do dono): as polaroides ficam paradas */
 @keyframes anfBalanca{0%,100%{transform:rotate(-2.2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(-6px)}}
 .anf-img{display:block;position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #B8862C,0 0 0 3px #FFF6DA,0 0 0 4px rgba(184,134,44,.6)}
 .anf-foto .anf-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
@@ -2160,11 +2160,42 @@ html.fixo .abl-sec .nt-sub,html.fixo #ablConta{display:none!important}
 .ant-cint .c2{animation-delay:.9s}.ant-cint .c3{animation-delay:1.6s}.ant-cint .c4{animation-delay:2.2s}
 .ant-taca.d .ant-cint path{animation-delay:-1.3s}
 @keyframes antCint{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.9}}
-.ant-laco{transform-box:fill-box;transform-origin:50% 30%;animation:antLaco 3.6s ease-in-out infinite}
+.ant-no{transform-box:fill-box;transform-origin:50% 50%}
 @keyframes antLaco{50%{transform:rotate(3deg)}}
 .ant.brinda .ant-cint path{animation:antCint .9s ease-out .3s}
 html.parado .ant-raios,html.parado .ant-bokeh i,html.parado .ant-cint path,html.parado .ant-b,html.parado .ant-laco{animation:none}
 @media (prefers-reduced-motion:reduce){.ant-raios,.ant-bokeh i,.ant-cint path,.ant-b,.ant-laco{animation:none!important}}
+
+/* 28/12 (pedido do dono): taças mais caras e gloriosas: cristal lapidado com faixa de ouro gravada, nó de cristal na haste, pé lapidado,
+   foco de luz por cima, chão espelhado com o reflexo das taças; no brinde, estrela de luz no encontro, onda de ouro e gotas de champanhe */
+.ant-raios{opacity:.22}
+.ant-luz{position:absolute;left:50%;top:-24%;width:120%;height:125%;translate:-50% 0;pointer-events:none;z-index:0;
+  background:conic-gradient(from 180deg at 50% 0,transparent 0 158deg,rgba(255,236,180,.16) 168deg,rgba(255,246,214,.26) 180deg,rgba(255,236,180,.16) 192deg,transparent 202deg);
+  -webkit-mask:linear-gradient(180deg,#000 30%,transparent 95%);mask:linear-gradient(180deg,#000 30%,transparent 95%)}
+.ant-chao{position:absolute;left:-8%;right:-8%;bottom:-3%;height:16%;pointer-events:none;z-index:0;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.42),rgba(255,214,120,.12) 55%,transparent 72%)}
+.ant-chao::after{content:"";position:absolute;left:12%;right:12%;top:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,240,200,.9),transparent);box-shadow:0 0 10px 1px rgba(255,214,120,.6)}
+.ant-taca{z-index:1;-webkit-box-reflect:below -6% linear-gradient(transparent 74%,rgba(255,255,255,.16))}
+.ant-taca svg{filter:drop-shadow(0 0 10px rgba(255,236,190,.45)) drop-shadow(0 0 26px rgba(244,201,93,.35)) drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.ant-flash{position:absolute;left:50%;top:9%;width:0;height:0;pointer-events:none;z-index:3}
+.ant-flash i{position:absolute;left:-70px;top:-70px;width:140px;height:140px;opacity:0;
+  background:radial-gradient(circle,#fff 0 4%,rgba(255,246,214,.9) 9%,rgba(255,220,140,.35) 26%,transparent 52%),
+  linear-gradient(90deg,transparent 0 30%,rgba(255,250,230,.95) 49.4% 50.6%,transparent 70% 100%) center/100% 3px no-repeat,
+  linear-gradient(0deg,transparent 0 30%,rgba(255,250,230,.95) 49.4% 50.6%,transparent 70% 100%) center/3px 100% no-repeat}
+.ant-flash b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,226,150,.95);box-shadow:0 0 14px rgba(255,214,120,.9),inset 0 0 10px rgba(255,236,190,.7);opacity:0}
+.ant-flash em{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(rgba(255,240,200,.75) 0 2deg,transparent 2deg 15deg);-webkit-mask:radial-gradient(circle,transparent 18%,#000 22%,transparent 60%);mask:radial-gradient(circle,transparent 18%,#000 22%,transparent 60%)}
+.ant.brinda .ant-flash i{animation:antFlash .8s ease-out .32s both}
+.ant.brinda .ant-flash b{animation:antOnda .9s cubic-bezier(.2,.7,.3,1) .32s both}
+.ant.brinda .ant-flash em{animation:antRaio .8s ease-out .32s both}
+@keyframes antFlash{0%{opacity:0;transform:scale(.2) rotate(0)}18%{opacity:1;transform:scale(1.1) rotate(20deg)}100%{opacity:0;transform:scale(.7) rotate(45deg)}}
+@keyframes antOnda{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(3.4)}}
+@keyframes antRaio{0%{opacity:0;transform:scale(.4) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.4) rotate(25deg)}}
+.ant-faiscas .gt{position:absolute;left:50%;top:9%;width:var(--s);height:calc(var(--s) * 1.35);margin-left:calc(var(--s) / -2);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 35% 30%,#FFFDF2,#F7DA8A 45%,#C9902E 90%);box-shadow:0 0 6px rgba(255,214,120,.8);opacity:0;animation:antGota 1.15s cubic-bezier(.25,.6,.5,1) both}
+@keyframes antGota{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}55%{transform:translate(calc(var(--dx) * .75),var(--dy)) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) scale(.7)}}
+html.parado .ant-flash *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ant-flash,.ant-faiscas .gt{display:none}}
 
 /* 26/12 tarde: contagem gloriosa (2ª versão: tudo num palco centralizado; disco azul de vidro, aro duplo de ouro com diamantes,
    arco de ouro que vai se esvaziando, luzes que apagam, poeira de ouro subindo e o nome de quem recebe embaixo) */
@@ -3757,6 +3788,8 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
           <linearGradient id="antHaste" x1="0" x2="1"><stop offset="0" stop-color="#8E6418"/><stop offset=".3" stop-color="#F6DB92"/><stop offset=".45" stop-color="#FFF6D6"/><stop offset=".7" stop-color="#E9C066"/><stop offset="1" stop-color="#7A520E"/></linearGradient>
           <linearGradient id="antFita" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".45" stop-color="#E9C066"/><stop offset="1" stop-color="#9A6B1E"/></linearGradient>
           <radialGradient id="antPe" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".45" stop-color="#E9C066"/><stop offset=".85" stop-color="#9A6B1E"/><stop offset="1" stop-color="#F6DB92"/></radialGradient>
+          <linearGradient id="antCris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".28" stop-color="#DDEBFF"/><stop offset=".46" stop-color="#FFF2D2"/><stop offset=".6" stop-color="#F7D9F0"/><stop offset=".8" stop-color="#CFE6FF"/><stop offset="1" stop-color="#9FB6E0"/></linearGradient>
+          <clipPath id="antPeC"><ellipse cx="110" cy="294" rx="51" ry="9.4"/></clipPath>
           <clipPath id="antCopo"><path d="M72 16C70 62 73 108 85 142C93 164 101 175 110 179C119 175 127 164 135 142C147 108 150 62 148 16Z"/></clipPath>
         </defs>
           <ellipse class="ant-sombra" cx="110" cy="306" rx="62" ry="7" fill="rgba(0,0,0,.45)"/>
@@ -3766,17 +3799,25 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
           <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>
           <path d="M86 30C86 58 87 80 90 98" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
           <path d="M140 30C140 70 137 104 129 132" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M86 140Q73 104 80 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="84.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(30 84.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="80.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(30 80.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="83.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(30 83.0 66.0)" fill="url(#antOuro)" opacity=".9"/><path d="M134 140Q147 104 140 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="136.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(-30 136.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="140.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(-30 140.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="137.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(-30 137.0 66.0)" fill="url(#antOuro)" opacity=".9"/>
-          <path d="M88 44Q110 50 132 44" stroke="url(#antOuro)" stroke-width=".9" fill="none" opacity=".8"/><path d="M104 47l6-4 6 4-6 4Z" fill="url(#antOuro)" opacity=".9"/>
+          <g clip-path="url(#antCopo)" fill="none" stroke-linecap="round"><!-- 28/12 (pedido do dono): taça de cristal lapidado, com faixa de ouro gravada -->
+            <g stroke="#fff" stroke-opacity=".42" stroke-width=".9"><path d="M110 179L78 112M110 179L88 112M110 179L99 112M110 179L110 112M110 179L121 112M110 179L132 112M110 179L142 112"/></g>
+            <g stroke="#2B3A6A" stroke-opacity=".18" stroke-width=".9"><path d="M110 179L83 112M110 179L93.5 112M110 179L104.5 112M110 179L115.5 112M110 179L126.5 112M110 179L137 112"/></g>
+            <path d="M70 112Q110 120 150 112" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><path d="M70 115Q110 123 150 115" stroke="url(#antOuro)" stroke-width="1.4"/>
+            <g stroke="#fff" stroke-opacity=".3" stroke-width=".7"><path d="M76 112l8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14"/></g>
+            <rect x="60" y="23" width="100" height="12" fill="url(#antOuro)" opacity=".95"/>
+            <path d="M60 23.6H160M60 34.4H160" stroke="#FFF6D6" stroke-width=".8"/><path d="M60 37.5H160" stroke="url(#antOuro)" stroke-width="1.3"/>
+            <g fill="#FFF8E2" opacity=".9"><path d="M78 29l2-2.6 2 2.6-2 2.6ZM94 29l2-2.6 2 2.6-2 2.6ZM110 29l2.6-3.4 2.6 3.4-2.6 3.4Z" transform="translate(-1.3 0)"/><path d="M124 29l2-2.6 2 2.6-2 2.6ZM140 29l2-2.6 2 2.6-2 2.6Z"/></g>
+            <g stroke="#7A520E" stroke-width=".7" stroke-opacity=".75"><path d="M84 29q4-4 8 0t8 0M116 29q4-4 8 0t8 0M68 29q4-4 8 0M144 29q4-4 8 0"/></g>
+            <path d="M74 30L64 54" stroke="#fff" stroke-opacity="0"/>
+          </g>
           <ellipse cx="110" cy="16" rx="38" ry="3.4" fill="none" stroke="url(#antOuro)" stroke-width="3.2"/>
           <ellipse cx="110" cy="15" rx="37" ry="2.4" fill="none" stroke="#FFF8E0" stroke-opacity=".8" stroke-width=".8"/>
           <path d="M104 178h12l-1.6 7h-8.8Z" fill="url(#antOuro)"/>
           <path d="M106.6 185C106 214 105.6 250 104.6 286H115.4C114.4 250 114 214 113.4 185Z" fill="url(#antHaste)"/>
           <path d="M108.4 188V284" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
-          <g fill="url(#antOuro)"><path d="M110 222l7 5-7 5-7-5Z"/><ellipse cx="110" cy="236" rx="6.5" ry="2"/><ellipse cx="110" cy="218" rx="6" ry="1.8"/></g>
-          <g class="ant-laco"><path d="M110 196C98 186 86 188 86 196 86 203 98 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/><path d="M110 196C122 186 134 188 134 196 134 203 122 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/>
-            <path d="M108 199C104 212 98 222 92 230L97 232C102 224 107 214 110 202ZM112 199C116 212 122 222 128 230L123 232C118 224 113 214 110 202Z" fill="url(#antFita)" stroke="#E9C066" stroke-width=".8"/><ellipse cx="110" cy="198" rx="4.4" ry="3.6" fill="url(#antOuro)"/></g>
-          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/>
+          <g fill="url(#antOuro)"><ellipse cx="110" cy="262" rx="5" ry="1.5"/><ellipse cx="110" cy="268" rx="6" ry="1.8"/></g>
+          <g class="ant-no"><ellipse cx="110" cy="189" rx="7.5" ry="2" fill="url(#antOuro)"/><path d="M110 191l11 7v13l-11 7-11-7v-13Z" fill="url(#antCris)" stroke="#fff" stroke-opacity=".9" stroke-width=".8"/><path d="M99 198l11 5 11-5M110 203v15M99 211l11-8 11 8" fill="none" stroke="#7F95C8" stroke-opacity=".55" stroke-width=".7"/><path d="M102 199l5 2v9l-5-2Z" fill="#fff" opacity=".75"/><ellipse cx="110" cy="220" rx="7.5" ry="2" fill="url(#antOuro)"/></g>
+          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/><g clip-path="url(#antPeC)" stroke="#FFF8E2" stroke-opacity=".55" stroke-width=".7" fill="none"><path d="M110 294L58 294M110 294L66 288M110 294L78 285.5M110 294L94 284.5M110 294L110 284.3M110 294L126 284.5M110 294L142 285.5M110 294L154 288M110 294L162 294M110 294L66 300M110 294L82 303M110 294L100 304M110 294L120 304M110 294L138 303M110 294L154 300"/><ellipse cx="110" cy="294" rx="30" ry="5.4" stroke="url(#antOuro)" stroke-opacity="1" stroke-width="1.2"/><ellipse cx="110" cy="293" rx="9" ry="2.2" fill="url(#antCris)" stroke="none"/></g>
           <ellipse cx="110" cy="296" rx="52" ry="10" fill="none" stroke="url(#antOuro)" stroke-width="2.6"/>
           <path d="M70 292Q110 284 150 292" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
           <g class="ant-cint"><path class="c1" d="M82 70l2-7 2 7 7 2-7 2-2 7-2-7-7-2Z" fill="#fff"/><path class="c2" d="M139 108l1.4-5 1.4 5 5 1.4-5 1.4-1.4 5-1.4-5-5-1.4Z" fill="#fff"/><path class="c3" d="M110 12l1.6-6 1.6 6 6 1.6-6 1.6-1.6 6-1.6-6-6-1.6Z" fill="#FFF6D0"/><path class="c4" d="M146 294l1.2-4 1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2Z" fill="#fff"/></g>
@@ -3792,17 +3833,25 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
           <path d="M80 26C79 66 82 104 92 136" stroke="#fff" stroke-opacity=".7" stroke-width="3.6" fill="none" stroke-linecap="round"/>
           <path d="M86 30C86 58 87 80 90 98" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>
           <path d="M140 30C140 70 137 104 129 132" stroke="#fff" stroke-opacity=".28" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M86 140Q73 104 80 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="84.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(30 84.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="80.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(30 80.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="73.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(-30 73.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="83.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(30 83.0 66.0)" fill="url(#antOuro)" opacity=".9"/><path d="M134 140Q147 104 140 62" stroke="url(#antOuro)" stroke-width="1.1" fill="none" opacity=".9"/><ellipse cx="136.0" cy="128.0" rx="2.2" ry="5.2" transform="rotate(-30 136.0 128.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="112.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 112.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="140.0" cy="96.0" rx="2.2" ry="5.2" transform="rotate(-30 140.0 96.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="147.0" cy="80.0" rx="2.2" ry="5.2" transform="rotate(30 147.0 80.0)" fill="url(#antOuro)" opacity=".9"/><ellipse cx="137.0" cy="66.0" rx="2.2" ry="5.2" transform="rotate(-30 137.0 66.0)" fill="url(#antOuro)" opacity=".9"/>
-          <path d="M88 44Q110 50 132 44" stroke="url(#antOuro)" stroke-width=".9" fill="none" opacity=".8"/><path d="M104 47l6-4 6 4-6 4Z" fill="url(#antOuro)" opacity=".9"/>
+          <g clip-path="url(#antCopo)" fill="none" stroke-linecap="round"><!-- 28/12 (pedido do dono): taça de cristal lapidado, com faixa de ouro gravada -->
+            <g stroke="#fff" stroke-opacity=".42" stroke-width=".9"><path d="M110 179L78 112M110 179L88 112M110 179L99 112M110 179L110 112M110 179L121 112M110 179L132 112M110 179L142 112"/></g>
+            <g stroke="#2B3A6A" stroke-opacity=".18" stroke-width=".9"><path d="M110 179L83 112M110 179L93.5 112M110 179L104.5 112M110 179L115.5 112M110 179L126.5 112M110 179L137 112"/></g>
+            <path d="M70 112Q110 120 150 112" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><path d="M70 115Q110 123 150 115" stroke="url(#antOuro)" stroke-width="1.4"/>
+            <g stroke="#fff" stroke-opacity=".3" stroke-width=".7"><path d="M76 112l8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14 8-14 8 14"/></g>
+            <rect x="60" y="23" width="100" height="12" fill="url(#antOuro)" opacity=".95"/>
+            <path d="M60 23.6H160M60 34.4H160" stroke="#FFF6D6" stroke-width=".8"/><path d="M60 37.5H160" stroke="url(#antOuro)" stroke-width="1.3"/>
+            <g fill="#FFF8E2" opacity=".9"><path d="M78 29l2-2.6 2 2.6-2 2.6ZM94 29l2-2.6 2 2.6-2 2.6ZM110 29l2.6-3.4 2.6 3.4-2.6 3.4Z" transform="translate(-1.3 0)"/><path d="M124 29l2-2.6 2 2.6-2 2.6ZM140 29l2-2.6 2 2.6-2 2.6Z"/></g>
+            <g stroke="#7A520E" stroke-width=".7" stroke-opacity=".75"><path d="M84 29q4-4 8 0t8 0M116 29q4-4 8 0t8 0M68 29q4-4 8 0M144 29q4-4 8 0"/></g>
+            <path d="M74 30L64 54" stroke="#fff" stroke-opacity="0"/>
+          </g>
           <ellipse cx="110" cy="16" rx="38" ry="3.4" fill="none" stroke="url(#antOuro)" stroke-width="3.2"/>
           <ellipse cx="110" cy="15" rx="37" ry="2.4" fill="none" stroke="#FFF8E0" stroke-opacity=".8" stroke-width=".8"/>
           <path d="M104 178h12l-1.6 7h-8.8Z" fill="url(#antOuro)"/>
           <path d="M106.6 185C106 214 105.6 250 104.6 286H115.4C114.4 250 114 214 113.4 185Z" fill="url(#antHaste)"/>
           <path d="M108.4 188V284" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
-          <g fill="url(#antOuro)"><path d="M110 222l7 5-7 5-7-5Z"/><ellipse cx="110" cy="236" rx="6.5" ry="2"/><ellipse cx="110" cy="218" rx="6" ry="1.8"/></g>
-          <g class="ant-laco"><path d="M110 196C98 186 86 188 86 196 86 203 98 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/><path d="M110 196C122 186 134 188 134 196 134 203 122 202 110 199Z" fill="url(#antFita)" stroke="#E9C066" stroke-width="1"/>
-            <path d="M108 199C104 212 98 222 92 230L97 232C102 224 107 214 110 202ZM112 199C116 212 122 222 128 230L123 232C118 224 113 214 110 202Z" fill="url(#antFita)" stroke="#E9C066" stroke-width=".8"/><ellipse cx="110" cy="198" rx="4.4" ry="3.6" fill="url(#antOuro)"/></g>
-          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/>
+          <g fill="url(#antOuro)"><ellipse cx="110" cy="262" rx="5" ry="1.5"/><ellipse cx="110" cy="268" rx="6" ry="1.8"/></g>
+          <g class="ant-no"><ellipse cx="110" cy="189" rx="7.5" ry="2" fill="url(#antOuro)"/><path d="M110 191l11 7v13l-11 7-11-7v-13Z" fill="url(#antCris)" stroke="#fff" stroke-opacity=".9" stroke-width=".8"/><path d="M99 198l11 5 11-5M110 203v15M99 211l11-8 11 8" fill="none" stroke="#7F95C8" stroke-opacity=".55" stroke-width=".7"/><path d="M102 199l5 2v9l-5-2Z" fill="#fff" opacity=".75"/><ellipse cx="110" cy="220" rx="7.5" ry="2" fill="url(#antOuro)"/></g>
+          <ellipse cx="110" cy="294" rx="52" ry="10" fill="url(#antPe)" stroke="#EDE8DC" stroke-opacity=".7" stroke-width="1.2"/><g clip-path="url(#antPeC)" stroke="#FFF8E2" stroke-opacity=".55" stroke-width=".7" fill="none"><path d="M110 294L58 294M110 294L66 288M110 294L78 285.5M110 294L94 284.5M110 294L110 284.3M110 294L126 284.5M110 294L142 285.5M110 294L154 288M110 294L162 294M110 294L66 300M110 294L82 303M110 294L100 304M110 294L120 304M110 294L138 303M110 294L154 300"/><ellipse cx="110" cy="294" rx="30" ry="5.4" stroke="url(#antOuro)" stroke-opacity="1" stroke-width="1.2"/><ellipse cx="110" cy="293" rx="9" ry="2.2" fill="url(#antCris)" stroke="none"/></g>
           <ellipse cx="110" cy="296" rx="52" ry="10" fill="none" stroke="url(#antOuro)" stroke-width="2.6"/>
           <path d="M70 292Q110 284 150 292" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
           <g class="ant-cint"><path class="c1" d="M82 70l2-7 2 7 7 2-7 2-2 7-2-7-7-2Z" fill="#fff"/><path class="c2" d="M139 108l1.4-5 1.4 5 5 1.4-5 1.4-1.4 5-1.4-5-5-1.4Z" fill="#fff"/><path class="c3" d="M110 12l1.6-6 1.6 6 6 1.6-6 1.6-1.6 6-1.6-6-6-1.6Z" fill="#FFF6D0"/><path class="c4" d="M146 294l1.2-4 1.2 4 4 1.2-4 1.2-1.2 4-1.2-4-4-1.2Z" fill="#fff"/></g>
@@ -3811,6 +3860,7 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
       </button>
       <span class="ant-bolhas" id="antBolhas" aria-hidden="true"></span>
       <span class="ant-faiscas" id="antFaiscas" aria-hidden="true"></span>
+      <i class="ant-chao" aria-hidden="true"></i><i class="ant-luz" aria-hidden="true"></i><span class="ant-flash" aria-hidden="true"><i></i><b></b><em></em></span>
     </div>
     <p class="nt-conta" id="antConta"></p>
   </section>
@@ -4372,7 +4422,7 @@ window.Fogos = (() => {
     /* 26/12 tarde (pedido do dono, "opção 4"): som de fogo gravado (ElevenLabs): o assobio subindo e o estouro com estalinhos, em dois pedaços leves;
        até chegarem (ou se não chegarem) fica o som feito no navegador */
     const GRAV = {}, BRUTO = {};
-    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem.mp3'], ['final', '/ano/fogo-final.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
+    try { [['sobe', '/ano/fogo-sobe.mp3'], ['estouro', '/ano/fogo-estouro.mp3'], ['voz', '/ano/contagem2.mp3'], ['final', '/ano/fogo-final.mp3']].forEach(([k, u]) => fetch(u, { priority: 'high' }).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } if (b) { BRUTO[k] = b; decodifica(); } }).catch(() => { if (k === 'voz') { try { window.anoVozChegou && anoVozChegou(); } catch (e) {} } })); } catch (e) {}
     function decodifica() { if (!ac) return; Object.keys(BRUTO).forEach(k => { const b = BRUTO[k]; delete BRUTO[k]; try { const q = ac.decodeAudioData(b, x => { GRAV[k] = x; }, () => {}); if (q && q.catch) q.catch(() => {}); } catch (e) {} }); }
     function toca(k, vol, taxa, t, de) { const x = GRAV[k]; if (!x) return false; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = x; s.playbackRate.value = taxa; g.gain.value = vol; s.connect(g); g.connect(out); s.start(t, Math.max(0, de || 0)); return true; }
     function pronto() {
@@ -4507,7 +4557,7 @@ window.Fogos = (() => {
   /* a voz da contagem baixa primeiro (é a primeira coisa que toca); as fotos começam quando ela chega, ou depois de 5 s */
   let foi = false; const vai = () => { if (!foi) { foi = true; (window.__depoisVoz || []).forEach(f => { try { f(); } catch (e) {} }); todas(); } }; window.anoVozChegou = vai; setTimeout(vai, 5000);
 })();
-try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
+try { window.VOZ_CONTAGEM = new Audio(); window.VOZ_CONTAGEM.preload = 'none'; window.VOZ_CONTAGEM.src = '/ano/contagem2.mp3'; } catch (e) {} /* reserva: não baixa junto (a voz vem pelo fetch); só se precisar */
 function contagem(pronto) {
   if (NL.semConta) { virada(pronto); return; } /* 27/12 (pedido do dono): sem a contagem de 10 a 0; o selo abre direto nos fogos com o coração e o nome */
   const cvEl = document.getElementById('cv'); if (cvEl) cvEl.classList.add('contando');
@@ -4537,7 +4587,7 @@ function contagem(pronto) {
   /* 26/12 noite (pedido do dono): uma voz de mulher, suave e empolgada, narra a contagem ("Dez! Nove! … Um! Feliz Ano Novo!", ElevenLabs, voz "Alexa", /ano/contagem.mp3),
      com uma multidão contando junto ao fundo e gritos de festa no "Feliz Ano Novo"; um número a cada 0,85 s.
      Cada número aparece junto com a voz; se o áudio não tocar, a contagem segue sozinha em 5 segundos como antes */
-  const VOZ_T = [0.17, 1.02, 1.87, 2.72, 3.57, 4.42, 5.27, 6.12, 6.97, 7.82, 8.67, 8.95]; /* 10…1, 0 e "Feliz Ano Novo" */
+  const VOZ_T = [0.17, 1.02, 1.87, 2.72, 3.57, 4.42, 5.27, 6.12, 6.97, 7.82, 8.67, 8.95].map(t => t + .5); /* 28/12 (pedido do dono: o "Dez" saía cortado): a voz agora tem meio segundo de silêncio antes (contagem2.mp3), para o celular já estar tocando quando ela fala o 10 */ /* 10…1, 0 e "Feliz Ano Novo" */
   let n = 10, comVoz = false;
   const faiscas = q => { let h = ''; for (let i = 0; i < q; i++) { const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120; h += `<i style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;--s:${(3 + Math.random() * 4).toFixed(1)}px"></i>`; } fx.innerHTML = h; };
   const um = () => {
@@ -4550,7 +4600,7 @@ function contagem(pronto) {
     nEl.innerHTML = `<b data-n="${n}" style="animation-duration:${dur.toFixed(2)}s,${dur.toFixed(2)}s">${n}</b>`; if (n < 10 && luzes[9 - n]) luzes[9 - n].classList.add('off');
     onda.classList.remove('vai'); void onda.offsetWidth; onda.classList.add('vai'); faiscas(n <= 3 ? 26 : 14);
     if (n <= 3) { box.classList.add('final'); box.classList.remove('bate'); void box.offsetWidth; box.classList.add('bate'); }
-    Fogos.som.tique(n); try { navigator.vibrate && navigator.vibrate(n <= 3 ? 20 : 8); } catch (e) {}
+    if (!comVoz || n < 10) Fogos.som.tique(n); /* 28/12: no 10 o tique não cobre a voz */ try { navigator.vibrate && navigator.vibrate(n <= 3 ? 20 : 8); } catch (e) {}
     if (n <= 3) Fogos.estourar(innerWidth * (.18 + Math.random() * .64), innerHeight * (.12 + Math.random() * .2), 70);
     n--; if (!comVoz) setTimeout(um, 5000 / 11);
   };
@@ -5124,18 +5174,43 @@ const Som = (() => {
     zb.addEventListener('click', e => { if (e.target.tagName !== 'IMG') fecha(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') fecha(); });
     const zoom = i => { zb.querySelector('img').src = FOT[i].u; zb.querySelector('p').textContent = FOT[i].c || ''; zb.classList.add('on'); vib(8); };
+    /* 28/12 (pedido do dono): nenhuma polaroide se mexe e nenhuma cobre a legenda de outra. Todas são montadas logo no começo (escondidas),
+       medidas com a legenda inteira e arrumadas em duas colunas, uma embaixo da outra com folga; o céu cresce do tamanho certo */
+    const ROT = [-2, 2, 1.5, -1.5, -2, 2, -1];
+    const els = FOT.map((ft, i) => { const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `--r:${tot === 1 ? -1.5 : ROT[i]}deg;--w:${w}`;
+      f.innerHTML = `<div class="anf-in"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || '';
+      { const im = f.querySelector('.anf-img img'), ok = () => f.classList.add('carregou'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); } }
+      f.addEventListener('click', e => { e.stopPropagation(); if (f.classList.contains('on')) zoom(i); }); ceu.appendChild(f); return f; });
+    const POS = [];
+    const arrumar = () => {
+      const W = ceu.clientWidth; if (!W) return;
+      const TOPO = 34, FOLGA = 30, BAIXO = 96, cols = tot === 1 ? [.5] : tot === 2 ? [.3, .7] : [.25, .75], fim = [TOPO, TOPO];
+      els.forEach((f, i) => {
+        const fw = f.offsetWidth, fh = f.offsetHeight, c = tot === 1 ? 0 : i % 2;
+        let top = fim[c];
+        if (tot > 1 && c === 1 && i === 1) top = Math.max(top, TOPO + Math.round(fh * .42)); /* a 2ª começa um pouco mais baixo (fica em escada) */
+        if (i > 0) top = Math.max(top, POS[i - 1].top + 20); /* a ordem de cima para baixo segue a ordem das fotos */
+        const x = W * cols[tot === 1 ? 0 : c];
+        for (let k = 0; k < i; k++) if (Math.abs(POS[k].x - x) < (POS[k].w + fw) / 2 - 2) top = Math.max(top, POS[k].top + POS[k].h + FOLGA); /* se uma encosta na outra de lado, desce até ficar livre */
+        POS[i] = { x, y: top + fh / 2, top, w: fw, h: fh };
+        fim[c] = top + fh + FOLGA;
+        f.style.left = POS[i].x.toFixed(0) + 'px'; f.style.top = POS[i].y.toFixed(0) + 'px';
+        if (fw > W * (tot === 1 ? .8 : .49)) f.style.setProperty('--w', (tot === 1 ? '75%' : '46%'));
+      });
+      ceu.style.height = Math.max(tot === 1 ? 420 : 520, Math.max(...POS.map(q => q.top + q.h)) + BAIXO) + 'px';
+    };
+    arrumar(); { let lw = 0; const ro = window.ResizeObserver ? new ResizeObserver(() => { const cw = ceu.clientWidth; if (cw && cw !== lw) { lw = cw; arrumar(); } }) : null; if (ro) ro.observe(ceu); else addEventListener('resize', arrumar); } if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrumar);
+
     const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
     const soltar = ev => {
       if (n >= tot) { /* depois de todas, cada toque ainda solta um fogo bonito */ const r = ceu.getBoundingClientRect(); Fogos.soltar((ev && ev.clientX) || r.left + r.width / 2, r.bottom - 50, r.left + R(.2, .8) * r.width, r.top + R(.12, .45) * r.height); vib(10); return; }
       if (ocupado) return; ocupado = true; $('anfToque').style.opacity = 0;
-      const r = ceu.getBoundingClientRect(), [lx, ly, rot] = LUG[n], x = r.left + lx * r.width, y = r.top + ly * r.height, i = n;
+      arrumar(); const r = ceu.getBoundingClientRect(), i = n, x = r.left + POS[i].x, y = r.top + POS[i].y;
       const x0 = ev && ev.clientX ? Math.min(r.right - 20, Math.max(r.left + 20, ev.clientX)) : x;
       vib(12);
       Fogos.soltar(x0, r.bottom - 40, x, y, () => {
-        const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
-        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${FOT[i].u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = FOT[i].c; { const im = f.querySelector('.anf-img img'), ok = () => f.classList.add('carregou'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); } } ceu.appendChild(f);
+        const f = els[i];
         requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
-        f.addEventListener('click', e => { e.stopPropagation(); zoom(i); });
         n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; ocupado = false; vib([10, 30, 20]);
         /* 26/12 noite (pedido do dono): um toque só basta: depois do primeiro, as fotos sobem sozinhas, uma por uma */
         if (n < tot) setTimeout(() => { if (!ocupado && n < tot) soltar(); }, 700);
@@ -5148,8 +5223,7 @@ const Som = (() => {
     ceu.addEventListener('click', soltar);
     /* 27/12 (pedido do dono): na parte que fica parada na carta (modo fixo), as fotos já aparecem reveladas no céu */
     if (document.documentElement.classList.contains('fixo')) {
-      FOT.forEach((ft, i) => { const [lx, ly, rot] = LUG[i], f = document.createElement('div'); f.className = 'anf-foto on carregou'; f.style.cssText = `left:${lx * 100}%;top:${ly * 100}%;--r:${rot}deg;--w:${w}`;
-        f.innerHTML = `<div class="anf-in" style="--bd:${(i * .7 % 3).toFixed(1)}s"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || ''; f.addEventListener('click', e => { e.stopPropagation(); zoom(i); }); ceu.appendChild(f); });
+      els.forEach(f => { f.style.transition = 'none'; f.classList.add('on'); });
       n = tot; $('anfConta').textContent = `${tot} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; $('anfToque').style.display = 'none';
     }
     ceu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soltar(); } });
@@ -5171,7 +5245,7 @@ const Som = (() => {
     const confete = () => { if (reduz) return; const c = box.querySelector('.bb-conf'), cs = ['#FFD54F', '#FFF3B0', '#FF5C8A', '#7FB2FF', '#F4B83D', '#FFFFFF', '#C77DFF']; let h = ''; for (let i = 0; i < 34; i++) { const a = R(0, Math.PI * 2), d = R(150, 270); h += `<i style="--c:${cs[i % cs.length]};--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d - 30).toFixed(0)}px;--r:${R(-540, 540).toFixed(0)}deg;--w:${R(5, 10).toFixed(0)}px;animation-delay:${R(0, .15).toFixed(2)}s"></i>`; } c.innerHTML = h; setTimeout(() => { if (c.innerHTML === h) c.innerHTML = ''; }, 2200); };
     document.body.appendChild(box);
     let k = 0; const lidas = new Set();
-    const faiscas = () => { let h = ''; for (let i = 0; i < 18; i++) { const a = R(-2.6, -.5), d = R(50, 130); h += `<i style="--s:${R(4, 11).toFixed(0)}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;animation-delay:${R(0, .25).toFixed(2)}s"></i>`; } const f = $('antFaiscas'); f.innerHTML = h; setTimeout(() => { if (f.innerHTML === h) f.innerHTML = ''; }, 1700); };
+    const faiscas = () => { let h = ''; for (let i = 0; i < 18; i++) { const a = R(-2.6, -.5), d = R(50, 130); h += `<i style="--s:${R(4, 11).toFixed(0)}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;animation-delay:${R(0, .25).toFixed(2)}s"></i>`; } for (let i = 0; i < 16; i++) { const a = R(-2.9, -.25), d = R(40, 110); h += `<i class="gt" style="--s:${R(4, 8).toFixed(1)}px;--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px;animation-delay:${R(0, .12).toFixed(2)}s"></i>`; } /* 28/12: gotas de champanhe saltando no brinde */ const f = $('antFaiscas'); f.innerHTML = h; setTimeout(() => { if (f.innerHTML === h) f.innerHTML = ''; }, 1700); };
     const par = $('ant'); let brindando = false;
     const brindar = () => {
       if (box.classList.contains('on') || brindando) return; brindando = true;
