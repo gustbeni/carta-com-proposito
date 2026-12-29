@@ -17,7 +17,7 @@
   --rubric-tint:rgba(236,193,107,.11);
   --err:#FF9DAC;
   --gold:#E2B04A;
-  --gold-grad:linear-gradient(100deg,#B4822C 0%,#F3D58A 16%,#FFF6D5 26%,#E9BC5C 40%,#A8741F 54%,#F5DA93 70%,#C99A40 85%,#B4822C 100%);
+  --neon:drop-shadow(0 1px 1px rgba(50,20,0,.55)) drop-shadow(0 0 7px rgba(255,190,70,.5));--gold-grad:linear-gradient(100deg,#F2B63C 0%,#FFE08A 16%,#FFF8DC 26%,#FFD25A 40%,#F0AE34 54%,#FFE595 70%,#FFC94A 85%,#F2B63C 100%);
   --gold-btn:linear-gradient(180deg,#FCE6A6 0%,#EEC266 46%,#CC9433 100%);
   --ok:#9BE3BA;
   --ok-tint:rgba(155,227,186,.12);
@@ -33,7 +33,7 @@
   --f-verse:"Q Bonito","Playfair Display", Georgia, serif;
   --f-ink:"Dancing Script", "Segoe Script", "Apple Chancery", cursive;
   /* ouro de espelho: claro em cima, uma linha escura no meio (o "horizonte") e o reflexo embaixo */
-  --mirror:linear-gradient(180deg,#FFF8DC 0%,#F9E29A 24%,#E7BA55 45%,#7E4D0E 50%,#C28A2B 55%,#F4D27A 74%,#FFF0BE 90%,#B98428 100%);
+  --mirror:linear-gradient(180deg,#FFFBE8 0%,#FFEBA6 26%,#FFD24F 46%,#F3AF2E 54%,#FFDC70 72%,#FFF3C6 90%,#F0BC48 100%);
   --shine:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%);
   --ease:cubic-bezier(.2,.75,.25,1);
   --gut:max(20px, env(safe-area-inset-left, 0px));
@@ -520,7 +520,7 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 
 /* Versículos em ouro espelhado: fonte forte e legível; cada palavra é ouro polido e um brilho passa por elas */
 .l-verse{position:relative;margin:0;padding:0 2px}
-.l-verse p{margin:0;font:italic 400 clamp(29px,8.8cqw,38px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))}
+.l-verse p{margin:0;font:italic 400 clamp(29px,8.8cqw,38px)/1.36 var(--f-verse);letter-spacing:.004em;text-wrap:balance;filter:var(--neon)}
 .l-verse cite{display:block;margin-top:18px;font:600 12px/1 var(--f-ui);font-style:normal;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
 .mw,.ch{display:inline-block;padding:0 .08em;margin:0 -.08em;background-image:var(--shine),var(--mirror);background-size:300% 100%,100% 100%;background-position:150% 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .mw{animation:mwShine 7s ease-in-out calc(1.4s + var(--i)*.09s) infinite}
@@ -531,7 +531,7 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 .lt[data-mode="full"] .lsec.l-verses.in .l-verse p{animation:vFumaca 1.7s cubic-bezier(.2,.7,.2,1) .25s both}
 .l-verse::after{content:"";position:absolute;inset:-14% -8%;z-index:1;pointer-events:none;opacity:0;border-radius:50%;background:radial-gradient(38% 46% at 28% 58%,rgba(255,238,210,.55),transparent 70%),radial-gradient(42% 50% at 72% 44%,rgba(255,226,186,.5),transparent 72%),radial-gradient(34% 40% at 50% 74%,rgba(255,246,228,.45),transparent 70%);filter:blur(16px)}
 .lt[data-mode="full"] .lsec.l-verses.in .l-verse::after{animation:vNevoa 2.3s ease-out .1s both}
-@keyframes vFumaca{0%{opacity:0;transform:translateY(12px) scale(1.04);filter:blur(14px) drop-shadow(0 1px 0 rgba(70,30,0,.6))}45%{opacity:.75;filter:blur(5px) drop-shadow(0 1px 0 rgba(70,30,0,.6))}100%{opacity:1;transform:none;filter:drop-shadow(0 1px 0 rgba(70,30,0,.6)) drop-shadow(0 0 12px rgba(255,190,90,.3))}}
+@keyframes vFumaca{0%{opacity:0;transform:translateY(12px) scale(1.04);filter:blur(14px) drop-shadow(0 1px 0 rgba(70,30,0,.6))}45%{opacity:.75;filter:blur(5px) drop-shadow(0 1px 0 rgba(70,30,0,.6))}100%{opacity:1;transform:none;filter:var(--neon)}}
 @keyframes vNevoa{0%{opacity:0;transform:translateY(24px) scale(.85)}22%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.3)}}
 @keyframes mwIn{0%{opacity:0;transform:translateY(.4em) scale(.9);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
 .l-verses .flourish{margin:30px auto}
@@ -1379,7 +1379,7 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .ck-mini::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,226,150,.08) 0 6deg,transparent 6deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 75%);mask:radial-gradient(closest-side,#000 20%,transparent 75%);pointer-events:none}
 .ck-mini>*{position:relative}
 .ck-para{font:400 16px var(--f-display);color:var(--muted,#c9b3a6)}
-.ck-nome{max-width:100%;font:italic 600 calc(clamp(40px,14vw,58px)*0.82)/1.05 var(--f-script);background:linear-gradient(180deg,#FFF8DC 0%,#F9E29A 24%,#E7BA55 45%,#7E4D0E 50%,#C28A2B 55%,#F4D27A 74%,#FFF0BE 90%,#B98428 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 12px;overflow-wrap:anywhere}
+.ck-nome{max-width:100%;font:italic 600 calc(clamp(40px,14vw,58px)*0.82)/1.05 var(--f-script);background:var(--mirror);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 12px;overflow-wrap:anywhere}
 .ck-pol{width:46%;max-width:180px;margin:0;background:#FFFBF3;padding:6px 6px 0;rotate:-3deg;box-shadow:0 14px 24px -10px rgba(0,0,0,.8)}
 .ck-pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .ck-pol figcaption{padding:7px 4px 9px;font:500 17px/1.2 var(--f-ink);color:#4a2a12}
@@ -3011,3 +3011,9 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .cv-hint,.l-credit{text-shadow:0 1px 6px rgba(20,4,16,.95),0 0 14px rgba(20,4,16,.8)}
 .count-card.empty{background-color:var(--card)}
 .app::before{will-change:transform}
+/* 29/12 (pedido do dono): letras de ouro mais claras e nítidas, com um neon dourado leve no site todo e nas cartas.
+   O brilho é parado (não pisca): não pesa. A sombra escura dos textos não pode cair nas letras de ouro (pinta por cima delas e escurece) */
+.h1,.h2,.l-h,.nt-tit{text-shadow:0 0 16px rgba(255,206,120,.3)}
+.gold-t,.h1 em,.chars,.mw,.ch,.nt-dentro .chars,.nt-dentro .gold-t,.nt-dentro .l-verse p,.nt-dentro .nt-verso p,.nt-dentro .aor-ok{text-shadow:none}
+.gold-t:not(.cv-name):not(.l-to),.h1 em,.brand > span:last-child,.price strong,.count-card strong{filter:drop-shadow(0 0 6px rgba(255,190,70,.5))}
+.l-label,.l-verse cite,.cv-kicker,.eyebrow{text-shadow:0 0 10px rgba(255,205,110,.55)}
