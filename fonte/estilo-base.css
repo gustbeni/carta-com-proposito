@@ -3137,3 +3137,5 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .pix-dono b{display:block;font-size:17px;line-height:1.35;color:#F3DDA2}
 .sh-fin .fz-dono{margin:4px 0 2px;text-align:center;font-size:13px;line-height:1.4}
 .sh-fin .fz-dono[hidden]{display:none}
+.ouro-dono,.pix-dono b.ouro-dono{display:block;width:fit-content;max-width:100%;margin:0 auto;font-size:17px;font-weight:700;line-height:1.35;color:#FFE9A8;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:var(--neon)}
+.ouro-dono.od-2,.pix-dono b.ouro-dono.od-2{font-size:15px}
