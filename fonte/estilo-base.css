@@ -2961,8 +2961,8 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .chv-img i,.chv-img svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 .chv-bate{animation:chvBate 1.5s ease-in-out infinite;will-change:transform}
 .chv-luz{animation:chvLuz 1.5s ease-in-out infinite;will-change:opacity}
-.chv-luz path{fill:none;stroke:#FFC23C;stroke-width:9}
-.chv-luz svg{filter:drop-shadow(0 0 5px #FFE08A) drop-shadow(0 0 12px #FFB52E) drop-shadow(0 0 24px rgba(255,160,30,.9))}
+.chv-img .chv-luz{inset:-50%;width:200%;height:200%;background:url(/abertura/neon.webp) 50%/100% 100% no-repeat}
+.chv-img.off *,.app.pausa .chv-img *{animation-play-state:paused}
 .chv-onda{opacity:0;animation:chvOnda 3s ease-out infinite;will-change:transform,opacity}
 .chv-onda.b{animation-delay:1.5s}
 .chv-onda path{fill:none;stroke:#FFD874;stroke-width:2.4}
@@ -3010,3 +3010,4 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .chv-card,.pcard[aria-pressed="true"],#screen .paper,#screen .chip,#screen .sug,#screen .input,#screen .bump-previa:not(.nt-ver){background-color:var(--card)}
 .cv-hint,.l-credit{text-shadow:0 1px 6px rgba(20,4,16,.95),0 0 14px rgba(20,4,16,.8)}
 .count-card.empty{background-color:var(--card)}
+.app::before{will-change:transform}

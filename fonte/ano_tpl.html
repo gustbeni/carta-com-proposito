@@ -4751,7 +4751,7 @@ function virada(fim) {
   let ckP = null, ckFoi = !NL.chave || !!NL.trecho;
   if (!ckFoi) {
     const cx = document.createElement('div'); cx.style.cssText = 'position:fixed;inset:0;z-index:99990;pointer-events:none'; document.body.appendChild(cx);
-    ckP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/abertura/chave.js?v=2'; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
+    ckP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/abertura/chave.js?v=3'; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
       .then(() => ({ cx, c: window.ChaveCoracao.montar(cx, NL.chave) })).catch(() => null);
   }
   function abreChave() {

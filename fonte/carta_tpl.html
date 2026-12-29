@@ -1720,7 +1720,7 @@ const CHAVE_POS = [50, 30, 100], CHAVE_NOTA = 'Abertura opcional: você escolhe 
 const chaveFrase = (to, r) => r === 'amor' ? [`${to}, ele sempre`, 'foi seu'] : [`${to}, você mora`, 'aqui dentro'];
 const Chave = {
   p: null,
-  carregar() { return this.p || (this.p = new Promise((ok, no) => { if (window.ChaveCoracao) return ok(window.ChaveCoracao); const s = document.createElement('script'); s.src = '/abertura/chave.js?v=2'; s.async = true; s.onload = () => window.ChaveCoracao ? ok(window.ChaveCoracao) : no(new Error('chave')); s.onerror = () => { s.remove(); this.p = null; no(new Error('chave')); }; document.head.appendChild(s); })); },
+  carregar() { return this.p || (this.p = new Promise((ok, no) => { if (window.ChaveCoracao) return ok(window.ChaveCoracao); const s = document.createElement('script'); s.src = '/abertura/chave.js?v=3'; s.async = true; s.onload = () => window.ChaveCoracao ? ok(window.ChaveCoracao) : no(new Error('chave')); s.onerror = () => { s.remove(); this.p = null; no(new Error('chave')); }; document.head.appendChild(s); })); },
   /* o som precisa nascer dentro do toque da pessoa (iPhone) */
   audio() { try { const A = window.AudioContext || window.webkitAudioContext, a = new A(); a.resume(); return a; } catch (e) { return null; } }
 };
@@ -4280,7 +4280,7 @@ function estCardHTML() {
 /* 29/12 (pedido do dono): "Chave do coração" no passo da cor. Aqui sem o preço (diz que é adicional); o valor e a caixinha para tirar ficam no Finalizar presente */
 /* 29/12 (pedido do dono): o coração do quadro bate e brilha em neon dourado. Só escala e opacidade: o brilho (borrado) é pintado uma vez */
 const CHV_D = 'M60 106C22 77 6 57 6 35 6 17 19 6 34 6c11 0 20 6 26 17C66 12 75 6 86 6c15 0 28 11 28 29 0 22-16 42-54 71Z';
-const CHV_NEON = `<span class="chv-img" role="img" aria-label="Coração de ouro com a foto dentro"><i class="chv-onda"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-onda b"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-bate"><i class="chv-luz"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><svg class="chv-c" viewBox="0 0 120 112"><defs><clipPath id="chvCl"><path d="${CHV_D}"/></clipPath><linearGradient id="chvOu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".35" stop-color="#FFC94A"/><stop offset=".6" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F0A92A"/></linearGradient></defs><image href="/abertura/mini.jpg" x="0" y="1" width="120" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#chvCl)"/><path d="${CHV_D}" fill="none" stroke="url(#chvOu)" stroke-width="4.6"/><path d="${CHV_D}" fill="none" stroke="#FFFDF2" stroke-width="1.5"/></svg></i><b style="--x:6%;--y:8%;--s:13px"></b><b style="--x:92%;--y:18%;--s:16px;--d:-.7s"></b><b style="--x:86%;--y:76%;--s:11px;--d:-1.3s"></b><b style="--x:12%;--y:72%;--s:12px;--d:-1.9s"></b></span>`;
+const CHV_NEON = `<span class="chv-img" role="img" aria-label="Coração de ouro com a foto dentro"><i class="chv-onda"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-onda b"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-bate"><i class="chv-luz"></i><svg class="chv-c" viewBox="0 0 120 112"><defs><clipPath id="chvCl"><path d="${CHV_D}"/></clipPath><linearGradient id="chvOu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".35" stop-color="#FFC94A"/><stop offset=".6" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F0A92A"/></linearGradient></defs><image href="/abertura/mini.jpg" x="0" y="1" width="120" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#chvCl)"/><path d="${CHV_D}" fill="none" stroke="url(#chvOu)" stroke-width="4.6"/><path d="${CHV_D}" fill="none" stroke="#FFFDF2" stroke-width="1.5"/></svg></i><b style="--x:6%;--y:8%;--s:13px"></b><b style="--x:92%;--y:18%;--s:16px;--d:-.7s"></b><b style="--x:86%;--y:76%;--s:11px;--d:-1.3s"></b><b style="--x:12%;--y:72%;--s:12px;--d:-1.9s"></b></span>`;
 function chaveCard() {
   const on = (S.extras || []).includes('chave');
   if (editavel() && !on) return '';
@@ -4300,10 +4300,11 @@ function chaveCard() {
 }
 function ligarChave(el) {
   const cq = $('#chQuero', el), cv = $('#chVer', el), cf = $('#chFoto', el);
-  if (cv) { cv.addEventListener('click', verChave); setTimeout(() => { if (cv.isConnected) Chave.carregar().catch(() => {}); }, 1200); }
+  if (cv) { cv.addEventListener('click', verChave); setTimeout(() => { if (cv.isConnected) Chave.carregar().then(C => C.aquece()).catch(() => {}); }, 1200); }
   if (cq) cq.addEventListener('click', () => marcarChave(!(S.extras || []).includes('chave')));
   if (cf) cf.addEventListener('click', () => abrirGaleria(CH_FOTO));
   enquadrar($('#chCor', el), el);
+  const im = $('.chv-img', el); if (im && window.IntersectionObserver) { const io = new IntersectionObserver(es => es.forEach(e => { if (!im.isConnected) io.disconnect(); else im.classList.toggle('off', !e.isIntersecting); })); io.observe(im); } /* fora da tela, o coração para */
 }
 /* 29/12 (pedido do dono): arrastar a foto dentro do coração com um dedo e aumentar com dois (ou no − e ＋). A conta é a mesma do desenho em fonte/chave.js */
 function enquadrar(cx, el) {
