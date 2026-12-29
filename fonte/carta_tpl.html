@@ -3261,7 +3261,7 @@ function openViewer(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
   let bottom = '';
-  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy"><span>${opt.buyLabel || `Enviar para ${esc(L.to)}`}</span></button></div></div>`;
+  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in">${opt.soComprar ? '' : '<button class="btn btn-ghost" id="vwEdit">Editar</button>'}<button class="btn btn-primary" id="vwBuy"><span>${opt.buyLabel || `Enviar para ${esc(L.to)}`}</span></button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">Criar a minha carta</button></div></div>`;
   let music = '';
   if (L.music === 'instrumental') music = `<button class="pill" id="vwMusic" aria-pressed="false" hidden><span class="eq"><i></i><i></i><i></i></span><span>Música</span></button>`;
@@ -5733,13 +5733,26 @@ function telaExpirada(id, j) {
     const bx = $('#renovaEsaBox'); if (!bx || !RENOVA_ESA) return;
     bx.innerHTML = `<label class="bump bump-est est-card ano renova-esa${renovaComEsa ? ' on' : ''}"><input type="checkbox" id="renovaEsaChk"${renovaComEsa ? ' checked' : ''}>${ANO_LUZES}<span class="check-box" aria-hidden="true">${ICON.check}</span>
       <span class="bump-txt"><i class="bump-novo">Novidade</i><b>Renovar carta com estética de Ano Novo 🎆</b><small>${renovaComEsa ? 'Pronto: ela volta como uma carta de Ano Novo, e fica para sempre.' : 'Ela volta como uma carta de Ano Novo, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música da virada.'}</small>
-      <button type="button" class="bump-previa" id="renovaEsaVer">${ICON.eye}Ver como fica</button></span><strong>+ ${brl(RENOVA_ESA)}</strong></label>`;
+      <button type="button" class="bump-previa" id="renovaEsaVer">${ICON.eye}Ver minha carta assim</button></span><strong>+ ${brl(RENOVA_ESA)}</strong></label>`;
     $('#renovaEsaChk').addEventListener('change', e => { renovaComEsa = e.target.checked; pingE(renovaComEsa ? 'renovar-esa-sim' : 'renovar-esa-nao'); caixa(); botao(); });
-    $('#renovaEsaVer').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); pingE('renovar-esa-ver');
-      openViewer(resolveLetter({ ...EXAMPLE, photos: fotosExemplo('padrao'), plano: 'padrao', extras: ['esa'] }), { mode: 'example', onClose: () => telaExpirada(id, j) }); });
+    $('#renovaEsaVer').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); verRenovada(id, j, e.currentTarget); });
   };
   if (RENOVA_ESA) { caixa(); botao(); }
   else fetch(API + '/renovar?opcoes=1&id=' + encodeURIComponent(id), { cache: 'no-store' }).then(r => r.json()).then(x => { RENOVA_ESA = +(x && x.esa) || 0; if (RENOVA_ESA) { pingE('renovar-esa-oferta'); caixa(); botao(); } }).catch(() => {});
+}
+/* 29/12 (pedido do dono): "Ver minha carta assim" mostra a própria carta (nomes, fotos, motivos) com a estética; se não der para buscar, mostra o exemplo */
+async function verRenovada(id, j, bt) {
+  if (bt.disabled) return;
+  bt.disabled = true; const antes = bt.innerHTML; bt.textContent = 'Abrindo…'; pingE('renovar-esa-ver');
+  let c = null;
+  try { const r = await fetch(API + '/renovar?previa=1&id=' + encodeURIComponent(id), { cache: 'no-store' }); if (r.ok) c = (await r.json()).carta; } catch (e) {}
+  if (!bt.isConnected) return;
+  bt.disabled = false; bt.innerHTML = antes;
+  const volta = () => telaExpirada(id, j);
+  let L = null; try { if (c) L = cartaDoServidor(c); } catch (e) {}
+  if (!L) return openViewer(resolveLetter({ ...EXAMPLE, photos: fotosExemplo('padrao'), plano: 'padrao', extras: ['esa'] }), { mode: 'example', onClose: volta });
+  openViewer(L, { mode: 'preview', buy: true, soComprar: true, buyLabel: `🎆 Renovar com Ano Novo · ${brl(PRECO_RENOVA + RENOVA_ESA)}`, onClose: volta,
+    onBuy: () => { pingE('renovar-esa-previa-quis'); renovaComEsa = true; volta(); renovarCarta(id); } });
 }
 /* 26/11: carta Padrão que passou do prazo: "Tornar ela para sempre" (Pix de 9,97 em /api/renovar) */
 const PRECO_RENOVA = 9.97; /* só o texto; o cobrado é PRECO_RENOVA em comum.mjs */
