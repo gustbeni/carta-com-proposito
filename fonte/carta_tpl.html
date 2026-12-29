@@ -357,7 +357,7 @@ const PRICE_NATAL = 25.99, VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2
 /* 26/12 noite (pedido do dono): na prévia fechada do Netlify (endereço <ramo>--carta-com-proposito.netlify.app, só abre com o login do dono) já mostra a virada */
 const PREVIA_DONO = (/--carta-com-proposito\.netlify\.app$/.test(location.hostname) && !/^main--/.test(location.hostname)) || (() => { try { if (/[?&]virada=1/.test(location.search)) sessionStorage.setItem('cp:virada', '1'); return sessionStorage.getItem('cp:virada') === '1'; } catch (e) { return /[?&]virada=1/.test(location.search); } })(); /* 26/12: com ?virada=1 o dono vê a virada no site de verdade antes da hora (só nesta aba) */
 const NATAL_VENDA = !PREVIA_DONO && Date.now() < Date.parse('2026-12-27T03:00:00Z'); /* 26/12 noite (pedido do dono): a troca para o Ano Novo é à meia-noite de 27/12 (Brasília); 26/12 manhã (pedido do dono, vendendo bem): à venda até o meio-dia de 27/12 (Brasília) e sai sozinha (antes: meio-dia de 26/12; 4h; meia-noite); para tirar antes: false */
-/* 26/12 (pedido do dono): Carta de Ano Novo (pacote único, igual à Natalina) e Estética Ano Novo (adicional esa: 4,99 na Padrão, 2,99 na Premium).
+/* 26/12 (pedido do dono): Carta de Ano Novo (pacote único, igual à Natalina) e Estética Ano Novo (adicional esa: 3,99 na Padrão desde 29/12, era 4,99, 2,99 na Premium).
    Só o texto; o cobrado de verdade é PRECO_ANO, VIT_ANO, AUDIO_ANO, EXTRAS.esa e ESA_PREMIUM em netlify/lib/comum.mjs.
    Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha ao meio-dia de 1º/01 (Brasília). Cartas de Ano Novo já pagas continuam abrindo. */
 const PRICE_ANO = 25.99, VIT_ANO = 3.99, AUDIO_ANO = 3.99, ESA_PREMIUM = 2.99;
@@ -376,7 +376,7 @@ const precoDe = plano => plano === 'ano' ? PRICE_ANO : plano === 'natal' ? PRICE
    A Premium já vem com todos. */
 const EXTRAS = [
   /* 26/12 (pedido do dono): Estética Ano Novo: a carta abre como a Carta de Ano Novo (fogos com as fotos, taça das promessas, pergaminho e retrospectiva). Sai de venda junto com ela (ANO_VENDA) */
-  { id: 'esa', preco: 4.99, t: 'Estética Ano Novo 🎆', d: 'A carta vira uma carta de Ano Novo: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, com pergaminho e música da virada.', novo: true, oculto: !ANO_VENDA },
+  { id: 'esa', preco: 3.99, t: 'Estética Ano Novo 🎆', d: 'A carta vira uma carta de Ano Novo: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, com pergaminho e música da virada.', novo: true, oculto: !ANO_VENDA },
   /* 22/12 (pedido do dono): Estética Natalina: a carta abre como a Carta de Natal (árvore de fotos, pote de Natal, álbum de Natal e música de Natal). Sai de venda junto com a Natalina (NATAL_VENDA) */
   { id: 'est', preco: 4.99, t: 'Estética Natalina 🎄', d: 'A carta vira uma carta de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, e o pote dos motivos ganha neve, luzes e música de Natal.', novo: true, oculto: !NATAL_VENDA },
   /* 29/12 (pedido do dono): abertura "Chave do coração": escolhida no passo da cor, sem preço; o valor aparece no "Finalizar presente", com caixinha para tirar */
