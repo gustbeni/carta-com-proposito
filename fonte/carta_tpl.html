@@ -362,6 +362,10 @@ const NATAL_VENDA = !PREVIA_DONO && Date.now() < Date.parse('2026-12-27T03:00:00
    Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha ao meio-dia de 1º/01 (Brasília). Cartas de Ano Novo já pagas continuam abrindo. */
 const PRICE_ANO = 25.99, VIT_ANO = 3.99, AUDIO_ANO = 3.99, ESA_PREMIUM = 2.99;
 const ANO_VENDA = PREVIA_DONO || (!NATAL_VENDA && Date.now() < Date.parse('2027-01-01T15:00:00Z'));
+/* 29/12 (pedido do dono): enquanto a versão Ano Novo está à venda, a Premium fica sem a abertura de cinema (volta sozinha depois).
+   Carta feita assim leva nc = 1 e segue sem cinema; as Premium pagas antes, com cinema, continuam com ele */
+const CINE_VENDA = !ANO_VENDA;
+const semCinema = src => src.legado || (src.code && editavel()) ? !!src.semCine : !CINE_VENDA;
 const festa = p => p === 'natal' || p === 'ano'; /* Natalina e Carta de Ano Novo funcionam igual (7 fotos, desejo, oração, página própria) */
 const FESTA_VENDA = NATAL_VENDA ? 'natal' : ANO_VENDA ? 'ano' : '';
 const EST_K = ANO_VENDA ? 'esa' : 'est'; /* a estética que está à venda agora */
@@ -762,7 +766,7 @@ const FAQ = [
   ['Posso ver antes de pagar?', 'Pode. Você monta a carta inteira e vê a prévia exatamente como a pessoa vai receber. Só paga se gostar.'],
   ['Posso mudar a carta depois de pagar?', 'Pode. O link continua o mesmo e as mudanças aparecem na hora.'],
   ['Por quanto tempo o link funciona?', 'Por 7 dias depois do pagamento, na Padrão e na Premium. Antes de pagar, você pode escolher a Carta para sempre: + R$ 3,99 na Padrão e + R$ 2,99 na Premium.'],
-  ['Qual a diferença entre Padrão e Premium?', 'A Premium tem abertura de cinema, 7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e a cabine de fotos. A Padrão tem 4 fotos e fica no ar por 7 dias.'],
+  ['Qual a diferença entre Padrão e Premium?', `A Premium tem ${CINE_VENDA ? 'abertura de cinema, ' : ''}7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e a cabine de fotos. A Padrão tem 4 fotos e fica no ar por 7 dias.`],
   ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos (+ R$ 2,99), álbum de ouro (+ R$ 2,99), mensagem com a sua voz (+ R$ 3,99) e carta vitalícia (+ R$ 3,99).'],
   ['E se eu me arrepender?', 'Você tem 7 dias para pedir o reembolso, como garante o Código de Defesa do Consumidor.'],
   ['Qual Bíblia vocês usam?', 'A Bíblia Livre (BLIVRE), uma tradução em português do Brasil baseada em Almeida, de uso livre com os devidos créditos.']
@@ -1747,7 +1751,7 @@ function resolveLetter(src) {
     date: validDate(src.date) ? src.date : '', stats: validDate(src.date) ? calcStats(src.date) : null,
     music: src.music || 'instrumental', musicLink: src.musicLink || '', ml: mlDe(src), mt: src.music === 'link' ? (src.musicNome || '').trim().slice(0, 120) : '',
     theme: src.theme === 'ano' ? 'rosa' : src.theme || (src.legado ? REC[r].theme : temaPadrao(r)), envAno: src.theme === 'ano' && !festa(src.plano), ask: occ.ask || null,
-    premium: src.plano === 'premium', album: temRec(src, 'album'), cine: temRec(src, 'cine'), maisFotos: temRec(src, 'fotos'), pol: polIdx(src), vitalicia: temRec(src, 'vit'),
+    premium: src.plano === 'premium', album: temRec(src, 'album'), cine: temRec(src, 'cine') && !(src.plano === 'premium' && semCinema(src)), maisFotos: temRec(src, 'fotos'), pol: polIdx(src), vitalicia: temRec(src, 'vit'),
     grandes: src.plano !== 'premium' && temRec(src, 'grandes'), cabine: temRec(src, 'cabine'),
     film: src.plano === 'premium' ? filmeFotos(src.photos || []) : temRec(src, 'filme') ? filmePadrao(src) : [],
     initial: (src.from || '').trim() ? from.charAt(0).toUpperCase() : '',
@@ -1781,6 +1785,7 @@ function mlDe(src) { if (src.music !== 'link') return ''; const inf = lerMusica(
 function cartaParaServidor(fotos) {
   const L = resolveLetter(S);
   const P = { x: 2, r: L.r, oc: L.occ.id, p: L.to, d: L.from, v: L.verses.map(v => v.id), m: L.message, mot: L.reasons, th: L.envAno ? 'ano' : L.theme };
+  if (L.premium) { if (!L.cine) P.nc = 1; S.semCine = !L.cine; save(); }
   if (L.prayer) P.ora = L.prayer;
   if (L.date) P.dt = L.date;
   if (L.music === 'instrumental') P.mu = 1; else if (L.ml) { P.ml = L.ml; if (L.mt) P.mt = L.mt; }
@@ -1808,7 +1813,7 @@ function cartaDoServidor(P) {
     reasons: (Array.isArray(P.mot) ? P.mot : []).map(x => txt(x, 120)).filter(Boolean).slice(0, 20),
     photos: [fu[0] || null, fu[1] || null, fu[2] || null, nuvem(P.ffu), fu[3] || null, fu[4] || null, fu[5] || null].concat(mf, Array(7).fill(null)).slice(0, 14).concat(fu[6] || null, cb.concat(Array(4).fill(null)).slice(0, 4), nuvem(P.cf)),
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
-    plano: premium ? 'premium' : 'padrao', extras, legado: true,
+    plano: premium ? 'premium' : 'padrao', extras, legado: true, semCine: P.nc === 1,
     music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1,
     chY: P.cp, au: audioOk(P.au) ? P.au : '', auSo: !!P.sa
   };
@@ -3671,7 +3676,7 @@ const VIEWS = {
       <h1 class="h1" tabindex="-1">Você não quer ver a sua carta na versão <em>Premium</em>?</h1>
       <p class="sub">Tudo o que já tem na sua carta, e mais:</p>
       <ul class="prem-lista">
-        ${item('Abertura de cinema', 'A carta começa como um filme, com os nomes de vocês.')}
+        ${semCinema(S) ? '' : item('Abertura de cinema', 'A carta começa como um filme, com os nomes de vocês.')}
         ${item('Mais 3 fotos, num álbum de ouro', 'As 6 fotos aparecem grandes num álbum de ouro que abre e vira as páginas com luz e faíscas.')}
         ${item('Mini filme do casal', 'Mais 7 fotos viram um filminho com transições, frases românticas, música e uma tela final especial.')}
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
@@ -4250,7 +4255,7 @@ function readyView() {
     ${L.natal ? (pago ? `<p class="price-note">Esta ${ft(S.plano).nome} já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido nt-plano${L.ano ? ' ano' : ''}"><span><b>${ft(S.plano).nome} ${ft(S.plano).emo}</b><small>${temRec(S, 'vit') ? 'Para sempre: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span></div>
     <div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong><span class="tag">${ft(S.plano).nome}</span></div>
     <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`) + `<button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>` : `
-    ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? 'Vitalícia, com abertura de cinema e mini filme' : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
+    ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? ((S.extras || []).includes('vit') ? 'Para sempre' : 'Fica no ar por 7 dias') + (semCinema(S) ? ', com álbum de ouro e mini filme' : ', com abertura de cinema e mini filme') : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
     ${pago || prem ? '' : `<div class="adic-res"><span><b>Adicionais</b><small>${extrasValidos(S.plano, S.extras).length ? EXTRAS.filter(e => extrasValidos(S.plano, S.extras).includes(e.id)).map(e => e.t).join(' · ') : 'Nenhum'}</small></span><button class="link" id="mudarAdic">${extrasValidos(S.plano, S.extras).length ? 'Mudar' : 'Adicionar'}</button></div>`}
     ${pago || !FESTA_VENDA ? '' : estCardHTML()}
     ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : ((S.extras || []).includes('vit') ? '<span class="tag">Premium · para sempre</span>' : '<span class="tag">Premium</span>')) : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
@@ -4384,7 +4389,7 @@ function checkoutView() {
   itens.push(L.au ? (L.soVoz ? 'Sua mensagem em áudio' : 'Sua mensagem escrita e em áudio') : 'Sua mensagem', 'Motivos no pote');
   if (L.prayer) itens.push('Uma oração');
   itens.push(L.music === 'link' ? 'A música de vocês' : 'Música de fundo');
-  if (prem) itens.push('Abertura de cinema', 'Álbum de ouro', 'Mini filme do casal', 'Cabine de fotos', (S.extras || []).includes('vit') ? 'Carta para sempre' : 'Fica no ar por 7 dias');
+  if (prem) itens.push(...(L.cine ? ['Abertura de cinema'] : []), 'Álbum de ouro', 'Mini filme do casal', 'Cabine de fotos', (S.extras || []).includes('vit') ? 'Carta para sempre' : 'Fica no ar por 7 dias');
   else {
     if (ex.includes('album')) itens.push('Álbum de ouro');
     if (ex.includes('filme')) itens.push('Mini filme do casal');
@@ -4705,7 +4710,7 @@ function rascunhoDoServidor(P, plano, extras) {
     music: mus ? 'link' : P.mu ? 'instrumental' : 'none', musicLink: mus ? (mus.tipo === 'y' ? 'https://youtu.be/' + mus.id : 'https://open.spotify.com/' + mus.id) : '', musicNome: txt(P.mt, 120),
     theme: THEMES.some(t => t.id === P.th) ? P.th : null,
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
-    chY: chavePosOk(P.cp) ? P.cp : null, au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
+    semCine: P.nc === 1, chY: chavePosOk(P.cp) ? P.cp : null, au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
   };
   if (festa(plano)) { /* 17/12: Carta Natalina: as 7 fotos ficam nas posições 0 a 6 (26/12: Ano Novo também) */
     caminhos.fill(null); fu.slice(0, 7).forEach((u, j) => { caminhos[j] = ok(u); }); caminhos[CH_FOTO] = ok(P.cf);
@@ -5073,7 +5078,7 @@ function premiumDepoisVit(com) {
       <div class="bc-lin"><span>Padrão para sempre${temEx ? ' com adicionais' : ''}</span>${dif <= 0 ? `<s>${brl(com)}</s>` : `<b>${brl(com)}</b>`}</div>
       <div class="bc-lin prem"><span>Premium com tudo</span><b>${brl(prem)}</b></div>
       <p class="bc-eco">${dif > 0 ? `Só ${brl(dif)} a mais` : `Você economiza ${brl(-dif)}`}</p>
-      <p class="bc-s">A Premium vem com a abertura de cinema, o álbum de ouro, a cabine de fotos, o mini filme e 6 fotos.</p>
+      <p class="bc-s">A Premium vem com ${semCinema(S) ? '' : 'a abertura de cinema, '}o álbum de ouro, a cabine de fotos, o mini filme e 6 fotos.</p>
     </div>
     <button class="btn btn-primary w vit-sim" id="pvSim">${ICON.sparkle}Quero a Premium · ${brl(prem)}</button>
     <button class="btn btn-ghost w vit-nao" id="pvNao">Seguir com a Padrão · ${brl(com)}</button></div>`);
@@ -5592,7 +5597,7 @@ function refreshBar() {
     nx.disabled = !st.ok() || ocupado;
     if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; return; }
     nx.innerHTML = st.id === 'mensagem' && S.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
-    note.textContent = st.id === 'premium' ? 'Com cinema, álbum de ouro, cabine e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
+    note.textContent = st.id === 'premium' ? semCinema(S) ? 'Com álbum de ouro, cabine e mini filme' : 'Com cinema, álbum de ouro, cabine e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;
     if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(audioPreco())}`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; }
