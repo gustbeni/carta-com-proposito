@@ -786,3 +786,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: PUBLICADO: um toque por foto nos fogos e "Enviar para…" sem a página piscar.
 - 29/12: adicionais sem valor no caminho; no "Finalizar presente" a lista completa com valor e caixinha para tirar ou colocar de novo; "para sempre" perguntado antes dessa janela; botão de pagar sempre à vista.
 - 29/12: PUBLICADO: valores dos adicionais só no "Finalizar presente", em todas as cartas.
+- 29/12: anúncio novo "ANO NOVO - CHAVE DO CORACAO" (ads/video/ano_chave.mp4, 36,5 s, voz da Lívia, música escolhida pelo dono) montado na Meta como rascunho na campanha VENDA CARTA 2, mesmo conjunto; falta o ok do dono para publicar.
