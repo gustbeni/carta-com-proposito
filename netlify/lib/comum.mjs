@@ -220,8 +220,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
   await loja().setJSON("c/" + id, reg);
   const depois = async () => {
     try { await avisarMeta(id, reg); } catch (e) { console.error("Meta CAPI", e.message); }
-    try { await avisarDono(id, reg, tok); } catch (e) { console.error("Aviso de venda", e.message); }
-    await emailDono(id, reg);
+    await Promise.all([avisarDono(id, reg, tok).catch(e => console.error("Aviso de venda", e.message)), emailDono(id, reg)]); // 29/12: juntos, um não atrasa o outro
     if (email) await mandarEmail(id, reg);
   };
   console.log("pago-origem", id, reg.origem || "direto", "valor=" + reg.valor, "clique=" + (reg.nav && reg.nav.fbc ? "sim" : "nao"), "anuncio=" + (reg.anuncio || "-")); // 16/12: venda que veio do anúncio do TikTok ou da Meta
@@ -268,7 +267,7 @@ export async function confirmarRenovacao(id, reg) {
     if (topico) {
       const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
       const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
-      await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", body: "Carta renovada para sempre" + (comEsa ? " com a Estética Ano Novo 🎆" : "") + " 💰R$ " + Number(valorPago).toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" }), 5000);
+      await mandarNtfy(topico, q, { body: "Carta renovada para sempre" + (comEsa ? " com a Estética Ano Novo 🎆" : "") + " 💰R$ " + Number(valorPago).toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" });
     }
   } catch (e) { console.error("Aviso de renovação", e.message); }
   return true;
@@ -313,7 +312,7 @@ export async function confirmarVoz(id, reg) {
     if (topico) {
       const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
       const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
-      await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", body: "Voz adicionada na carta 🎙️ 💰R$ " + preco.toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" }), 5000);
+      await mandarNtfy(topico, q, { body: "Voz adicionada na carta 🎙️ 💰R$ " + preco.toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" });
     }
   } catch (e) { console.error("Aviso da voz", e.message); }
   return true;
@@ -326,6 +325,23 @@ export async function cartaoRecusado(id) {
   return !!p && p.status === "rejected";
 }
 
+// 29/12: o ntfy grátis tem limite por endereço de internet, e o do Netlify é dividido com outros sites: às vezes ele recusa (429).
+// Antes o site não conferia a resposta e o aviso sumia calado. Agora confere, tenta até 3 vezes e anota no log ("ntfy ok" / "ntfy recusou 429").
+// Com NTFY_TOKEN (conta do dono no ntfy, opcional) o limite passa a ser o da conta dele, não o do endereço dividido.
+export async function mandarNtfy(topico, q, { body, headers = {} }) {
+  const token = (process.env.NTFY_TOKEN || "").trim(), qual = (String(q.get("click") || "").match(/\/c\/([\w-]+)/) || [])[1] || "";
+  let comToken = !!token;
+  for (let t = 0; t < 3; t++) {
+    if (t) await new Promise(r => setTimeout(r, t * 1500));
+    try {
+      const r = await fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, { method: "POST", headers: comToken ? { ...headers, Authorization: "Bearer " + token } : headers, body, signal: AbortSignal.timeout(4000) });
+      if (r.ok) { console.log("ntfy ok", qual, t ? "tentativa=" + (t + 1) : ""); return true; }
+      console.error("ntfy recusou", r.status, qual);
+      if (comToken && (r.status === 401 || r.status === 403)) comToken = false; // código errado ou vencido: manda sem ele
+    } catch (e) { console.error("ntfy sem resposta", e.name, qual); }
+  }
+  return false;
+}
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
@@ -342,13 +358,12 @@ async function avisarDono(id, reg, tok) {
   const nAd = extrasDe(reg.extras, reg.plano).length;
   const tipo = premium ? "PREMIUM" : nAd ? "PADRÃO + ADICIONAL" : "PADRÃO";
   const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
-  await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
-    method: "POST",
+  await mandarNtfy(topico, q, {
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
     // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
     body: `${reg.plano === "ano" ? "🎆 Ano Novo" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}${reg.anuncio ? "\n📣 anúncio: " + reg.anuncio : ""}\nToque para ver 👀`,
-  }), 5000);
+  });
 }
 
 // ===== Aviso de Pix não pago pelo WhatsApp (o dono manda na mão) =====
@@ -394,11 +409,10 @@ async function avisarZap(id, reg, topico) {
   const hm = t => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
   const hora = hm(reg.criado || Date.now()), vale = hm((reg.criado || Date.now()) + 7 * 60e3);
   const q = new URLSearchParams({ title: "Pix não pago ⏳", tags: "hourglass", click: link });
-  await prazo(fetch("https://ntfy.sh/" + encodeURIComponent(topico) + "?" + q, {
-    method: "POST",
+  await mandarNtfy(topico, q, {
     headers: { Actions: "view, Mandar WhatsApp, " + link },
     body: `Carta ${reg.plano === "ano" ? "de Ano Novo" : reg.plano === "natal" ? "Natalina" : premium ? "Premium" : "Padrão"} · R$ ${valor} · Pix gerado às ${hora} (Brasília) e ainda não pago. Ele vale até ${vale}.\nToque em "Mandar WhatsApp" para lembrar a pessoa.`,
-  }), 5000);
+  });
 }
 
 // E-mail com o link e o QR code para quem comprou. Só manda uma vez (e desiste depois de 3 erros);
