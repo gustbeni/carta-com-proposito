@@ -795,3 +795,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - **29/12 (publicado, ~10h):** caixa trancada nova com bilhetinho e sons, prévia "Ver minha carta assim" na renovação, Estética Ano Novo a 2,99 na renovação e a 3,99 na Padrão.
 - **29/12:** anúncio novo "Caixa trancada" (30 s, voz Celina, versão final do dono: `ads/video/ano_trancada_dono.mp4`; a primeira, `ano_trancada.mp4`, saiu do ar a pedido dele): campanha VENDA CARTA 2 - ANO NOVO - CAIXA TRANCADA, R$ 35/dia.
 - **29/12 (pedido do dono):** os 5 anúncios de Ano Novo passam a terminar em 02/01 às 17h (MS); no site, Carta de Ano Novo, Estética Ano Novo e renovação com ela também à venda até lá (antes, 01/01 11h de MS).
+- **29/12 (publicado, ~10h40):** Ano Novo à venda até 02/01 às 17h (MS). O anúncio Caixa trancada para em 31/12 às 23h (MS), na virada de Brasília: depois disso o site não oferece mais trancar.
