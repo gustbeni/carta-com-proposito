@@ -873,7 +873,7 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 .lt[data-mode="full"] .lsec.wait{display:none}
 .lt[data-mode="full"] .lsec.pre{opacity:0}
 .lt[data-mode="full"] .lsec.in{animation:stepIn 1.1s var(--ease) both}
-@keyframes stepIn{0%{opacity:0;transform:translateY(30px) scale(.98);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes stepIn{0%{opacity:0;transform:translateY(30px) scale(.98)}100%{opacity:1;transform:none}}
 .lt[data-mode="full"] .lsec.in::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,rgba(255,226,150,0),rgba(255,226,150,.16),rgba(255,226,150,0));transform:translateX(-110%) skewX(-12deg);animation:sweep 1.8s .35s var(--ease) forwards;pointer-events:none}
 @keyframes sweep{to{transform:translateX(260%) skewX(-12deg)}}
 .lt[data-mode="full"] .lsec.in .pol{animation:polIn 1s var(--ease) both,polSway 5.2s ease-in-out 1s infinite}
@@ -926,6 +926,9 @@ button.ph:hover .ph-drop{border-color:#C9963A;background:#F9EDD6}
 .pill[aria-pressed="true"] .eq i:nth-child(2){animation-delay:-.35s}
 .pill[aria-pressed="true"] .eq i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
+/* 29/12: as barrinhas do botão Música mudavam de altura (refazia a tela inteira 60 vezes por segundo, na carta toda); agora só esticam */
+.pill[aria-pressed="true"] .eq i,.pill[aria-pressed="true"] .eq i:nth-child(n){height:100%;transform-origin:50% 100%;will-change:transform;animation-name:eqLeve}
+@keyframes eqLeve{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .vw-bottom{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:22px var(--gut-r) calc(14px + env(safe-area-inset-bottom,0px)) var(--gut);background:linear-gradient(to top,rgba(26,5,20,.96) 62%,rgba(26,5,20,0));transition:opacity .5s,transform .5s var(--ease)}
 .vw-bottom.wait{opacity:0;transform:translateY(20px);pointer-events:none}
 .vw-bottom-in{display:flex;gap:10px;width:100%;max-width:480px}
@@ -3457,6 +3460,25 @@ html body .nt .env-seal.fogo{animation:selFogo 1.7s ease-out both}
 .rc .fh{bottom:30%}
 html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.rc-eng,.rc-pend,.rc-dia,.rc-est,.rc-brilho,.rc-s{animation:none!important}.rc .rc-cor,.rc .l-big{opacity:1;transform:none}}
+
+/* 29/12 (pedido do dono: prévia mais leve e fluida, principalmente o relógio do "Juntos desde"): peças soltas (ver peca() no código).
+   Só posição, giro e transparência se mexem; sombras ficam em desenho parado dentro da peça que anda */
+.pc{position:absolute;left:0;top:0;overflow:visible;display:block}
+.rc-eng,.rc-pend,.rc-pont,.rc-brilho{transform-box:border-box;will-change:transform}
+.rc .rc-eng{opacity:.85;transform-origin:50% 50%}
+.rc .rc-pend{left:43%;top:59.542%;width:14%;height:35.115%;transform-origin:50% 0}
+.rc .rc-pont{transform-origin:50% 50%}
+.rc .rc-s{animation:spin 6s linear infinite}
+.rc .rc-brilho{transform-origin:50% 50%}
+.rc-joia{will-change:opacity;animation:rcJoia 3s ease-in-out infinite}.rc-joia.b{animation-delay:-1.5s}
+@keyframes rcJoia{50%{opacity:.5}}
+.rc .rc-meio .rc-cor{position:relative;left:auto;top:auto;translate:none;width:100%;height:auto;aspect-ratio:100/92;filter:none;will-change:transform}
+.rc .rc-cor > svg:first-child{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 14px rgba(200,220,255,.75))}
+.fh{will-change:transform,opacity;-webkit-mask:none;mask:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF9DBA' d='M12 21.2s-8.6-5.3-8.6-11.3A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.6 3.3c0 6-8.6 11.3-8.6 11.3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fh:nth-child(even){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F3D58A' d='M12 21.2s-8.6-5.3-8.6-11.3A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.6 3.3c0 6-8.6 11.3-8.6 11.3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.r-ic{position:relative}.r-ic svg{position:absolute;inset:0}.r-ic .pc{inset:auto}
+.r-ic .st,.ck-m,.ck-h{transform-box:border-box;transform-origin:50% 50%;will-change:transform}
+.hg .sand{animation:none}
 .anj-sec{text-align:center}
 .anj-in{width:100%;max-width:440px;margin:0 auto} /* 27/12 (pedido do dono): mesmo tamanho do "Juntos desde" da carta Padrão; não diminui para caber, a tela rola como na carta do site */
 .anj-sec .heart-count{width:min(80vw,300px)}
@@ -3510,6 +3532,19 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
 /* leve: o filete de luz passa e descansa (o celular só redesenha a letra enquanto ele passa) */
 @keyframes goldShine{0%{background-position:0% 0}30%,100%{background-position:-200% 0}}
 .l-label,.l-verse cite,.cv-kicker,.eyebrow{text-shadow:0 0 10px rgba(255,205,110,.55)}
+/* 29/12 (pedido do dono: mais leve e fluido): cada taça vira três desenhos: o de trás, o champanhe (só ele se redesenha) e o cristal (parado); os brilhos são peças soltas */
+.ant-cx{position:absolute;inset:0;display:block;transform-origin:50% 92%;animation:antDanca 3.2s ease-in-out infinite;rotate:var(--inc,0deg);transition:rotate .35s ease,scale .25s ease;will-change:transform}
+.ant-taca.d .ant-cx{animation-name:antDancaD}.ant.brinda .ant-cx{animation-play-state:paused}.ant-taca:active .ant-cx{scale:1.06}
+.ant-taca .ant-cx svg{position:absolute;inset:0;animation:none;rotate:none;scale:none;transition:none;will-change:auto}
+.ant-taca .ant-cx .ant-vivo{will-change:transform}
+.ant-taca .ant-cx .ant-br{inset:auto;opacity:0;will-change:transform,opacity;animation:antCint 2.8s ease-in-out var(--dl,0s) infinite}
+.ant.brinda .ant-taca .ant-br{animation:antCint .9s ease-out .3s}
+html.parado .ant-taca .ant-br{animation:none}
+@media (prefers-reduced-motion:reduce){.ant-cx,.ant-taca .ant-cx .ant-br{animation:none!important}}
+/* brilho das letras: passa duas vezes e descansa. A cruz da oração pulsa só na luz (antes refazia o desfoque a cada quadro) */
+.an-tit .gold-t.shine,.fc-t.gold-t,.nt-assina.gold-t,.rl-tit .gold-t,.aor-ok,.aor-sec .an-tit .gold-t.shine{animation-iteration-count:2}
+.aor-cruz{animation-name:aorCruzL;will-change:transform,opacity}
+@keyframes aorCruzL{0%,100%{opacity:.88;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
 </style>
 
 
@@ -4288,7 +4323,7 @@ const Trilha = (() => {
             playerVars: { autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1, controls: 0, loop: 1, playlist: id },
             events: {
               onReady: () => { pronto = true; if (quer) tocar(); },
-              onStateChange: e => { tocando = e.data === 1; pinta(tocando); }
+              onStateChange: e => { if (e.data === 3 && tocando) return; /* 29/12: internet oscilou: o YouTube volta sozinho, a carta não mexe na música */ tocando = e.data === 1; pinta(tocando); }
             } });
           const f = dock.querySelector('iframe'); if (f) f.setAttribute('allow', 'autoplay; encrypted-media');
         } catch (e) {}
@@ -4405,8 +4440,8 @@ Trilha.montar();
       const fmtN = n => n.toLocaleString('pt-BR'), pad = n => String(n).padStart(2, '0');
       const tk = sec.querySelector('[data-tick]'), d0 = tk ? new Date(tk.dataset.tick + 'T00:00:00') : null;
       const tique = () => { if (!tk || !d0 || isNaN(d0)) return; const ms = (Date.now() - d0) % 864e5; tk.textContent = `${pad(Math.floor(ms / 36e5))}h ${pad(Math.floor(ms / 6e4) % 60)}m ${pad(Math.floor(ms / 1e3) % 60)}s`; };
-      const subir = () => sec.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = 2200;
-        const st = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+      const subir = () => sec.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count; if (!to) return; const t0 = performance.now(), dur = 2200; let ult = 0;
+        const st = now => { if (now - ult < 38 && now - t0 < dur) { requestAnimationFrame(st); return; } ult = now; const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmtN(Math.round(to * e)); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
       const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let iv = 0, foi = false;
       const comecar = () => {
@@ -5218,6 +5253,13 @@ const Som = (() => {
     ceu.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); soltar(); } });
   }
   /* ---------- taça das promessas ---------- */
+  /* 29/12: separa cada taça em camadas (ver .ant-cx no estilo) */
+  document.querySelectorAll('.ant-taca').forEach(t => { const a = t.querySelector('svg'), g = a && a.querySelector('.ant-mar') && a.querySelector('.ant-mar').parentNode; if (!g) return;
+    const cx = document.createElement('span'), novo = c => { const x = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); x.setAttribute('viewBox', '0 0 220 330'); x.setAttribute('aria-hidden', 'true'); x.setAttribute('class', c); return x; };
+    cx.className = 'ant-cx'; a.before(cx); const vivo = novo('ant-vivo'), frente = novo('ant-vidro'); let dep = g.nextSibling; vivo.appendChild(g);
+    while (dep) { const n = dep.nextSibling; frente.appendChild(dep); dep = n; } cx.append(a, vivo, frente);
+    const ct = frente.querySelector('.ant-cint'); if (ct) { [[84, 72, 9, 0], [140.4, 109.4, 7, .9], [111.6, 13.6, 8, 1.6], [147.2, 295.2, 6, 2.2]].forEach(([x, y, r, d], i) => { const pt = ct.children[i]; if (!pt) return; const b = novo('ant-br'); b.setAttribute('viewBox', `${x - r} ${y - r} ${2 * r} ${2 * r}`);
+      b.style.cssText = `left:${(x - r) / 2.2}%;top:${(y - r) / 3.3}%;width:${2 * r / 2.2}%;height:${2 * r / 3.3}%;--dl:${t.classList.contains('d') ? d - 1.3 : d}s`; b.innerHTML = `<path d="${pt.getAttribute('d')}" fill="${pt.getAttribute('fill')}"/>`; cx.appendChild(b); }); ct.remove(); } });
   const taca = $('antTaca');
   if (taca) {
     let bh = ''; for (let i = 0; i < 16; i++) { const z = R(3, 8); bh += `<i style="left:${(i % 2 ? R(70, 80) : R(20, 30)).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;--d:${R(2.2, 4).toFixed(2)}s;--dl:-${R(0, 4).toFixed(2)}s;--x:${R(-6, 6).toFixed(0)}px"></i>`; }
