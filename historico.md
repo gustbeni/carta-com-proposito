@@ -785,3 +785,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: fotos com fogos (Carta e Estética Ano Novo): cada toque revela uma foto (antes, depois do 1º toque, as outras subiam sozinhas); o aviso "Toque" vai para o lugar da próxima. No "Enviar para…" da prévia, a janela Finalizar abre por cima da prévia, sem a página de trás piscar como se carregasse de novo. Guardado sem publicar.
 - 29/12: PUBLICADO: um toque por foto nos fogos e "Enviar para…" sem a página piscar.
 - 29/12: adicionais sem valor no caminho; no "Finalizar presente" a lista completa com valor e caixinha para tirar ou colocar de novo; "para sempre" perguntado antes dessa janela; botão de pagar sempre à vista.
+- 29/12: PUBLICADO: valores dos adicionais só no "Finalizar presente", em todas as cartas.
