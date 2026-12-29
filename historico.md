@@ -783,3 +783,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: Premium sem a abertura de cinema enquanto a versão Ano Novo está à venda (volta sozinha em 01/01); quem já pagou com cinema continua com ele. Carta pronta da Premium dizia "Vitalícia": agora diz 7 dias ou para sempre, conforme o escolhido. Guardado sem publicar.
 - 29/12: PUBLICADO: Premium sem a abertura de cinema enquanto o Ano Novo está à venda; na Premium com Estética Ano Novo os textos dizem "Retrospectiva 2026" no lugar de mini filme.
 - 29/12: fotos com fogos (Carta e Estética Ano Novo): cada toque revela uma foto (antes, depois do 1º toque, as outras subiam sozinhas); o aviso "Toque" vai para o lugar da próxima. No "Enviar para…" da prévia, a janela Finalizar abre por cima da prévia, sem a página de trás piscar como se carregasse de novo. Guardado sem publicar.
+- 29/12: PUBLICADO: um toque por foto nos fogos e "Enviar para…" sem a página piscar.
