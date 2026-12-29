@@ -769,3 +769,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: Chave do coração: nova abertura paga (2,99; 1,99 na Premium) em qualquer carta, no passo da cor, com "Novidade", exemplo e foto que se arrasta dentro do coração; valor só no Finalizar presente, com caixinha para tirar. Guardado sem publicar.
 - 29/12: prévias abrem com a Chave do coração; cor "Ano Novo" no lugar da azul (troca só o envelope); cidade à noite no fundo do site e das cartas; coração do quadro da Chave batendo em neon dourado. Guardado sem publicar.
 - 29/12: novidades mais leves: preparo da Chave do coração em pedacinhos (sem travar ao abrir), batida mais fluida em celular fraco, cidade, foto de exemplo e brilho do neon em imagens menores, neon parado fora da tela. Guardado sem publicar.
+- 29/12: PUBLICADO: Chave do coração (2,99; 1,99 na Premium), prévias com ela, envelope de Ano Novo nas cores, cidade no fundo e tudo mais leve.
