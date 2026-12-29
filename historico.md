@@ -792,3 +792,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - **29/12 (guardado, sem publicar):** na renovação da carta vencida, "Ver minha carta assim" mostra a própria carta da pessoa com a estética (`/api/renovar?previa=1`: sem voz, sem a música dela e só com o começo da mensagem) e um botão que já gera o Pix com o adicional. Funil: `renovar-esa-ver`, `renovar-esa-previa-quis`.
 - **29/12 (guardado, sem publicar):** Estética Ano Novo na renovação da Padrão baixou de 4,99 para 2,99 (`ESA_RENOVA`; total 12,96). 
 - **29/12 (guardado, sem publicar):** Estética Ano Novo na compra da Padrão: 3,99 (era 4,99); Premium segue 2,99.
+- **29/12 (publicado, ~10h):** caixa trancada nova com bilhetinho e sons, prévia "Ver minha carta assim" na renovação, Estética Ano Novo a 2,99 na renovação e a 3,99 na Padrão.
