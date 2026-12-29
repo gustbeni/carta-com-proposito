@@ -3770,7 +3770,7 @@ html.fixo .nt-ov,html.fixo .an-prom,html.fixo .anf-zoom{position:absolute;inset:
   <section class="nt-sec anf-sec">
     <p class="cv-kicker">Nossos momentos de 2026</p>
     <h3 class="an-tit"><span class="gold-t shine">Cada fogo guarda uma lembrança</span></h3>
-    <p class="nt-sub">Toque no céu para soltar os fogos.</p>
+    <p class="nt-sub">Cada toque no céu revela uma foto.</p>
     <div class="anf-ceu" id="anfCeu" role="button" tabindex="0" aria-label="Soltar um fogo de artifício">
       <div class="anf-estrelas" id="anfEst" aria-hidden="true"></div>
       <i class="anf-lua" aria-hidden="true"></i>
@@ -5148,7 +5148,7 @@ const Som = (() => {
       : [[.28, .12, -7], [.72, .25, 6], [.28, .38, 5], [.72, .51, -5], [.28, .64, -4], [.72, .76, 6], [.3, .885, -3]].slice(0, tot);
     const w = tot === 1 ? 'min(275px,75%)' : tot === 2 ? 'min(209px,55%)' : tot <= 4 ? 'min(182px,42%)' : 'min(132px,35%)';
     $('anfConta').textContent = `0 de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`;
-    let n = 0, ocupado = false;
+    let n = 0, lancadas = 0; /* n = fotos já reveladas; lancadas = fogos que já subiram */
     const zb = document.createElement('div'); zb.className = 'anf-zoom'; zb.setAttribute('role', 'dialog'); zb.setAttribute('aria-modal', 'true');
     zb.innerHTML = '<button type="button" aria-label="Fechar a foto">×</button><img alt=""><p></p>'; document.body.appendChild(zb);
     const fecha = () => zb.classList.remove('on');
@@ -5161,7 +5161,7 @@ const Som = (() => {
     const els = FOT.map((ft, i) => { const f = document.createElement('div'); f.className = 'anf-foto'; f.style.cssText = `--r:${tot === 1 ? -1.5 : ROT[i]}deg;--w:${w};--bd:-${(i * .24).toFixed(2)}s`;
       f.innerHTML = `<div class="anf-in"><i class="anf-fita" aria-hidden="true"></i><span class="anf-img"><img src="${ft.u}" alt=""></span><span class="anf-leg"></span><i class="anf-luz" aria-hidden="true"></i></div>`; f.querySelector('.anf-leg').textContent = ft.c || '';
       { const im = f.querySelector('.anf-img img'), ok = () => f.classList.add('carregou'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); } }
-      f.addEventListener('click', e => { e.stopPropagation(); if (f.classList.contains('on')) zoom(i); }); ceu.appendChild(f); return f; });
+      f.addEventListener('click', e => { if (n < tot) return; /* faltam fotos: o toque solta o próximo fogo */ e.stopPropagation(); if (f.classList.contains('on')) zoom(i); }); ceu.appendChild(f); return f; });
     const POS = [];
     const arrumar = () => {
       const W = ceu.clientWidth; if (!W) return;
@@ -5185,16 +5185,24 @@ const Som = (() => {
     const CORES = [['#FFF2C2', '#F4C95D'], ['#FFFFFF', '#D6E4FF'], ['#FFD6E6', '#FF7FAE'], ['#D8F6FF', '#6FC7FF'], ['#E9D8FF', '#B48CFF'], ['#FFE1B0', '#FF9E3D']];
     const soltar = ev => {
       if (n >= tot) { /* depois de todas, cada toque ainda solta um fogo bonito */ const r = ceu.getBoundingClientRect(); Fogos.soltar((ev && ev.clientX) || r.left + r.width / 2, r.bottom - 50, r.left + R(.2, .8) * r.width, r.top + R(.12, .45) * r.height); vib(10); return; }
-      if (ocupado) return; ocupado = true; $('anfToque').style.opacity = 0;
-      arrumar(); const r = ceu.getBoundingClientRect(), i = n, x = r.left + POS[i].x, y = r.top + POS[i].y;
+      if (lancadas >= tot || lancadas - n >= 3) return; /* no máximo 3 fogos subindo juntos (leve) */
+      const tq = $('anfToque'); tq.style.opacity = 0;
+      if (!lancadas) arrumar();
+      const r = ceu.getBoundingClientRect(), i = lancadas++, x = r.left + POS[i].x, y = r.top + POS[i].y;
       const x0 = ev && ev.clientX ? Math.min(r.right - 20, Math.max(r.left + 20, ev.clientX)) : x;
       vib(12);
-      Fogos.soltar(x0, r.bottom - 40, x, y, () => {
+      Fogos.soltar(x0, Math.min(r.bottom - 40, innerHeight + 10), x, y, () => {
         const f = els[i];
         requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('on')));
-        n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; ocupado = false; vib([10, 30, 20]);
-        /* 26/12 noite (pedido do dono): um toque só basta: depois do primeiro, as fotos sobem sozinhas, uma por uma */
-        if (n < tot) setTimeout(() => { if (!ocupado && n < tot) soltar(); }, 700);
+        n++; $('anfConta').textContent = `${n} de ${tot} ${tot > 1 ? 'fotos' : 'foto'}`; vib([10, 30, 20]);
+        /* 29/12 (pedido do dono): cada toque revela uma foto (antes, depois do 1º toque, as outras subiam sozinhas). O aviso "Toque"
+           vai para o lugar da próxima foto, e a tela desce até ele se estiver escondido */
+        if (n < tot && lancadas === n) setTimeout(() => {
+          if (lancadas !== n || n >= tot) return;
+          const q = POS[n], c = ceu.getBoundingClientRect(), falta = c.top + q.top + q.h - (innerHeight - (/com-barra|trecho/.test(document.documentElement.className) ? 115 : 40));
+          if (falta > 0) scrollBy({ top: falta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          tq.textContent = '✨ Toque'; tq.style.left = q.x.toFixed(0) + 'px'; tq.style.top = (q.y - 20).toFixed(0) + 'px'; tq.style.opacity = 1;
+        }, 650);
         if (n === tot) {
           setTimeout(() => { const r2 = ceu.getBoundingClientRect(); [.25, .5, .75].forEach((k, j) => setTimeout(() => Fogos.soltar(r2.left + k * r2.width, r2.bottom - 30, r2.left + k * r2.width, r2.top + R(.1, .3) * r2.height, null, null, j === 1 ? 'salgueiro' : 'peonia', 150), j * 260)); }, 600);
           window.ntFeito && ntFeito('fogos');

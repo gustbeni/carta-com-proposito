@@ -3346,7 +3346,7 @@ function openViewer(L, opt = {}) {
   $('#vwClose').addEventListener('click', () => { closeViewer(); if (opt.onClose) opt.onClose(); });
   /* prévia de quem está montando: "Voltar a editar" no fim da carta */
   v.querySelectorAll('[data-editar]').forEach(b => b.addEventListener('click', () => { closeViewer(); if (opt.onEdit) opt.onEdit(); else if (opt.onClose) opt.onClose(); }));
-  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { closeViewer(); opt.onBuy && opt.onBuy(); });
+  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => comprarDaPrevia(buy, opt));
   const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { closeViewer(); opt.onEdit && opt.onEdit(); });
   const create = $('#vwCreate'); if (create) create.addEventListener('click', () => { closeViewer(); opt.onCreate && opt.onCreate(); });
   setTimeout(() => { const s = cover.querySelector('.env-seal'); if (s) s.focus({ preventScroll: true }); }, 50);
@@ -3377,12 +3377,20 @@ function abrirNatal(L, opt = {}) {
   window.addEventListener('message', aoAbrir);
   viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; window.__anoL = null; window.__anoNumEx = ''; window.__chaveEx = null; };
   const c = $('#vwClose'); if (c) c.addEventListener('click', () => { closeViewer(); if (opt.onClose) opt.onClose(); });
-  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { closeViewer(); opt.onBuy && opt.onBuy(); });
+  const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => comprarDaPrevia(buy, opt));
   const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { closeViewer(); opt.onEdit && opt.onEdit(); });
   const create = $('#vwCreate'); if (create) create.addEventListener('click', () => { closeViewer(); opt.onCreate && opt.onCreate(); });
   setTimeout(() => { try { fr.focus(); } catch (e) {} }, 300);
 }
+/* 29/12 (pedido do dono): no "Enviar para…", a janela de pagamento abre por cima da prévia e a prévia só sai depois, escondida atrás dela
+   (antes a prévia fechava, a página de trás aparecia refazendo a entrada, como se carregasse de novo, e só então a janela abria) */
+function comprarDaPrevia(b, opt) {
+  if (b.disabled) return;
+  if (!opt.porCima || !opt.porCima()) { closeViewer(); if (opt.onBuy) opt.onBuy(); return; }
+  b.disabled = true; opt.onBuy(); setTimeout(closeViewer, 350);
+}
 function closeViewer(silent) {
+  $('#screen').classList.remove('enter', 'enter-back'); /* a entrada da página ficou pausada atrás da prévia; sem isto ela tocava ao fechar */
   const v = $('#viewer');
   if (viewerCleanup) { viewerCleanup(); viewerCleanup = null; }
   if (musicOff) { musicOff(); musicOff = null; }
@@ -4914,7 +4922,7 @@ const ZAP_AJUDA = '5567991188014';
 const ajudaLinha = (txt, msg = 'Oi! Estou finalizando minha carta e preciso de ajuda.') => `<p class="ajuda-linha">${txt} Chame no <a href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener" data-ajuda="insta">Instagram</a> ou no <a href="https://wa.me/${ZAP_AJUDA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ajuda="zap">WhatsApp</a></p>`;
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ajuda]'); if (a) etapa('ajuda-' + a.dataset.ajuda); });
 function emailSheet() {
-  aquecerPagamento(); preSubirFotos();
+  aquecerPagamento(); setTimeout(preSubirFotos, 600); /* depois que a janela já abriu, para ela entrar lisa */
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
   let valor = comRisco(precoFinal(S.plano, S.extras)); const prem = S.plano === 'premium' && !editavel();
@@ -5350,12 +5358,13 @@ function openExample(plano) {
   openViewer(L, { mode: 'example', onCreate: () => { if (S.step === 0 && S.view === 'step') { const b = $('.opt'); if (b) b.focus(); } } });
 }
 /* 14/12 (pedido do dono): sem a tela de pagamento (checkoutView). Quem toca em enviar fica na carta pronta e já abre o "Finalizar presente" */
-function irPagar() { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } etapa('tela-de-pagamento'); setTimeout(() => pay(), 250); }
+function irPagar(jaAbre) { if (S.view !== 'ready') { S.view = 'ready'; save(); render(jaAbre ? undefined : 'fwd'); } etapa('tela-de-pagamento'); if (jaAbre) pay(); else setTimeout(() => pay(), 250); }
 function openPreview(withBuy) {
   etapa('previa-da-propria-carta');
   const L = resolveLetter(S);
   openViewer(L, { mode: 'preview', buy: withBuy, buyLabel: editavel() ? 'Salvar as mudanças' : '',
-    onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } irPagar(); },
+    onBuy: () => { if (editavel()) { if (S.view !== 'ready') { S.view = 'ready'; save(); render('fwd'); } return salvarMudancas(); } irPagar(true); },
+    porCima: () => !editavel(),
     onEdit: () => { if (S.view === 'ready') openEditSheet(); } });
 }
 
