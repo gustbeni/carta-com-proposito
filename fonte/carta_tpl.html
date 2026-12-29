@@ -38,8 +38,14 @@
 <meta property="og:url" content="https://cartacomproposito.com.br/">
 <link rel="canonical" href="https://cartacomproposito.com.br/">
 <meta property="og:description" content="Uma carta de amor com a Palavra de Deus: versículos, fotos, o pote dos motivos e uma oração.">
+<!-- 29/12 (pedido do dono: rastrear tudo): o clique no anúncio (fbclid) e um código sorteado deste aparelho ficam guardados, porque o iPhone apaga o cookie do clique (_fbc) em 24 h; se ele sumiu, volta antes do Pixel ligar -->
+<script>(function(){var R=window.RASTRO={};try{var L=localStorage,q=new URLSearchParams(location.search),f=q.get('fbclid'),g=JSON.parse(L.getItem('cp_clique')||'null'),A=Date.now();
+if(f&&/^[\w.-]{10,480}$/.test(f)&&(!g||g.c.split('.').slice(3).join('.')!==f)){g={c:'fb.1.'+A+'.'+f,t:A};L.setItem('cp_clique',JSON.stringify(g))}
+if(g&&A-g.t<90*864e5){R.fbc=g.c;if(!f&&!/(^|; )_fbc=/.test(document.cookie))document.cookie='_fbc='+g.c+';path=/;max-age=7776000;SameSite=Lax'+(/(^|\.)cartacomproposito\.com\.br$/.test(location.hostname)?';domain=.cartacomproposito.com.br':'')}
+var v=L.getItem('cp_vid');if(!/^[a-z0-9]{16,40}$/.test(v||'')){v='';var b=crypto.getRandomValues(new Uint8Array(12));for(var i=0;i<12;i++)v+=('0'+b[i].toString(16)).slice(-2);L.setItem('cp_vid',v)}R.vid=v;
+var u=(q.get('utm_content')||q.get('utm_campaign')||'').slice(0,80),a=JSON.parse(L.getItem('cp_anuncio')||'null');if(u){a={n:u,t:A};L.setItem('cp_anuncio',JSON.stringify(a))}else if(f){a=null;L.removeItem('cp_anuncio')}if(a&&A-a.t<7*864e5)R.anuncio=a.n}catch(e){}})();</script>
 <!-- Pixel da Meta -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1595171231774957');fbq('track','PageView');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1595171231774957',RASTRO.vid?{external_id:RASTRO.vid}:{});fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1595171231774957&ev=PageView&noscript=1"></noscript>
 <!-- Pixel do TikTok (14/12): só carrega quando TT_PIXEL tiver o código do pixel (TikTok Ads → Ferramentas → Eventos) -->
 <script>var TT_PIXEL='DCGUNLBC77UE19KMB62G';if(TT_PIXEL){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};ttq.load(TT_PIXEL);ttq.page()}(window,document,"ttq")}</script>
@@ -181,7 +187,7 @@ function copyText(text, ok) {
 const PIXEL_STD = ['ViewContent', 'InitiateCheckout', 'Purchase'];
 /* correspondência avançada: o Pixel embaralha (sha256) e-mail e id antes de mandar ao Meta */
 function identificarPixel(email, id) {
-  try { if (!window.fbq || !email) return; const d = { em: String(email).trim().toLowerCase(), country: 'br' }; if (id) d.external_id = String(id); window.fbq('init', '1595171231774957', d); } catch (e) {}
+  try { if (!window.fbq || !email) return; const d = { em: String(email).trim().toLowerCase(), country: 'br' }; d.external_id = (window.RASTRO || {}).vid || String(id || ''); window.fbq('init', '1595171231774957', d); } catch (e) {}
 }
 function track(name, params, opt) {
   try { if (window.fbq) { if (PIXEL_STD.includes(name)) window.fbq('track', name, params || {}, opt || {}); else window.fbq('trackCustom', name, params || {}); } } catch (e) {}
@@ -4967,7 +4973,7 @@ async function pay(daJanela) {
     track('InitiateCheckout', { currency: 'BRL', value: valor });
     await carregarConfig();
     const querEmail = !!cfg.email && !S.semEmail; /* a carta vai sempre para o e-mail da compra (a caixinha saiu em 10/11) */
-    const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, origem: ORIGEM || undefined, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
+    const j = await api('/pagar', { metodo, volta: VOLTA_TS || undefined, origem: ORIGEM || undefined, rastro: window.RASTRO, plano: S.plano, extras: extrasPedido(), email: S.semEmail ? '' : S.email.trim(), semEmail: !!S.semEmail, enviarEmail: querEmail, whats: metodo === 'pix' && S.semEmail && S.zap ? S.zap : undefined, cpf: cfg.reserva ? cpfDigitado : undefined, carta: cartaParaServidor(fotos) });
     pedido = { id: j.id, chave: j.chave, pago: false, metodo, querEmail, semEmail: !!S.semEmail, plano: S.plano, extras: extrasPedido(), valor }; store.set(PED, pedido);
     if (metodo === 'cartao' && VOLTA) etapa('cartao-volta'); /* 14/12 */
     if (metodo === 'cartao') { const falta = 1800 - (Date.now() - t0); if (falta > 0) await new Promise(r => setTimeout(r, falta)); location.href = j.link; return; }

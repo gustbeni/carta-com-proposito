@@ -192,6 +192,8 @@ async function pagoNoPagBank(id, reg, valorPedido) {
 // Depois de pago, manda o e-mail com o link e o QR code (se a pessoa pediu e se ainda não foi).
 // 13/12: com "fundo" (context.waitUntil do status), responde "pago" na hora e manda Meta, aviso do dono e e-mail depois, em segundo plano
 export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) {
+  // 29/12: a compra não chegou à Meta na hora? tenta de novo (até 47 h: depois disso a Meta não junta mais com o aviso do navegador)
+  if (reg.pago && !reg.metaOk && Date.now() - reg.pagoEm > 60e3 && Date.now() - reg.pagoEm < 47 * 36e5) { const de = avisarMeta(id, reg).catch(e => console.error("Meta CAPI", e.name)); if (fundo) fundo(de); else await de; }
   if (reg.pago) { if (email) { if (fundo) fundo(mandarEmail(id, reg)); else await mandarEmail(id, reg); } return true; }
   const valorPedido = Number(reg.valor) || 17.99; // pedidos antigos foram criados a 17,99
   let aprovado = null;
@@ -222,7 +224,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
     await emailDono(id, reg);
     if (email) await mandarEmail(id, reg);
   };
-  if (reg.origem) console.log("pago-origem", id, reg.origem, "valor=" + reg.valor); // 16/12: venda que veio do anúncio do TikTok ou da Meta
+  console.log("pago-origem", id, reg.origem || "direto", "valor=" + reg.valor, "clique=" + (reg.nav && reg.nav.fbc ? "sim" : "nao"), "anuncio=" + (reg.anuncio || "-")); // 16/12: venda que veio do anúncio do TikTok ou da Meta
   if (reg.volta) console.log("pago-volta", id, "valor=" + reg.valor); // 14/12: venda com o desconto do remarketing (sem dados do comprador)
   if (fundo) fundo(depois()); else await depois();
   return true;
@@ -345,7 +347,7 @@ async function avisarDono(id, reg, tok) {
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
     // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
-    body: `${reg.plano === "ano" ? "🎆 Ano Novo" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}\nToque para ver 👀`,
+    body: `${reg.plano === "ano" ? "🎆 Ano Novo" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}${reg.anuncio ? "\n📣 anúncio: " + reg.anuncio : ""}\nToque para ver 👀`,
   }), 5000);
 }
 
@@ -440,13 +442,23 @@ export async function mandarEmail(id, reg, { forcar = false } = {}) {
 }
 
 // guarda dados do navegador de quem está comprando, para o Meta reconhecer a compra
-export function dadosNavegador(req) {
+// 29/12: "rastro" vem da página (clique no anúncio e código sorteado do aparelho); vale quando o cookie sumiu
+export const nomeAnuncio = r => String((r && r.anuncio) || "").replace(/[^\p{L}\p{N} ._\-+()]/gu, "").trim().slice(0, 80) || undefined;
+const maisNovo = (a, b) => { // clique do cookie ou o guardado: fica o mais recente (o mesmo clique: o do cookie)
+  if (!a || !b) return a || b || undefined;
+  const p = x => String(x).split("."), pa = p(a), pb = p(b);
+  return pa.slice(3).join(".") !== pb.slice(3).join(".") && Number(pb[2]) > Number(pa[2]) ? b : a;
+};
+export function dadosNavegador(req, rastro) {
+  const r = rastro && typeof rastro === "object" ? rastro : {};
   const h = req.headers, ck = {};
   String(h.get("cookie") || "").split(";").forEach(p => { const i = p.indexOf("="); if (i > 0) ck[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
   return {
     ip: h.get("x-nf-client-connection-ip") || (h.get("x-forwarded-for") || "").split(",")[0].trim() || undefined,
     ua: (h.get("user-agent") || "").slice(0, 400) || undefined,
-    fbp: ck._fbp || undefined, fbc: ck._fbc || undefined,
+    fbp: ck._fbp || undefined,
+    fbc: maisNovo(ck._fbc, /^fb\.1\.\d{13}\.[\w.-]{10,480}$/.test(String(r.fbc || "")) ? r.fbc : undefined),
+    vid: /^[a-z0-9]{16,40}$/.test(String(r.vid || "")) ? r.vid : undefined,
   };
 }
 
@@ -458,25 +470,35 @@ export async function avisarMeta(id, reg) {
   if (!token || reg.metaOk) return;
   const pixel = process.env.META_PIXEL_ID || "1595171231774957";
   const n = reg.nav || {};
-  const user_data = { external_id: [sha(id)], country: [sha("br")] };
+  const user_data = { external_id: n.vid ? [sha(n.vid), sha(id)] : [sha(id)], country: [sha("br")] };
   if (reg.email) user_data.em = [sha(reg.email)];
   if (n.ip) user_data.client_ip_address = n.ip;
   if (n.ua) user_data.client_user_agent = n.ua;
   if (n.fbp) user_data.fbp = n.fbp;
   if (n.fbc) user_data.fbc = n.fbc;
   const corpo = { data: [{
-    event_name: "Purchase", event_time: Math.floor(Date.now() / 1000), event_id: "compra_" + id,
+    event_name: "Purchase", event_time: Math.floor((reg.pagoEm || Date.now()) / 1000), event_id: "compra_" + id,
     action_source: "website", event_source_url: (process.env.URL || "https://cartacomproposito.com.br") + "/",
     user_data, custom_data: { currency: "BRL", value: Number(reg.valor) || 17.99, content_name: DESCRICAO },
   }] };
   if (process.env.META_TEST_CODE) corpo.test_event_code = process.env.META_TEST_CODE;
-  const r = await fetch("https://graph.facebook.com/v23.0/" + pixel + "/events?access_token=" + encodeURIComponent(token), {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) { console.error("Meta CAPI", r.status, JSON.stringify(j).slice(0, 400)); return; }
+  // 29/12: até 2 tentativas; se as duas falharem, confirmarPagamento tenta de novo mais tarde (o event_id repetido não conta duas vezes)
+  let ok = false;
+  for (let t = 0; t < 2 && !ok; t++) {
+    if (t) await new Promise(f => setTimeout(f, 1000));
+    try {
+      const r = await fetch("https://graph.facebook.com/v23.0/" + pixel + "/events?access_token=" + encodeURIComponent(token), {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(4000),
+      });
+      ok = r.ok;
+      if (!ok) console.error("Meta CAPI", r.status, (await r.text().catch(() => "")).slice(0, 400));
+    } catch (e) { console.error("Meta CAPI", e.name); }
+  }
+  if (!ok) return;
   reg.metaOk = true;
-  await loja().setJSON("c/" + id, reg);
+  const atual = await loja().get("c/" + id, { type: "json" }).catch(() => null) || reg; // não apaga uma edição feita enquanto a Meta respondia
+  atual.metaOk = true;
+  await loja().setJSON("c/" + id, atual);
 }
 
 // Spotify só toca 30 segundos para quem não está logado. Procuramos a mesma música no YouTube,
