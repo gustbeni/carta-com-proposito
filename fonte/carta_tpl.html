@@ -765,9 +765,9 @@ const FAQ = [
   ['Precisa baixar alguma coisa?', 'Não. A carta abre direto no navegador do celular, sem aplicativo e sem cadastro.'],
   ['Posso ver antes de pagar?', 'Pode. Você monta a carta inteira e vê a prévia exatamente como a pessoa vai receber. Só paga se gostar.'],
   ['Posso mudar a carta depois de pagar?', 'Pode. O link continua o mesmo e as mudanças aparecem na hora.'],
-  ['Por quanto tempo o link funciona?', 'Por 7 dias depois do pagamento, na Padrão e na Premium. Antes de pagar, você pode escolher a Carta para sempre: + R$ 3,99 na Padrão e + R$ 2,99 na Premium.'],
+  ['Por quanto tempo o link funciona?', 'Por 7 dias depois do pagamento, na Padrão e na Premium. Antes de pagar, você pode escolher a Carta para sempre. O valor aparece no final, antes de pagar.'],
   ['Qual a diferença entre Padrão e Premium?', `A Premium tem ${CINE_VENDA ? 'abertura de cinema, ' : ''}7 fotos (6 num álbum de ouro e 1 revelada na câmera), o mini filme do casal com mais 7 fotos e a cabine de fotos. A Padrão tem 4 fotos e fica no ar por 7 dias.`],
-  ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos (+ R$ 2,99), álbum de ouro (+ R$ 2,99), mensagem com a sua voz (+ R$ 3,99) e carta vitalícia (+ R$ 3,99).'],
+  ['Dá para colocar só alguns recursos na Padrão?', 'Sim. Depois de escolher a Padrão, você pode adicionar: cabine de fotos, Chave do coração, mensagem com a sua voz e Carta para sempre. No final, antes de pagar, você vê o valor de cada um e pode tirar o que não quiser.'],
   ['E se eu me arrepender?', 'Você tem 7 dias para pedir o reembolso, como garante o Código de Defesa do Consumidor.'],
   ['Qual Bíblia vocês usam?', 'A Bíblia Livre (BLIVRE), uma tradução em português do Brasil baseada em Almeida, de uso livre com os devidos créditos.']
 ];
@@ -3421,7 +3421,7 @@ const ehTravaNatal = ab => typeof ab === 'string' && (/^\d{4}-12-25T03:00:00(\.0
 const meiaNoiteLocal = ab => { const y = +ab.slice(0, 4), an = ehTravaAno(ab); return Math.max(Date.parse(ab), new Date(y, an ? 0 : 11, an ? 1 : 25, 0, 0, 0).getTime()); };
 const BLANK = { step: 0, view: 'step', recipient: null, occasion: null, to: '', from: '', date: '', captions: ['', '', '', '', '', '', ''], plano: 'padrao', extras: [], verses: [], message: '', reasons: [], prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', musicNome: '', theme: null, email: '', semEmail: false, mailMe: true, pay: 'pix', code: null, au: '', auSo: false, auModo: 'escrever', desejo: '', oraN: 0, oraNPropria: '', travaNatal: false, chY: null };
 const S = loadDraft();
-const ui = { moreVerses: false, acesso: false, editando: false };
+const ui = { moreVerses: false, acesso: false, editando: false, tirados: new Set() };
 const desk = window.matchMedia('(min-width: 1040px)');
 
 function loadDraft() {
@@ -4261,13 +4261,11 @@ function readyView() {
     <button class="ready${L.natal || L.est ? ' nt-ready' : ''}" id="readyOpen" aria-label="Ver a carta como ${esc(L.to)} vai receber">${L.natal || L.est ? natalThumb(L.est ? natalDeEst(L) : L) : `<div class="lt" data-theme="${L.theme}" data-mode="thumb">${coverHTML(L, 'thumb')}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(L.to)} vai receber</span></button>
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${L.natal ? (pago ? `<p class="price-note">Esta ${ft(S.plano).nome} já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido nt-plano${L.ano ? ' ano' : ''}"><span><b>${ft(S.plano).nome} ${ft(S.plano).emo}</b><small>${temRec(S, 'vit') ? 'Para sempre: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span></div>
-    <div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong><span class="tag">${ft(S.plano).nome}</span></div>
-    <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`) + `<button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>` : `
+    <p class="price-note">Pagamento único, no Pix ou no cartão. O valor e os adicionais aparecem na próxima tela, antes de pagar.</p>`) + `<button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>` : `
     ${pago ? `<p class="price-note">Esta carta já está paga (${prem ? 'Premium' : 'Padrão'}). Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido${prem ? ' premium' : ''}"><span><b>Carta ${prem ? 'Premium ✨' : 'Padrão'}</b><small>${prem ? ((S.extras || []).includes('vit') ? 'Para sempre' : 'Fica no ar por 7 dias') + (semCinema(S) ? ', com álbum de ouro e mini filme' : ', com abertura de cinema e mini filme') : temRec(S, 'vit') ? 'Vitalícia: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span><button class="link" id="trocarPlano">${prem ? 'Trocar' : 'Ver a Premium'}</button></div>`}
     ${pago || prem ? '' : `<div class="adic-res"><span><b>Adicionais</b><small>${extrasValidos(S.plano, S.extras).length ? EXTRAS.filter(e => extrasValidos(S.plano, S.extras).includes(e.id)).map(e => e.t).join(' · ') : 'Nenhum'}</small></span><button class="link" id="mudarAdic">${extrasValidos(S.plano, S.extras).length ? 'Mudar' : 'Adicionar'}</button></div>`}
     ${pago || !FESTA_VENDA ? '' : estCardHTML()}
-    ${pago ? '' : `<div class="price"><strong>${brl(precoFinal(S.plano, S.extras))}</strong>${prem ? (PROMO_HOJE ? `<s>${brl(PROMO.de)}</s><span class="tag">${PROMO_FIM_M} · Premium</span>` : ((S.extras || []).includes('vit') ? '<span class="tag">Premium · para sempre</span>' : '<span class="tag">Premium</span>')) : extrasValidos(S.plano, S.extras).length ? `<span class="tag">Padrão + ${extrasValidos(S.plano, S.extras).length} adiciona${extrasValidos(S.plano, S.extras).length > 1 ? 'is' : 'l'}</span>` : `<s>${brl(PRICE_OLD)}</s><span class="tag">Preço de lançamento</span>`}</div>
-    <p class="price-note">Pagamento único, no Pix ou no cartão.</p>`}
+    ${pago ? '' : `<p class="price-note">Pagamento único, no Pix ou no cartão. O valor e os adicionais aparecem na próxima tela, antes de pagar.</p>`}
     <button class="link edit-link" id="editBtn">${ICON.edit} Editar alguma coisa</button>`}`;
 }
 /* 22/12 (pedido do dono): Estética Natalina na carta pronta (Padrão 4,99, Premium 2,99): marcou, a miniatura e a prévia já ficam de Natal */
@@ -4278,12 +4276,15 @@ const AZEV_SVG = `<svg class="cn-azev" viewBox="0 0 60 44" aria-hidden="true"><p
 /* 26/12: luzinhas de ouro e prata e estrelinhas caindo (Ano Novo) */
 const ANO_LUZES = `<span class="est-fio ano-fio" aria-hidden="true">${['#F4D27E', '#DCE6FF', '#FFF2C2', '#8FB2FF', '#F4D27E', '#DCE6FF', '#FFF2C2', '#8FB2FF', '#F4D27E', '#DCE6FF', '#FFF2C2', '#8FB2FF'].map((c, i) => `<i style="--c:${c};--i:${i % 3}"></i>`).join('')}</span><span class="est-neve ano-neve" aria-hidden="true">${[8, 22, 37, 51, 66, 80, 93].map((x, i) => `<b style="left:${x}%;--d:-${(i * 1.3).toFixed(1)}s;--du:${(5 + i % 3 * 1.4).toFixed(1)}s">✦</b>`).join('')}</span>`;
 const festaLuzes = () => FESTA_VENDA === 'ano' ? ANO_LUZES : EST_LUZES;
+/* 29/12 (pedido do dono): nenhum adicional mostra o valor no caminho; todos aparecem com o valor e a caixinha só no Finalizar presente */
+const NOTA_VALOR = 'Adicional opcional: o valor aparece no final, antes de pagar, e você pode tirar.';
 const estPreco = () => S.plano === 'premium' ? (EST_K === 'esa' ? ESA_PREMIUM : EST_PREMIUM) : EXTRAS.find(e => e.id === EST_K).preco;
 function estCardHTML() {
   const on = (S.extras || []).includes(EST_K), ano = EST_K === 'esa';
   return `<label class="bump bump-est est-card${ano ? ' ano' : ''}${on ? ' on' : ''}"><input type="checkbox" id="estChk"${on ? ' checked' : ''}>${festaLuzes()}<span class="check-box" aria-hidden="true">${ICON.check}</span>
     <span class="bump-txt"><i class="bump-novo">Novidade</i><b>${ano ? 'Estética Ano Novo 🎆' : 'Estética Natalina 🎄'}</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + (ano ? ' agora é de Ano Novo.' : ' agora é de Natal.') + ' Toque na carta acima para ver.' : ano ? 'A carta vira uma carta de Ano Novo, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música da virada.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
-    ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span><strong>+ ${brl(estPreco())}</strong></label>`;
+    ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span></label>
+    <p class="hint">${NOTA_VALOR}</p>`;
 }
 /* 29/12 (pedido do dono): "Chave do coração" no passo da cor. Aqui sem o preço (diz que é adicional); o valor e a caixinha para tirar ficam no Finalizar presente */
 /* 29/12 (pedido do dono): o coração do quadro bate e brilha em neon dourado. Só escala e opacidade: o brilho (borrado) é pintado uma vez */
@@ -4341,7 +4342,7 @@ function enquadrar(cx, el) {
   if (im.complete) pinta(); im.addEventListener('load', pinta);
 }
 function marcarChave(quer) {
-  S.extras = (S.extras || []).filter(k => k !== 'chave').concat(quer ? ['chave'] : []); ui.chaveTirada = false;
+  S.extras = (S.extras || []).filter(k => k !== 'chave').concat(quer ? ['chave'] : []);
   save(); etapa(quer ? 'chave-quis' : 'chave-tirou'); if (quer) track('adicional_chave'); rerender();
 }
 /* exemplo em tela cheia; se ela já está na carta, mostra com a foto e o nome da própria carta */
@@ -4367,7 +4368,7 @@ function previaEst() {
   etapa(ano ? 'previa-estetica-ano' : 'previa-estetica-natal');
   const ex = [...new Set((S.extras || []).concat(EST_K))];
   const L = resolveLetter({ ...S, extras: ex });
-  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: (ano ? '🎆 Quero a carta de Ano Novo<br>+ ' : '🎄 Quero a carta de Natal<br>+ ') + brl(estPreco()),
+  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: ano ? '🎆 Quero a carta de Ano Novo' : '🎄 Quero a carta de Natal',
     onBuy: () => { S.extras = ex; save(); track(ano ? 'adicional_esa' : 'adicional_est'); if (S.view === 'ready') render(); else { render(); refreshBar(); } },
     onEdit: () => {} });
 }
@@ -4382,7 +4383,8 @@ function bumpsHTML() {
   const ex = extrasValidos(S.plano, S.extras);
   return `<div class="bumps"><p class="bumps-t">${ICON.sparkle}Deixe a sua carta ainda mais especial</p>
     ${bumpsVisiveis(ex).map(e => `<label class="bump${e.id === 'audio' ? ' bump-voz' : ''}${e.id === 'est' ? ' bump-est' : e.id === 'esa' ? ' bump-est ano' : ''}${ex.includes(e.id) ? ' on' : ''}"><input type="checkbox" data-extra="${e.id}"${ex.includes(e.id) ? ' checked' : ''}>${e.id === 'est' ? EST_LUZES : e.id === 'esa' ? ANO_LUZES : ''}<span class="check-box" aria-hidden="true">${ICON.check}</span>
-      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}${e.id === 'est' ? `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver a minha carta de Natal</button>` : ''}</span><strong>+ ${brl(e.preco)}</strong></label>`).join('')}
+      <span class="bump-txt">${e.novo ? '<i class="bump-novo">Novidade</i>' : ''}<b${e.id === 'audio' ? ` class="bump-voz-t"><span class="vo-bal">${MIC}</span>` : '>'}${e.id === 'audio' ? `<span class="vo-txt">${e.t}</span>` : e.t}</b><small>${e.d}</small>${e.id === 'album' ? `<button type="button" class="bump-previa" data-previa-album>${ICON.eye}Ver prévia do álbum</button>` : ''}${e.id === 'cabine' ? `<button type="button" class="bump-previa" data-previa-cabine>${ICON.eye}Ver prévia da cabine</button>` : ''}${e.id === 'est' ? `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver a minha carta de Natal</button>` : ''}</span></label>`).join('')}
+    <p class="hint">${NOTA_VALOR}</p>
     ${ex.includes('fotos') || ex.includes('cine') || ex.includes('filme') || ex.includes('cabine') ? `<p class="hint bump-fotos">${ICON.image}No próximo passo você escolhe as fotos dos adicionais.</p>` : ''}
   </div>`;
 }
@@ -4883,6 +4885,8 @@ async function pay(daJanela) {
   /* o e-mail, o "Não tenho e-mail" e o WhatsApp ficam só na janela Finalizar presente (11/11) */
   /* 30/11: carta sem nenhuma foto → aviso antes de pagar (cliente das 5h56 pagou a Premium sem fotos) */
   if (!daJanela && !S.photos.slice(0, CH_FOTO).some(Boolean) && !S.semFotosOk) return semFotosSheet();
+  /* 29/12: a pergunta do "para sempre" vem antes do Finalizar (sem valor); lá ela aparece na lista com os outros adicionais */
+  if (!daJanela && !editavel() && !ui.vitVisto && !(S.extras || []).includes('vit')) return vitSheet();
   if (!daJanela) { etapa('abriu-finalizar'); return emailSheet(); }
   etapa('tocou-pagar-' + (S.pay === 'card' ? 'cartao' : 'pix'));
   if (!S.semEmail && !isEmail(S.email)) { etapa('faltou-email'); return emailSheet(); }
@@ -4921,24 +4925,33 @@ const PIX_MS = 5 * 60e3; /* relógio de 5 minutos desde 15/12 (o Mercado Pago ac
 const ZAP_AJUDA = '5567991188014';
 const ajudaLinha = (txt, msg = 'Oi! Estou finalizando minha carta e preciso de ajuda.') => `<p class="ajuda-linha">${txt} Chame no <a href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener" data-ajuda="insta">Instagram</a> ou no <a href="https://wa.me/${ZAP_AJUDA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ajuda="zap">WhatsApp</a></p>`;
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ajuda]'); if (a) etapa('ajuda-' + a.dataset.ajuda); });
+/* adicionais que entram na lista do Finalizar: os escolhidos, os que a pessoa tirou ali e o "para sempre" */
+const FZ_NOMES = { esa: 'Estética Ano Novo 🎆', est: 'Estética Natalina 🎄', cabine: 'Cabine de fotos 📸', album: 'Álbum de ouro 📖', chave: 'Chave do coração 🗝️', audio: 'Mensagem na sua voz 🎙️', vit: 'Carta para sempre ♾️' };
+function fzAdicionais() {
+  const tem = extrasPedido(), base = precoTotal(S.plano, []);
+  return EXTRAS.map(e => e.id).filter(id => tem.includes(id) || id === 'vit' || ui.tirados.has(id)).map(id => ({ id, on: tem.includes(id),
+    t: id === 'album' && S.plano === 'natal' ? 'Álbum de Natal 📖' : FZ_NOMES[id] || EXTRAS.find(e => e.id === id).t,
+    preco: id === 'audio' ? audioPreco() : Math.round((precoTotal(S.plano, [id]) - base) * 100) / 100 })).filter(a => a.preco > 0);
+}
+function fzMarcar(id, on) {
+  if (id === 'audio') { /* a voz gravada sai junto e volta se marcar de novo */
+    if (on && ui.auTirada) { S.au = ui.auTirada.au; S.auSo = ui.auTirada.auSo; S.auModo = ui.auTirada.auModo; on = ui.auTirada.ex; ui.auTirada = null; ui.tirados.delete('audio'); }
+    else if (!on) { ui.auTirada = { au: S.au, auSo: S.auSo, auModo: S.auModo, ex: (S.extras || []).includes('audio') }; S.au = ''; S.auSo = false; S.auModo = 'escrever'; ui.tirados.add('audio'); }
+  } else if (on) ui.tirados.delete(id); else ui.tirados.add(id);
+  const q = new Set(S.extras || []); if (on) q.add(id); else q.delete(id);
+  S.extras = EXTRAS.map(e => e.id).filter(k => q.has(k));
+}
 function emailSheet() {
   aquecerPagamento(); setTimeout(preSubirFotos, 600); /* depois que a janela já abriu, para ela entrar lisa */
   if (cfg.reserva && S.pay === 'card') { S.pay = 'pix'; save(); }
   if (S.emailPulado) { S.semEmail = false; S.emailPulado = false; save(); }
   let valor = comRisco(precoFinal(S.plano, S.extras)); const prem = S.plano === 'premium' && !editavel();
-  /* 18/12 (pedido do dono): a voz aparece aqui com o valor sempre que ela está sendo cobrada (gravada ou só marcada), em qualquer carta;
-     desmarcando, ela sai e não é cobrada. Antes só aparecia na Natalina com a voz já gravada, e o valor subia sem a pessoa ver por quê */
-  const vozCobrada = () => !!S.au || (S.extras || []).includes('audio');
-  const vozLinha = !editavel() && (vozCobrada() || ui.auTirada)
-    ? `<label class="fz-voz"><input type="checkbox" id="fzVoz"${vozCobrada() ? ' checked' : ''}><span class="fz-voz-t"><b>🎙️ Mensagem na sua voz</b><small>${audioOk(S.au) || (ui.auTirada && audioOk(ui.auTirada.au)) ? 'Fica embaixo do pergaminho. ' : ''}Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(audioPreco())}</span></label>` : '';
-  /* 21/12 (pedido do dono): o álbum de Natal aparece aqui com o valor; desmarcando, sai e não é cobrado */
-  /* 21/12: com voz e álbum juntos o botão de pagar saía da tela em celular pequeno; juntos, as duas linhas ficam baixinhas (fz-dupla) */
-  const albLinha = S.plano === 'natal' && !editavel() && ((S.extras || []).includes('album') || ui.albTirado)
-    ? `<label class="fz-voz"><input type="checkbox" id="fzAlb"${(S.extras || []).includes('album') ? ' checked' : ''}><span class="fz-voz-t"><b>📖 Álbum de Natal</b><small>No lugar da caixa de presente. Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(ALBUM_NATAL)}</span></label>` : '';
-  /* 29/12 (pedido do dono): Chave do coração: o valor aparece aqui; desmarcando, sai e não é cobrada */
-  const chLinha = !editavel() && ((S.extras || []).includes('chave') || ui.chaveTirada)
-    ? `<label class="fz-voz fz-ch"><input type="checkbox" id="fzChave"${(S.extras || []).includes('chave') ? ' checked' : ''}><span class="fz-voz-t"><b>🗝️ Abertura Chave do coração</b><small>Desmarque se não quiser.</small></span><span class="fz-voz-p">+ ${brl(chavePreco())}</span></label>` : '';
-  const fzLinhas = [vozLinha, albLinha, chLinha].filter(Boolean);
+  /* 29/12 (pedido do dono): aqui, e só aqui, aparece o valor de cada coisa. Todo adicional escolhido entra na lista com uma caixinha: desmarcou,
+     sai e não é cobrado; continua na lista para colocar de novo. O "para sempre" aparece sempre */
+  const fzLista = editavel() ? [] : fzAdicionais();
+  const fzLinhas = fzLista.length ? `<div class="fz-lista"><p class="fz-li fz-base"><b>${festa(S.plano) ? ft(S.plano).nome : prem ? 'Carta Premium' : 'Carta Padrão'}</b><span class="fz-voz-p">${brl(PROMO_HOJE && prem ? PROMO.por : precoTotal(S.plano, []))}</span></p>
+      ${fzLista.map(a => `<label class="fz-li"><input type="checkbox" data-fz="${a.id}"${a.on ? ' checked' : ''}><b>${a.t}</b><span class="fz-voz-p">+ ${brl(a.preco)}</span></label>`).join('')}
+      <p class="fz-dica">Desmarque o que não quiser. Pode marcar de novo.</p></div>` : '';
   /* 29/11 (rascunho): versão simples. Primeiro o pagamento e o botão; o e-mail é opcional e fica no fim (sem a caixinha "Não tenho e-mail") */
   /* 14/12 (rascunho): no topo, a miniatura da carta (foto + nome) e as garantias, para dar segurança antes de pagar */
   const L = resolveLetter(S), fz1 = L.pol.concat(3).find(i => L.photos[i]);
@@ -4950,7 +4963,7 @@ function emailSheet() {
     ${mini}
     ${promoRelogio(false)}
     <p class="fz-sub fz-aviso"><span class="fz-ai" aria-hidden="true">👉</span><span>Pague e <b>volte para esta página</b>: a carta para <b>${esc(S.to || 'quem você ama')}</b> abre aqui na hora, depois da aprovação do pagamento.</span></p>
-    ${fzLinhas.length > 1 ? `<div class="fz-dupla">${fzLinhas.join('')}</div>` : fzLinhas.join('')}
+    ${fzLinhas}
     <div class="pay fz-pay">
       <button class="payopt" data-shpay="pix" aria-pressed="${S.pay !== 'card'}"><span class="radio"></span><span><b>Pix</b><small>Aprovado na hora</small></span><span class="badge">Mais rápido</span></button>
       <button class="payopt" data-shpay="card" aria-pressed="${S.pay === 'card'}"${cfg.reserva ? ' hidden' : ''}><span class="radio"></span><span><b>Cartão de crédito</b>${BANDEIRAS}<small>De qualquer banco: Nubank, Itaú, Bradesco, Santander, BB, Caixa e outros</small><small class="mp-seguro">${ICON.lock}Ambiente seguro Mercado Pago</small></span>${ICON.card}</button>
@@ -4969,16 +4982,13 @@ function emailSheet() {
   };
   atualizar();
   card.querySelectorAll('[data-shpay]').forEach(b => b.addEventListener('click', () => { S.pay = b.dataset.shpay; save(); atualizar(); refreshBar(); }));
-  const fa = card.querySelector('#fzAlb');
-  if (fa) fa.addEventListener('change', () => { S.extras = (S.extras || []).filter(k => k !== 'album').concat(fa.checked ? ['album'] : []); ui.albTirado = !fa.checked; etapa(fa.checked ? 'fin-album-voltou' : 'fin-album-tirou'); save(); atualizar(); refreshBar(); });
-  const fc = card.querySelector('#fzChave');
-  if (fc) fc.addEventListener('change', () => { S.extras = (S.extras || []).filter(k => k !== 'chave').concat(fc.checked ? ['chave'] : []); ui.chaveTirada = !fc.checked; etapa(fc.checked ? 'fin-chave-voltou' : 'fin-chave-tirou'); save(); atualizar(); refreshBar(); });
-  const fv = card.querySelector('#fzVoz');
-  if (fv) fv.addEventListener('change', () => {
-    if (fv.checked) { if (ui.auTirada) { S.au = ui.auTirada.au; S.auSo = ui.auTirada.auSo; S.auModo = ui.auTirada.auModo; if (ui.auTirada.ex && !(S.extras || []).includes('audio')) S.extras = (S.extras || []).concat('audio'); ui.auTirada = null; } etapa('fin-voz-voltou'); }
-    else { ui.auTirada = { au: S.au, auSo: S.auSo, auModo: S.auModo, ex: (S.extras || []).includes('audio') }; S.au = ''; S.auSo = false; S.auModo = 'escrever'; S.extras = (S.extras || []).filter(k => k !== 'audio'); etapa('fin-voz-tirou'); }
+  let tRe = 0;
+  card.querySelectorAll('[data-fz]').forEach(c => c.addEventListener('change', () => {
+    const id = c.dataset.fz; fzMarcar(id, c.checked);
+    etapa('fin-' + (id === 'audio' ? 'voz' : id) + (c.checked ? '-voltou' : '-tirou'));
     save(); atualizar(); refreshBar();
-  });
+    clearTimeout(tRe); tRe = setTimeout(() => { if (S.view === 'ready' && !editavel() && !ocupado) render(); }, 400); /* a carta pronta, atrás, acompanha */
+  }));
   /* 29/11 (rascunho): sem e-mail nesta janela; a carta abre aqui e fica no Meu acesso deste aparelho */
   const seguir = () => {
     S.email = ''; S.semEmail = true; S.emailPulado = false; S.zap = ''; save(); closeSheet();
@@ -4993,16 +5003,14 @@ const linkPadrao = () => S.plano === 'premium' && !editavel() ? `<button type="b
 function ligarPadrao(card, seguir) {
   const b = card.querySelector('#shPadrao'); if (!b) return;
   b.addEventListener('click', () => {
-    const antes = { plano: S.plano, extras: S.extras };
-    S.plano = 'padrao'; S.extras = [];
-    if (seguir() !== true) { S.plano = antes.plano; S.extras = antes.extras; return; } /* faltou conferir o e-mail/WhatsApp: continua Premium */
-    save(); etapa('trocou-padrao'); track('escolheu_padrao'); render(); refreshBar();
+    /* 29/12: em vez de ir direto para o pagamento, a janela refaz a lista e o valor da Padrão (os adicionais ficam desmarcados, para colocar de novo se quiser) */
+    fzAdicionais().filter(a => a.on).forEach(a => fzMarcar(a.id, false));
+    S.plano = 'padrao'; save(); etapa('trocou-padrao'); track('escolheu_padrao'); render(); refreshBar(); emailSheet();
   });
 }
-/* depois do e-mail (ou do WhatsApp): Padrão sem a vitalícia ganha a janelinha da "Carta para sempre" (18/11); senão, paga */
+/* 29/12: o "para sempre" é perguntado antes do Finalizar; daqui vai direto para o pagamento */
 function seguirPagamento() {
-  const ofereceVit = S.plano === 'premium' || festa(S.plano) ? !(S.extras || []).includes('vit') : !extrasValidos(S.plano, S.extras).includes('vit'); /* 09/12: Premium também */
-  setTimeout(() => ofereceVit ? vitSheet() : pay(true), 250);
+  setTimeout(() => pay(true), 250);
 }
 /* 19/11: janela do WhatsApp para quem não tem e-mail: número opcional para o suporte, "Não quero colocar o WhatsApp" e o mesmo botão de pagar */
 function zapSheet() {
@@ -5057,22 +5065,20 @@ function semFotosSheet() {
   card.querySelector('#sfNao').addEventListener('click', () => { etapa('sem-fotos-seguir'); S.semFotosOk = true; closeSheet(); setTimeout(() => pay(false), 250); });
 }
 function vitSheet() {
-  const L = resolveLetter(S), vit = EXTRAS.find(e => e.id === 'vit'), vitPreco = S.plano === 'ano' ? VIT_ANO : S.plano === 'natal' ? VIT_NATAL : S.plano === 'premium' ? VIT_PREMIUM : vit.preco;
-  const sem = precoFinal(S.plano, S.extras), com = precoFinal(S.plano, (S.extras || []).concat('vit'));
+  const L = resolveLetter(S);
   etapa('oferta-vit');
   const card = openSheet(`<div class="vit-sh"><p class="eyebrow">Antes de pagar</p>
     <span class="vit-ico" aria-hidden="true">${ICON.heart}</span>
     <h2 class="h2">Quer que a carta dure <em>para sempre</em>?</h2>
     <p class="vit-txt">${festa(S.plano) ? 'A ' + ft(S.plano).nome : 'Na versão ' + (S.plano === 'premium' ? 'Premium' : 'Padrão') + ', a carta'} fica no ar por <b>7&nbsp;dias</b>. Com a <b>Carta para sempre</b>, ${esc(L.to || 'quem recebe')} pode abrir a carta quando quiser, por toda a vida.</p>
-    <p class="vit-preco">+ ${brl(vitPreco)}</p>
-    ${false && S.plano === 'padrao' && PROMO_HOJE && Date.now() < PROMO.ate && PROMO.por < com ? `<div class="vit-prem"><p class="vp-t">✨ Melhor ainda: a <b>Premium</b> sai por <b>${brl(PROMO.por)}</b>, menos que ${brl(com)}</p><p class="vp-s">Vem com tudo: abertura de cinema, álbum de ouro, mini filme e cabine de fotos.</p><p class="vp-c">Promoção acaba em <span class="pr-t">${promoResta()}</span></p><button type="button" class="vp-btn" data-promo-prem>${ICON.sparkle}Quero a Premium por ${brl(PROMO.por)}</button></div>` : ''}
-    <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre · ${brl(com)}</button>
-    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 7 dias · ${brl(sem)}</button></div>`);
+    <p class="vit-obs">${NOTA_VALOR}</p>
+    <button class="btn btn-primary w vit-sim" id="vitSim">${ICON.sparkle}Sim, quero para sempre</button>
+    <button class="btn btn-ghost w vit-nao" id="vitNao">Não, seguir com 7 dias</button></div>`);
   card.querySelector('#vitSim').addEventListener('click', () => {
-    S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'vit'); save(); etapa('vit-sim'); track('adicional_vit');
-    closeSheet(); render(); refreshBar(); setTimeout(() => pay(true), 250); /* 27/11: sem oferecer a Premium aqui (premiumDepoisVit ficou guardada, sem uso) */
+    S.extras = EXTRAS.map(e => e.id).filter(x => (S.extras || []).includes(x) || x === 'vit'); ui.vitVisto = true; ui.tirados.delete('vit'); save(); etapa('vit-sim'); track('adicional_vit');
+    render(); refreshBar(); pay(); /* 27/11: sem oferecer a Premium aqui (premiumDepoisVit ficou guardada, sem uso) */
   });
-  card.querySelector('#vitNao').addEventListener('click', () => { etapa('vit-nao'); closeSheet(); setTimeout(() => pay(true), 250); });
+  card.querySelector('#vitNao').addEventListener('click', () => { etapa('vit-nao'); ui.vitVisto = true; pay(); });
 }
 
 /* 27/11: quem escolhe a Carta para sempre vê, antes de pagar, quanto falta para a Premium */
@@ -5197,7 +5203,7 @@ function estPremiumSheet(seguir) {
     <span class="vit-ico est-ico" aria-hidden="true">🎄</span>
     <h2 class="h2">Quer a Premium <em>versão Natal</em>?</h2>
     <p class="vit-txt">A carta fica com cara de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, com pote, pergaminho, mini filme e música de Natal. O resto da Premium continua igual.</p>
-    <p class="vit-preco">+ ${brl(EST_PREMIUM)}</p>
+    <p class="vit-obs">${NOTA_VALOR}</p>
     <button class="btn btn-primary w vit-sim" id="epSim">🎄 Sim, quero a versão Natal</button>
     <button class="btn btn-ghost w" id="epVer">${ICON.eye}Ver como fica</button>
     <button class="btn btn-ghost w vit-nao" id="epNao">Não, obrigado</button></div>`, vai);
@@ -5206,7 +5212,7 @@ function estPremiumSheet(seguir) {
   card.querySelector('#epVer').addEventListener('click', () => {
     etapa('est-premium-ver'); feito = true; closeSheet();
     const ex = [...new Set((S.extras || []).concat('est'))];
-    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎄 Quero a versão Natal<br>+ ' + brl(EST_PREMIUM),
+    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎄 Quero a versão Natal',
       onBuy: () => { S.extras = ex; save(); track('adicional_est'); refreshBar(); setTimeout(seguir, 200); },
       onEdit: () => setTimeout(seguir, 200), onClose: () => setTimeout(seguir, 200) }), 250);
   });
@@ -5220,7 +5226,7 @@ function esaPremiumSheet(seguir) {
     <span class="vit-ico est-ico" aria-hidden="true">🎆</span>
     <h2 class="h2">Quer a Premium <em>versão Ano Novo</em>?</h2>
     <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho e a música são de Ano Novo. <b>O mini filme vira a Retrospectiva 2026</b>, com as mesmas fotos. O resto da Premium continua igual.</p>
-    <p class="vit-preco">+ ${brl(ESA_PREMIUM)}</p>
+    <p class="vit-obs">${NOTA_VALOR}</p>
     <button class="btn btn-primary w vit-sim" id="epSim">🎆 Sim, quero a versão Ano Novo</button>
     <button class="btn btn-ghost w" id="epVer">${ICON.eye}Ver como fica</button>
     <button class="btn btn-ghost w vit-nao" id="epNao">Não, obrigado</button></div>`, vai);
@@ -5229,7 +5235,7 @@ function esaPremiumSheet(seguir) {
   card.querySelector('#epVer').addEventListener('click', () => {
     etapa('esa-premium-ver'); feito = true; closeSheet();
     const ex = [...new Set((S.extras || []).concat('esa'))];
-    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Ano Novo<br>+ ' + brl(ESA_PREMIUM),
+    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Ano Novo',
       onBuy: () => { S.extras = ex; save(); track('adicional_esa'); refreshBar(); setTimeout(seguir, 200); },
       onEdit: () => setTimeout(seguir, 200), onClose: () => setTimeout(seguir, 200) }), 250);
   });
@@ -5245,7 +5251,7 @@ function vozPremiumSheet() {
     <h2 class="h2">Que tal ${nome ? esc(nome) + ' ouvir' : 'colocar'} <em>a sua voz</em>?</h2>
     <p class="vit-txt">Grave um recado de até 1 minuto e meio com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo.</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
-    <p class="vit-preco">+ ${brl(AUDIO_PREMIUM)}</p>
+    <p class="vit-obs">${NOTA_VALOR}</p>
     <button class="btn btn-primary w vit-sim" id="vpSim">${MIC}Quero gravar o áudio ❤️</button>
     <button class="btn btn-ghost w vit-nao" id="vpNao">Agora não</button></div>`, seguir);
   card.querySelector('#vpSim').addEventListener('click', () => {
@@ -5266,7 +5272,7 @@ function vozOfertaSheet() {
     <h2 class="h2">Que tal ${esc(c.L.to)} ouvir <em>a sua voz</em>?</h2>
     <p class="vit-txt">${paga ? 'A mensagem com a sua voz já está paga. Grave agora um recado de até 1 minuto e meio: ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo.' : 'Grave um recado de até 1 minuto e meio. Ele aparece no pergaminho de ouro da carta e toca com a música baixinha ao fundo. O link e o QR code continuam os mesmos.'}</p>
     <p class="vit-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona 💛</p>
-    ${paga ? '' : `<p class="vit-preco">+ ${brl(audioPreco())}</p>`}
+    ${paga ? '' : '<p class="vit-obs">Adicional opcional: o valor aparece antes de pagar, e você pode desistir.</p>'}
     <button class="btn btn-primary w vit-sim" id="vozSim">${MIC}${paga ? 'Gravar minha voz agora' : 'Quero gravar minha voz'}</button>
     <button class="btn btn-ghost w vit-nao" id="vozNao">${paga ? 'Gravo depois' : 'Agora não'}</button></div>`);
   Sfx.coro(); /* 07/12: som glorioso de coro ao abrir (pedido do dono) */
@@ -5611,7 +5617,7 @@ function refreshBar() {
     nx.disabled = ocupado;
     if (editavel() && audioOk(S.au) && !vozPaga()) { nx.innerHTML = `${MIC}Colocar a voz · ${brl(audioPreco())}`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; }
     else if (editavel()) { nx.innerHTML = `Salvar as mudanças ${ICON.check}`; note.textContent = 'O link e o QR code continuam os mesmos'; }
-    else { nx.innerHTML = `Quero enviar · ${brl(precoFinal(S.plano, S.extras))}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
+    else { nx.innerHTML = `Quero enviar ${ICON.next}`; note.textContent = 'Pagamento único · Pix ou cartão · Garantia de 7 dias'; }
   } else if (S.view === 'checkout') {
     nx.disabled = ocupado; nx.innerHTML = `${ICON.lock}Finalizar minha carta`;
     note.textContent = ''; /* sem a frase embaixo do botão (pedido do dono, 16/11) */

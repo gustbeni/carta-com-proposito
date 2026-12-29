@@ -784,3 +784,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: PUBLICADO: Premium sem a abertura de cinema enquanto o Ano Novo está à venda; na Premium com Estética Ano Novo os textos dizem "Retrospectiva 2026" no lugar de mini filme.
 - 29/12: fotos com fogos (Carta e Estética Ano Novo): cada toque revela uma foto (antes, depois do 1º toque, as outras subiam sozinhas); o aviso "Toque" vai para o lugar da próxima. No "Enviar para…" da prévia, a janela Finalizar abre por cima da prévia, sem a página de trás piscar como se carregasse de novo. Guardado sem publicar.
 - 29/12: PUBLICADO: um toque por foto nos fogos e "Enviar para…" sem a página piscar.
+- 29/12: adicionais sem valor no caminho; no "Finalizar presente" a lista completa com valor e caixinha para tirar ou colocar de novo; "para sempre" perguntado antes dessa janela; botão de pagar sempre à vista.
