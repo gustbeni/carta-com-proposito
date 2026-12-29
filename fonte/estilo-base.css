@@ -3012,3 +3012,7 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .gold-t,.h1 em,.chars,.mw,.ch,.nt-dentro .chars,.nt-dentro .gold-t,.nt-dentro .l-verse p,.nt-dentro .nt-verso p,.nt-dentro .aor-ok{text-shadow:none}
 .gold-t:not(.cv-name):not(.l-to),.h1 em,.brand > span:last-child,.price strong,.count-card strong{filter:drop-shadow(0 0 6px rgba(255,190,70,.5))}
 .l-label,.l-verse cite,.cv-kicker,.eyebrow{text-shadow:0 0 10px rgba(255,205,110,.55)}
+/* 29/12 (pedido do dono): o botão de baixo da prévia mostra o texto inteiro e centralizado, em duas linhas quando precisar */
+#vwBuy{height:auto;min-height:56px;min-width:0;padding:9px 12px;font-size:15.5px;white-space:normal;line-height:1.25;text-align:center}
+#vwBuy span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+#vwEdit{height:auto;padding:0 20px;flex:none}

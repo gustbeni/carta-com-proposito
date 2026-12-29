@@ -3239,7 +3239,7 @@ function openViewer(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview';
   let bottom = '';
-  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
+  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy"><span>${opt.buyLabel || `Enviar para ${esc(L.to)}`}</span></button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">Criar a minha carta</button></div></div>`;
   let music = '';
   if (L.music === 'instrumental') music = `<button class="pill" id="vwMusic" aria-pressed="false" hidden><span class="eq"><i></i><i></i><i></i></span><span>Música</span></button>`;
@@ -3360,7 +3360,7 @@ function abrirNatal(L, opt = {}) {
   window.__chaveEx = !L ? { foto: '/abertura/exemplo.jpg', pos: null, nome: 'Ana', frase: chaveFrase('Ana', 'amor'), calmo: reduced(), nota: CHAVE_NOTA } : null; /* 29/12 (pedido do dono): as prévias mostram a Chave do coração no lugar da abertura padrão */
   window.__anoNumEx = ano && !L ? numerosAno({ date: NUM_EXEMPLO, stats: calcStats(NUM_EXEMPLO), r: 'amor' }) : '';
   let bottom = '';
-  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
+  if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy"><span>${opt.buyLabel || `Enviar para ${esc(L.to)}`}</span></button></div></div>`;
   if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">${ano ? '🎆 Fazer a minha carta de Ano Novo' : '🎄 Fazer o meu presente natalino'}</button></div></div>`;
   v.dataset.theme = 'rosa';
   v.innerHTML = `<iframe class="nt-frame${ano ? ' ano' : ''}" src="/${ano ? 'ano' : 'natal'}/carta.html" title="${ano ? 'Carta de Ano Novo' : 'Carta Natalina'}" allow="autoplay; encrypted-media"></iframe>
@@ -4354,7 +4354,7 @@ function previaEst() {
   etapa(ano ? 'previa-estetica-ano' : 'previa-estetica-natal');
   const ex = [...new Set((S.extras || []).concat(EST_K))];
   const L = resolveLetter({ ...S, extras: ex });
-  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: (ano ? '🎆 Quero a carta de Ano Novo · + ' : '🎄 Quero a carta de Natal · + ') + brl(estPreco()),
+  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: (ano ? '🎆 Quero a carta de Ano Novo<br>+ ' : '🎄 Quero a carta de Natal<br>+ ') + brl(estPreco()),
     onBuy: () => { S.extras = ex; save(); track(ano ? 'adicional_esa' : 'adicional_est'); if (S.view === 'ready') render(); else { render(); refreshBar(); } },
     onEdit: () => {} });
 }
@@ -5193,7 +5193,7 @@ function estPremiumSheet(seguir) {
   card.querySelector('#epVer').addEventListener('click', () => {
     etapa('est-premium-ver'); feito = true; closeSheet();
     const ex = [...new Set((S.extras || []).concat('est'))];
-    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎄 Quero a versão Natal · + ' + brl(EST_PREMIUM),
+    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎄 Quero a versão Natal<br>+ ' + brl(EST_PREMIUM),
       onBuy: () => { S.extras = ex; save(); track('adicional_est'); refreshBar(); setTimeout(seguir, 200); },
       onEdit: () => setTimeout(seguir, 200), onClose: () => setTimeout(seguir, 200) }), 250);
   });
@@ -5216,7 +5216,7 @@ function esaPremiumSheet(seguir) {
   card.querySelector('#epVer').addEventListener('click', () => {
     etapa('esa-premium-ver'); feito = true; closeSheet();
     const ex = [...new Set((S.extras || []).concat('esa'))];
-    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Ano Novo · + ' + brl(ESA_PREMIUM),
+    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Ano Novo<br>+ ' + brl(ESA_PREMIUM),
       onBuy: () => { S.extras = ex; save(); track('adicional_esa'); refreshBar(); setTimeout(seguir, 200); },
       onEdit: () => setTimeout(seguir, 200), onClose: () => setTimeout(seguir, 200) }), 250);
   });

@@ -778,3 +778,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: polaroides da Carta de Ano Novo balançam de um lado para o outro (estavam paradas por um erro no código) e o filete de ouro voltou a passar; nenhuma cobre a legenda da outra. Guardado sem publicar.
 - 29/12: PUBLICADO: polaroides da Carta de Ano Novo balançando.
 - 29/12: saiu a contagem de 10 a 0 (com a voz) de todas as cartas de Ano Novo, também das já vendidas: o selo abre direto nos fogos com o nome. Na tela saíram as opções "Abertura padrão Ano Novo" e "Direto nos fogos"; ficam "quando abrir" e a Chave do coração. Guardado sem publicar.
+- 29/12: botão de baixo da prévia ("Quero a versão Ano Novo + R$ 2,99") com o texto inteiro e centralizado, preço na linha de baixo. Guardado sem publicar.
