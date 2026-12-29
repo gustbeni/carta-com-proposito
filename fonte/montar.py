@@ -75,3 +75,10 @@ mus = "\n".join(l for l in mus.split("\n") if not l.startswith("  document.addEv
 if esb: mus = compactar(mus, "js")
 open(os.path.join(raiz, "public", "ano", "musica.js"), "w", encoding="utf-8").write(mus)
 print("public/ano/musica.js montado:", len(mus), "caracteres")
+
+# 29/12: abertura "Chave do coração" (carregada só quando a carta tem esse adicional ou no exemplo)
+ch = open(os.path.join(aqui, "chave.js"), encoding="utf-8").read()
+if esb: ch = compactar(ch, "js")
+os.makedirs(os.path.join(raiz, "public", "abertura"), exist_ok=True)
+open(os.path.join(raiz, "public", "abertura", "chave.js"), "w", encoding="utf-8").write(ch)
+print("public/abertura/chave.js montado:", len(ch), "caracteres")

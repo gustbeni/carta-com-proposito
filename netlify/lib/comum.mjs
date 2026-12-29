@@ -34,14 +34,15 @@ export const festa = p => p === "natal" || p === "ano"; // 26/12: Natalina e Car
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { esa: 4.99, est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99 }; // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { esa: 4.99, est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99, chave: 2.99 }; // 29/12: chave = abertura "Chave do coração", 2,99 em todas as cartas (1,99 na Premium, CHAVE_PREMIUM); // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
-export const EXTRAS_PREMIUM = ["audio", "vit", "est", "esa"], EXTRAS_NATAL = ["audio", "vit", "album"], EXTRAS_ANO = ["audio", "vit"]; // 26/12: esa = Estética Ano Novo (4,99 na Padrão, 2,99 na Premium) // 09/12: "para sempre" virou adicional também na Premium
+export const EXTRAS_PREMIUM = ["audio", "vit", "est", "esa", "chave"], EXTRAS_NATAL = ["audio", "vit", "album", "chave"], EXTRAS_ANO = ["audio", "vit", "chave"]; // 26/12: esa = Estética Ano Novo (4,99 na Padrão, 2,99 na Premium) // 09/12: "para sempre" virou adicional também na Premium
 export const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99, ESA_PREMIUM = 2.99; // 22/12: Estética Natalina (carta abre como a Carta de Natal): 4,99 na Padrão (EXTRAS.est), 2,99 na Premium
+export const CHAVE_PREMIUM = 1.99; // 29/12: Chave do coração na Premium (pedido do dono)
 export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
 export const VIT_NATAL = 3.99, AUDIO_NATAL = 3.99, ALBUM_NATAL = 2.99; // 21/12: álbum de Natal 2,99 (pedido do dono); // 20/12: para sempre 3,99 (era 2,99 desde 17/12) e voz 3,99 (pedido do dono) // 17/12: adicionais da Carta Natalina
 export const VIT_ANO = 3.99, AUDIO_ANO = 3.99; // 26/12: adicionais da Carta de Ano Novo
-export const precoExtra = (k, plano) => planoDe(plano) === "ano" ? (k === "vit" ? VIT_ANO : k === "audio" ? AUDIO_ANO : 0) : planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : planoDe(plano) === "premium" && k === "est" ? EST_PREMIUM : planoDe(plano) === "premium" && k === "esa" ? ESA_PREMIUM : EXTRAS[k];
+export const precoExtra = (k, plano) => k === "chave" ? (planoDe(plano) === "premium" ? CHAVE_PREMIUM : EXTRAS.chave) : planoDe(plano) === "ano" ? (k === "vit" ? VIT_ANO : k === "audio" ? AUDIO_ANO : 0) : planoDe(plano) === "natal" ? (k === "vit" ? VIT_NATAL : k === "audio" ? AUDIO_NATAL : k === "album" ? ALBUM_NATAL : 0) : planoDe(plano) === "premium" && k === "vit" ? VIT_PREMIUM : planoDe(plano) === "premium" && k === "audio" ? AUDIO_PREMIUM : planoDe(plano) === "premium" && k === "est" ? EST_PREMIUM : planoDe(plano) === "premium" && k === "esa" ? ESA_PREMIUM : EXTRAS[k];
 export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
   if (planoDe(plano) === "ano") return EXTRAS_ANO.filter(k => lista.includes(k));
@@ -137,6 +138,9 @@ export function limparCarta(c, plano, extras = []) {
   if (!natal && (premium || ex.includes("filme")) && Array.isArray(limpa.mf)) limpa.mf = limpa.mf.slice(0, premium ? 7 : 3); else delete limpa.mf;
   // cabine de fotos (16/11): até 4 fotos só dela
   if (!natal && (premium || ex.includes("cabine")) && Array.isArray(limpa.cb)) limpa.cb = limpa.cb.slice(0, 4); else delete limpa.cb;
+  // 29/12: foto própria da Chave do coração, só se o pedido tem ela
+  if (!(ex.includes("chave") && typeof limpa.cf === "string" && /^[\w\/.-]{1,200}$/.test(limpa.cf))) delete limpa.cf;
+  const cp = limpa.cp; if (!(ex.includes("chave") && Array.isArray(cp) && cp.length === 3 && cp.every(Number.isFinite) && cp[0] >= 0 && cp[0] <= 100 && cp[1] >= 0 && cp[1] <= 100 && cp[2] >= 100 && cp[2] <= 300)) delete limpa.cp; // enquadramento da foto: lado, altura e zoom
   // mensagem em áudio (06/12): só o endereço do Cloudinary da conta, e só se o pedido comprou o áudio
   if (!(ex.includes("audio") && typeof limpa.au === "string" && (/^https:\/\/res\.cloudinary\.com\/kmd9kglx\/(video|raw)\/upload\/[\w\/.,-]+$/.test(limpa.au) || VOZ_SITE.test(limpa.au)))) delete limpa.au;
   return limpa;
@@ -322,7 +326,7 @@ export async function cartaoRecusado(id) {
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
-const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo" };
+const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo", chave: "chave do coração" };
 async function avisarDono(id, reg, tok) {
   const topico = (process.env.NTFY_TOPICO || "").trim();
   if (!topico) return;

@@ -54,6 +54,11 @@
 
 # 29/11: imagens e ícones ficam guardados no celular por 7 dias (quem volta do banco não baixa de novo)
 [[headers]]
+  for = "/abertura/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"

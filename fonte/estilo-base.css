@@ -2954,3 +2954,31 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .env[data-state="opening"] .env-fogos,.env[data-state="open"] .env-fogos{opacity:0}
 .seal > span .seal-ano{font:italic 700 calc(var(--s)*.26)/1 var(--f-verse);color:#4A2E06;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,246,214,.7)}
 [data-theme="ano"] .seal{background:radial-gradient(circle at 35% 30%,#FFF4CF,#F4D27E 30%,#C99A3C 62%,#8E6418 100%)}
+/* 29/12: Chave do coração no passo da cor, e o exemplo em tela cheia */
+.chv-card{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px;border-radius:20px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,rgba(243,213,138,.14),rgba(243,213,138,.04))}
+.chv-card.on{border-color:#F3D58A;box-shadow:0 0 26px -10px rgba(243,213,138,.6)}
+.chv-img{display:block;width:104px;height:104px;border-radius:16px;overflow:hidden;background:#05060e;box-shadow:0 8px 20px -10px #000}
+.chv-img img{display:block;width:100%;height:100%;object-fit:cover}
+.chv-txt{display:block;min-width:0}
+.chv-txt b{display:block;font:600 19px/1.15 var(--f-display);color:#FFE9BE}
+.chv-txt small{display:block;margin-top:5px;font:400 13.5px/1.4 var(--f-ui);color:rgba(255,236,206,.82);overflow-wrap:anywhere}
+.chv-card .bump-previa{grid-column:1/-1;justify-content:center;min-height:42px;font-size:14px;margin-top:8px;background:rgba(243,213,138,.08);color:#F3D58A;border:1px solid rgba(243,213,138,.6);box-shadow:none;animation:none}
+.chv-card .bump-previa svg{color:#F3D58A}
+.chv-card .bump-previa::after{display:none}
+.chv-card .chv-bt{margin-top:4px;min-height:48px;font-size:15.5px}
+.chv-card.on .chv-bt{color:#fff;background:linear-gradient(100deg,#1E7A45,#2EA35E 50%,#1E7A45)}
+.chv-obs{grid-column:1/-1;margin:6px 2px 0;text-align:center;font:400 12.5px/1.4 var(--f-ui);color:rgba(255,236,206,.72)}
+.chv-foto{grid-column:1/-1;display:grid;justify-items:center;gap:6px;margin-top:12px;font:500 13.5px/1.3 var(--f-ui);color:rgba(255,236,206,.9)}
+.chv-cor{width:min(236px,78%);aspect-ratio:236/215;filter:drop-shadow(0 0 2px #FFE7A6) drop-shadow(0 0 9px rgba(255,200,100,.7));touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chv-cor.pega{cursor:grabbing}
+.chv-cor i{display:block;position:relative;width:100%;height:100%;overflow:hidden;background:#2a0610;clip-path:polygon(50.0% 18.7%,50.2% 18.2%,50.8% 17.0%,52.0% 15.2%,53.9% 12.8%,56.4% 10.2%,59.5% 7.5%,63.1% 5.2%,67.1% 3.3%,71.4% 2.1%,75.8% 1.9%,80.2% 2.6%,84.5% 4.2%,88.3% 6.9%,91.7% 10.4%,94.5% 14.7%,96.6% 19.5%,97.9% 24.8%,98.3% 30.3%,97.9% 35.8%,96.6% 41.4%,94.5% 46.8%,91.7% 52.0%,88.3% 57.1%,84.5% 61.9%,80.2% 66.5%,75.8% 71.0%,71.4% 75.3%,67.1% 79.3%,63.1% 83.2%,59.5% 86.7%,56.4% 90.0%,53.9% 92.8%,52.0% 95.0%,50.8% 96.7%,50.2% 97.8%,50.0% 98.1%,49.8% 97.8%,49.2% 96.7%,48.0% 95.0%,46.1% 92.8%,43.6% 90.0%,40.5% 86.7%,36.9% 83.2%,32.9% 79.3%,28.6% 75.3%,24.2% 71.0%,19.8% 66.5%,15.5% 61.9%,11.7% 57.1%,8.3% 52.0%,5.5% 46.8%,3.4% 41.4%,2.1% 35.8%,1.7% 30.3%,2.1% 24.8%,3.4% 19.5%,5.5% 14.7%,8.3% 10.4%,11.7% 6.9%,15.5% 4.2%,19.8% 2.6%,24.2% 1.9%,28.6% 2.1%,32.9% 3.3%,36.9% 5.2%,40.5% 7.5%,43.6% 10.2%,46.1% 12.8%,48.0% 15.2%,49.2% 17.0%,49.8% 18.2%)}
+.chv-cor img{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
+.chv-dq{margin:4px 0 0;text-align:center}
+.chv-zoom{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,236,206,.78)}
+.chv-zoom button{display:grid;place-items:center;padding:0;text-align:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,213,138,.6);background:rgba(243,213,138,.1);color:#F3D58A;font:600 21px/1 var(--f-ui)}
+.chv-foto .link{padding:8px}
+.chv-tela{position:fixed;inset:0;z-index:300;background:#03040a;transition:opacity .7s ease}
+.chv-tela.sai{opacity:0;pointer-events:none}
+.chv-tela .pill{position:absolute;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px))}
+.chv-carga{position:absolute;inset:0;display:grid;place-items:center;font:500 15px/1 var(--f-ui);color:#F3D58A}
+@media (max-height:700px){.sh-fin .fz-ch{padding:5px 12px;margin-bottom:6px}.sh-fin .fz-ch small{display:none}}
