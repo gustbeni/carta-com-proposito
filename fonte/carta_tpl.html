@@ -5856,7 +5856,7 @@ function nttAnsia(nome, o) {
 }
 function nttNegar(tela, j) {
   const cx = tela.querySelector('.ntt-pres'), nome = String(j.p || '').slice(0, 60).trim();
-  if (tela.querySelector('.ntt-bil')) return;
+  if (tela.dataset.negou) return; tela.dataset.negou = '1'; /* 29/12 (pedido do dono): só no primeiro toque, uma vez só */
   cx.classList.remove('nega'); void cx.offsetWidth; cx.classList.add('nega'); Sfx.trancado();
   try { if (navigator.vibrate) navigator.vibrate([45, 55, 45, 55, 70]); } catch (e) {}
   setTimeout(() => cx.classList.remove('nega'), 900);
