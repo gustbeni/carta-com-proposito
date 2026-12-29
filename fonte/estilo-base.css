@@ -3120,6 +3120,9 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .lt[data-mode="full"] .lsec.l-open.in .l-to{animation-iteration-count:1,2}
 /* 29/12: a parte da música continua desenhada fora da tela (o navegador desligava e religava o tocador do YouTube quando ela saía e voltava) */
 .lt[data-mode="full"] .lb > .lsec.l-music.in{content-visibility:visible}
+/* 29/12 (carta que recarregava do começo no iPhone): o que está longe da tela, ou atrás de uma parte em tela cheia, não é desenhado */
+.lt[data-mode="full"] .lb > .lsec.longe > *,.lt[data-mode="full"] .lb > .lsec.longe > * *,.vw-scroll.coberta > *,.vw-scroll.coberta > * *,.vw-fx.coberta,.vw-fx.coberta *{visibility:hidden!important}
+.lt[data-mode="full"] .lb > .lsec.in.assentou{animation:none}
 /* 29/12: abertura da carta e entrada de cada parte sem desfoque nem sombra refeita a cada quadro */
 .cv.opening .env{filter:none}
 .cv.opening .env::before{content:"";position:absolute;inset:-34% -22%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(255,205,110,.6),rgba(255,205,110,.22) 55%,transparent);animation:envHalo .7s ease-out both}

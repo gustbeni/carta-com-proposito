@@ -2941,6 +2941,11 @@ function bindLetter(root, L, mode, hooks = {}) {
   if (full && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pausa', !e.isIntersecting)), { rootMargin: '120px 0px' });
     steps.forEach(s => io.observe(s)); cleanups.push(() => io.disconnect());
+    /* 29/12: no iPhone cada peça animada ocupa memória de vídeo mesmo parada e fora da tela; a parte bem longe (mais de 600px) para de ser desenhada até a pessoa voltar */
+    const lo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('longe', !e.isIntersecting && e.target.classList.contains('in'))), { root, rootMargin: '600px 0px' });
+    steps.forEach(s => lo.observe(s)); cleanups.push(() => lo.disconnect());
+    const fimAnim = e => { if (e.animationName === 'stepIn' && e.target.classList.contains('lsec')) e.target.classList.add('assentou'); else if (e.animationName === 'estAparece') e.target.classList.remove('aparece'); };
+    root.addEventListener('animationend', fimAnim); cleanups.push(() => root.removeEventListener('animationend', fimAnim));
   }
   let cur = -1;
   const nextBtn = s => s.querySelector(':scope > .l-next-wrap .l-next');
@@ -3000,8 +3005,26 @@ function bindLetter(root, L, mode, hooks = {}) {
     const lg = s && s.querySelector('.est-lugar'); if (!lg || lg.querySelector('iframe')) return lg;
     lg.classList.add('pre');
     lg.innerHTML = `<iframe class="est-fixo" src="/${lg.dataset.pg === 'ano' ? 'ano' : 'natal'}/carta.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte especial da carta" scrolling="no" tabindex="-1"></iframe>`;
+    if (lg.dataset.h) lg.firstChild.style.height = lg.dataset.h + 'px';
     return lg;
   }
+  /* 29/12 (uma carta travou depois da retrospectiva e voltou pro começo): cada parte parada é uma página inteira, e todas ficavam ligadas até o fim da carta;
+     no iPhone a memória acabava e ele recarregava tudo. Agora só fica ligada a parte perto da tela: longe dela (ou com uma camada aberta por cima) ela é
+     desligada, o lugar guarda a altura (a carta não pula) e, se a pessoa volta, ela liga de novo */
+  const estTirar = f => { try { f.contentWindow.location.replace('about:blank'); } catch (e) {} f.remove(); };
+  function estSoltar(lg) {
+    const f = lg.querySelector('iframe.est-fixo'); if (!f || lg.classList.contains('pre')) return;
+    lg.dataset.h = f.offsetHeight; lg.style.height = f.offsetHeight + 'px'; lg.classList.remove('aparece'); estTirar(f);
+  }
+  function estArrumar() {
+    if (!full) return; const aberta = [...camadas.values()].some(c => c.classList.contains('on') || c.quer), r = root.getBoundingClientRect();
+    root.querySelectorAll('.est-lido .est-lugar').forEach(lg => {
+      const b = lg.getBoundingClientRect(), perto = !aberta && b.bottom > r.top - 500 && b.top < r.bottom + 500;
+      if (!perto) estSoltar(lg);
+      else if (!lg.querySelector('iframe') && lg.dataset.h) { estFixo(lg.closest('.lsec')); lg.classList.remove('pre'); lg.classList.add('aparece'); }
+    });
+  }
+  if (full && root.querySelector('.est-lugar')) { let ag = 0; const rola = () => { if (!ag) ag = setTimeout(() => { ag = 0; estArrumar(); }, 250); }; root.addEventListener('scroll', rola, { passive: true }); cleanups.push(() => { clearTimeout(ag); root.removeEventListener('scroll', rola); }); }
   /* 27/12 (pedido do dono): os balões da parte parada de Ano Novo voltam a responder ao toque. A moldura não pega o dedo (a carta rola lisa);
      o toque na parte é mandado para a página dela, com o pedaço da tela que a pessoa está vendo (para o bilhete abrir ali) */
   /* 27/12 (pedido do dono: nada de Ano Novo nem de Natal fica parado sem responder ao toque): as partes paradas de Natal (todas) e as de
@@ -3014,16 +3037,16 @@ function bindLetter(root, L, mode, hooks = {}) {
     root.addEventListener('click', toqueParte); cleanups.push(() => root.removeEventListener('click', toqueParte)); }
   function estComecar(s, rever) {
     const c = estCarregar(s); if (!c) return;
-    c.quer = true; c.rever = !!rever;
+    c.quer = true; c.rever = !!rever; setTimeout(estArrumar, 700); /* com a camada por cima, as partes paradas desligam */
     if (rever && !c.querySelector('.est-fechar')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'est-fechar'; b.innerHTML = '✕ Fechar'; b.addEventListener('click', () => estFechar(c)); c.appendChild(b); } /* 27/12: vendo de novo, dá para sair a qualquer hora */
     if (!rever && estParte(s) !== 'filme') setTimeout(() => estFixo(s), 2500); /* 27/12: a retrospectiva/mini filme é pesada: a parte parada dela só entra depois que a camada sai (no iPhone, as duas juntas estouravam a memória e a carta recarregava do começo) */ /* depois que a camada já abriu (não disputa o carregamento com ela) */
-    requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa'); if (fx) fx.classList.add('pausa'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
+    requestAnimationFrame(() => { c.classList.add('on'); setTimeout(() => { if (c.classList.contains('on')) { root.classList.add('pausa', 'coberta'); if (fx) fx.classList.add('pausa', 'coberta'); } }, 600); }); /* a carta de trás para de animar enquanto a camada cobre a tela */
     if (c.pronto) estMandar(c);
   }
   function estFechar(c) {
     camadas.forEach((v, k) => { if (v === c) camadas.delete(k); });
-    root.classList.remove('pausa'); if (fx) fx.classList.remove('pausa');
-    c.classList.remove('on'); setTimeout(() => c.remove(), 650);
+    root.classList.remove('pausa', 'coberta'); if (fx) fx.classList.remove('pausa', 'coberta');
+    c.quer = false; c.classList.remove('on'); setTimeout(() => { const f = c.querySelector('iframe'); if (f) estTirar(f); c.remove(); setTimeout(estArrumar, 250); }, 650);
     try { Voz.baixo(false); } catch (e) {}
   }
   if (full && root.querySelector('.est-lugar')) {
