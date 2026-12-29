@@ -3693,14 +3693,14 @@ const VIEWS = {
   },
   extras() {
     const prem = S.plano === 'premium', f = temRec(S, 'fotos'), fm = temRec(S, 'filme'), cb = temRec(S, 'cabine'), nf = prem ? 3 : polIdx(S).length - 3;
-    const partes = [f && `mais ${nf} polaroides`, fm && 'as fotos do mini filme', cb && 'as 4 fotos da cabine'].filter(Boolean);
+    const rt = prem && temRec(S, 'esa'), partes = [f && `mais ${nf} polaroides`, fm && (rt ? 'as fotos da retrospectiva' : 'as fotos do mini filme'), cb && 'as 4 fotos da cabine'].filter(Boolean);
     const sub = partes.length > 1 ? `Coloque ${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}.` : f ? `Coloque mais ${nf} polaroides. Elas aparecem junto com as outras, na parte das fotos.` : fm ? 'Escolha as fotos do mini filme do casal.' : 'Escolha mais 4 fotos para a cabine de fotos.';
     return `<p class="eyebrow">${prem ? 'Versão Premium ✨' : 'Adicionais ✨'}</p><h1 class="h1" tabindex="-1">Mais fotos de <em>vocês</em></h1>
       <p class="sub">${sub}</p>
-      ${partes.length > 1 ? `<p class="desca-aviso"><span class="da-seta" aria-hidden="true">👇</span><span>Desça a tela: tem <b>${partes.length} partes</b> para colocar fotos (${[f && 'polaroides', fm && 'mini filme', cb && 'cabine de fotos'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}).</span></p>` : ''}
+      ${partes.length > 1 ? `<p class="desca-aviso"><span class="da-seta" aria-hidden="true">👇</span><span>Desça a tela: tem <b>${partes.length} partes</b> para colocar fotos (${[f && 'polaroides', fm && (rt ? 'retrospectiva' : 'mini filme'), cb && 'cabine de fotos'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}).</span></p>` : ''}
       ${f ? `<p class="group-label">Mais ${nf} polaroides</p><p class="hint">${prem ? 'Elas entram no álbum de ouro junto com as outras.' : 'Elas ficam penduradas junto com as outras.'}</p>
       <div class="photos">${(prem ? [4, 5, 6] : polIdx(S).slice(3)).map(photoSlot).join('')}</div>` : ''}
-      ${fm && prem ? `<p class="group-label">Mini filme do casal</p><p class="hint">Até 7 fotos que viram um filminho com transições, frases românticas, música e uma tela final especial. Se deixar vazio, o filme usa as fotos da carta.</p>
+      ${fm && prem ? `${temRec(S, 'esa') ? '<p class="group-label">Retrospectiva 2026</p><p class="hint">Até 7 fotos que passam na retrospectiva do ano, com frases e música. Ela entra no lugar do mini filme. Se deixar vazio, usa as fotos da carta.</p>' : '<p class="group-label">Mini filme do casal</p><p class="hint">Até 7 fotos que viram um filminho com transições, frases românticas, música e uma tela final especial. Se deixar vazio, o filme usa as fotos da carta.</p>'}
       <div class="photos film">${[7, 8, 9, 10, 11, 12, 13].map(photoSlot).join('')}</div>` : ''}
       ${fm && !prem ? `<p class="group-label">Mais 3 fotos para o mini filme</p><p class="hint">O filme passa as fotos da carta e mais estas 3, com transições, frases românticas, música e uma tela final especial. Se deixar vazio, ele usa só as fotos da carta.</p>
       <div class="photos film">${[7, 8, 9].map(photoSlot).join('')}</div>` : ''}
@@ -3809,7 +3809,7 @@ function photoSlot(i) {
   const nat = festa(S.plano) && i < 7; /* 17/12: Carta Natalina: 7 enfeites da árvore */
   const tag = i === 3 && !nat ? `<span class="ph-tag">${ICON.sparkle}Foto final</span>` : '';
   const pl = i < 7 || i === 14; // 14 = a 4ª polaroide da abertura de cinema
-  const nome = nat ? `${S.plano === 'ano' ? 'Momento' : 'Enfeite'} ${i + 1}<small>toque para escolher</small>` : i === 3 ? 'Foto final<small>revelada no fim da carta</small>' : pl ? `Polaroide ${i < 3 ? i + 1 : i === 14 ? 7 : i}<small>toque para escolher</small>` : i >= 15 ? `Pose ${i - 14}<small>da cabine de fotos</small>` : `Cena ${i - 6}<small>do mini filme</small>`;
+  const nome = nat ? `${S.plano === 'ano' ? 'Momento' : 'Enfeite'} ${i + 1}<small>toque para escolher</small>` : i === 3 ? 'Foto final<small>revelada no fim da carta</small>' : pl ? `Polaroide ${i < 3 ? i + 1 : i === 14 ? 7 : i}<small>toque para escolher</small>` : i >= 15 ? `Pose ${i - 14}<small>da cabine de fotos</small>` : `Cena ${i - 6}<small>${S.plano === 'premium' && temRec(S, 'esa') ? 'da retrospectiva' : 'do mini filme'}</small>`;
   const cap = pl ? `<input class="cap" data-cap="${i}" maxlength="100" placeholder="Escreva uma legenda" value="${esc(S.captions[i] || '')}"><small class="cap-cont" data-cc="${i}" aria-live="polite"></small>` : '';
   if (S.photos[i]) return `<figure class="ph"><img src="${S.photos[i]}" alt="Foto ${i + 1}">${tag}${cap}<button class="x" data-rm="${i}" aria-label="Remover foto ${i + 1}">${ICON.x}</button></figure>`;
   return `<button class="ph" data-add="${i}"><span class="ph-drop">${ICON.plus}${nome}</span></button>`;
@@ -5211,7 +5211,7 @@ function esaPremiumSheet(seguir) {
   const card = openSheet(`<div class="vit-sh est-sh ano">${ANO_LUZES}<p class="eyebrow">Sua carta agora é Premium ✨</p>
     <span class="vit-ico est-ico" aria-hidden="true">🎆</span>
     <h2 class="h2">Quer a Premium <em>versão Ano Novo</em>?</h2>
-    <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho, a retrospectiva e a música são de Ano Novo. O resto da Premium continua igual.</p>
+    <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho e a música são de Ano Novo. <b>O mini filme vira a Retrospectiva 2026</b>, com as mesmas fotos. O resto da Premium continua igual.</p>
     <p class="vit-preco">+ ${brl(ESA_PREMIUM)}</p>
     <button class="btn btn-primary w vit-sim" id="epSim">🎆 Sim, quero a versão Ano Novo</button>
     <button class="btn btn-ghost w" id="epVer">${ICON.eye}Ver como fica</button>

@@ -781,3 +781,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: botão de baixo da prévia ("Quero a versão Ano Novo + R$ 2,99") com o texto inteiro e centralizado, preço na linha de baixo. Guardado sem publicar.
 - 29/12: PUBLICADO: cartas de Ano Novo sem a contagem de 10 a 0 e botão da prévia com o texto inteiro.
 - 29/12: Premium sem a abertura de cinema enquanto a versão Ano Novo está à venda (volta sozinha em 01/01); quem já pagou com cinema continua com ele. Carta pronta da Premium dizia "Vitalícia": agora diz 7 dias ou para sempre, conforme o escolhido. Guardado sem publicar.
+- 29/12: PUBLICADO: Premium sem a abertura de cinema enquanto o Ano Novo está à venda; na Premium com Estética Ano Novo os textos dizem "Retrospectiva 2026" no lugar de mini filme.
