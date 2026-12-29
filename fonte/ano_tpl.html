@@ -1836,6 +1836,9 @@ html.parado .anf-in,html.parado .anf-luz::before{animation:none}
 /* enquanto a oração está na tela, os fogos ficam bem fracos, como se estivessem atrás dela */
 #anFx{transition:opacity .6s ease}
 html.ora-ve #anFx{opacity:.18}
+/* 29/12 (pedido do dono): depois da Chave do coração a carta vai direto para a roleta, com os fogos atrás de Jesus e da roda */
+html.fogos-tras #anFx{z-index:-1}
+html.fogos-tras:not(.fixo) body::after{z-index:-2}
 .aor-ora .w{display:inline;opacity:0;filter:blur(4px);transition:opacity .6s ease,filter .6s ease,color .6s;transition-delay:calc(var(--k) * 70ms)}
 .aor-card.escreve .aor-ora .w{opacity:1;filter:none}
 .aor-ora .w.ouro{color:#FFE7A6;text-shadow:0 0 12px rgba(255,214,120,.8)}
@@ -4464,6 +4467,7 @@ window.Fogos = (() => {
       /* 26/12 noite (pedido do dono: a voz às vezes não falava ou parava no meio): a voz da contagem toca já decodificada no áudio da página,
          sem depender de baixar durante a contagem; devolve false se ainda não estiver pronta */
       prepara() { pronto(); },
+      cala(ms) { mudo = Date.now() + ms; },
       /* 27/12 (pedido do dono): no fim da carta, um som de vários fogos, glorioso e forte (gravado no ElevenLabs: ~9 s de estouros um atrás do outro, perto e longe, com estalinhos);
          enquanto ele toca, os estouros de cada foguete ficam mudos para não embolar */
       final() { if (!pronto()) return; mudo = Date.now() + 8800; const t = ac.currentTime + .02; if (toca('final', 1, 1, t)) return;
@@ -4757,10 +4761,17 @@ function virada(fim) {
   function abreChave() {
     let som = null; try { som = new (window.AudioContext || window.webkitAudioContext)(); som.resume(); } catch (e) {}
     const segue = () => { ckFoi = true; seal.click(); };
+    /* 29/12 (pedido do dono): depois do coração, sem a carta abrindo e sem o show de fogos: vai direto para a roleta, com os fogos atrás dela */
+    const direto = () => {
+      ckFoi = true; env.dataset.state = 'opening';
+      try { Trilha.comecar(); } catch (e) {} try { parent.postMessage({ natal: 'abriu' }, '*'); } catch (e) {}
+      try { Fogos.som.prepara(); } catch (e) {}
+      document.documentElement.classList.remove('fechada'); window.anoFogosTras = true; cv.classList.add('aberta');
+    };
     /* internet fraca: espera até 5 s; se não vier, a carta abre assim mesmo */
     Promise.race([ckP, new Promise(ok => setTimeout(ok, 5000))]).then(k => {
       if (!k) return segue();
-      k.cx.style.pointerEvents = 'auto'; k.c.som(som); k.c.aoFim(() => { k.c.fechar(); setTimeout(() => k.cx.remove(), 900); segue(); }); k.c.comecar();
+      k.cx.style.pointerEvents = 'auto'; k.c.som(som); k.c.aoFim(() => { k.c.fechar(); setTimeout(() => k.cx.remove(), 900); direto(); }); k.c.comecar();
     });
   }
   let ckIndo = false;
@@ -5544,6 +5555,24 @@ const Som = (() => {
   window.ntSeguir = k => { const s = achar(k); if (!s || secs[cur] !== s) return; const w = s.querySelector(':scope > .l-next-wrap'); if (w) w.remove(); mostrar(cur + 1); };
   window.ntDescer = (el, folga) => { const b = el.getBoundingClientRect(); if (b.bottom > innerHeight - folga) scrollBy({ top: b.bottom - (innerHeight - folga), behavior: reduz ? 'auto' : 'smooth' }); };
   window.ntFeito = k => { const s = achar(k); if (s) feito(s, k === 'rl' ? 0 : k === 'perg' ? 1400 : k === 'fogos' || k === 'taca' || k === 'baloes' ? 1500 : 700); };
+  /* 29/12: fogos atrás da roleta enquanto ela é a parte da vez: com som só nos primeiros segundos; param de subir enquanto a roda gira
+     (giro liso), quando a pessoa sai da tela ou passa para a próxima parte */
+  function fogosTras(s) {
+    if (reduz) return;
+    H.classList.add('fogos-tras');
+    const CS = [['#FFE7A0', '#F4B83D'], ['#FFFFFF', '#D6E4FF'], ['#FF8A9B', '#FF3B55'], ['#A9C8FF', '#4F7DFF'], ['#FFD6E6', '#FF7FAE']], FM = ['peonia', 'salgueiro', 'peonia', 'anel'];
+    const pal = document.getElementById('rlPalco'), r = (a, b) => a + Math.random() * (b - a); let n = 0;
+    const um = () => {
+      if (secs[cur] !== s) { setTimeout(() => H.classList.remove('fogos-tras'), 1300); return; }
+      if (!document.hidden && !(pal && pal.classList.contains('gira'))) {
+        if (n >= 7) Fogos.som.cala(1600);
+        const W = innerWidth, A = innerHeight, x = W * (n % 2 ? r(.62, .92) : r(.08, .4));
+        Fogos.soltar(x + r(-30, 30), A + 6, x, A * r(.1, .5), null, CS[n % CS.length], FM[n % FM.length], 100); n++;
+      }
+      setTimeout(um, n < 7 ? r(300, 480) : r(750, 1200));
+    };
+    setTimeout(um, 350);
+  }
   /* depois do selo: "Ana," e o Continuar para começar */
   let comeca = null;
   new MutationObserver(() => {
@@ -5552,7 +5581,7 @@ const Som = (() => {
     /* 27/12 noite (pedido do dono): depois da contagem vai direto para a 1ª parte, sempre (sem "Feliz 2027 <nome>" e sem a tela do botão "Começar a música");
        com música do YouTube/Spotify, o 1º toque em qualquer lugar liga a música */
     if (Trilha.depois) { const toque = () => { removeEventListener('pointerup', toque, true); try { Trilha.ligar(); } catch (e) {} }; addEventListener('pointerup', toque, true); }
-    setTimeout(() => { if (cur >= 0) return; cv.classList.add('sem-feliz'); mostrar(0); }, reduz ? 0 : 500); return; /* 26/12 (pedido do dono): sem a tela "Feliz 2027 <nome>" depois da contagem; a carta vai direto para a 1ª parte (com música do YouTube/Spotify fica só o botão "Começar a música", que precisa do toque) */
+    setTimeout(() => { if (cur >= 0) return; cv.classList.add('sem-feliz'); mostrar(0); if (window.anoFogosTras) fogosTras(secs[0]); }, reduz || window.anoFogosTras ? 0 : 500); return; /* 26/12 (pedido do dono): sem a tela "Feliz 2027 <nome>" depois da contagem; a carta vai direto para a 1ª parte (com música do YouTube/Spotify fica só o botão "Começar a música", que precisa do toque) */
     setTimeout(() => {
       if (cur >= 0) return;
       const ir = () => { if (Trilha.depois) { try { Trilha.iniciar(); } catch (e) {} } mostrar(0); };
