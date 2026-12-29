@@ -764,3 +764,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: Ano Novo: o X de fechar a foto grande desce para baixo do Fechar/Música da carta (estava escondido); foto grande um pouco menor para não encostar nele. Guardado sem publicar.
 - 28/12: Publicado: X da foto grande visível na carta de Ano Novo.
 - 29/12: gancho de Ano Novo (a mão troca 2026 por 2027 na janela) em ads/video/ano_gancho1.mp4 (1080x1920, 5,9 s, sem bordas e sem a barra do Instagram, som original, ainda sem legenda).
+- 29/12: gancho 2 de Ano Novo (casal animado, 2026 explode e vira 2027) em ads/video/ano_gancho2.mp4 (1080x1920, 9,3 s, sem bordas, som original, ainda sem legenda).
