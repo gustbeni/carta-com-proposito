@@ -233,7 +233,8 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
 export const PRECO_RENOVA = 9.97;
 export const ESA_RENOVA_ATE = Date.parse("2027-01-01T15:00:00Z"); // 28/12 (pedido do dono): renovar já com a Estética Ano Novo, enquanto ela está à venda
 export const podeEsaRenova = reg => !!reg && Date.now() < ESA_RENOVA_ATE && (planoDe(reg.plano) === "padrao" || planoDe(reg.plano) === "premium") && !temRecurso(reg, "esa");
-export const precoEsaRenova = reg => planoDe(reg.plano) === "premium" ? ESA_PREMIUM : EXTRAS.esa;
+export const ESA_RENOVA = 2.99; // 29/12 (pedido do dono): na renovação a Estética Ano Novo sai por 2,99 em qualquer carta (na Padrão era 4,99)
+export const precoEsaRenova = () => ESA_RENOVA;
 export const refRenova = id => id + "_renova"; // 06/12: era ".renova", mas o Mercado Pago não aceita ponto na referência (só letras, números, - e _)
 export async function confirmarRenovacao(id, reg) {
   if (!reg || !temPrazo(reg)) return false;
