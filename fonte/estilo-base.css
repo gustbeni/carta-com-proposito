@@ -2957,19 +2957,15 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 /* 29/12: Chave do coração no passo da cor, e o exemplo em tela cheia */
 .chv-card{position:relative;display:grid;grid-template-columns:122px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px;border-radius:20px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,rgba(243,213,138,.14),rgba(243,213,138,.04))}
 .chv-card.on{border-color:#F3D58A;box-shadow:0 0 26px -10px rgba(243,213,138,.6)}
-.chv-img{position:relative;display:block;width:114px;height:108px;margin:6px 0 6px 4px}
+.chv-img{position:relative;display:block;flex:none;width:110px;height:103px;margin:14px 14px 14px 12px}
 .chv-img i,.chv-img svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 .chv-bate{animation:chvBate 1.5s ease-in-out infinite;will-change:transform}
 .chv-luz{animation:chvLuz 1.5s ease-in-out infinite;will-change:opacity}
-.chv-img .chv-luz{inset:-50%;width:200%;height:200%;background:url(/abertura/neon.webp) 50%/100% 100% no-repeat}
+.chv-img .chv-luz{inset:-50%;width:200%;height:200%;background:url(/abertura/neon.webp?v=2) 50%/100% 100% no-repeat}
 .chv-img.off *,.app.pausa .chv-img *{animation-play-state:paused}
-.chv-onda{opacity:0;animation:chvOnda 3s ease-out infinite;will-change:transform,opacity}
-.chv-onda.b{animation-delay:1.5s}
-.chv-onda path{fill:none;stroke:#FFD874;stroke-width:2.4}
 .chv-img b{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:radial-gradient(closest-side,#fff,rgba(255,226,140,.9) 28%,transparent 72%);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:chvPisca 2.4s ease-in-out var(--d,0s) infinite;opacity:0}
-@keyframes chvBate{0%,100%{transform:scale(.95)}14%{transform:scale(1.07)}28%{transform:scale(.98)}42%{transform:scale(1.04)}62%{transform:scale(.95)}}
-@keyframes chvLuz{0%,100%{opacity:.5}14%{opacity:1}28%{opacity:.7}42%{opacity:.95}}
-@keyframes chvOnda{0%{transform:scale(1);opacity:0}8%{opacity:.85}60%,100%{transform:scale(1.32);opacity:0}}
+@keyframes chvBate{0%,100%{transform:scale(.96)}14%{transform:scale(1.05)}28%{transform:scale(.98)}42%{transform:scale(1.03)}62%{transform:scale(.96)}}
+@keyframes chvLuz{0%,100%{opacity:.6}14%{opacity:1}28%{opacity:.75}42%{opacity:.95}}
 @keyframes chvPisca{0%,60%,100%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.25)}}
 html.reduz .chv-img *{animation:none}
 @media (prefers-reduced-motion:reduce){.chv-img *{animation:none!important}}

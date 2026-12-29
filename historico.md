@@ -773,3 +773,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12: Carta de Ano Novo com a Chave do coração (e a prévia): depois do coração vai direto para a roleta, sem a carta abrindo e sem o show de fogos; os fogos ficam atrás de Jesus e da roda. Sem a Chave, nada muda. Guardado sem publicar.
 - 29/12: PUBLICADO: Ano Novo com a Chave vai direto para a roleta, com os fogos atrás.
 - 29/12: letras douradas mais claras e nítidas, com neon leve, no site todo e nas cartas (a sombra posta por causa da cidade estava escurecendo o versículo da roleta de Ano Novo). Guardado sem publicar.
+- 29/12: no quadro da Chave do coração, o neon ficou só no contorno grande de fora e a foto maior, sem o traço grosso em cima. Guardado sem publicar.
