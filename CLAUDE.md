@@ -69,6 +69,7 @@ Criador passo a passo (sem "Passo X de Y" no topo) → oferta Premium → adicio
 - **E-mail para o dono (22/12):** a cada carta paga, `emailDono` (`enviarParaDono` no `correio.mjs`) manda para a própria conta `EMAIL_USUARIO` o link, o **cartão de presente** (desenhado no servidor por `netlify/lib/cartao.mjs`, cópia do `Art.card`/`qrCoracao`: se mudar o cartão no site, mude lá também; `@napi-rs/canvas` + fontes em `netlify/lib/fontes`, no `netlify.toml`; se falhar, vai só o QR) e a mensagem pronta (só o nome de quem recebe); uma vez por carta (`reg.donoEmailOk`); log `email-dono ok`/`email-dono falhou`.
 - WhatsApp (só Pix): `reg.whats`; 4 min sem pagar → ntfy "Pix não pago ⏳" com botão "Mandar WhatsApp" (`/api/zap`).
 - Pix recusado pelo antifraude: 3 tentativas, depois `pixRecusadoSheet`. Cartão recusado: `cartaoRecusadoSheet`.
+- Nome de quem recebe o Pix (29/12, pedido do dono): "Gustavo Henrique Benites", igual ao que o banco mostra, no "Finalizar presente" (`#fzDono`, some no cartão) e na tela do Pix (`.pix-dono`). Se a conta mudar (CNPJ), trocar o nome nos dois.
 - Plano B PagBank (só Pix, pede CPF): pronto e **desligado** (liga com `PAGAMENTO=pagbank` + `PAGBANK_TOKEN`).
 
 ## A carta (quem recebe)

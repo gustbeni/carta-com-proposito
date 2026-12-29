@@ -5035,12 +5035,14 @@ function emailSheet() {
     </div>
     <div class="fz-fim"><div class="ir-wrap${prem ? ' prem' : ''}"><button class="btn btn-primary w sh-ir${prem ? ' sh-prem' : ''}" id="shIr"></button></div>${linkPadrao()}</div>
     <p class="fz-seguro">${ICON.lock}Pagamento seguro pelo Mercado Pago</p>
+    ${cfg.reserva ? '' : `<p class="fz-dono" id="fzDono">Quem recebe o Pix: <b>Gustavo Henrique Benites</b><br>dono do site Carta com Propósito</p>`}
     <p class="fz-cristo">Só Cristo Jesus salva</p> <!-- 14/12 (pedido do dono): só a escrita, sem flores nem brilho -->
     ${ajudaLinha('Dúvidas?')}`);
   card.classList.add('sh-fin');
   fbFaixa(card); /* 15/12: faixa de comentários anda sozinha e dá para arrastar com o dedo */
   const ir = card.querySelector('#shIr');
   const atualizar = () => {
+    { const dn = card.querySelector('#fzDono'); if (dn) dn.hidden = S.pay === 'card'; } /* só vale para o Pix */
     const pix = S.pay !== 'card'; valor = comRisco(precoFinal(S.plano, S.extras));
     ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : S.plano === 'ano' ? 'Pagar Carta de Ano Novo 🎆' : pix ? 'Pagar com Pix' : 'Pagar com cartão'} · ${valor}`;
     card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
@@ -5175,6 +5177,7 @@ function openPix(pix, ate) {
       <div class="pe-barra"><i id="pixBarra"></i></div><p class="pe-info">Pague antes do tempo acabar. Depois disso, o código para de funcionar e é preciso gerar outro.</p></div>
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPix">${ICON.copy}Copiar código Pix</button>
+    ${cfg.reserva ? '' : `<div class="pix-dono"><small>No app do banco, confira quem recebe:</small><b>Gustavo Henrique Benites</b><small>dono do site · Mercado Pago</small></div>`}
     <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta é liberada aqui mesmo, na hora.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento…</div>
     ${cfg.reserva ? '' : `<div class="pix-trava"><p>O app do banco ficou rodando e não foi? Às vezes o Pix demora no banco. Pague com <b>cartão</b> e a carta abre do mesmo jeito.</p><button class="btn btn-ghost w" id="pixPraCartao">Pagar ${brl(precoFinal(S.plano, S.extras))} com cartão</button><small>Se o banco já mostrou o Pix como pago, não pague de novo: espere aqui que a carta abre.</small></div>`}

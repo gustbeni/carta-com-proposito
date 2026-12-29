@@ -3130,3 +3130,10 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .lt[data-mode="full"] .lsec:not(.in) .gold-t.shine{animation:none}.cv.opening .cv-name.gold-t{animation-play-state:paused}
 .lt-luz{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.pc,.rc-pend,.rc-cor,.hc-hand,.hc-dial,.hc-heart,.jar-cx,.jar .jar-cx svg,.jz-bob,.jesus .jz-arm,.parch-luz::before,.wheel-rim .bulb{animation:none!important}.fh{display:none}}
+
+/* nome de quem recebe o Pix */
+.pix-dono{margin:10px 0 14px;padding:9px 12px;border:1px solid rgba(232,196,120,.45);border-radius:14px;background:rgba(232,196,120,.08);text-align:center}
+.pix-dono small{display:block;font-size:13px;line-height:1.35;opacity:.85}
+.pix-dono b{display:block;font-size:17px;line-height:1.35;color:#F3DDA2}
+.sh-fin .fz-dono{margin:4px 0 2px;text-align:center;font-size:13px;line-height:1.4}
+.sh-fin .fz-dono[hidden]{display:none}
