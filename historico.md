@@ -763,3 +763,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 28/12: Publicado: envelope de Ano Novo na Estética Ano Novo e Dez mais claro na contagem.
 - 28/12: Ano Novo: o X de fechar a foto grande desce para baixo do Fechar/Música da carta (estava escondido); foto grande um pouco menor para não encostar nele. Guardado sem publicar.
 - 28/12: Publicado: X da foto grande visível na carta de Ano Novo.
+- 29/12: gancho de Ano Novo (a mão troca 2026 por 2027 na janela) em ads/video/ano_gancho1.mp4 (1080x1920, 5,9 s, sem bordas e sem a barra do Instagram, som original, ainda sem legenda).
