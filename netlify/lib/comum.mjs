@@ -231,7 +231,7 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
 // ===== Renovar a carta Padrão que passou do prazo: "Tornar ela para sempre" (26/11) =====
 // Pix separado, com external_reference "<id>.renova". Pago: a carta ganha o "vit" e volta a abrir para sempre.
 export const PRECO_RENOVA = 9.97;
-export const ESA_RENOVA_ATE = Date.parse("2027-01-01T15:00:00Z"); // 28/12 (pedido do dono): renovar já com a Estética Ano Novo, enquanto ela está à venda
+export const ESA_RENOVA_ATE = Date.parse("2027-01-02T21:00:00Z"); // 28/12 (pedido do dono): renovar já com a Estética Ano Novo, enquanto ela está à venda
 export const podeEsaRenova = reg => !!reg && Date.now() < ESA_RENOVA_ATE && (planoDe(reg.plano) === "padrao" || planoDe(reg.plano) === "premium") && !temRecurso(reg, "esa");
 export const ESA_RENOVA = 2.99; // 29/12 (pedido do dono): na renovação a Estética Ano Novo sai por 2,99 em qualquer carta (na Padrão era 4,99)
 export const precoEsaRenova = () => ESA_RENOVA;

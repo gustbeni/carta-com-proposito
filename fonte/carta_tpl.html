@@ -331,7 +331,7 @@ const ORIGEM = (() => { try {
   const s = JSON.parse(localStorage.getItem('cp_origem') || 'null');
   return s && Date.now() - s.t < 7 * 864e5 ? s.o : '';
 } catch (e) { return ''; } })();
-const voltaFim = () => { if (Date.now() < VOLTA_ATE) return 'quinta-feira, 1º de janeiro'; const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
+const voltaFim = () => { if (Date.now() < VOLTA_ATE) return 'sexta-feira, 1º de janeiro'; const d = new Date(VOLTA_TS + VOLTA_MS); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ', às ' + d.getHours() + 'h' + (d.getMinutes() ? String(d.getMinutes()).padStart(2, '0') : ''); };
 const comRisco = v => (VOLTA && !PROMO_HOJE && !editavel() && !festa(S.plano) ? `<s class="volta-risco">${brl(Math.round((v + VOLTA) * 100) / 100)}</s> ` : '') + brl(v); /* 13/12: preço cheio riscado (o preço real de hoje) para quem tem o desconto do remarketing */
 const voltaSelo = () => VOLTA ? `<p class="volta-selo">🎁 <b>Seu desconto de ${brl(VOLTA_DESC)} na carta está ativo</b><small>Vale até ${voltaFim()}</small></p>` : '';
 const PRICE = Math.round(((PROMO_AGORA ? PROMO_AGORA.padrao : 24.99) - VOLTA) * 100) / 100; /* 24,99 desde 18/12 noite (23,99 de 09/12 17h a 18/12) (24,99 de 08/12 18h a 09/12; 22,99 antes) */ // só o texto mostrado; o valor cobrado de verdade é precoPadrao() em netlify/lib/comum.mjs
@@ -359,9 +359,9 @@ const PREVIA_DONO = (/--carta-com-proposito\.netlify\.app$/.test(location.hostna
 const NATAL_VENDA = !PREVIA_DONO && Date.now() < Date.parse('2026-12-27T03:00:00Z'); /* 26/12 noite (pedido do dono): a troca para o Ano Novo é à meia-noite de 27/12 (Brasília); 26/12 manhã (pedido do dono, vendendo bem): à venda até o meio-dia de 27/12 (Brasília) e sai sozinha (antes: meio-dia de 26/12; 4h; meia-noite); para tirar antes: false */
 /* 26/12 (pedido do dono): Carta de Ano Novo (pacote único, igual à Natalina) e Estética Ano Novo (adicional esa: 3,99 na Padrão desde 29/12, era 4,99, 2,99 na Premium).
    Só o texto; o cobrado de verdade é PRECO_ANO, VIT_ANO, AUDIO_ANO, EXTRAS.esa e ESA_PREMIUM em netlify/lib/comum.mjs.
-   Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha ao meio-dia de 1º/01 (Brasília). Cartas de Ano Novo já pagas continuam abrindo. */
+   Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha em 02/01 às 18h (Brasília). Cartas de Ano Novo já pagas continuam abrindo. */
 const PRICE_ANO = 25.99, VIT_ANO = 3.99, AUDIO_ANO = 3.99, ESA_PREMIUM = 2.99;
-const ANO_VENDA = PREVIA_DONO || (!NATAL_VENDA && Date.now() < Date.parse('2027-01-01T15:00:00Z'));
+const ANO_VENDA = PREVIA_DONO || (!NATAL_VENDA && Date.now() < Date.parse('2027-01-02T21:00:00Z')); /* 29/12 (pedido do dono): até 02/01 às 17h de MS (18h de Brasília), junto com os anúncios; antes, meio-dia de 1º/01 */
 /* 29/12 (pedido do dono): enquanto a versão Ano Novo está à venda, a Premium fica sem a abertura de cinema (volta sozinha depois).
    Carta feita assim leva nc = 1 e segue sem cinema; as Premium pagas antes, com cinema, continuam com ele */
 const CINE_VENDA = !ANO_VENDA;
@@ -4552,7 +4552,7 @@ function itensAcesso() {
   /* a compra que acabou de cair neste aparelho aparece mesmo antes do servidor listar */
   if (pedido && pedido.pago && S.view === 'done' && S.code === pedido.id && !lista.some(c => c.id === pedido.id)) {
     const pg = pedido.pagoEm || Date.now();
-    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: !(pedido.extras || []).includes('vit') && (pedido.plano === 'padrao' || festa(pedido.plano) || (pedido.plano === 'premium' && pg > Date.parse('2026-12-09T21:00:00Z'))) ? Math.max(pg, festa(S.plano) && S.travaNatal ? festaAlvo(S.plano) : 0) + 7 * 864e5 : null /* 17/12: trancada até o Natal: os 7 dias contam de quando abre */, editarAte: EDITAR_SEM_PRAZO.includes(pedido.id) ? pg + 36500 * 864e5 : pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
+    lista.unshift({ id: pedido.id, chave: pedido.chave, plano: pedido.plano || null, pagoEm: pg, expira: !(pedido.extras || []).includes('vit') && (pedido.plano === 'padrao' || festa(pedido.plano) || (pedido.plano === 'premium' && pg > Date.parse('2026-12-09T21:00:00Z'))) ? Math.max(pg, festa(S.plano) && S.travaNatal && podeTravar(S.plano) ? festaAlvo(S.plano) : 0) + 7 * 864e5 : null /* 17/12: trancada até o Natal: os 7 dias contam de quando abre */, editarAte: EDITAR_SEM_PRAZO.includes(pedido.id) ? pg + 36500 * 864e5 : pg + 7 * 864e5, emailOk: !!pedido.emailOk, semEmail: !!pedido.semEmail, L: resolveLetter(S), local: true });
   }
   return lista;
 }
