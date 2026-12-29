@@ -247,6 +247,7 @@ const CSS=`.chv-w{position:absolute;inset:0;z-index:5;background:#03040a;opacity
 .chv-frase i{font-style:normal;opacity:0;display:inline-block;transform:translateY(8px);transition:opacity .5s,transform .5s;max-width:100%;overflow-wrap:anywhere}
 .fim .chv-frase i{opacity:1;transform:none}
 .chv-cont{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:.6s;border:1px solid rgba(255,220,150,.55);background:linear-gradient(180deg,#f7dc97,#d9a441);color:#3a2205;font:600 16px "DM Sans",system-ui,sans-serif;border-radius:99px;padding:14px 32px;white-space:nowrap;cursor:pointer}
+.chv-nota{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0;padding:0 24px;text-align:center;pointer-events:none;font:400 13px/1.35 "DM Sans",system-ui,sans-serif;color:rgba(255,238,205,.85);text-shadow:0 1px 5px #000}
 .livre .chv-cont{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.chv-dica span{animation:none}}`;
 let cx=null;
@@ -255,7 +256,7 @@ function montar(host,o){
  fechar(true);O=o||{};
  if(!document.getElementById('chvCss')){const s=document.createElement('style');s.id='chvCss';s.textContent=CSS;document.head.appendChild(s)}
  const v=++vivo;cx=document.createElement('div');cx.className='chv-w';
- cx.innerHTML=`<div class="chv" data-sem-som role="button" aria-label="Toque para abrir o coração"><canvas></canvas><div class="chv-dica"><b>Você tem a chave<br>do meu coração</b><span>Toque na tela para abrir</span></div><div class="chv-frase"></div><button type="button" class="chv-cont">${lim(O.botao||'Continuar')}</button></div>`;
+ cx.innerHTML=`<div class="chv" data-sem-som role="button" aria-label="Toque para abrir o coração"><canvas></canvas><div class="chv-dica"><b>Você tem a chave<br>do meu coração</b><span>Toque na tela para abrir</span></div><div class="chv-frase"></div>${O.nota?`<p class="chv-nota">${lim(O.nota)}</p>`:""}<button type="button" class="chv-cont">${lim(O.botao||'Continuar')}</button></div>`;
  host.appendChild(cx);ch=cx.firstChild;cv=ch.querySelector('canvas');g=cv.getContext('2d');
  const fr=ch.querySelector('.chv-frase'),F=O.frase||[];fr.innerHTML=F.map(l=>l.split(' ').map(w=>`<i>${lim(w)}</i>`).join(' ')).join('<br>');fr.classList.toggle('longa',F.some(l=>l.length>20));
  fr.querySelectorAll('i').forEach((e,i)=>e.style.transitionDelay=i*.13+'s');

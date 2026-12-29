@@ -748,10 +748,13 @@ const THEMES = [
   { id: 'rosa', label: 'Vinho', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'dourado', label: 'Púrpura', bg1: '#53164C', bg2: '#24092A', bg3: '#8A2E7A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'ceu', label: 'Noite', bg1: '#2C2160', bg2: '#120D2E', bg3: '#4B3A96', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#23367A', sealHi: '#5A78C9', sealLo: '#0E1838' },
+  /* 29/12 (pedido do dono): no lugar da azul, a miniatura da Carta de Ano Novo. Só troca o envelope (azul-noite com ouro e selo 2027): fundo, abertura e o resto seguem os da carta normal (cor rosa). Sem custo; só enquanto ANO_VENDA */
+  { id: 'ano', label: 'Ano Novo', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   /* 20/12: cor da carta para mãe ou pai: veludo cor de café com ouro, aconchego de casa (só aparece para quem escolhe "Mãe ou pai") */
   { id: 'lar', label: 'Aconchego', so: 'pais', bg1: '#5A2C16', bg2: '#250F06', bg3: '#94532A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#7A1E22', sealHi: '#C2484A', sealLo: '#3A0A0C' }
 ];
-const temasDe = r => THEMES.filter(t => !t.so || t.so === r || t.id === S.theme);
+const temasDe = r => THEMES.filter(t => t.id === curTheme() || (t.id === 'ceu' ? !ANO_VENDA : t.id === 'ano' ? ANO_VENDA : !t.so || t.so === r));
+const temaPadrao = r => { const t = (REC[r] || REC.amor).theme; return t === 'ceu' && ANO_VENDA ? 'dourado' : t; };
 
 const FAQ = [
   ['Como a pessoa recebe a carta?', 'Você recebe um link e um cartão com QR code, e pode receber os dois também no seu e-mail. Pode mandar o link no WhatsApp ou imprimir o cartão e entregar junto com um presente.'],
@@ -1713,11 +1716,11 @@ function qrCoracao(text, px, natal) {
 const chaveFotoDe = src => { const p = src.photos || []; return p[CH_FOTO] || polIdx(src).concat(3).map(i => p[i]).find(Boolean) || null; };
 /* enquadramento da foto no coração: [lado 0-100, altura 0-100, zoom 100-300]; sem ele, o jeito padrão */
 const chavePosOk = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) && a[0] >= 0 && a[0] <= 100 && a[1] >= 0 && a[1] <= 100 && a[2] >= 100 && a[2] <= 300;
-const CHAVE_POS = [50, 30, 100];
+const CHAVE_POS = [50, 30, 100], CHAVE_NOTA = 'Abertura opcional: você escolhe ao montar a carta';
 const chaveFrase = (to, r) => r === 'amor' ? [`${to}, ele sempre`, 'foi seu'] : [`${to}, você mora`, 'aqui dentro'];
 const Chave = {
   p: null,
-  carregar() { return this.p || (this.p = new Promise((ok, no) => { if (window.ChaveCoracao) return ok(window.ChaveCoracao); const s = document.createElement('script'); s.src = '/abertura/chave.js?v=1'; s.async = true; s.onload = () => window.ChaveCoracao ? ok(window.ChaveCoracao) : no(new Error('chave')); s.onerror = () => { s.remove(); this.p = null; no(new Error('chave')); }; document.head.appendChild(s); })); },
+  carregar() { return this.p || (this.p = new Promise((ok, no) => { if (window.ChaveCoracao) return ok(window.ChaveCoracao); const s = document.createElement('script'); s.src = '/abertura/chave.js?v=2'; s.async = true; s.onload = () => window.ChaveCoracao ? ok(window.ChaveCoracao) : no(new Error('chave')); s.onerror = () => { s.remove(); this.p = null; no(new Error('chave')); }; document.head.appendChild(s); })); },
   /* o som precisa nascer dentro do toque da pessoa (iPhone) */
   audio() { try { const A = window.AudioContext || window.webkitAudioContext, a = new A(); a.resume(); return a; } catch (e) { return null; } }
 };
@@ -1744,7 +1747,7 @@ function resolveLetter(src) {
     photos: src.photos || [], captions: src.captions || [],
     date: validDate(src.date) ? src.date : '', stats: validDate(src.date) ? calcStats(src.date) : null,
     music: src.music || 'instrumental', musicLink: src.musicLink || '', ml: mlDe(src), mt: src.music === 'link' ? (src.musicNome || '').trim().slice(0, 120) : '',
-    theme: src.theme || REC[r].theme, ask: occ.ask || null,
+    theme: src.theme === 'ano' ? 'rosa' : src.theme || (src.legado ? REC[r].theme : temaPadrao(r)), envAno: src.theme === 'ano' && !festa(src.plano), ask: occ.ask || null,
     premium: src.plano === 'premium', album: temRec(src, 'album'), cine: temRec(src, 'cine'), maisFotos: temRec(src, 'fotos'), pol: polIdx(src), vitalicia: temRec(src, 'vit'),
     grandes: src.plano !== 'premium' && temRec(src, 'grandes'), cabine: temRec(src, 'cabine'),
     film: src.plano === 'premium' ? filmeFotos(src.photos || []) : temRec(src, 'filme') ? filmePadrao(src) : [],
@@ -1778,7 +1781,7 @@ function mlDe(src) { if (src.music !== 'link') return ''; const inf = lerMusica(
    O servidor exige p e v (netlify/lib/comum.mjs, limparCarta) e no máximo 20.000 caracteres. */
 function cartaParaServidor(fotos) {
   const L = resolveLetter(S);
-  const P = { x: 2, r: L.r, oc: L.occ.id, p: L.to, d: L.from, v: L.verses.map(v => v.id), m: L.message, mot: L.reasons, th: L.theme };
+  const P = { x: 2, r: L.r, oc: L.occ.id, p: L.to, d: L.from, v: L.verses.map(v => v.id), m: L.message, mot: L.reasons, th: L.envAno ? 'ano' : L.theme };
   if (L.prayer) P.ora = L.prayer;
   if (L.date) P.dt = L.date;
   if (L.music === 'instrumental') P.mu = 1; else if (L.ml) { P.ml = L.ml; if (L.mt) P.mt = L.mt; }
@@ -1905,7 +1908,7 @@ const ENV_FOGOS = (() => {
     <g fill="#F4D27E" opacity=".75">${pts.join('')}</g><g fill="#FFF1C0">${est(108, 60, 1.2)}${est(196, 66, 1)}${est(116, 150, 1.1)}${est(186, 158, .9)}</g></svg>`;
 })();
 function envHTML(L, opts = {}) {
-  return `<div class="env${opts.static ? ' static' : ''}" data-state="closed">
+  return `<div class="env${opts.static ? ' static' : ''}"${L.envAno ? ' data-theme="ano"' : ''} data-state="closed">
     <div class="env-back"></div>
     <div class="env-paper"><b>Para ${esc(L.to)}</b><i></i><i></i><i></i></div>
     <div class="env-pocket"><i class="l"></i><i class="r"></i><i class="b"></i></div>
@@ -1913,8 +1916,8 @@ function envHTML(L, opts = {}) {
     <span class="env-shine"></span>
     <span class="env-ring"></span>
     <span class="env-ribbon" aria-hidden="true"><i></i><i></i></span>
-    ${L.esa ? ENV_FOGOS : opts.prem ? ENV_FILIGRANA + '<span class="env-orbita" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
-    ${opts.static ? `<span class="seal env-seal"><span>${L.esa ? SEAL_ANO : SEAL_EMBLEM}</span></span>` : `<button class="seal env-seal" aria-label="Abrir a carta"><span>${L.esa ? SEAL_ANO : SEAL_EMBLEM}</span></button>`}
+    ${L.esa || L.envAno ? ENV_FOGOS : opts.prem ? ENV_FILIGRANA + '<span class="env-orbita" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
+    ${opts.static ? `<span class="seal env-seal"><span>${L.esa || L.envAno ? SEAL_ANO : SEAL_EMBLEM}</span></span>` : `<button class="seal env-seal" aria-label="Abrir a carta"><span>${L.esa || L.envAno ? SEAL_ANO : SEAL_EMBLEM}</span></button>`}
   </div>`;
 }
 /* 23/11: nome todo em MAIÚSCULAS fica ilegível na letra cursiva; mostra com só a primeira letra maiúscula */
@@ -3263,7 +3266,7 @@ function openViewer(L, opt = {}) {
   let ck = null, ckSom = null, ckFim = null;
   if (L.chave) Chave.carregar().then(C => {
     if (!cover.isConnected || cover.hidden || ckFim === 'passou') return;
-    ck = C.montar(v, { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() });
+    ck = C.montar(v, { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced(), nota: mode === 'example' ? CHAVE_NOTA : '' });
     if (ckSom) ck.som(ckSom); if (typeof ckFim === 'function') ckFim();
   }).catch(() => {});
   viewerCleanup = () => { letter(); if (ck) ck.fechar(true); else if (ckSom) try { ckSom.close(); } catch (e) {} };
@@ -3346,7 +3349,7 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
-const dadosNatal = (L, mode) => L ? { chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, semConta: !!L.semConta, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+const dadosNatal = (L, mode) => L ? { chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, semConta: !!L.semConta || !!(L.ano && L.chave), /* com a Chave do coração, ela fica no lugar da contagem */ album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
 /* 27/12 (pedido do dono): o "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo. A carta do site monta a parte
    (mesmos textos, números e relógio da carta Padrão) e a página da Carta de Ano Novo só mostra e anima */
 function numerosAno(L) { try { return numbersHTML({ ...L, esa: true }, L.C || copyFor(L.r || 'amor', L.occ), false); } catch (e) { return ''; } }
@@ -3355,6 +3358,7 @@ function abrirNatal(L, opt = {}) {
   closeViewer(true);
   const v = $('#viewer'), mode = opt.mode || 'preview', ano = L ? !!L.ano : !!opt.ano; /* 26/12: Carta de Ano Novo: /ano/carta.html, dados em __anoL */
   window[ano ? '__anoL' : '__natalL'] = dadosNatal(L, mode);
+  window.__chaveEx = !L ? { foto: '/abertura/exemplo.jpg', pos: null, nome: 'Ana', frase: chaveFrase('Ana', 'amor'), calmo: reduced(), nota: CHAVE_NOTA } : null; /* 29/12 (pedido do dono): as prévias mostram a Chave do coração no lugar da abertura padrão */
   window.__anoNumEx = ano && !L ? numerosAno({ date: NUM_EXEMPLO, stats: calcStats(NUM_EXEMPLO), r: 'amor' }) : '';
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy">${opt.buyLabel || `Enviar para ${esc(L.to)}`}</button></div></div>`;
@@ -3367,7 +3371,7 @@ function abrirNatal(L, opt = {}) {
   const fr = v.querySelector('.nt-frame');
   const aoAbrir = e => { if (e.source !== fr.contentWindow || !e.data || e.data.natal !== 'abriu') return; const b = v.querySelector('.vw-bottom'); if (b) setTimeout(() => b.classList.remove('wait'), 4000); };
   window.addEventListener('message', aoAbrir);
-  viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; window.__anoL = null; window.__anoNumEx = ''; };
+  viewerCleanup = () => { window.removeEventListener('message', aoAbrir); window.__natalL = null; window.__anoL = null; window.__anoNumEx = ''; window.__chaveEx = null; };
   const c = $('#vwClose'); if (c) c.addEventListener('click', () => { closeViewer(); if (opt.onClose) opt.onClose(); });
   const buy = $('#vwBuy'); if (buy) buy.addEventListener('click', () => { closeViewer(); opt.onBuy && opt.onBuy(); });
   const edit = $('#vwEdit'); if (edit) edit.addEventListener('click', () => { closeViewer(); opt.onEdit && opt.onEdit(); });
@@ -3439,7 +3443,7 @@ const OCC_EMO = {}; /* 22/12 (pedido do dono): saíram o coração e o choro (er
 const OCC_FORA = ['aniv_amor', 'aniv_casamento', 'dia_namorados', 'pedido_noivado', 'natal_mae', 'natal_pai', 'ano_mae', 'ano_pai'];
 const occsNaTela = r => { const ord = OCC_ORDEM[r] || [], L = OCCASIONS[r].filter(o => !OCC_FORA.includes(o.id) || o.id === S.occasion); return [...ord.map(id => L.find(o => o.id === id)).filter(Boolean), ...L.filter(o => !ord.includes(o.id))]; };
 const curOcc = () => OCC[S.occasion] || OCCASIONS[S.recipient || 'amor'][0];
-const curTheme = () => S.theme || (REC[S.recipient] || REC.amor).theme;
+const curTheme = () => S.theme || temaPadrao(S.recipient);
 
 /* ----- Passos ----- */
 /* 04/12: nomes antes da ocasião, fotos antes da data e o pote dos motivos logo depois das fotos (pedido do dono) */
@@ -3465,7 +3469,7 @@ const STEPS = [
   { id: 'oracaoNatal', label: 'Oração', sec: 's-cover', so: () => festa(S.plano), ok: () => S.oraN !== 6 || !!(S.oraNPropria || '').trim(), summary: () => S.oraN === 6 ? 'Oração própria' : `Oração ${(S.oraN || 0) + 1}` },
   { id: 'extras', label: 'Fotos a mais', sec: 's-photos', so: () => temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'), optional: true, empty: () => ![4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].some(i => S.photos[i]), ok: () => true, summary: () => { const n = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].filter(i => S.photos[i]).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos a mais'; } },
   /* 17/12: Carta Natalina: abrir agora ou só no Natal, à meia-noite (pedido do dono). No fim da lista para não mudar o número das outras etapas */
-  { id: 'aberturaNatal', label: 'Quando abrir', sec: 's-cover', so: () => festa(S.plano) && (podeTravar(S.plano) || S.plano === 'ano'), ok: () => true, summary: () => (S.travaNatal && podeTravar(S.plano) ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : 'Pode abrir agora') + (S.plano === 'ano' ? (S.semConta ? ' · sem contagem' : ' · com contagem') : '') }
+  { id: 'aberturaNatal', label: 'Quando abrir', sec: 's-cover', so: () => festa(S.plano) && (podeTravar(S.plano) || S.plano === 'ano'), ok: () => true, summary: () => (S.travaNatal && podeTravar(S.plano) ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : 'Pode abrir agora') + (S.plano === 'ano' ? (temRec(S, 'chave') ? ' · Chave do coração' : S.semConta ? ' · direto nos fogos' : ' · abertura padrão Ano Novo') : '') }
 ];
 /* nem toda etapa vale para toda carta (Premium, carta já paga) */
 /* 17/12: a Carta Natalina tem só estes passos (um pacote só, sem Premium nem adicionais) */
@@ -3620,11 +3624,12 @@ const VIEWS = {
         <button class="pcard ab-op" data-ab="1" aria-pressed="${t}"><span class="radio"></span><span><b>🔒 Só na virada, à meia-noite</b><small>Até lá, ${nm} vê a carta trancada, com o seu nome e a contagem regressiva até a meia-noite do dia 1º.</small></span></button>
       </div>
       ${t ? `<p class="hint">Abre à meia-noite do dia 1º no horário de Brasília. Onde o relógio está atrasado, como no Mato Grosso do Sul, ela espera a meia-noite de lá.</p>` : ''}
-      <h2 class="h2 ab-conta-tit">Começar com a contagem regressiva?</h2>` : `<h1 class="h1" tabindex="-1">Começar com a <em>contagem regressiva</em>?</h1>`}
-      <div class="stack">
-        <button class="pcard ab-op sc-op" data-sc="0" aria-pressed="${!S.semConta}"><span class="radio"></span><span><b>⏳ Sim, com a contagem</b><small>Ao abrir, ${nm} vê a contagem de 10 a 0 com voz, e depois os fogos com o nome.</small></span></button>
-        <button class="pcard ab-op sc-op" data-sc="1" aria-pressed="${!!S.semConta}"><span class="radio"></span><span><b>🎆 Não, direto nos fogos</b><small>Ao abrir, a carta já começa nos fogos com o coração e o nome de ${nm}.</small></span></button>
-      </div>`; /* 26/12: Carta de Ano Novo */ /* 27/12 (pedido do dono): escolher se começa com a contagem regressiva */
+      <h2 class="h2 ab-conta-tit">Como a carta começa?</h2>` : `<h1 class="h1" tabindex="-1">Como a carta <em>começa</em>?</h1>`}
+      ${editavel() && temRec(S, 'chave') ? '' : `<div class="stack">
+        <button class="pcard ab-op sc-op" data-sc="0" aria-pressed="${!S.semConta && !temRec(S, 'chave')}"><span class="radio"></span><span><b>🎆 Abertura padrão Ano Novo</b><small>Ao abrir, ${nm} vê a contagem de 10 a 0 com voz, e depois os fogos com o nome. Já vem na carta.</small></span></button>
+        <button class="pcard ab-op sc-op" data-sc="1" aria-pressed="${!!S.semConta && !temRec(S, 'chave')}"><span class="radio"></span><span><b>✨ Direto nos fogos</b><small>Sem a contagem: a carta já começa nos fogos com o nome de ${nm}.</small></span></button>
+      </div>`}
+      ${chaveCard()}`; /* 26/12: Carta de Ano Novo */ /* 27/12 (pedido do dono): escolher se começa com a contagem regressiva */
     return `<p class="eyebrow">Quando abrir 🎁</p><h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
       <p class="sub">A carta pode abrir assim que chegar, ou ficar trancada como um presente debaixo da árvore até o Natal.</p>
       <div class="stack">
@@ -3644,7 +3649,7 @@ const VIEWS = {
         <input class="input" id="fLink" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="${esc(S.musicLink)}"><p class="hint" id="linkHint">${linkHint()}</p>` : ''}
         <div class="mrow${S.music === 'none' ? ' on' : ''}"><button class="mpick" data-m="none" aria-pressed="${S.music === 'none'}"><span class="radio"></span><span><b>Sem música</b></span></button></div>
       </div>
-      ${chaveCard()}`;
+      ${S.plano === 'ano' ? '' : chaveCard()}`; /* 29/12: na de Ano Novo a Chave do coração fica junto da abertura padrão, no passo "Como a carta começa?" */
   },
   desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
     const d = (S.desejo || '').trim(), sugs = desejosNatal(S.recipient, S.occasion, S.plano).map((t, i) => [t, i]).filter(([t]) => t !== d), ano = S.plano === 'ano';
@@ -3746,7 +3751,7 @@ const VIEWS = {
     return `<h1 class="h1" tabindex="-1">O toque <em>final</em></h1>
       <p class="sub">A cor da carta e a música que toca quando ${esc(toName())} quebrar o selo.</p>
       <p class="group-label">Cor</p>
-      <div class="themes">${temasDe(S.recipient).map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id}">${envHTML(sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
+      <div class="themes">${temasDe(S.recipient).map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id === 'ano' ? 'rosa' : t.id}">${envHTML(t.id === 'ano' ? { ...sample, envAno: true } : sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
       ${chaveCard()}
       <p class="group-label">Música</p>
       <div class="stack tight">
@@ -4148,7 +4153,8 @@ const BIND = {
     el.querySelectorAll('[data-rmr]').forEach(b => b.addEventListener('click', () => { S.reasons.splice(+b.dataset.rmr, 1); save(); rerender(); }));
   },
   musicaNatal(el) { BIND.final(el); },
-  aberturaNatal(el) { el.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => { S.travaNatal = b.dataset.ab === '1'; save(); rerender(); })); el.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { S.semConta = b.dataset.sc === '1'; save(); rerender(); })); },
+  aberturaNatal(el) { el.querySelectorAll('[data-ab]').forEach(b => b.addEventListener('click', () => { S.travaNatal = b.dataset.ab === '1'; save(); rerender(); })); el.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { S.semConta = b.dataset.sc === '1'; if (temRec(S, 'chave')) return marcarChave(false); save(); rerender(); }));
+    if (S.plano === 'ano') ligarChave(el); },
   oracaoNatal(el) {
     el.querySelectorAll('[data-on]').forEach(b => b.addEventListener('click', () => { S.oraN = +b.dataset.on; save(); rerender(); if (S.oraN === 6) setTimeout(() => { const t = $('#fOraN'); if (t) t.focus(); }, 60); }));
     const ta = $('#fOraN', el); if (ta) { autoGrow(ta, 160); ta.addEventListener('input', () => { S.oraNPropria = ta.value; autoGrow(ta, 160); changed(); }); }
@@ -4177,11 +4183,7 @@ const BIND = {
     addEventListener('scroll', ver, { passive: true }); setTimeout(ver, 50);
   },
   final(el) {
-    const cq = $('#chQuero', el), cv = $('#chVer', el), cf = $('#chFoto', el);
-    if (cv) { cv.addEventListener('click', verChave); setTimeout(() => { if (cv.isConnected) Chave.carregar().catch(() => {}); }, 1200); }
-    if (cq) cq.addEventListener('click', () => marcarChave(!(S.extras || []).includes('chave')));
-    if (cf) cf.addEventListener('click', () => abrirGaleria(CH_FOTO));
-    enquadrar($('#chCor', el), el);
+    ligarChave(el);
     el.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => { S.theme = b.dataset.th; S.themeTouched = true; el.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', x === b)); changed(); }));
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { S.music = b.dataset.m; if (S.music !== 'instrumental') Music.stop(); save(); rerender(); if (S.music === 'link') setTimeout(() => { const l = $('#fLink'); if (l) l.focus(); }, 60); }));
     const play = $('#mPlay', el);
@@ -4276,13 +4278,16 @@ function estCardHTML() {
     ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span><strong>+ ${brl(estPreco())}</strong></label>`;
 }
 /* 29/12 (pedido do dono): "Chave do coração" no passo da cor. Aqui sem o preço (diz que é adicional); o valor e a caixinha para tirar ficam no Finalizar presente */
+/* 29/12 (pedido do dono): o coração do quadro bate e brilha em neon dourado. Só escala e opacidade: o brilho (borrado) é pintado uma vez */
+const CHV_D = 'M60 106C22 77 6 57 6 35 6 17 19 6 34 6c11 0 20 6 26 17C66 12 75 6 86 6c15 0 28 11 28 29 0 22-16 42-54 71Z';
+const CHV_NEON = `<span class="chv-img" role="img" aria-label="Coração de ouro com a foto dentro"><i class="chv-onda"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-onda b"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><i class="chv-bate"><i class="chv-luz"><svg viewBox="0 0 120 112"><path d="${CHV_D}"/></svg></i><svg class="chv-c" viewBox="0 0 120 112"><defs><clipPath id="chvCl"><path d="${CHV_D}"/></clipPath><linearGradient id="chvOu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".35" stop-color="#FFC94A"/><stop offset=".6" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F0A92A"/></linearGradient></defs><image href="/abertura/mini.jpg" x="0" y="1" width="120" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#chvCl)"/><path d="${CHV_D}" fill="none" stroke="url(#chvOu)" stroke-width="4.6"/><path d="${CHV_D}" fill="none" stroke="#FFFDF2" stroke-width="1.5"/></svg></i><b style="--x:6%;--y:8%;--s:13px"></b><b style="--x:92%;--y:18%;--s:16px;--d:-.7s"></b><b style="--x:86%;--y:76%;--s:11px;--d:-1.3s"></b><b style="--x:12%;--y:72%;--s:12px;--d:-1.9s"></b></span>`;
 function chaveCard() {
   const on = (S.extras || []).includes('chave');
   if (editavel() && !on) return '';
   const f = on ? chaveFotoDe(S) : null;
   return `<p class="group-label">Abertura especial</p>
       <div class="chv-card${on ? ' on' : ''}">
-        <span class="chv-img"><img src="/abertura/mini.jpg" alt="Coração de ouro com a foto dentro" width="112" height="112" loading="lazy" decoding="async"></span>
+        ${CHV_NEON}
         <span class="chv-txt"><i class="bump-novo">Novidade</i><b>Chave do coração</b><small>${esc(toName())} toca na tela, a chave abre o coração e a foto aparece lá dentro, batendo.</small></span>
         <button type="button" class="bump-previa" id="chVer">${ICON.eye}${on ? 'Ver como vai ficar' : 'Ver exemplo'}</button>
         ${on ? `<div class="chv-foto">${f ? `<div class="chv-cor" id="chCor" role="img" aria-label="Foto dentro do coração. Arraste para enquadrar"><i><img src="${f}" alt="" draggable="false"></i></div>
@@ -4292,6 +4297,13 @@ function chaveCard() {
         ${editavel() ? '' : `<button type="button" class="nao-bt chv-bt" id="chQuero" aria-pressed="${on}">${on ? '✓ Abertura adicionada' : '＋ Quero essa abertura'}</button>
         <p class="chv-obs">${on ? 'Toque de novo para tirar. ' : ''}Adicional opcional: o valor aparece no final, antes de pagar, e você pode tirar.</p>`}
       </div>`;
+}
+function ligarChave(el) {
+  const cq = $('#chQuero', el), cv = $('#chVer', el), cf = $('#chFoto', el);
+  if (cv) { cv.addEventListener('click', verChave); setTimeout(() => { if (cv.isConnected) Chave.carregar().catch(() => {}); }, 1200); }
+  if (cq) cq.addEventListener('click', () => marcarChave(!(S.extras || []).includes('chave')));
+  if (cf) cf.addEventListener('click', () => abrirGaleria(CH_FOTO));
+  enquadrar($('#chCor', el), el);
 }
 /* 29/12 (pedido do dono): arrastar a foto dentro do coração com um dedo e aumentar com dois (ou no − e ＋). A conta é a mesma do desenho em fonte/chave.js */
 function enquadrar(cx, el) {
@@ -5332,7 +5344,7 @@ function resetDraft() {
 /* ----- Exemplo e prévias ----- */
 function openExample(plano) {
   etapa('exemplo-' + (plano === 'premium' ? 'premium' : 'padrao'));
-  const L = resolveLetter({ ...EXAMPLE, photos: fotosExemplo(plano), plano });
+  const L = resolveLetter({ ...EXAMPLE, photos: Object.assign(Array(NFOTOS).fill(null), fotosExemplo(plano), { [CH_FOTO]: '/abertura/exemplo.jpg' }), plano, extras: ['chave'] }); /* 29/12 (pedido do dono): as prévias abrem com a Chave do coração */
   track('ViewContent', { content_name: plano === 'premium' ? 'Exemplo de carta Premium' : 'Exemplo de carta' });
   openViewer(L, { mode: 'example', onCreate: () => { if (S.step === 0 && S.view === 'step') { const b = $('.opt'); if (b) b.focus(); } } });
 }

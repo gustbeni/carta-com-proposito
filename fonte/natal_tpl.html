@@ -3333,6 +3333,7 @@ const NL = (() => {
     au: '/natal/voz-exemplo.mp3', exemplo: true
   };
   const L = d || EX;
+  let chEx = null; try { if (!d && parent !== window) chEx = parent.__chaveEx || null; } catch (e) {} /* 29/12: nas prévias a carta abre com a Chave do coração */
   const tipo = TIPOS_N[L.r] ? L.r : 'amor', T = { ...(TIPOS_N[tipo] || {}), ...((tipo === 'pais' && TIPOS_N[L.pm]) || {}) }, LEGS = T.legendas || LEGENDAS;
   const versos = Array.isArray(L.versos) ? L.versos.filter(v => Array.isArray(v) && typeof v[0] === 'string' && typeof v[1] === 'string').slice(0, 40) : [];
   const t = (x, n) => typeof x === 'string' ? x.normalize('NFC').trim().slice(0, n) : '';
@@ -3345,7 +3346,7 @@ const NL = (() => {
   const motivos = (Array.isArray(L.reasons) ? L.reasons : []).map(x => t(x, 120)).filter(Boolean);
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3').replace(/\/video\/upload\/(?!br_)/, '/video/upload/br_128k/') : '';
   return {
-    chave: L.chave && Array.isArray(L.chave.frase) ? L.chave : null, /* 29/12: abertura Chave do coração */
+    chave: L.chave && Array.isArray(L.chave.frase) ? L.chave : chEx, /* 29/12: abertura Chave do coração */
     tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
@@ -3577,7 +3578,7 @@ Trilha.montar();
   let ckP = null, ckFoi = !NL.chave || !!NL.trecho;
   if (!ckFoi) {
     const cx = document.createElement('div'); cx.style.cssText = 'position:fixed;inset:0;z-index:99990;pointer-events:none'; document.body.appendChild(cx);
-    ckP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/abertura/chave.js?v=1'; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
+    ckP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/abertura/chave.js?v=2'; s.onload = ok; s.onerror = no; document.head.appendChild(s); })
       .then(() => ({ cx, c: window.ChaveCoracao.montar(cx, NL.chave) })).catch(() => null);
   }
   function abreChave() {

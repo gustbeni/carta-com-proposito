@@ -2955,10 +2955,24 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .seal > span .seal-ano{font:italic 700 calc(var(--s)*.26)/1 var(--f-verse);color:#4A2E06;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,246,214,.7)}
 [data-theme="ano"] .seal{background:radial-gradient(circle at 35% 30%,#FFF4CF,#F4D27E 30%,#C99A3C 62%,#8E6418 100%)}
 /* 29/12: Chave do coração no passo da cor, e o exemplo em tela cheia */
-.chv-card{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px;border-radius:20px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,rgba(243,213,138,.14),rgba(243,213,138,.04))}
+.chv-card{position:relative;display:grid;grid-template-columns:122px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px;border-radius:20px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,rgba(243,213,138,.14),rgba(243,213,138,.04))}
 .chv-card.on{border-color:#F3D58A;box-shadow:0 0 26px -10px rgba(243,213,138,.6)}
-.chv-img{display:block;width:104px;height:104px;border-radius:16px;overflow:hidden;background:#05060e;box-shadow:0 8px 20px -10px #000}
-.chv-img img{display:block;width:100%;height:100%;object-fit:cover}
+.chv-img{position:relative;display:block;width:114px;height:108px;margin:6px 0 6px 4px}
+.chv-img i,.chv-img svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.chv-bate{animation:chvBate 1.5s ease-in-out infinite;will-change:transform}
+.chv-luz{animation:chvLuz 1.5s ease-in-out infinite;will-change:opacity}
+.chv-luz path{fill:none;stroke:#FFC23C;stroke-width:9}
+.chv-luz svg{filter:drop-shadow(0 0 5px #FFE08A) drop-shadow(0 0 12px #FFB52E) drop-shadow(0 0 24px rgba(255,160,30,.9))}
+.chv-onda{opacity:0;animation:chvOnda 3s ease-out infinite;will-change:transform,opacity}
+.chv-onda.b{animation-delay:1.5s}
+.chv-onda path{fill:none;stroke:#FFD874;stroke-width:2.4}
+.chv-img b{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);background:radial-gradient(closest-side,#fff,rgba(255,226,140,.9) 28%,transparent 72%);clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:chvPisca 2.4s ease-in-out var(--d,0s) infinite;opacity:0}
+@keyframes chvBate{0%,100%{transform:scale(.95)}14%{transform:scale(1.07)}28%{transform:scale(.98)}42%{transform:scale(1.04)}62%{transform:scale(.95)}}
+@keyframes chvLuz{0%,100%{opacity:.5}14%{opacity:1}28%{opacity:.7}42%{opacity:.95}}
+@keyframes chvOnda{0%{transform:scale(1);opacity:0}8%{opacity:.85}60%,100%{transform:scale(1.32);opacity:0}}
+@keyframes chvPisca{0%,60%,100%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.25)}}
+html.reduz .chv-img *{animation:none}
+@media (prefers-reduced-motion:reduce){.chv-img *{animation:none!important}}
 .chv-txt{display:block;min-width:0}
 .chv-txt b{display:block;font:600 19px/1.15 var(--f-display);color:#FFE9BE}
 .chv-txt small{display:block;margin-top:5px;font:400 13.5px/1.4 var(--f-ui);color:rgba(255,236,206,.82);overflow-wrap:anywhere}
@@ -2982,3 +2996,17 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 .chv-tela .pill{position:absolute;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px))}
 .chv-carga{position:absolute;inset:0;display:grid;place-items:center;font:500 15px/1 var(--f-ui);color:#F3D58A}
 @media (max-height:700px){.sh-fin .fz-ch{padding:5px 12px;margin-bottom:6px}.sh-fin .fz-ch small{display:none}}
+.env[data-theme="ano"]{filter:drop-shadow(0 0 18px rgba(244,201,93,.35))}
+/* 29/12 (pedido do dono): a cidade à noite com as luzes na água, no fundo do site e da carta toda. Uma imagem só, parada, para ficar leve (public/img/cidade.webp; o céu é a cor da carta) */
+.app::before,body.natal .app::before,body.ano .app::before{background-image:var(--cidade),radial-gradient(120% 62% at 50% -8%,var(--ceu1,#7C2053) 0%,var(--ceu2,#4F1441) 34%,var(--ceu3,#2E0A25) 68%,var(--ceu4,#22071B) 100%);background-size:auto 48vh,100% 100%;background-position:50% 100%,0 0;background-repeat:repeat-x,no-repeat}
+:root{--cidade:url(/img/cidade.webp)}
+body.natal{--ceu1:#A51D31;--ceu2:#6A0F1E;--ceu3:#330810;--ceu4:#0F2A18}
+body.ano{--ceu1:#2B4CA0;--ceu2:#14286A;--ceu3:#081233;--ceu4:#03061A}
+.viewer{background:var(--cidade) 50% 100%/auto 42vh repeat-x,radial-gradient(110% 60% at 50% 0%,var(--bg3) 0%,var(--bg1) 42%,var(--bg2) 100%) var(--bg2)}
+.vw-cover .cv{background:var(--cidade) 50% 100%/auto 40vh repeat-x,radial-gradient(85% 55% at 50% 50%,var(--bg3) 0%,var(--bg1) 48%,var(--bg2) 100%)}
+/* nos passos, um véu por cima da cidade e fundo firme nos quadros, para o texto ficar fácil de ler */
+.app::before,body.natal .app::before,body.ano .app::before{background-image:linear-gradient(180deg,transparent 45%,var(--veu,rgba(38,9,31,.5)) 62%),var(--cidade),radial-gradient(120% 62% at 50% -8%,var(--ceu1,#7C2053) 0%,var(--ceu2,#4F1441) 34%,var(--ceu3,#2E0A25) 68%,var(--ceu4,#22071B) 100%);background-size:100% 100%,auto 48vh,100% 100%;background-position:0 0,50% 100%,0 0;background-repeat:no-repeat,repeat-x,no-repeat}
+body.ano{--veu:rgba(5,11,36,.5)}
+.chv-card,.pcard[aria-pressed="true"],#screen .paper,#screen .chip,#screen .sug,#screen .input,#screen .bump-previa:not(.nt-ver){background-color:var(--card)}
+.cv-hint,.l-credit{text-shadow:0 1px 6px rgba(20,4,16,.95),0 0 14px rgba(20,4,16,.8)}
+.count-card.empty{background-color:var(--card)}
