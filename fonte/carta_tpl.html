@@ -4323,7 +4323,7 @@ function readyView() {
       <ul>${itens.map(x => `<li>${ICON.check}<span>${x}</span></li>`).join('')}</ul></button>`;
   return `<p class="eyebrow">Tudo pronto</p>
     <h1 class="h1" tabindex="-1">Sua carta para <em>${esc(L.to)}</em> ficou linda</h1>
-    ${pago && temRec(S, 'chave') ? `<button class="btn btn-ghost w" style="margin:0 0 16px" id="editCoracao">❤️ Ajustar a foto do coração</button>` : ''}
+    ${pago && temRec(S, 'chave') ? `<button class="btn btn-ghost w" style="margin:20px 0 -8px" id="editCoracao">❤️ Ajustar a foto do coração</button>` : ''}
     <button class="ready${L.natal || L.est ? ' nt-ready' : ''}" id="readyOpen" aria-label="Ver a carta como ${esc(L.to)} vai receber">${L.natal || L.est ? natalThumb(L.est ? natalDeEst(L) : L) : `<div class="lt" data-theme="${L.theme}" data-mode="thumb">${coverHTML(L, 'thumb')}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(L.to)} vai receber</span></button>
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${L.natal ? (pago ? `<p class="price-note">Esta ${ft(S.plano).nome} já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido nt-plano${L.ano ? ' ano' : ''}"><span><b>${ft(S.plano).nome} ${ft(S.plano).emo}</b><small>${temRec(S, 'vit') ? 'Para sempre: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span></div>

@@ -554,7 +554,7 @@ Agradeço por me amar com paciência, por sonhar comigo e por caminhar ao meu la
       ${s==="premium"?'<span class="pl-badge">Mais completo</span>':""}<span class="pl-top"><span class="radio"></span><span class="pl-t"><b>${r}</b><small>${i}</small></span><strong>${brl(precoDe(s))}</strong></span>
       <ul>${n.map(m=>`<li>${ICON.check}<span>${m}</span></li>`).join("")}</ul></button>`;return`<p class="eyebrow">Tudo pronto</p>
     <h1 class="h1" tabindex="-1">Sua carta para <em>${esc(e.to)}</em> ficou linda</h1>
-    ${a&&temRec(S,"chave")?'<button class="btn btn-ghost w" style="margin:0 0 16px" id="editCoracao">❤️ Ajustar a foto do coração</button>':""}
+    ${a&&temRec(S,"chave")?'<button class="btn btn-ghost w" style="margin:20px 0 -8px" id="editCoracao">❤️ Ajustar a foto do coração</button>':""}
     <button class="ready${e.natal||e.est?" nt-ready":""}" id="readyOpen" aria-label="Ver a carta como ${esc(e.to)} vai receber">${e.natal||e.est?natalThumb(e.est?natalDeEst(e):e):`<div class="lt" data-theme="${e.theme}" data-mode="thumb">${coverHTML(e,"thumb")}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(e.to)} vai receber</span></button>
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${e.natal?(a?`<p class="price-note">Esta ${ft(S.plano).nome} já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>`:`<div class="plano-escolhido nt-plano${e.ano?" ano":""}"><span><b>${ft(S.plano).nome} ${ft(S.plano).emo}</b><small>${temRec(S,"vit")?"Para sempre: o link funciona para sempre":"Fica no ar por 7 dias"}</small></span></div>
