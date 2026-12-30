@@ -805,3 +805,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 29/12 17h35: PUBLICADO (pedido do dono): nome de quem recebe o Pix (Gustavo Henrique Benites, dono do site) no "Finalizar presente" (só com Pix marcado, `#fzDono`) e na tela do Pix, abaixo do "Copiar código Pix" (`.pix-dono`). Some no plano B PagBank. Comparar a parte de Pix gerados que são pagos antes e depois.
 - 29/12 18h41: nome de quem recebe o Pix e "Dono do site" em dourado brilhante (`.ouro-dono`, parado, sem animação) no "Finalizar presente" e na tela do Pix. PUBLICADO 18h42.
 - 30/12: carta de Ano Novo `wwS2y3M_0VRx` marcada "Só na virada" sem querer: abre já pelo link normal (`ABRIR_JA` no `carta.mjs`; pedido do dono). PUBLICADO 30/12 de manhã.
+- 30/12: crédito da Bíblia Livre (BLIVRE) no final da Carta de Ano Novo e da Natalina (`.fim-cred small`), igual às cartas Padrão e Premium. GUARDADO, falta publicar.
