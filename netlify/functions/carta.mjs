@@ -9,6 +9,9 @@ async function pgDaCarta(id, pg) {
 
 const VERSOS_DONO = { ICbDjSQ1UJ6C: ["co13_4", "co13_7", "cl3_14"] };
 
+// 30/12 (pedido do dono): cartas em que a cliente marcou "Só na virada" sem querer: abrem já, pelo link normal
+const ABRIR_JA = new Set(["wwS2y3M_0VRx"]);
+
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id");
   if (!idValido(id)) return resposta({ erro: "id" }, 404);
@@ -23,7 +26,7 @@ export default async (req) => {
   // carta Padrão: fica no ar por 7 dias depois do pagamento desde 01/12 (15 de 26/11 a 01/12; 30 dias de 10/11 a 26/11; 3 meses antes de 10/11)
   if (expirou(reg)) return resposta({ expirada: true, p: c.p, d: c.d });
   const abre = typeof c.ab === "string" ? Date.parse(c.ab) : NaN;
-  const agora = abre && abre > Date.now() && await pgDaCarta(id, new URL(req.url).searchParams.get("pg"));
+  const agora = abre && abre > Date.now() && (ABRIR_JA.has(id) || await pgDaCarta(id, new URL(req.url).searchParams.get("pg")));
   if (abre && abre > Date.now() && !agora) {
     // ainda não chegou o dia: entrega só o necessário para a contagem regressiva
     return resposta({ bloqueada: true, ab: new Date(abre).toISOString(), p: c.p, d: c.d, o: c.o });
