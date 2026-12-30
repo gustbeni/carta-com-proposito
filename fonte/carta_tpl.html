@@ -4323,6 +4323,7 @@ function readyView() {
       <ul>${itens.map(x => `<li>${ICON.check}<span>${x}</span></li>`).join('')}</ul></button>`;
   return `<p class="eyebrow">Tudo pronto</p>
     <h1 class="h1" tabindex="-1">Sua carta para <em>${esc(L.to)}</em> ficou linda</h1>
+    ${pago && temRec(S, 'chave') ? `<button class="btn btn-ghost w" style="margin:0 0 16px" id="editCoracao">❤️ Ajustar a foto do coração</button>` : ''}
     <button class="ready${L.natal || L.est ? ' nt-ready' : ''}" id="readyOpen" aria-label="Ver a carta como ${esc(L.to)} vai receber">${L.natal || L.est ? natalThumb(L.est ? natalDeEst(L) : L) : `<div class="lt" data-theme="${L.theme}" data-mode="thumb">${coverHTML(L, 'thumb')}</div>`}<span class="ready-play">${ICON.play}Ver como ${esc(L.to)} vai receber</span></button>
     <button class="btn btn-ghost sm ready-desk" id="readyDesk">${ICON.play}Abrir a carta em tela cheia</button>
     ${L.natal ? (pago ? `<p class="price-note">Esta ${ft(S.plano).nome} já está paga. Toque em salvar para atualizar: o link e o QR code continuam os mesmos.</p>` : `<div class="plano-escolhido nt-plano${L.ano ? ' ano' : ''}"><span><b>${ft(S.plano).nome} ${ft(S.plano).emo}</b><small>${temRec(S, 'vit') ? 'Para sempre: o link funciona para sempre' : 'Fica no ar por 7 dias'}</small></span></div>
@@ -4486,6 +4487,7 @@ function checkoutView() {
 function bindReady(el) {
   const tp = $('#trocarPlano', el); if (tp) tp.addEventListener('click', () => go(idxPasso('premium'), 'back'));
   const ma = $('#mudarAdic', el); if (ma) ma.addEventListener('click', () => { ui.editando = true; go(idxPasso('adicionais'), 'back'); });
+  const bCor = $('#editCoracao', el); if (bCor) bCor.addEventListener('click', irChave);
   $('#readyOpen', el).addEventListener('click', () => openPreview(true));
   $('#readyDesk', el).addEventListener('click', () => openPreview(true));
   $('#editBtn', el).addEventListener('click', openEditSheet);
@@ -4748,8 +4750,30 @@ async function baixarImagem(blob, nome, dica, urlReal) {
   const img = document.querySelector('.card-img'); if (img) img.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 /* editar: se a carta foi montada neste aparelho, usa o rascunho daqui; se não, traz a carta do servidor para o criador */
+/* 30/12: rascunho que perdeu a Chave do coração (até 30/12 o Meu acesso não devolvia o adicional): volta o adicional, a foto e o enquadramento pagos */
+function devolverChave(P, extras) {
+  if (!P || !(extras || P.ex || []).includes('chave') || (S.extras || []).includes('chave')) return false;
+  S.extras = (S.extras || []).concat('chave');
+  if (pedido && !(pedido.extras || []).includes('chave')) { pedido.extras = (pedido.extras || []).concat('chave'); store.set(PED, pedido); }
+  if (!S.photos[CH_FOTO] && typeof P.cf === 'string' && /^[\w\/.-]+$/.test(P.cf)) { S.photos[CH_FOTO] = fotoUrl(P.cf); fotosUp[CH_FOTO] = { k: fotoChave(S.photos[CH_FOTO]), u: P.cf }; store.set('cp2:fotosUp', fotosUp); savePhoto(CH_FOTO); }
+  if (!chavePosOk(S.chY) && chavePosOk(P.cp)) S.chY = P.cp;
+  save(); return true;
+}
+/* a pessoa voltou direto para a edição, sem passar pelo Meu acesso: confere no servidor */
+function conferirChave() {
+  if (!editavel() || !pedido.pago || S.view === 'done' || (S.extras || []).includes('chave')) return;
+  fetch(API + '/carta?id=' + encodeURIComponent(S.code), { cache: 'no-store' }).then(r => r.json()).then(j => {
+    const a = document.activeElement; if (editavel() && devolverChave(j && j.carta) && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) rerender();
+  }).catch(() => {});
+}
+/* passo onde fica o quadro da Chave do coração */
+const passoChave = () => idxPasso(S.plano === 'ano' ? 'aberturaNatal' : S.plano === 'natal' ? 'musicaNatal' : 'final');
+function irChave() {
+  closeSheet(); etapa('editar-coracao'); ui.editando = true; go(passoChave(), 'back');
+  setTimeout(() => { const c = document.querySelector('#chCor') || document.querySelector('.chv-card'); if (c) c.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); }, 650);
+}
 function editarCarta(c) {
-  if (c.local || (S.code === c.id && pedido && pedido.id === c.id && pedido.chave)) { S.view = 'ready'; save(); sairAcesso(); render('fwd'); return; }
+  if (c.local || (S.code === c.id && pedido && pedido.id === c.id && pedido.chave)) { devolverChave(c.carta, c.extras); S.view = 'ready'; save(); sairAcesso(); render('fwd'); return; }
   const rascunho = !S.code && S.view !== 'done' && (S.recipient || (S.to || '').trim());
   if (rascunho && !confirm('Você tem uma carta sendo montada neste aparelho. Para editar esta, o rascunho será trocado por ela. Continuar?')) return;
   const R = rascunhoDoServidor(c.carta, c.plano, c.extras);
@@ -4851,8 +4875,9 @@ function openSheet(html, onClose) {
 }
 function closeSheet() { const sh = $('#sheet'); if (sh.hidden) return; sh.hidden = true; sh.innerHTML = ''; if (sh._onClose) { const f = sh._onClose; sh._onClose = null; f(); } }
 function openEditSheet() {
-  const card = openSheet(`<p class="eyebrow">Editar</p><h2 class="h2">O que você quer mudar?</h2><ul class="edit-list">${STEPS.map((s, i) => i < 1 || !passoValido(i) ? '' : `<li><button data-go="${i}"><span style="min-width:0"><b>${s.label}</b><small>${esc(s.summary())}</small></span>${ICON.next}</button></li>`).join('')}</ul>`);
+  const card = openSheet(`<p class="eyebrow">Editar</p><h2 class="h2">O que você quer mudar?</h2><ul class="edit-list">${editavel() && temRec(S, 'chave') ? `<li><button data-coracao><span style="min-width:0"><b>Foto do coração</b><small>Enquadrar, aumentar ou trocar a foto da Chave do coração</small></span>${ICON.next}</button></li>` : ''}${STEPS.map((s, i) => i < 1 || !passoValido(i) ? '' : `<li><button data-go="${i}"><span style="min-width:0"><b>${s.label}</b><small>${esc(s.summary())}</small></span>${ICON.next}</button></li>`).join('')}</ul>`);
   card.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { closeSheet(); ui.editando = true; go(+b.dataset.go, 'back'); }));
+  const co = card.querySelector('[data-coracao]'); if (co) co.addEventListener('click', irChave);
 }
 /* ----- Pagamento: Mercado Pago pelas funções do Netlify (pagar, status, atualizar) ----- */
 const PED = 'cp2:pedido';
@@ -5987,6 +6012,7 @@ function iniciarCriador() {
     if (mudou) rerender();
     fs.forEach((f, i) => { if (typeof f === 'string' && f.length > 900000) fetch(f).then(r => r.blob()).then(processImage).then(d => { if (S.photos[i] === f) { S.photos[i] = d; savePhoto(i); } }).catch(() => {}); });
   });
+  conferirChave();
   /* volta do cartão (Mercado Pago manda para /?pedido=<id>) ou Pix ainda esperando */
   let q = null, volta = ''; try { const u = new URLSearchParams(location.search); q = u.get('pedido'); volta = u.get('collection_status') || u.get('status') || ''; } catch (e) {}
   if (q) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
