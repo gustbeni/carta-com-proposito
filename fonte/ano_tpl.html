@@ -2146,6 +2146,21 @@ html.parado .cx-frente::after{animation-play-state:paused}
 .nt-ov::before{background:rgba(3,8,26,.66)!important}
 .nt-bilhete p{color:#14286A!important}
 .nt-btn.bl-ok{background:linear-gradient(180deg,#2B4CA0 0%,#1C3380 55%,#0F1F52 100%)!important;box-shadow:0 0 0 1px rgba(236,193,107,.85),0 0 0 3px rgba(28,51,128,.18),0 10px 20px -8px rgba(0,0,0,.6)!important}
+/* 30/12 (pedido do dono): balões maiores e mais brilhosos, sem pesar: o brilho é pintado no próprio balão (sem filtro nem desfoque) */
+.bl-bola i{background:
+  radial-gradient(8% 6% at 27% 13%,#fff 40%,rgba(255,255,255,0) 100%),
+  radial-gradient(27% 13% at 32% 13%,rgba(255,255,255,.95),rgba(255,255,255,0) 100%),
+  radial-gradient(34% 12% at 52% 94%,rgba(255,255,255,.6),transparent 72%),
+  radial-gradient(74% 78% at 40% 40%,transparent 82%,rgba(255,255,255,.34) 92%,transparent 100%),
+  radial-gradient(66% 58% at 34% 28%,var(--c1) 0%,var(--c2) 52%,var(--c3) 104%);
+  box-shadow:inset 0 0 0 1.4px rgba(255,240,196,.62),inset -5px -9px 16px rgba(0,0,0,.22),0 10px 20px -8px rgba(0,0,0,.55),0 0 26px -2px var(--c2)}
+.bl-bola i::before{filter:none;left:12%;top:16%;width:26%;height:46%;border-left:calc(var(--D) * .03) solid rgba(255,255,255,.6);box-shadow:none}
+.abl-baloes.junto{transform-origin:50% calc(100% + var(--oy,30px))}
+.abl.aberta .abl-baloes.junto{animation:blJunto 4.6s ease-in-out infinite}
+.abl.aberta .abl-baloes.junto .balao.no-ar .bl-mexe{animation:none}
+.abl-baloes.junto .balao:not(:nth-child(3n+1)) .bl-bola::before{display:none}
+@keyframes blJunto{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+@media (prefers-reduced-motion:reduce){.abl.aberta .abl-baloes.junto{animation:none}}
 html.fixo .abl-sec .nt-sub,html.fixo #ablConta{display:none!important}
 @media (prefers-reduced-motion:reduce){.abl-glow,.abl-cx,.abl.aberta .balao.no-ar .bl-mexe{animation:none!important}.balao .bl-sobe{transition:opacity .3s}}
 
@@ -5333,15 +5348,15 @@ const Som = (() => {
     const COR = [['#FFF6D6', '#E9C066', '#7A520E', '#4A3006'], ['#C9D8FF', '#2B4CA0', '#0A1740', '#FFE9B0'], ['#FFFCF4', '#EBD6B2', '#94703F', '#4A3006'], ['#E9D6FF', '#7A4CC2', '#2E1660', '#FFE9B0'], ['#FFEDE4', '#DFA08E', '#86463B', '#3E160F'], ['#FFFFFF', '#C9D2E0', '#5E6A80', '#1C2A44'], ['#FFD9DF', '#A8203E', '#4E0716', '#FFE9B0']]; /* ouro, azul-noite, champanhe, ametista, ouro rosé, prata, vinho */
     const lidos = new Set(); let aberta = false, ocupado = false, atual = -1, liberou = false, conta = $('ablConta');
     const contar = () => { conta.textContent = lidos.size >= tot ? 'Todos os motivos guardados na caixa ✦' : lidos.size >= meta ? `${lidos.size} de ${tot} motivos lidos · já pode continuar` : `${lidos.size} de ${meta} motivos lidos`; };
-    const FILAS = { 8: [3, 3, 2], 9: [4, 3, 2], 10: [3, 4, 3], 11: [4, 4, 3], 12: [3, 4, 3, 2], 13: [4, 4, 3, 2], 14: [4, 5, 3, 2], 15: [4, 5, 4, 2] };
+    const FILAS = { 5: [3, 2], 6: [1, 3, 2], 7: [2, 3, 2], 8: [3, 3, 2], 9: [4, 3, 2], 10: [3, 4, 3], 11: [4, 4, 3], 12: [3, 4, 3, 2], 13: [4, 4, 3, 2], 14: [4, 4, 4, 2], 15: [4, 4, 4, 3] };
     /* os balões ficam presos no meio da caixa; cada um num ângulo e numa altura, em fileiras */
     const montar = () => {
-      const W = abl.clientWidth || 340, FIL = FILAS[tot], D = Math.round(W * (FIL ? (tot > 13 ? .19 : .2) : tot <= 5 ? .29 : .25)), por = tot <= 6 ? 3 : tot <= 12 ? 4 : 5, filas = Math.ceil(tot / por), base = W * .16;
+      const W = abl.clientWidth || 340, FIL = FILAS[tot], D = Math.round(W * (tot > 7 ? .225 : tot > 5 ? .285 : .3)), por = tot <= 6 ? 3 : tot <= 12 ? 4 : 5, filas = Math.ceil(tot / por), base = W * .16;
       let h = '', idx = 0, maxL = 0;
-      const poe = (a, L, c, f) => { maxL = Math.max(maxL, L); h += `<div class="balao" data-i="${idx}" style="--a:${a.toFixed(1)}deg;--L:${L.toFixed(0)}px;--D:${D}px;--ty:calc(var(--alto) + ${Math.round(W * .1)}px);--ty0:${(L + D).toFixed(0)};--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};--tx:${c[3]};${FIL ? '--g:6deg;' : ''}--t:${FIL ? 4.4 : (3.6 + (idx % 4) * .5).toFixed(1)}s;--d:-${FIL ? 1.1 : (idx * .7 % 3).toFixed(1)}s;z-index:${10 + f}"><div class="bl-mexe"><div class="bl-sobe"><span class="bl-cd"></span><button type="button" class="bl-bola" aria-label="Ler o motivo ${idx + 1}"><i></i><b><span><small>Motivo</small>${idx + 1}</span></b></button></div></div></div>`; };
-      /* 30/12: de 8 a 15 motivos (Estética Ano Novo): buquê em fileiras centralizadas que balança inteiro junto, sem um balão tampar o outro */
-      if (FIL) FIL.forEach((m, f) => { const y = base + D * .8 + (FIL.length - 1 - f) * D * .98;
-        for (let j = 0; j < m; j++, idx++) { const x = (j - (m - 1) / 2) * D * 1.02; poe(Math.atan2(x, y) * 180 / Math.PI, Math.hypot(x, y) - D * .6, COR[idx % COR.length], f); } });
+      const poe = (a, L, c, f) => { maxL = Math.max(maxL, L); h += `<div class="balao" data-i="${idx}" style="--a:${a.toFixed(1)}deg;--L:${L.toFixed(0)}px;--D:${D}px;--ty:calc(var(--alto) + ${Math.round(W * .1)}px);--ty0:${(L + D).toFixed(0)};--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};--tx:${c[3]};--t:${(3.6 + (idx % 4) * .5).toFixed(1)}s;--d:-${(idx * .7 % 3).toFixed(1)}s;z-index:${10 + f}"><div class="bl-mexe"><div class="bl-sobe"><span class="bl-cd"></span><button type="button" class="bl-bola" aria-label="Ler o motivo ${idx + 1}"><i></i><b><span><small>Motivo</small>${idx + 1}</span></b></button></div></div></div>`; };
+      /* 30/12: de 5 a 15 motivos: buquê em fileiras centralizadas que balança inteiro junto, sem um balão tampar o outro */
+      if (FIL) FIL.forEach((m, f) => { const y0 = base + D * .95 + (FIL.length - 1 - f) * D * .94;
+        for (let j = 0; j < m; j++, idx++) { const k = j - (m - 1) / 2, x = k * D * .98, y = y0 - k * k * D * .1; poe(Math.atan2(x, y) * 180 / Math.PI, Math.hypot(x, y) - D * .6, COR[idx % COR.length], f); } });
       else for (let f = 0; f < filas; f++) {
         const m = Math.round((tot - idx) / (filas - f)), L = base + (filas - 1 - f) * D * .78 + D * .2, X = Math.min(W / 2 - D * .52, (m - 1) * D * .62);
         for (let j = 0; j < m; j++, idx++) {
@@ -5349,6 +5364,7 @@ const Som = (() => {
           poe(a, L, c, f);
         }
       }
+      lugar.classList.toggle('junto', !!FIL); lugar.style.setProperty('--oy', Math.round(W * .1) + 'px'); /* 30/12: muitos balões balançam como uma peça só (uma animação em vez de 15) */
       lugar.innerHTML = h; abl.style.setProperty('--alto', Math.round(maxL + D * 1.25 + 10) + 'px');
     };
     const confete = (x, y, cs, n = 22) => { if (reduz) return; const r = abl.getBoundingClientRect();
