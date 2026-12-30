@@ -3166,3 +3166,28 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .pix-card .pix-qr{box-shadow:none}
 .pix-card .sheet-x{color:#2E0B22;background:#DDB565;border-color:transparent;box-shadow:none}
 .pix-card .eyebrow{text-shadow:none;filter:none}
+
+/* 30/12 (pedido do dono): página depois de pagar (Meu acesso), mesmo design com as cores equilibradas, igual à tela de pagamento */
+.na-acesso #screen{--eq-l:rgba(255,236,206,.2);--eq-m:rgba(255,236,206,.72)}
+.na-acesso #screen .btn-primary{color:#2E0B22;background:#DDB565;box-shadow:0 8px 20px rgba(0,0,0,.35);text-shadow:none;animation:none}
+.na-acesso #screen .btn-primary::before,.na-acesso #screen .btn-primary::after{display:none}
+.na-acesso #screen .ace-mail:empty{display:none}
+.na-acesso #screen .eyebrow,.na-acesso #screen .h1,.na-acesso #screen .h1 em,.na-acesso #screen .ace-para{text-shadow:none;filter:none}
+.na-acesso #screen .ace-card,.na-acesso #screen .ace-outra,.na-acesso #screen .ace-comp,.na-acesso #screen .mail-note,.na-acesso #screen .voz-oferta{border-color:var(--eq-l);background:rgba(58,20,46,.82);box-shadow:none}
+.na-acesso #screen .mail-note svg{color:var(--eq-m)}
+.na-acesso #screen .linkbox,.na-acesso #screen .qr-card,.na-acesso #screen .ace-mb{border-color:rgba(255,236,206,.14);background:rgba(255,255,255,.04);box-shadow:none}
+.na-acesso #screen .ace-mb,.na-acesso #screen .qr-card b{color:#F4E8DC}
+.na-acesso #screen .ace-meta:not(.fim),.na-acesso #screen .ace-comp-mais>summary{color:var(--eq-m)}
+.na-acesso #screen .ace-ou{color:var(--eq-m);text-shadow:none}
+.na-acesso #screen .ace-ou::before,.na-acesso #screen .ace-ou::after{height:1px;background:rgba(255,236,206,.16)}
+.na-acesso #screen .voz-oferta .bump-novo{color:var(--eq-m);background:rgba(255,255,255,.1);box-shadow:none;animation:none}
+.na-acesso #screen .ajuda-linha .link,.na-acesso #screen .ajuda-linha a{color:#F4E8DC}
+.na-acesso #screen .voz-oferta b,.na-acesso #screen .voz-oferta .vo-txt,.na-acesso #screen .voz-oferta .voz-dica{background:none;-webkit-text-fill-color:currentColor;color:#F4E8DC;animation:none;filter:none;text-shadow:none}
+.na-acesso #screen .voz-oferta .vo-ic,.na-acesso #screen .voz-oferta .btn{animation:none;box-shadow:none}
+.ace-card .linkbox.msg{flex-direction:column;align-items:stretch;gap:12px;padding:14px 14px 12px}
+.linkbox.msg p{margin:0;font:500 14.5px/1.5 var(--f-ui);color:var(--ink);overflow-wrap:anywhere;text-align:left}
+.linkbox.msg p span{display:block;margin-top:8px;font-size:min(12.6px,3.2vw);color:var(--ink-2)}
+.cartao-ja{display:grid;gap:14px;justify-items:center;margin-top:10px}
+.cj-img{display:grid;place-items:center;width:100%;max-width:250px;aspect-ratio:2/3;padding:0;border:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);cursor:pointer}
+.cj-img[hidden]{display:none}
+.cj-img img{display:block;width:100%;height:100%}

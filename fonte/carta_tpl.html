@@ -4615,10 +4615,7 @@ function acessoView() {
   const soLocal = !!novo && !isEmail(acesso.email) && !acesso.trocar; /* pagou sem e-mail: mostra a carta deste aparelho */
   const temLista = soLocal || ((isEmail(acesso.email) || acesso.comps.length) && (acesso.cartas || itens.length) && !acesso.trocar);
   let h = novo
-    ? `<div class="done-head"><div class="stamp"><span class="seal"><span>${sealInner(novo.L)}</span></span></div>
-      <p class="eyebrow">${acesso.achou ? 'Achamos a sua carta' : 'Pagamento aprovado'}</p>
-      <h1 class="h1" tabindex="-1">A carta para <em>${esc(novo.L.to)}</em> está pronta</h1>
-      <p class="sub">Agora é só entregar.</p>
+    ? `<div class="done-head"><h1 class="h1 ace-ok" tabindex="-1">${acesso.achou ? 'Achamos a sua carta' : 'Pagamento aprovado'}</h1>
       <div id="mailArea" class="ace-mail"></div></div>`
     : `<div class="done-head"><p class="eyebrow">Meu acesso</p><h1 class="h1" tabindex="-1">Suas <em>cartas</em></h1>
       <p class="sub">${temLista ? 'Copie o link, baixe o QR code ou mude a carta.' : 'Use o comprovante do pagamento ou o seu e-mail para ver as suas cartas.'}</p></div>`;
@@ -4642,6 +4639,8 @@ function acessoView() {
   h += `<p class="done-foot ace-pe">${novo ? `Para voltar depois: <b>${esc(siteBase().replace(/^https?:\/\//, ''))}/meuacesso</b>` : ''}${temLista && itens.length ? '' : `${novo ? '<br>' : ''}<button class="link" id="aceNova">Criar outra carta</button>`}</p>`;
   return h;
 }
+/* 30/12 (pedido do dono): a caixa do link já traz a mensagem pronta; o Copiar leva a frase e o link */
+const msgPronta = (L, url) => `${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`;
 function cartaAcessoHTML(c, ehNovo) {
   const L = c.L, url = cartaUrl(c.id), link = url.replace(/^https?:\/\//, '');
   const meta = c.expirada ? `<p class="ace-meta fim">Carta ${c.plano === 'ano' ? 'de Ano Novo' : c.plano === 'natal' ? 'Natalina' : c.plano === 'premium' ? 'Premium' : 'Padrão'} · o prazo acabou em ${esc(dataCurta(c.expira))}</p>`
@@ -4659,10 +4658,9 @@ function cartaAcessoHTML(c, ehNovo) {
     ${meta}
     ${c.expirada ? '' : `<div class="ace-mini"><button class="ace-mb" data-abrir>${ICON.eye}<span>Abrir carta</span></button>${edita ? `<button class="ace-mb" data-editar>${ICON.edit}<span>Editar carta</span></button>` : ''}</div>
     <p class="ace-nota">${edita ? (EDITAR_SEM_PRAZO.includes(c.id) ? 'Dá para editar sempre que quiser.' : `Dá para editar até ${esc(dataCurta(c.editarAte))}.`) : 'O prazo para editar acabou.'}${ehNovo || !cfg.email || c.semEmail ? '' : ` <button class="link" data-email>Receber no meu e-mail</button>`}</p>
-    <div class="linkbox"><code>${esc(link)}</code><button class="btn btn-ghost sm" data-copiar>${ICON.copy}Copiar</button></div>
-    <a class="btn btn-primary w" href="${waLink(`${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`)}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
-    <p class="ace-ou"><span>ou</span></p>
-    <div class="qr-card"><div class="qr" data-qr></div><div><b>Cartão com QR code</b><p>Envie ou imprima. A pessoa que recebe aponta a câmera para o QR code e a carta abre automaticamente no celular dela.</p><button class="btn btn-ghost sm" data-cartao>${ICON.download}Baixar QR code</button></div></div>
+    <div class="linkbox msg"><p>${esc(L.to)}, preparei um presente especial pra você ❤️💌<span>${esc(link)}</span></p><button class="btn btn-ghost sm" data-copiar>${ICON.copy}Copiar</button></div>
+    <a class="btn btn-primary w" href="${waLink(msgPronta(L, url))}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
+    <div class="cartao-ja"><button type="button" class="cj-img" data-cartao aria-label="Ver o cartão com QR code"><span class="spin"></span></button><button class="btn btn-ghost w" data-cartao>${ICON.download}Baixar QR Code</button></div>
     ${(() => { const pg = (c.extras || []).includes('audio') || ((c.L && c.L.ex) || []).includes('audio') || (pedido && pedido.id === c.id && vozPaga()); /* 07/12: voz paga na lista e ainda não gravada: o quadro chama para gravar */
       return edita && !c.expirada && (pg || vozJaOferecida(c.id)) && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div>${pg ? '' : '<i class="bump-novo">Novidade</i>'}<b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto e meio para ' + esc(L.to) + '.' : 'Grave um recado de até 1 minuto e meio. Ele toca no pergaminho de ouro da carta. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” já emociona.</span>'}</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">${pg ? 'Gravar minha voz' : 'Adicionar minha voz'}</span></button></div></div>` : ''; })()}
 `}
@@ -4685,11 +4683,12 @@ function bindAcesso(el) {
   el.querySelectorAll('.ace-card').forEach(card => {
     const c = itens.find(x => x.id === card.dataset.id); if (!c) return;
     const url = cartaUrl(c.id), on = (sel, fn) => { const b = card.querySelector(sel); if (b) b.addEventListener('click', fn); };
-    const qr = card.querySelector('[data-qr]');
-    const pintarQR = () => { if (!qr || qr.firstChild) return true; const qc = qrCoracao(url, 400); if (qc) { qr.classList.add('cor'); qr.appendChild(qc); return true; } if (window.QRCode) { try { new QRCode(qr, { text: url, width: 200, height: 200, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} return true; } return false; };
-    if (!pintarQR()) qrPronto().then(pintarQR);
-    on('[data-copiar]', () => copyText(url, 'Link copiado'));
-    on('[data-cartao]', () => mostrarCartao(c.L, url));
+    /* 30/12 (pedido do dono): o cartão com QR code já aparece pronto; só é desenhado quando chega perto da tela */
+    const cj = card.querySelector('.cj-img');
+    if (cj) { const pinta = () => cartaoPronto(c.L, url).then(o => { if (!cj.isConnected) return; if (!o) { cj.hidden = true; return; } const im = new Image(); im.alt = `Cartão com QR code da carta para ${c.L.to}`; im.onload = () => { cj.textContent = ''; cj.appendChild(im); }; im.src = o.mini; }).catch(() => { cj.hidden = true; });
+      if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(pinta, 250); } }, { rootMargin: '300px' }); io.observe(cj); } else pinta(); }
+    on('[data-copiar]', () => copyText(msgPronta(c.L, url), 'Mensagem copiada'));
+    card.querySelectorAll('[data-cartao]').forEach(b => b.addEventListener('click', () => mostrarCartao(c.L, url)));
     on('[data-abrir]', () => openViewer(c.L, { mode: 'recipient', onMake: criarOutra }));
     on('[data-editar]', () => editarCarta(c));
     on('[data-voz]', () => { etapa('voz-card'); quererVoz(c); });
@@ -4706,15 +4705,29 @@ function qrGarantir() {
   if (window.QRCode) return Promise.resolve();
   return new Promise(r => { const s = document.createElement('script'); s.src = 'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'; s.onload = s.onerror = () => r(); document.head.appendChild(s); setTimeout(r, 6000); });
 }
+/* 30/12: desenha o cartão uma vez só e guarda (na página vai uma cópia menor, mais leve) */
+let cartaoFeito = {};
+function cartaoPronto(L, url) {
+  const k = [url, L.to, L.theme, L.initial, !!L.natal, !!L.est, !!L.ano, !!L.esa].join('|');
+  if (!cartaoFeito[k]) { const pr = desenharCartao(L, url); cartaoFeito[k] = pr; const tira = () => { delete cartaoFeito[k]; }; pr.then(o => { if (!o) tira(); }, tira); }
+  return cartaoFeito[k];
+}
+async function desenharCartao(L, url) {
+  await qrPronto(); await qrGarantir();
+  let qrCanvas = qrCoracao(url, 1440, L.ano || L.esa ? 'ano' : !!(L.natal || L.est));
+  if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
+  if (!qrCanvas) return null;
+  const png = await Art.card(L, qrCanvas);
+  let mini = png;
+  try { const im = new Image(); im.src = png; await im.decode(); const c = document.createElement('canvas'); c.width = 720; c.height = 1080; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 720, 1080); mini = c.toDataURL('image/jpeg', .88); } catch (e) {}
+  return { png, mini };
+}
 async function mostrarCartao(L, url) {
   /* 05/12: abre na hora com "preparando", para a pessoa não achar que o botão não funcionou */
   etapa('cartao-abriu'); openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Preparando o seu cartão…</h2><div class="card-prep"><span class="spin"></span></div>`);
-  await qrPronto(); await qrGarantir();
-  let qrCanvas = null;
-  qrCanvas = qrCoracao(url, 1440, L.ano || L.esa ? 'ano' : !!(L.natal || L.est));
-  if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
-  if (!qrCanvas) { closeSheet(); toast('Não conseguimos gerar o QR code agora. Confira a internet e tente de novo.'); return; }
-  const png = await Art.card(L, qrCanvas);
+  const pronto = await cartaoPronto(L, url).catch(() => null);
+  if (!pronto) { closeSheet(); toast('Não conseguimos gerar o QR code agora. Confira a internet e tente de novo.'); return; }
+  const png = pronto.png;
   const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   openSheet(`<p class="eyebrow">Cartão para imprimir</p><h2 class="h2">Pronto para entregar</h2><p class="sub">Toque em <b>Salvar imagem</b>. Se não salvar, toque e segure a imagem e escolha "Salvar na Fotos".</p><img class="card-img" src="${png}" alt="Cartão com QR code da carta para ${esc(L.to)}">${framed ? '' : `<button class="btn btn-primary w" style="margin-top:20px" id="baixarCartao">${ICON.download}Salvar imagem</button><p class="hint" id="baixarDica" style="text-align:center;margin-top:10px" hidden></p>`}`);
   const bt = $('#baixarCartao'); if (!bt) return;
@@ -4844,7 +4857,7 @@ function criarOutra() {
 /* e-mail com o link e o QR code: avisa que foi (ou está indo) ou oferece mandar */
 function pintarEmail(el, conferir) {
   const box = $('#mailArea', el); if (!box) return;
-  if (pedido && pedido.semEmail) { box.innerHTML = `<p class="mail-note sem">${ICON.lock}<span>Você pagou sem e-mail: <b>copie o link ou baixe o QR code e guarde</b>. A carta fica salva só neste aparelho.</span></p>`; return; }
+  if (pedido && pedido.semEmail) { box.innerHTML = ''; return; }
   if (!cfg.email || !editavel()) { box.innerHTML = ''; return; }
   const foi = pedido.emailOk, pediu = pedido.querEmail;
   box.innerHTML = foi || pediu
