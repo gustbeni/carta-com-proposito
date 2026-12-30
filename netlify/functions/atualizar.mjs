@@ -11,6 +11,9 @@ export default async (req) => {
   const carta = limparCarta(b.carta, reg.plano, reg.extras);
   if (carta === "grande") return resposta({ erro: "grande" }, 413);
   if (!carta) return resposta({ erro: "carta" }, 400);
+  // 30/12: a foto própria da Chave do coração nunca se perde numa edição (pelo Meu acesso ela sumia e entrava a 1ª foto da carta)
+  const antes = reg.carta || {};
+  if (!carta.cf && antes.cf && (reg.extras || []).includes("chave")) { carta.cf = antes.cf; if (!carta.cp && antes.cp) carta.cp = antes.cp; }
   const igual = JSON.stringify(carta) === JSON.stringify(reg.carta);
   if (!igual) {
     if (Date.now() > editarAteDe(b.id, reg.pagoEm || reg.criado)) return resposta({ erro: "prazo" }, 409);
