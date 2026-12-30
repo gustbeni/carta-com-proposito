@@ -274,13 +274,13 @@ const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @
   ['É linda eu fiz !!! Amei', '@jullyyannnaa', 'jully'],
   ['Eu fiz ficou lindo recomendo muito', '@juanp_ablo8020', 'juan'],
   ['Muito bom o trabalho de vcs', '@izaias_cabral01', 'izaias'],
-  ['Perfeito', '@williansouz.a', 'willian'],
+  ['Eu recomendo muito para quem estiver disposto a surpreender a pessoa que ama.🥰🥰', '@dhevidy_', 'dhevidy'], /* 30/12: pedido do dono (comentário real no Instagram), no lugar de "Perfeito" */
   ['Muito bommmm', '@joaopedrosp._', 'joao'],
   ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', '@gustavo9821mf', 'gustavo'],
 ];
 /* 15/12: faixa de comentários reais (usada no "Finalizar presente" e no Pix do "Tornar a carta para sempre"); depois de abrir a janela, chamar fbFaixa(janela) */
 function faixaComentarios() {
-  const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 90 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
+  const fbCard = ([t, q, f]) => `<figure class="fb-c${t.length > 200 ? ' fb-xl' : t.length > 75 ? ' fb-l' : ''}"><blockquote>${t}</blockquote><figcaption><img src="/img/clientes/${f}.jpg" alt="" width="26" height="26">${q}</figcaption></figure>`;
   return `<div class="fb-faixa" aria-label="Comentários de clientes"><p class="fb-tit">💬 O que diz quem já fez <small>comentários reais no Instagram · arraste para o lado 👉</small></p>
     <div class="fb-trilho"><div class="fb-fita">${[0, 1, 2].map(() => FEEDBACKS.map(fbCard).join('')).join('')}</div></div></div>`;
 }
