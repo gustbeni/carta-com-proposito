@@ -70,6 +70,7 @@ Criador passo a passo (sem "Passo X de Y" no topo) → oferta Premium → adicio
 - WhatsApp (só Pix): `reg.whats`; 4 min sem pagar → ntfy "Pix não pago ⏳" com botão "Mandar WhatsApp" (`/api/zap`).
 - Pix recusado pelo antifraude: 3 tentativas, depois `pixRecusadoSheet`. Cartão recusado: `cartaoRecusadoSheet`.
 - Nome de quem recebe o Pix (29/12, pedido do dono): "Gustavo Henrique Benites", igual ao que o banco mostra, no "Finalizar presente" (`#fzDono`, some no cartão) e na tela do Pix (`.pix-dono`). Se a conta mudar (CNPJ), trocar o nome nos dois.
+- Cores do pagamento (30/12, pedido do dono): mesmo design, cores equilibradas (fim do `estilo-base.css`, `.sh-fin`/`.pix-card`): botão da Premium em dourado calmo, **sem balanço, raios nem brilho**; bordas, selos e bandeiras neutros. O dono não quis a versão mais enxuta (testada em rascunho).
 - Plano B PagBank (só Pix, pede CPF): pronto e **desligado** (liga com `PAGAMENTO=pagbank` + `PAGBANK_TOKEN`).
 
 ## A carta (quem recebe)

@@ -3139,3 +3139,30 @@ body.ano{--veu:rgba(5,11,36,.5)}
 .sh-fin .fz-dono[hidden]{display:none}
 .ouro-dono,.pix-dono b.ouro-dono{display:block;width:fit-content;max-width:100%;margin:0 auto;font-size:17px;font-weight:700;line-height:1.35;color:#FFE9A8;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:var(--neon)}
 .ouro-dono.od-2,.pix-dono b.ouro-dono.od-2{font-size:15px}
+
+/* 30/12 (pedido do dono): telas de pagamento com o MESMO design, só as cores equilibradas: um dourado calmo no botão de pagar (sem balançar, sem raios nem brilho) e o resto em tons neutros */
+.sh-fin{--eq-l:rgba(255,236,206,.2);--eq-m:rgba(255,236,206,.72)}
+.sh-fin .ir-wrap.prem::before,.sh-fin .ir-wrap.prem::after,.sh-fin .sh-ir::after,.sh-fin .sh-ir::before{display:none!important}
+.sh-fin .fz-fim .sh-ir#shIr{animation:none;color:#2E0B22;background:#DDB565;box-shadow:0 8px 20px rgba(0,0,0,.35);filter:none;text-shadow:none}
+.sh-fin .fz-fim .sh-padrao{color:#F4E8DC;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--eq-l)}
+.sh-fin .payopt[aria-pressed="true"]{border-color:rgba(221,181,101,.75);background:rgba(255,255,255,.05);box-shadow:none}
+.sh-fin .payopt[aria-pressed="true"] .radio{filter:none;box-shadow:none}
+.sh-fin .payopt .badge{color:var(--eq-m);background:rgba(255,255,255,.08)}
+.sh-fin .payopt small.mp-seguro,.sh-fin .fz-seguro{color:var(--eq-m)}
+.sh-fin .bandeiras i{border-color:transparent;color:#EADFD6;background:rgba(255,255,255,.12)}
+.sh-fin .fz-lista{border-color:var(--eq-l);background:rgba(255,255,255,.04)}
+.sh-fin .fz-li{border-top-color:rgba(255,236,206,.12)}
+.sh-fin .fz-li input{accent-color:#DDB565}
+.sh-fin .fz-voz-p{color:#FFF1D6}
+.sh-fin .fz-sub.fz-aviso{border-color:var(--eq-l);background:rgba(255,255,255,.04);box-shadow:none;animation:none}
+.sh-fin .fz-aviso b{color:#FFF1D6}
+.sh-fin .eyebrow{text-shadow:none;filter:none}
+.sh-fin .fb-tit{color:#FFF1D6}
+.sh-fin .fb-c{border-color:var(--eq-l);background:rgba(255,255,255,.04);box-shadow:none}
+.sh-fin .fb-c figcaption{color:var(--eq-m)}
+.sh-fin .fb-c figcaption img{border-color:var(--eq-l)}
+.sh-fin .ouro-dono,.pix-card .pix-dono b.ouro-dono{filter:none}
+.pix-card .pix-expira:not(.pe-fim):not(.pe-acabou),.pix-card .pix-dono{border-color:rgba(255,236,206,.2);background:rgba(255,255,255,.04);box-shadow:none}
+.pix-card .pix-qr{box-shadow:none}
+.pix-card .sheet-x{color:#2E0B22;background:#DDB565;border-color:transparent;box-shadow:none}
+.pix-card .eyebrow{text-shadow:none;filter:none}
