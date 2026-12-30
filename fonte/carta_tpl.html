@@ -4658,11 +4658,11 @@ function cartaAcessoHTML(c, ehNovo) {
     ${meta}
     ${c.expirada ? '' : `<div class="ace-mini"><button class="ace-mb" data-abrir>${ICON.eye}<span>Abrir carta</span></button>${edita ? `<button class="ace-mb" data-editar>${ICON.edit}<span>Editar carta</span></button>` : ''}</div>
     <p class="ace-nota">${edita ? (EDITAR_SEM_PRAZO.includes(c.id) ? 'Dá para editar sempre que quiser.' : `Dá para editar até ${esc(dataCurta(c.editarAte))}.`) : 'O prazo para editar acabou.'}${ehNovo || !cfg.email || c.semEmail ? '' : ` <button class="link" data-email>Receber no meu e-mail</button>`}</p>
-    <div class="linkbox msg"><p>${esc(L.to)}, preparei um presente especial pra você ❤️💌<span>${esc(link)}</span></p><button class="btn btn-ghost sm" data-copiar>${ICON.copy}Copiar</button></div>
+    <div class="linkbox msg"><p><b>${esc(L.to)}</b>, preparei um presente especial pra você ❤️💌<span>${esc(link)}</span></p><button class="btn btn-ghost sm" data-copiar>${ICON.copy}Copiar</button></div>
     <a class="btn btn-primary w" href="${waLink(msgPronta(L, url))}" target="_blank" rel="noopener">${ICON.send}Enviar no WhatsApp</a>
+    ${(() => { const pg = (c.extras || []).includes('audio') || ((c.L && c.L.ex) || []).includes('audio') || (pedido && pedido.id === c.id && vozPaga()); /* 30/12 (pedido do dono): a voz fica em destaque aqui, junto do link e do QR code, para toda carta que ainda não tem voz (no lugar da janela que abria sozinha) */
+      return edita && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">${MIC}</span><b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto e meio para ' + esc(L.to) + '.' : 'Grave um recado e ele toca dentro da carta. O link e o QR Code continuam os mesmos.'}</p><button class="btn btn-ghost w" data-voz>${MIC}${pg ? 'Gravar minha voz' : 'Gravar a minha voz'}</button>${pg ? '' : '<small>Opcional. O valor aparece antes de você pagar.</small>'}</div>` : ''; })()}
     <div class="cartao-ja"><button type="button" class="cj-img" data-cartao aria-label="Ver o cartão com QR code"><span class="spin"></span></button><button class="btn btn-ghost w" data-cartao>${ICON.download}Baixar QR Code</button></div>
-    ${(() => { const pg = (c.extras || []).includes('audio') || ((c.L && c.L.ex) || []).includes('audio') || (pedido && pedido.id === c.id && vozPaga()); /* 07/12: voz paga na lista e ainda não gravada: o quadro chama para gravar */
-      return edita && !c.expirada && (pg || vozJaOferecida(c.id)) && !(c.L && c.L.au) ? `<div class="voz-oferta"><span class="vo-ic" aria-hidden="true">🎙️</span><div>${pg ? '' : '<i class="bump-novo">Novidade</i>'}<b>${pg ? 'Falta gravar a sua voz' : `Que tal ${esc(L.to)} ouvir a sua voz?`}</b><p>${pg ? 'A mensagem com a sua voz já está paga. Grave um recado de até 1 minuto e meio para ' + esc(L.to) + '.' : 'Grave um recado de até 1 minuto e meio. Ele toca no pergaminho de ouro da carta. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” já emociona.</span>'}</p><button class="btn btn-ghost sm" data-voz>${MIC}<span class="vo-txt">${pg ? 'Gravar minha voz' : 'Adicionar minha voz'}</span></button></div></div>` : ''; })()}
 `}
   </article>`;
 }
@@ -5266,7 +5266,7 @@ async function esperarPagamento(n) {
   clearTimeout(esperando); esperando = null;
   if (!pedido || pedido.pago) return;
   try {
-    const j = await api('/status?id=' + encodeURIComponent(pedido.id)); if (j.pago) return approve(j);
+    const quem = pedido.id, j = await api('/status?id=' + encodeURIComponent(quem)); if (!pedido || pedido.id !== quem || pedido.pago) return; /* 30/12: voltando do banco saem duas perguntas juntas; a segunda resposta não refaz a tela (fechava a janela aberta) */ if (j.pago) return approve(j);
     if (j.recusado && pedido.metodo !== 'pix' && !pedido.recusaVista) { pedido.recusaVista = true; store.set(PED, pedido); return cartaoRecusadoSheet(); }
   } catch (e) {}
   /* 13/12: mais rápido: 3 min de 2 em 2 s (com a página aberta), depois de 4 em 4 até 10 min e de 8 em 8 até o fim do Pix */
@@ -5289,7 +5289,8 @@ function approve(j = {}) {
   toast('Pagamento confirmado!');
   /* 13/12 (pedido do dono): depois de pagar, fica só no Meu acesso ("A carta para … está pronta"); a oferta da voz aparece na hora.
      (8h40-11h35 do 13/12 a carta abria sozinha na tela depois do "Agora não"; o dono pediu para tirar) */
-  if (!pedido.vozOferta) {
+  /* 30/12 (pedido do dono): a janela que oferecia a voz depois de pagar saiu; ela só abre para quem já pagou pela voz e ainda não gravou */
+  if (!pedido.vozOferta && vozPaga()) {
     pedido.vozOferta = 1; store.set(PED, pedido); vozEscolheu = false;
     setTimeout(() => { if (naAcesso() && $('#sheet').hidden) vozOfertaSheet(); }, 120);
   }
@@ -5297,7 +5298,6 @@ function approve(j = {}) {
 let vozEscolheu = false;
 /* 06/12: depois de pagar, oferece a mensagem em áudio (+ 3,99). Aceitou: abre a carta na edição, no passo da mensagem */
 /* 06/12: depois que a janela da voz apareceu (fechou no X, "Agora não" ou desistiu de gravar), fica um quadro na carta pronta para adicionar depois */
-const vozJaOferecida = id => { try { return (store.get('cp2:vozVista') || []).includes(id); } catch (e) { return false; } };
 /* 16/12: depois do "Quero a Premium", janela oferecendo só a voz (R$ 2,99). Sim → marca a voz e leva para gravar; Agora não (ou fechar) → segue para as fotos da Premium */
 /* 22/12 (pedido do dono): "Quer a Premium versão Natal?" logo depois do "Quero a Premium" (Estética Natalina, + R$ 2,99). Sim ou não, segue o caminho da Premium */
 function estPremiumSheet(seguir) {
