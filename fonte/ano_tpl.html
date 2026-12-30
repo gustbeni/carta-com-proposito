@@ -2130,7 +2130,7 @@ html.parado .cx-frente::after{animation-play-state:paused}
 .bl-bola b small{display:block;margin-bottom:3px;font:700 calc(var(--D) * .085)/1 var(--f-ui);font-style:normal;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
 .balao .bl-mexe{position:absolute;left:0;bottom:0;width:0;height:0;transform-origin:0 0}
 .abl.aberta .balao.no-ar .bl-mexe{animation:blBalanca var(--t,4s) ease-in-out var(--d,0s) infinite}
-@keyframes blBalanca{0%,100%{transform:rotate(-10deg) translateX(-4px)}50%{transform:rotate(10deg) translateX(4px)}} /* 26/12 (pedido do dono): os balões vão de um lado para o outro */
+@keyframes blBalanca{0%,100%{transform:rotate(calc(var(--g,10deg) * -1)) translateX(-4px)}50%{transform:rotate(var(--g,10deg)) translateX(4px)}} /* 26/12 (pedido do dono): os balões vão de um lado para o outro */
 .balao .bl-sobe{position:absolute;left:0;bottom:0;transform:translateY(calc(var(--ty0) * 1px)) scale(.15);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.25,1.08),opacity .35s}
 .balao.no-ar .bl-sobe{transform:none;opacity:1}
 .balao.estourou .bl-bola{animation:blPop .32s ease-out forwards}
@@ -5328,21 +5328,25 @@ const Som = (() => {
   /* ---------- 26/12: caixa de presente com os balões dos motivos ---------- */
   const abl = $('abl');
   if (abl) {
-    const cx = $('ablCx'), lugar = $('ablBaloes'), MOT = N.motivos.slice(0, 7), tot = MOT.length; /* 26/12 noite (pedido do dono): até 7 motivos */
+    const cx = $('ablCx'), lugar = $('ablBaloes'), MOT = N.motivos.slice(0, 15), tot = MOT.length; /* Carta de Ano Novo: até 7 (o limite fica no criador); 30/12: na Estética Ano Novo entram os até 15 motivos que a pessoa escreveu (antes cortava em 7) */
     const meta = document.documentElement.classList.contains('com-barra') ? Math.min(3, tot) : tot;
     const COR = [['#FFF6D6', '#E9C066', '#7A520E', '#4A3006'], ['#C9D8FF', '#2B4CA0', '#0A1740', '#FFE9B0'], ['#FFFCF4', '#EBD6B2', '#94703F', '#4A3006'], ['#E9D6FF', '#7A4CC2', '#2E1660', '#FFE9B0'], ['#FFEDE4', '#DFA08E', '#86463B', '#3E160F'], ['#FFFFFF', '#C9D2E0', '#5E6A80', '#1C2A44'], ['#FFD9DF', '#A8203E', '#4E0716', '#FFE9B0']]; /* ouro, azul-noite, champanhe, ametista, ouro rosé, prata, vinho */
     const lidos = new Set(); let aberta = false, ocupado = false, atual = -1, liberou = false, conta = $('ablConta');
     const contar = () => { conta.textContent = lidos.size >= tot ? 'Todos os motivos guardados na caixa ✦' : lidos.size >= meta ? `${lidos.size} de ${tot} motivos lidos · já pode continuar` : `${lidos.size} de ${meta} motivos lidos`; };
+    const FILAS = { 8: [3, 3, 2], 9: [4, 3, 2], 10: [3, 4, 3], 11: [4, 4, 3], 12: [3, 4, 3, 2], 13: [4, 4, 3, 2], 14: [4, 5, 3, 2], 15: [4, 5, 4, 2] };
     /* os balões ficam presos no meio da caixa; cada um num ângulo e numa altura, em fileiras */
     const montar = () => {
-      const W = abl.clientWidth || 340, D = Math.round(W * (tot <= 5 ? .29 : tot <= 9 ? .25 : .21)), por = tot <= 6 ? 3 : tot <= 12 ? 4 : 5, filas = Math.ceil(tot / por), base = W * .16;
+      const W = abl.clientWidth || 340, FIL = FILAS[tot], D = Math.round(W * (FIL ? (tot > 13 ? .19 : .2) : tot <= 5 ? .29 : .25)), por = tot <= 6 ? 3 : tot <= 12 ? 4 : 5, filas = Math.ceil(tot / por), base = W * .16;
       let h = '', idx = 0, maxL = 0;
-      for (let f = 0; f < filas; f++) {
+      const poe = (a, L, c, f) => { maxL = Math.max(maxL, L); h += `<div class="balao" data-i="${idx}" style="--a:${a.toFixed(1)}deg;--L:${L.toFixed(0)}px;--D:${D}px;--ty:calc(var(--alto) + ${Math.round(W * .1)}px);--ty0:${(L + D).toFixed(0)};--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};--tx:${c[3]};${FIL ? '--g:6deg;' : ''}--t:${FIL ? 4.4 : (3.6 + (idx % 4) * .5).toFixed(1)}s;--d:-${FIL ? 1.1 : (idx * .7 % 3).toFixed(1)}s;z-index:${10 + f}"><div class="bl-mexe"><div class="bl-sobe"><span class="bl-cd"></span><button type="button" class="bl-bola" aria-label="Ler o motivo ${idx + 1}"><i></i><b><span><small>Motivo</small>${idx + 1}</span></b></button></div></div></div>`; };
+      /* 30/12: de 8 a 15 motivos (Estética Ano Novo): buquê em fileiras centralizadas que balança inteiro junto, sem um balão tampar o outro */
+      if (FIL) FIL.forEach((m, f) => { const y = base + D * .8 + (FIL.length - 1 - f) * D * .98;
+        for (let j = 0; j < m; j++, idx++) { const x = (j - (m - 1) / 2) * D * 1.02; poe(Math.atan2(x, y) * 180 / Math.PI, Math.hypot(x, y) - D * .6, COR[idx % COR.length], f); } });
+      else for (let f = 0; f < filas; f++) {
         const m = Math.round((tot - idx) / (filas - f)), L = base + (filas - 1 - f) * D * .78 + D * .2, X = Math.min(W / 2 - D * .52, (m - 1) * D * .62);
         for (let j = 0; j < m; j++, idx++) {
           const x = m === 1 ? 0 : -X + 2 * X * j / (m - 1) + ((filas - 1 - f) % 2 ? D * .18 : 0), a = Math.asin(Math.max(-.9, Math.min(.9, x / (L + D * .6)))) * 180 / Math.PI, c = COR[idx % COR.length];
-          maxL = Math.max(maxL, L);
-          h += `<div class="balao" data-i="${idx}" style="--a:${a.toFixed(1)}deg;--L:${L.toFixed(0)}px;--D:${D}px;--ty:calc(var(--alto) + ${Math.round(W * .1)}px);--ty0:${(L + D).toFixed(0)};--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};--tx:${c[3]};--t:${(3.6 + (idx % 4) * .5).toFixed(1)}s;--d:-${(idx * .7 % 3).toFixed(1)}s;z-index:${10 + f}"><div class="bl-mexe"><div class="bl-sobe"><span class="bl-cd"></span><button type="button" class="bl-bola" aria-label="Ler o motivo ${idx + 1}"><i></i><b><span><small>Motivo</small>${idx + 1}</span></b></button></div></div></div>`;
+          poe(a, L, c, f);
         }
       }
       lugar.innerHTML = h; abl.style.setProperty('--alto', Math.round(maxL + D * 1.25 + 10) + 'px');
