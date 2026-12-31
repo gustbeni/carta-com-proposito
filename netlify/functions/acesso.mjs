@@ -29,7 +29,8 @@ const ACESSO_MANUAL = {
   "2264a7dc5138d85eee081a08b52e0c2a0aebe6011556fcceb10b256a8f369b81": ["1z8M6BVftj99"], // 27/12: carta da Juliane (Pix de 28,98, 21h00 Brasília de 26/12)
   "ccf447eb60167120dd6705ac8f5d2857624c9e7fb401c9aac7fab3cbb3dfd63e": ["BUORQsTQeGLU"], // 30/12: Pix de 32,97 (10h08 Brasília)
   "3a3c52c0d886639919fe4822428e67ad4e06defb27804a171876935c963dd6e8": ["OOWaYI2TF9JB"], // 30/12: Pix de 28,97 (21h20 Brasília)
-  "9b33708eb5ec37982e0566c0cf6af334007a40a879c6034b6d4a898e83121057": ["9Yq242_ipwAu"] // 30/12: Pix de 29,98 (23h30 Brasília)
+  "9b33708eb5ec37982e0566c0cf6af334007a40a879c6034b6d4a898e83121057": ["9Yq242_ipwAu"], // 30/12: Pix de 29,98 (23h30 Brasília)
+  "48ab40e27d3dc0be1c56195feb2018768e26b29820ec3bc27d32811ee3551845": ["aoFLsnO0ncoT"] // 31/12: Pix de 29,98 (09h28 Brasília)
 };
 const LIMITE_POR_HORA = 40; // consultas por aparelho (IP) por hora
 
