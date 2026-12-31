@@ -541,7 +541,19 @@ export async function nomeSpotify(tipoId) {
 }
 // 06/12: quando o limite diário da chave do YouTube acaba (429/403), busca direto na página de resultados do YouTube, sem chave.
 // Antes, a carta com música do Spotify ficava no Spotify, que sem login toca só 30 s do meio da música.
+// 31/12: o vídeo deixa tocar fora do YouTube? (só diz "não" quando o YouTube responde isso; na dúvida, deixa passar)
+export async function tocaFora(id) {
+  try {
+    const r = await prazo(fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id)), 2500);
+    return !(r && [400, 401, 403, 404].includes(r.status));
+  } catch (e) { return true; }
+}
 export async function buscaSemChave(q, n = 5) {
+  let v = await paginaYouTube(q, n + 3); if (!v.length) v = await paginaYouTube(q, n + 3); // às vezes vem vazia: tenta mais uma vez
+  const ok = await Promise.all(v.map(x => tocaFora(x.y)));
+  return v.filter((_, i) => ok[i]).slice(0, n);
+}
+async function paginaYouTube(q, n) {
   try {
     const r = await prazo(fetch("https://www.youtube.com/results?hl=pt&gl=BR&search_query=" + encodeURIComponent(q), {
       headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "pt-BR,pt;q=0.9" },

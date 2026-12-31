@@ -1425,7 +1425,7 @@ const Som = {
             playerVars: { autoplay: adiantado ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
             events: {
               /* 25/12: vídeo que o dono não deixa tocar fora do YouTube (erro 101/150) ou que sumiu: avisa e toca a instrumental do site, para a carta não ficar muda */
-              onError: e => { if (this.semVideo) return; this.semVideo = true; etapa('musica-bloqueada-' + e.data); this.falhou(!/\/c\//.test(location.pathname) ? 'Esta versão da música não deixa tocar fora do YouTube. Volte em "Cor e música" e escolha outra versão (a com "letra" ou "lyrics" costuma funcionar).' : 'Tocando uma música instrumental.'); try { if (!Music.playing) Music.start(); } catch (err) {} },
+              onError: e => { if (this.semVideo) return; this.semVideo = true; pingE('musica-bloqueada-' + e.data); this.falhou(!/\/c\//.test(location.pathname) ? 'Esta versão da música não deixa tocar fora do YouTube. Volte em "Cor e música" e escolha outra versão (a com "letra" ou "lyrics" costuma funcionar).' : 'Tocando uma música instrumental.'); try { if (!Music.playing) Music.start(); } catch (err) {} },
               onReady: e => { this.pronto = true; if (!this.quer) return; try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (err) {} setTimeout(() => this.conferir(), 1600); },
               onStateChange: e => { if (e.data === 1 && this.yt && !this.yt.isMuted()) this.jaTocou = true; if (e.data !== 3 || !this.jaTocou) this.mudou(e.data === 1); if (e.data === 1 && this.yt && !this.yt.isMuted() && this.aviso) this.aviso.hidden = true;
                 /* 24/12: a música acabava antes do fim da carta e ficava em silêncio: volta do começo enquanto a carta está aberta */
@@ -1891,6 +1891,7 @@ function cartaDoServidor(P) {
     if (f.length >= 12) L.phone = f;
   }
   L.ml = infoMusica(P.ml) ? P.ml : '';
+  L.semRoleta = P.sr === 1; /* 31/12: carta sem a roleta dos versículos, a pedido do cliente (Carta de Ano Novo) */
   return L;
 }
 const waLink = (text, fone) => 'https://wa.me/' + (fone || '') + '?text=' + encodeURIComponent(text);
@@ -3512,7 +3513,7 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
-const dadosNatal = (L, mode) => L ? { chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+const dadosNatal = (L, mode) => L ? { semRoleta: !!L.semRoleta, chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
 /* 27/12 (pedido do dono): o "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo. A carta do site monta a parte
    (mesmos textos, números e relógio da carta Padrão) e a página da Carta de Ano Novo só mostra e anima */
 function numerosAno(L) { try { return numbersHTML({ ...L, esa: true }, L.C || copyFor(L.r || 'amor', L.occ), false); } catch (e) { return ''; } }
@@ -3810,9 +3811,9 @@ const VIEWS = {
       <p class="sub">Ela toca enquanto ${esc(toName())} vê a carta.</p>
       <div class="stack tight">
         <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span>${S.plano === 'ano' ? '<b>Música da virada</b><small>Melodia de Ano Novo com sinos, cordas e coral</small>' : '<b>Música de Natal</b><small>Melodia natalina com sinos, violão e coral</small>'}</span></button></div>
-        <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>${buscaMusica.limite ? 'Cole o link do YouTube ou do Spotify' : 'Busque pelo nome ou cole o link do YouTube'}</small></span></button></div>
-        ${S.music === 'link' ? `${buscaMusica.limite ? '' : `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
-        <p class="hint busca-ou">ou cole o link:</p>`}
+        <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>Busque pelo nome ou cole o link do YouTube</small></span></button></div>
+        ${S.music === 'link' ? `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
+        <p class="hint busca-ou">ou cole o link:</p>
         <input class="input" id="fLink" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="${esc(S.musicLink)}"><p class="hint" id="linkHint">${linkHint()}</p>` : ''}
         <div class="mrow${S.music === 'none' ? ' on' : ''}"><button class="mpick" data-m="none" aria-pressed="${S.music === 'none'}"><span class="radio"></span><span><b>Sem música</b></span></button></div>
       </div>
@@ -3924,9 +3925,9 @@ const VIEWS = {
       <p class="group-label">Música</p>
       <div class="stack tight">
         <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span><b>Instrumental suave</b><small>Fundo de adoração com piano e teclado suave</small></span></button><button class="circle sm${Music.playing ? ' on' : ''}" id="mPlay" aria-label="Ouvir">${Music.playing ? ICON.pause : ICON.play}</button></div>
-        <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>${buscaMusica.limite ? 'Cole o link do YouTube ou do Spotify' : 'Busque pelo nome ou cole o link do YouTube'}</small></span></button></div>
-        ${S.music === 'link' ? `${buscaMusica.limite ? '' : `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
-        <p class="hint busca-ou">ou cole o link:</p>`}
+        <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>Busque pelo nome ou cole o link do YouTube</small></span></button></div>
+        ${S.music === 'link' ? `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
+        <p class="hint busca-ou">ou cole o link:</p>
         <input class="input" id="fLink" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="${esc(S.musicLink)}"><p class="hint" id="linkHint">${linkHint()}</p>` : ''}
         <div class="mrow${S.music === 'none' ? ' on' : ''}"><button class="mpick" data-m="none" aria-pressed="${S.music === 'none'}"><span class="radio"></span><span><b>Sem música</b></span></button></div>
       </div>`;
@@ -3936,7 +3937,8 @@ const VIEWS = {
 function linkHint() {
   const inf = lerMusica(S.musicLink);
   if (!S.musicLink.trim()) return 'No YouTube ou no Spotify, toque em Compartilhar e depois em Copiar link.';
-  if (!inf) return 'Esse link não funciona. Cole um link do YouTube ou do Spotify.';
+  if (!inf) return pareceLink(S.musicLink) ? 'Esse link não dá para usar. Escreva o nome da música no campo de cima e toque nela na lista.' : 'Toque na sua música na lista acima.';
+  if (inf.tipo === 's' && !/^track\//.test(inf.id)) return 'Esse link é de um álbum ou playlist. Escreva o nome da música no campo de cima e toque nela na lista.';
   if (S.musicNome) return `♪ ${S.musicNome} ✓ A música começa quando o selo for quebrado.`;
   return inf.tipo === 'y' ? 'Link do YouTube ✓ A música começa quando o selo for quebrado.' : 'Link do Spotify ✓ Na carta, tocamos a mesma música pelo YouTube, que toca completa.';
 }
@@ -4357,7 +4359,9 @@ const BIND = {
     el.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { S.music = b.dataset.m; if (S.music !== 'instrumental') Music.stop(); save(); rerender(); if (S.music === 'link') setTimeout(() => { const l = $('#fLink'); if (l) l.focus(); }, 60); }));
     const play = $('#mPlay', el);
     if (play) play.addEventListener('click', () => { Music.toggle(); play.classList.toggle('on', Music.playing); play.innerHTML = Music.playing ? ICON.pause : ICON.play; });
-    const link = $('#fLink', el); if (link) link.addEventListener('input', () => { S.musicLink = link.value.trim(); S.musicNome = ''; $('#linkHint', el).textContent = linkHint(); pintarSugestoes(el); changed(); clearTimeout(nomeDoLink.t); nomeDoLink.t = setTimeout(() => nomeDoLink(el), 700); });
+    const link = $('#fLink', el); if (link) link.addEventListener('input', () => { const v = link.value.trim();
+      if (v.length >= 3 && !pareceLink(v)) { buscaMusica.q = v; const b = $('#fBusca', el); if (b) b.value = v; clearTimeout(buscaMusica.timer); buscaMusica.timer = setTimeout(() => buscarMusica(el), 650); } /* escreveu o nome no campo do link: procura */
+      S.musicLink = v; S.musicNome = ''; $('#linkHint', el).textContent = linkHint(); pintarSugestoes(el); changed(); clearTimeout(nomeDoLink.t); nomeDoLink.t = setTimeout(() => nomeDoLink(el), 700); });
     const busca = $('#fBusca', el);
     if (busca) {
       busca.addEventListener('input', () => { buscaMusica.q = busca.value; clearTimeout(buscaMusica.timer); buscaMusica.timer = setTimeout(() => buscarMusica(el), 650); });
@@ -4368,21 +4372,35 @@ const BIND = {
 };
 
 /* ----- Busca da música pelo nome (sugestões do YouTube). Se o limite do dia acabar, fica só o link ----- */
-const buscaMusica = { q: '', itens: [], timer: null, n: 0, carregando: false, limite: (() => { try { return sessionStorage.getItem('cp2:buscaLimite') === new Date().toDateString(); } catch (e) { return false; } })() };
+const buscaMusica = { q: '', itens: [], timer: null, n: 0, carregando: false };
+/* 31/12 (clientes sem conseguir colocar a música): link colado no campo de busca já vale; nome escrito no campo do link vira busca; a busca nunca mais some da tela */
+const pareceLink = t => /https?:|www\.|\.(com|be|link|br)\b/i.test(t);
+const faltaMusica = () => S.view === 'step' && !!STEPS[S.step] && (STEPS[S.step].id === 'final' || STEPS[S.step].id === 'musicaNatal') && S.music === 'link' && !lerMusica(S.musicLink);
+function pedirMusica() {
+  const b = $('#fBusca'); etapa('musica-falta-escolher'); clearTimeout(pedirMusica.t);
+  toast(buscaMusica.itens && buscaMusica.itens.length ? 'Toque na sua música na lista para escolher.' : 'Escreva o nome da música e toque nela na lista.');
+  if (!b) return;
+  b.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const box = $('#sugsYt'); if (box) { box.classList.remove('chama'); void box.offsetWidth; box.classList.add('chama'); }
+  if (!(buscaMusica.itens && buscaMusica.itens.length)) pedirMusica.t = setTimeout(() => b.focus({ preventScroll: true }), 350);
+}
+const buscarApi = q => Promise.race([api('/buscar?q=' + encodeURIComponent(q)), new Promise((_, no) => setTimeout(() => no(new Error('demorou')), 12000))]);
 async function buscarMusica(el) {
   const q = buscaMusica.q.trim(), n = ++buscaMusica.n;
-  if (q.length < 3) { buscaMusica.itens = []; return pintarSugestoes(el); }
+  buscaMusica.ruim = false;
+  if (pareceLink(q)) { /* colou o link aqui em cima */
+    buscaMusica.carregando = false; buscaMusica.itens = [];
+    if (lerMusica(q)) { S.musicLink = q; S.musicNome = ''; const l = $('#fLink', el); if (l) l.value = q; $('#linkHint', el).textContent = linkHint(); pintarSugestoes(el); changed(); return nomeDoLink(el); }
+    buscaMusica.ruim = true; return pintarSugestoes(el);
+  }
+  if (q.length < 3) { buscaMusica.carregando = false; buscaMusica.itens = []; return pintarSugestoes(el); }
   buscaMusica.carregando = true; pintarSugestoes(el);
   let j = null;
-  try { j = await api('/buscar?q=' + encodeURIComponent(q)); } catch (e) {}
+  try { j = await buscarApi(q); } catch (e) { if (n !== buscaMusica.n) return; try { j = await buscarApi(q); } catch (e2) { etapa('musica-busca-falhou'); } } /* internet oscilando: tenta mais uma vez sozinho */
   if (n !== buscaMusica.n) return; // chegou uma busca mais nova
   buscaMusica.carregando = false;
-  if (j && j.limite) {
-    buscaMusica.limite = true; try { sessionStorage.setItem('cp2:buscaLimite', new Date().toDateString()); } catch (e) {}
-    toast('A busca de músicas está indisponível agora. Cole o link do YouTube ou do Spotify.');
-    return rerender();
-  }
   buscaMusica.itens = j && j.itens ? j.itens : null;
+  if (buscaMusica.itens && !buscaMusica.itens.length) etapa('musica-busca-vazia');
   pintarSugestoes(el);
 }
 /* link colado: busca o nome da música para mostrar na carta */
@@ -4393,16 +4411,22 @@ async function nomeDoLink(el) {
   try {
     const j = await api('/musica?' + q); if (S.musicLink !== antes || !j) return;
     const nome = j.musica ? (j.musica + (j.artista ? ' · ' + j.artista : '')) : j.t; if (!nome) return;
-    S.musicNome = nome; save(); const h = $('#linkHint', el); if (h) h.textContent = linkHint();
-  } catch (e) {}
+    S.musicNome = nome; save(); const h = $('#linkHint', el); if (h) h.textContent = linkHint(); pintarSugestoes(el);
+  } catch (e) {
+    if (S.musicLink !== antes || !e.dados || e.dados.erro !== 'bloqueada') return;
+    etapa('musica-link-bloqueado'); const h = $('#linkHint', el); if (h) h.textContent = 'Esse vídeo não toca fora do YouTube. Escreva o nome da música no campo de cima e escolha outra versão.';
+  }
 }
 function pintarSugestoes(el) {
   const box = $('#sugsYt', el); if (!box) return;
   const atual = (lerMusica(S.musicLink) || {}).id;
   if (buscaMusica.carregando) { box.innerHTML = `<p class="sug-msg"><span class="spin"></span>Procurando…</p>`; return; }
-  if (buscaMusica.itens === null) { box.innerHTML = '<p class="sug-msg">Não deu para buscar agora. Tente de novo ou cole o link.</p>'; return; }
+  if (buscaMusica.ruim) { box.innerHTML = '<p class="sug-msg">Esse link não dá para usar. Escreva o nome da música e do cantor.</p>'; return; }
+  if (buscaMusica.itens === null) { box.innerHTML = '<p class="sug-msg">Não deu para buscar agora. <button type="button" class="link" id="buscaDeNovo">Tentar de novo</button></p>'; $('#buscaDeNovo', box).addEventListener('click', () => buscarMusica(el)); return; }
+  /* música já escolhida (por link ou de antes): mostra qual é */
+  if (!buscaMusica.itens.length && atual && (pareceLink(buscaMusica.q) || !buscaMusica.q.trim())) { box.innerHTML = `<p class="sug-msg sug-ok">${ICON.check}<span>Música escolhida${S.musicNome ? ': <b>' + esc(S.musicNome) + '</b>' : ''}</span></p>`; return; }
   if (!buscaMusica.itens.length) { box.innerHTML = buscaMusica.q.trim().length >= 3 ? '<p class="sug-msg">Nada encontrado. Tente com o nome do cantor.</p>' : ''; return; }
-  box.innerHTML = buscaMusica.itens.map(x => `<button class="sug-yt${x.y === atual ? ' on' : ''}" data-yt="${esc(x.y)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<span class="sug-img"></span>'}<span><b>${esc(x.t)}</b><small>${esc(x.c)}</small></span>${x.y === atual ? ICON.check : ''}</button>`).join('');
+  box.innerHTML = (buscaMusica.itens.some(x => x.y === atual) ? '' : '<p class="sug-msg sug-toque">Toque na sua música para escolher:</p>') + buscaMusica.itens.map(x => `<button class="sug-yt${x.y === atual ? ' on' : ''}" data-yt="${esc(x.y)}">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : '<span class="sug-img"></span>'}<span><b>${esc(x.t)}</b><small>${esc(x.c)}</small></span>${x.y === atual ? ICON.check : ''}</button>`).join('');
   box.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
     const it = buscaMusica.itens.find(x => x.y === b.dataset.yt); if (!it) return;
     S.musicLink = 'https://youtu.be/' + it.y; S.musicNome = it.t;
@@ -5680,6 +5704,7 @@ const voltarParaPronta = () => { ui.editando = false; S.view = 'ready'; save(); 
 function next() {
   if (S.view === 'step') {
     const st = STEPS[S.step];
+    if (faltaMusica()) return pedirMusica();
     if (!st.ok()) return;
     if (st.id === 'adicionais' && !editavel()) setTimeout(() => avisoSilencioso('_pronta'), 350);
     /* 07/12: marcou a voz nos adicionais: o "Continuar" leva para gravar, e de lá segue para a frente */
@@ -5885,9 +5910,11 @@ function refreshBar() {
   eye.hidden = S.view === 'checkout';
   if (S.view === 'step') {
     const st = STEPS[S.step], last = S.step === ultimoPasso();
-    nx.disabled = !st.ok() || ocupado;
+    const semMus = faltaMusica(); nx.disabled = (!st.ok() && !semMus) || ocupado;
+    if (semMus) { nx.innerHTML = `Escolher a música ${ICON.next}`; note.textContent = 'Toque na sua música na lista para continuar'; return; } /* 31/12: antes o Continuar ficava apagado sem dizer por quê */
     if (vozParaPagar()) { nx.innerHTML = `${MIC}Finalizar a carta com voz`; note.textContent = 'Pix de ' + brl(audioPreco()) + ' · o link e o QR code continuam os mesmos'; return; }
     nx.innerHTML = st.id === 'mensagem' && S.vozDaLista && !editavel() ? `Continuar ${ICON.next}` : st.id === 'premium' ? `Quero a Premium ${ICON.sparkle}` : st.id === 'adicionais' ? `Continuar ${ICON.next}` : ui.editando ? `Pronto ${ICON.check}` : last ? `Ver carta final ${ICON.sparkle}` : (st.optional && st.empty() ? 'Pular' : `Continuar ${ICON.next}`);
+    if (!st.ok()) { note.textContent = { nomes: 'Preencha os nomes para continuar', ocasiao: 'Escolha a ocasião para continuar', versiculos: 'Escolha pelo menos 1 versículo para continuar', data: 'Confira a data para continuar' }[st.id] || 'Falta preencher esta parte para continuar'; return; } /* 31/12: diz por que o botão está apagado */
     note.textContent = st.id === 'premium' ? semCinema(S) ? 'Com álbum de ouro, cabine e mini filme' : 'Com cinema, álbum de ouro, cabine e mini filme' : st.id === 'adicionais' ? (extrasValidos(S.plano, S.extras).length ? `Padrão + ${extrasValidos(S.plano, S.extras).length} adicional(is)` : 'Carta Padrão · sem adicionais') : ui.editando ? 'Volta para a carta pronta' : editavel() ? 'Editando a carta já paga · Salve no final' : 'Salvo neste aparelho';
   } else if (S.view === 'ready') {
     nx.disabled = ocupado;

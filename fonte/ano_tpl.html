@@ -4287,6 +4287,7 @@ const NL = (() => {
     exemplo: true
   };
   const L = d || EX;
+  if (L.semRoleta) { const x = document.querySelector('.rl-sec'); if (x) x.remove(); } /* 31/12: o cliente pediu a carta sem a roleta */
   let chEx = null; try { if (!d && parent !== window) chEx = parent.__chaveEx || null; } catch (e) {} /* 29/12: nas prévias a carta abre com a Chave do coração */
   const tipo = TIPOS_N[L.r] ? L.r : 'amor', T = { ...(TIPOS_N[tipo] || {}), ...((tipo === 'pais' && TIPOS_N[L.pm]) || {}) }, LEGS = T.legendas || LEGENDAS;
   const versos = Array.isArray(L.versos) ? L.versos.filter(v => Array.isArray(v) && typeof v[0] === 'string' && typeof v[1] === 'string').slice(0, 40) : [];
