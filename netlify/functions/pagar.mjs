@@ -91,8 +91,8 @@ export default async (req, context) => {
       const pm = (((o.transactions || {}).payments || [])[0] || {}).payment_method || {};
       return resposta({ id, chave, pix: { qr: pm.qr_code_base64, copia: pm.qr_code, min: minutos } });
     }
-    // 30/11: o Pix escolhido dentro da página do cartão (Checkout Pro) valia 24 h; agora vence em 7 min, como o Pix do site.
-    // Se o Mercado Pago não aceitar 7 min, tenta 30 min e, por último, sem prazo (como antes).
+    // Prazo do Pix escolhido dentro da página do cartão (Checkout Pro): conta desde que a pessoa sai do site, não de quando gera o Pix.
+    // 30/12: 30 min (de 30/11 a 30/12 eram 7, e um Pix caiu com menos de 3 min). Se o Mercado Pago recusar, vai sem prazo (24 h).
     const vence = m => new Date(Date.now() + m * 60e3).toISOString().replace("Z", "+00:00");
     const corpoPref = m => ({
         items: [{ id: plano === "premium" ? "carta-premium" : plano === "natal" ? "carta-natal" : plano === "ano" ? "carta-ano-novo" : "carta", title: plano === "premium" ? DESCRICAO + " Premium" : plano === "natal" ? DESCRICAO + " Natalina" : plano === "ano" ? DESCRICAO + " Ano Novo" : DESCRICAO, quantity: 1, unit_price: PRECO, currency_id: "BRL" }],
@@ -104,7 +104,7 @@ export default async (req, context) => {
         ...(m ? { date_of_expiration: vence(m) } : {}),
     });
     let pref;
-    for (const m of [7, 30, 0]) {
+    for (const m of [30, 0]) {
       try { pref = await mp("/checkout/preferences", { metodo: "POST", idem: id + (m ? "p" + m : ""), corpo: corpoPref(m) }); break; }
       catch (e) { console.error("cartao prazo", m, e.message); if (!m) throw e; }
     }
