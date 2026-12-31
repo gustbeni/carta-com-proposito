@@ -1891,6 +1891,7 @@ function cartaDoServidor(P) {
     if (f.length >= 12) L.phone = f;
   }
   L.ml = infoMusica(P.ml) ? P.ml : '';
+  L.nomesRetro = Array.isArray(P.rn) && P.rn.length === 2 && P.rn.every(x => typeof x === 'string' && x.trim()) ? P.rn.map(x => txt(x, 100)) : null; /* 31/12: nomes próprios só na retrospectiva, a pedido do cliente */
   L.semRoleta = P.sr === 1; /* 31/12: carta sem a roleta dos versículos, a pedido do cliente (Carta de Ano Novo) */
   return L;
 }
@@ -3513,7 +3514,7 @@ function openViewer(L, opt = {}) {
 }
 /* 17/12: Carta Natalina: página própria (/natal/carta.html) numa moldura em tela cheia. Ela lê a carta em window.__natalL;
    sem carta (L = null), mostra o exemplo. Só carrega quando alguém abre uma Carta Natalina, para o site seguir leve. */
-const dadosNatal = (L, mode) => L ? { semRoleta: !!L.semRoleta, chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
+const dadosNatal = (L, mode) => L ? { semRoleta: !!L.semRoleta, nomesRetro: L.nomesRetro || null, chave: L.natal && L.chave ? { foto: L.chaveFoto, pos: L.chaveY, nome: L.to, frase: chaveFrase(L.to, L.r), calmo: reduced() } : null, album: !!L.album, r: L.r, pm: L.r === 'pais' && L.occ ? L.occ.parent : '', versos: L.r && L.r !== 'amor' ? [...new Set(L.r === 'pais' && L.occ && L.occ.verses ? L.occ.verses : (OCCASIONS[L.r] || []).filter(o => !OCC_FORA.includes(o.id)).flatMap(o => o.verses))].filter(id => VERSES[id]).map(id => VERSES[id]) : null, to: L.to, from: L.from, photos: (L.photos || []).slice(0, 7), captions: (L.captions || []).slice(0, 7), message: L.message, reasons: L.reasons, desejo: L.desejo, oracao: L.oracaoNatal, filme: L.filme || undefined, au: L.au, musica: L.music, ml: L.ml, mt: L.mt, preview: mode !== 'recipient', date: L.date || '', numeros: L.ano && L.stats ? numerosAno(L) : '' } : null; /* o que a página da Carta de Natal lê (parent.__natalL) */
 /* 27/12 (pedido do dono): o "Juntos desde" na Carta de Ano Novo, com o relógio de cristal da Estética Ano Novo. A carta do site monta a parte
    (mesmos textos, números e relógio da carta Padrão) e a página da Carta de Ano Novo só mostra e anima */
 function numerosAno(L) { try { return numbersHTML({ ...L, esa: true }, L.C || copyFor(L.r || 'amor', L.occ), false); } catch (e) { return ''; } }

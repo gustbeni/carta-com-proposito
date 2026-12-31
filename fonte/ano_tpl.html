@@ -4302,7 +4302,7 @@ const NL = (() => {
   const voz = typeof L.au === 'string' && L.au ? L.au.replace(/^(https:\/\/res\.cloudinary\.com\/.*)\.[a-z0-9]+$/i, '$1.mp3').replace(/\/video\/upload\/(?!br_)/, '/video/upload/br_128k/') : '';
   return {
     chave: L.chave && Array.isArray(L.chave.frase) ? L.chave : chEx, /* 29/12: abertura Chave do coração */
-    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
+    tipo, T, versos, para, de, paraH: esc(para), deH: esc(de), rn: (Array.isArray(L.nomesRetro) ? L.nomesRetro : [para, de]).map(esc), exemplo: !!L.exemplo, preview: !!L.preview, trecho: !!L.trecho, parte: L.trecho ? (((location.search + location.hash).match(/[?&#]trecho=(\w+)/) || [])[1] || '1') : '', fixo: !!L.trecho && /[?&#]fixo=1/.test(location.search + location.hash), /* 22/12: a parte fica parada dentro da carta do site, depois de vista */ /* 22/12: a parte vem depois do # (a página fica uma só no cache do celular) */ /* 22/12: ?trecho=perg só o pergaminho de Natal (com a voz); ?trecho=filme só o mini filme */ /* 22/12: Estética Natalina: só a árvore, o álbum e o pote, dentro da carta do site */
     arv, fotos: ph.map((f, i) => ({ u: f.u, c: leg(f.c, i) })), album: !!L.album || (!d && /[?&]album=1/.test(location.search)), /* 21/12 (rascunho): álbum de Natal */ filme: (L.filme || ph.map(f => f.u)), presente: ph.length ? ph[ph.length - 1].u : '', capa: ph.length ? (ph[1] || ph[0]).u : '',
     mensagem: t(L.message, 1500) || fill(T.mensagem || MENSAGEM),
     motivos: motivos.length ? motivos : (T.motivos || MOTIVOS),
@@ -4425,7 +4425,7 @@ Trilha.montar();
   document.querySelectorAll('.cv-name, .nt-feliz-tit .nome').forEach(el => el.textContent = N.para);
   /* 21/12: nomes até 100 letras: nome comprido diminui a letra */
   const nk = (t, base) => { const n = [...String(t)].length; return n > base ? Math.max(.34, Math.pow(base / n, .75)).toFixed(3) : ''; };
-  const kp = nk(N.para, 14), kd = nk(N.de, 14), kj = nk(N.para + N.de, 20);
+  const kp = nk(N.para, 14), kd = nk(N.de, 14), kj = nk(N.rn.join(''), 20);
   if (kp) document.querySelectorAll('.cv-name, .nt-feliz-tit .nome').forEach(el => el.style.setProperty('--nk', kp));
   if (kd) document.querySelectorAll('.nt-assina').forEach(el => el.style.setProperty('--nk', kd));
   if (kj) { const f = document.getElementById('nfNomes'); if (f) f.style.setProperty('--nk', kj); }
@@ -4446,7 +4446,7 @@ Trilha.montar();
   if (!N.fotos.length) { const a = $('anfCeu'); if (a) a.closest('section').remove(); }
   $('tinta').textContent = N.mensagem; if (N.mensagem.length > 900) $('tinta').classList.add('longo'); else if (N.mensagem.length > 600) $('tinta').classList.add('medio'); /* 25/12: mensagem de até 1500 letras */
   document.querySelectorAll('.nt-perg-ass').forEach(el => el.textContent = 'Com amor, ' + N.de);
-  if (N.filme.length) { (window.__depoisVoz = window.__depoisVoz || []).push(() => { $('nfCapa').src = N.capa || N.filme[0]; const m = $('rtMosaico'); if (m) m.innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b class="rt-mfoto" style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }); /* 26/12 noite: as fotos da retrospectiva baixam depois da voz da contagem (internet ruim) */ $('nfNomes').innerHTML = N.paraH + ' &amp; ' + N.deH; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; }
+  if (N.filme.length) { (window.__depoisVoz = window.__depoisVoz || []).push(() => { $('nfCapa').src = N.capa || N.filme[0]; const m = $('rtMosaico'); if (m) m.innerHTML = N.filme.slice(0, 4).map((u, i) => `<i style="--r:${[-13, -5, 5, 13][i]}deg"><b class="rt-mfoto" style="background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')"></b></i>`).join(''); }); /* 26/12 noite: as fotos da retrospectiva baixam depois da voz da contagem (internet ruim) */ $('nfNomes').innerHTML = N.rn[0] + ' &amp; ' + N.rn[1]; $('nfCenas').textContent = N.filme.length + (N.filme.length > 1 ? ' momentos' : ' momento') + ' · toque para assistir'; }
   else { const f = $('nfPlay'); if (f) f.closest('section').remove(); }
   /* 27/12 (pedido do dono): Juntos desde com o relógio de cristal: os ponteiros correm até meia-noite, brilha, nasce o coração de diamante
      com os dias juntos e os números sobem; depois o Continuar */
@@ -5086,7 +5086,7 @@ const Som = (() => {
           <path pathLength="100" d="M100 168C60 136 12 104 12 58 12 30 34 10 60 10c18 0 32 10 40 26 8-16 22-26 40-26 26 0 48 20 48 48 0 46-48 78-88 110Z" fill="none" stroke="url(#rcOuro)" stroke-width="2.2" stroke-linecap="round"/></svg>
         <span class="rc-pó">${Array.from({ length: 18 }, (_, k) => `<i style="--x:${(k * 37 % 100)}%;--y:${(k * 53 % 100)}%;--d:${(k % 5) * .35}s"></i>`).join('')}</span>
         <i class="rc-barra a"></i><i class="rc-barra b"></i></div>
-      <div class="fm-title rt-tit"><i class="rt-traco"></i><span class="nf-k">Uma história de amor</span><b class="rt-cont gold-t">2016</b><span class="rt-de">${NL.paraH} <em class="rc-amor">♥</em> ${NL.deH}</span><span class="rc-ret">Retrospectiva 2026</span><i class="rt-traco"></i></div>
+      <div class="fm-title rt-tit"><i class="rt-traco"></i><span class="nf-k">Uma história de amor</span><b class="rt-cont gold-t">2016</b><span class="rt-de">${NL.rn[0]} <em class="rc-amor">♥</em> ${NL.rn[1]}</span><span class="rc-ret">Retrospectiva 2026</span><i class="rt-traco"></i></div>
       <p class="fm-txt rt-txt"></p>
       <div class="rt-linha">${FOTOS.map(() => '<i></i>').join('')}</div>
       <button class="fm-x nf-seguir">Continuar ›</button>
