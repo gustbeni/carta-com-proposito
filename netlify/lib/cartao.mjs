@@ -105,7 +105,7 @@ function qrCoracao(text, px, natal) {
 }
 
 // devolve o PNG (Buffer) do cartão. natal: Carta Natalina ou Estética Natalina
-export function cartaoPNG({ link, para, tema, natal, ano }) {
+export function cartaoPNG({ link, para, tema, natal, ano, mini }) {
   carregarFontes();
   const T = ano ? ANO : natal ? NATAL : THEMES[tema] || THEMES.rosa, to = String(para || "").trim() || "você";
   const w = 1200, h = 1800, c = createCanvas(w, h), x = c.getContext("2d");
@@ -132,5 +132,6 @@ export function cartaoPNG({ link, para, tema, natal, ano }) {
   x.fillStyle = G; x.font = PF(500, 38); x.fillText("“Põe-me como selo sobre o teu coração.”", w / 2, 1604);
   x.fillStyle = T.ink2; x.font = DM(19); spaced(x, "CANTARES 8:6", w / 2, 1646, 5);
   x.fillStyle = T.acc; x.font = DM(20); spaced(x, "CARTACOMPROPOSITO.COM.BR", w / 2, 1700, 5);
+  if (mini) { const p = createCanvas(720, 1080); p.getContext("2d").drawImage(c, 0, 0, 720, 1080); return p.toBuffer("image/jpeg", 88); }
   return c.toBuffer("image/png");
 }

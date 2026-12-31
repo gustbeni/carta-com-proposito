@@ -1703,7 +1703,10 @@ const Art = (() => {
     x.fillStyle = G; x.font = 'italic 500 38px "Q Bonito","Playfair Display", Georgia, serif'; x.fillText('“Põe-me como selo sobre o teu coração.”', w / 2, 1604);
     x.fillStyle = T.ink2; x.font = '600 19px "DM Sans", sans-serif'; spaced(x, 'CANTARES 8:6', w / 2, 1646, 5);
     x.fillStyle = T.acc; x.font = '600 20px "DM Sans", sans-serif'; spaced(x, DOMINIO.toUpperCase(), w / 2, 1700, 5);
-    return c.toDataURL('image/png');
+    /* 31/12: celular sem memória devolvia o desenho vazio (cartão todo preto): confere antes; quem chamou busca o do servidor */
+    const bom = cartaoBom(c), png = bom ? c.toDataURL('image/png') : ''; c.width = c.height = 0; /* devolve a memória na hora (iPhone) */
+    if (png.length < 5000) throw new Error('cartao-vazio');
+    return png;
   }
   function anoEnfeites(x, w, h) { /* 26/12: Carta de Ano Novo: estrelinhas de ouro e prata e fogos nos cantos */
     let sd = 13; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
@@ -4856,14 +4859,37 @@ function cartaoPronto(L, url) {
   if (!cartaoFeito[k]) { const pr = desenharCartao(L, url); cartaoFeito[k] = pr; const tira = () => { delete cartaoFeito[k]; }; pr.then(o => { if (!o) tira(); }, tira); }
   return cartaoFeito[k];
 }
+/* 31/12: o cartão tem fundo pintado no canto e branco do coração com pontos escuros do QR no meio; desenho vazio ou preto não passa */
+function cartaoBom(c) {
+  try {
+    const x = c.getContext('2d'), w = c.width, h = c.height, f = x.getImageData(Math.round(w / 2), Math.round(h * .01), 1, 1).data;
+    if (f[3] < 250 || f[0] + f[1] + f[2] < 30) return false;
+    const y = Math.round(h * .53), d = x.getImageData(0, y, w, 24).data; let claro = 0, escuro = 0;
+    for (let i = 0; i < d.length; i += 4) { const l = d[i] + d[i + 1] + d[i + 2]; if (l > 690) claro++; else if (l < 240) escuro++; }
+    const n = w * 24; return claro > n * .05 && escuro > n * .02;
+  } catch (e) { return false; }
+}
+/* 31/12: cartão desenhado pelo servidor (/api/cartao), quando o celular não consegue */
+async function cartaoServidor(url) {
+  const id = (url.split('/c/')[1] || '').split(/[?#]/)[0]; if (!id) return null;
+  etapa('cartao-servidor');
+  const u = '/api/cartao?id=' + encodeURIComponent(id), r = await fetch(u + '&m=1');
+  if (!r.ok) return null;
+  return { png: u, mini: URL.createObjectURL(await r.blob()) };
+}
 async function desenharCartao(L, url) {
+  let o = null; try { o = await desenharAqui(L, url); } catch (e) {}
+  return o || cartaoServidor(url).catch(() => null);
+}
+async function desenharAqui(L, url) {
   await qrPronto(); await qrGarantir();
   let qrCanvas = qrCoracao(url, 1440, L.ano || L.esa ? 'ano' : !!(L.natal || L.est));
   if (!qrCanvas && window.QRCode) { const big = document.createElement('div'); try { new QRCode(big, { text: url, width: 512, height: 512, colorDark: '#221A17', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); qrCanvas = big.querySelector('canvas'); } catch (e) {} }
   if (!qrCanvas) return null;
-  const png = await Art.card(L, qrCanvas);
+  let png; try { png = await Art.card(L, qrCanvas); } finally { qrCanvas.width = qrCanvas.height = 0; }
   let mini = png;
-  try { const im = new Image(); im.src = png; await im.decode(); const c = document.createElement('canvas'); c.width = 720; c.height = 1080; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 720, 1080); mini = c.toDataURL('image/jpeg', .88); } catch (e) {}
+  try { const im = new Image(); im.src = png; await im.decode(); const c = document.createElement('canvas'); c.width = 720; c.height = 1080; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 720, 1080); mini = cartaoBom(c) ? c.toDataURL('image/jpeg', .88) : ''; c.width = c.height = 0; } catch (e) {}
+  if (mini.length < 3000) return null; /* sem memória: usa o do servidor */
   return { png, mini };
 }
 async function mostrarCartao(L, url) {

@@ -820,3 +820,5 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/12 noite: e-mail do Pix de 29,98 (23h30 Brasília) vinculado à carta no Meu acesso (`ACESSO_MANUAL`). PUBLICADO 30/12 à noite (MS).
 - 31/12 manhã: e-mail do Pix de 29,98 (09h28 Brasília) vinculado à carta no Meu acesso (`ACESSO_MANUAL`). PUBLICADO 31/12 de manhã (MS).
 - 31/12 manhã: carta trancada (prévia e tela de quem recebe, Ano Novo e Natal): tique-taque de relógio junto com os segundos da contagem (`Sfx.ticTac`), a pedido do dono. Ficou fino, de relógio de bolso (agudo e sem batida grave). PUBLICADO 31/12 de manhã (MS).
+- 31/12 tarde: anúncio Caixa Trancada estendido de 01/01 18h para 02/01 00:00 (MS), a pedido do dono; os outros de Ano Novo e o Ano Novo no site já vão até 02/01 17h.
+- 31/12 tarde: PUBLICADO: cartão com QR code saía todo preto em celular sem memória. Agora o site confere o desenho (`cartaoBom`), libera a memória logo depois e, se saiu vazio, busca o cartão pronto no servidor (`/api/cartao?id=`, só carta paga e no ar; `&m=1` cópia menor). Funil: `cartao-servidor`.
