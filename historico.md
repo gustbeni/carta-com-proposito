@@ -819,3 +819,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/12 noite: adicional novo "Motivos em balões" (`baloes`), 1,99 na Padrão e na Premium, no lugar do pote dos motivos, com prévia do pote virando balões e sem nada de Ano Novo; não aparece na Carta de Ano Novo nem com a Estética Ano Novo. PUBLICADO 30/12 à noite (MS).
 - 30/12 noite: e-mail do Pix de 29,98 (23h30 Brasília) vinculado à carta no Meu acesso (`ACESSO_MANUAL`). PUBLICADO 30/12 à noite (MS).
 - 31/12 manhã: e-mail do Pix de 29,98 (09h28 Brasília) vinculado à carta no Meu acesso (`ACESSO_MANUAL`). PUBLICADO 31/12 de manhã (MS).
+- 31/12 manhã: carta trancada (prévia e tela de quem recebe, Ano Novo e Natal): tique-taque de relógio junto com os segundos da contagem (`Sfx.ticTac`), a pedido do dono. Ficou fino, de relógio de bolso (agudo e sem batida grave). PUBLICADO 31/12 de manhã (MS).

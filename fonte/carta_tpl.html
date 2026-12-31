@@ -1181,6 +1181,12 @@ const Sfx = (() => {
       tom(t + d, f, .075 * v, .001, .1, 'triangle', null, e); tom(t + d, f * 2.63, .034 * v, .001, .07, 'sine', null, e); ruido(t + d, .02, r(3800, 5200), 2.2, .16 * v); tom(t + d, 150, .11 * v, .003, .08, 'sine', 95); });
     tom(t + .06, 392, .075, .012, .17, 'triangle', 370, e); tom(t + .29, 311, .085, .012, .3, 'triangle', 294, e);
   }
+  /* 31/12 (pedido do dono): tique-taque de relógio na carta trancada, um por segundo. Só soa com o áudio já liberado (senão os tiques se juntariam e tocariam todos de uma vez no primeiro toque) e com a página à vista */
+  function ticTac(tac) {
+    if (document.hidden || !pronto() || ac.state !== 'running') return; const t = agora(), f = tac ? 3520 : 4186; /* fininho e elegante, de relógio de bolso: agudo, curtinho e sem batida grave (pedido do dono) */
+    ruido(t, .006, tac ? 7200 : 8600, 1.6, .12, 'bandpass', .001); tom(t, f, .042, .001, .04); tom(t, f * 1.51, .0145, .001, .024); tom(t + .001, f / 2, .011, .002, .05);
+    ruido(t + .038, .005, tac ? 6400 : 7600, 2, .038, 'bandpass', .001); tom(t + .038, f * 1.12, .0095, .001, .02); /* eco da engrenagem */
+  }
   function recado() {
     if (!pronto()) return; const t = agora(), e = ecoSuave();
     ruido(t, .26, 700, 1.1, .13, 'bandpass', .09, 3600); papel(t + .05, .24, .6);
@@ -1191,7 +1197,7 @@ const Sfx = (() => {
     if (!pronto()) return; const t = agora(), e = ecoSuave();
     tom(t, 880, .055, .003, .3, 'sine', null, e); tom(t + .09, 587.3, .06, .003, .5, 'sine', null, e); papel(t + .02, .2, .5); ruido(t + .05, .2, 2600, 1, .08, 'bandpass', .03, 700);
   }
-  return { trancado, recado, recadoFecha,
+  return { trancado, ticTac, recado, recadoFecha,
     pronto,
     rodando: () => !!ac && ac.state === 'running',
     coracaoLoop: (...x) => { try { return coracaoLoop(...x); } catch (e) { return null; } },
@@ -6127,7 +6133,8 @@ function nttMontar(host, j, previa) {
     if (q !== quais) { quais = q; cd.innerHTML = V.map(([n, t]) => `<span><b>${n}</b><small>${t}</small></span>`).join(''); return; }
     cd.querySelectorAll('b').forEach((b, i) => { const n = String(V[i][0]); if (b.textContent === n) return; b.textContent = n; if (b.animate && !reduced()) b.animate([{ transform: 'scale(1.14)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); }); /* 29/12: só troca o número que mudou */
   };
-  tic(); timer = setInterval(tic, 1000);
+  let par = 0; tic(); Sfx.ticTac(0); /* já deixa o áudio pronto no toque que abriu a prévia (iPhone) */
+  timer = setInterval(() => { tic(); if (tela.isConnected && Date.now() < alvo) Sfx.ticTac(par ^= 1); }, 1000);
   tela.querySelector('.ntt-pres').addEventListener('click', () => nttNegar(tela, j));
   if (previa) tela.querySelector('.ntt-ver').addEventListener('click', () => { clearInterval(timer); tela.classList.add('sai'); setTimeout(() => tela.remove(), reduced() ? 0 : 450); });
   return tela;
