@@ -816,3 +816,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 30/12: faixa de comentários: entrou o do @dhevidy_ (comentário real no Instagram) no lugar de "Perfeito" (@williansouz.a), a pedido do dono. PUBLICADO 30/12 à tarde (MS).
 - 30/12 noite: Pix escolhido dentro da página do cartão (Checkout Pro) passa a vencer em 30 min (era 7, contados da saída do site; um Pix de R$ 27,98 das 20h13 caiu com menos de 3 min). O relógio de 5 min do Pix do site não muda. PUBLICADO 30/12 à noite (MS).
 - 30/12 noite: e-mail do Pix de 28,97 (21h20 Brasília) vinculado à carta no Meu acesso (`ACESSO_MANUAL`). PUBLICADO 30/12 à noite (MS).
+- 30/12 noite: adicional novo "Motivos em balões" (`baloes`), 1,99 na Padrão e na Premium, no lugar do pote dos motivos, com prévia do pote virando balões e sem nada de Ano Novo; não aparece na Carta de Ano Novo nem com a Estética Ano Novo. PUBLICADO 30/12 à noite (MS).

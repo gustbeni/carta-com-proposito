@@ -34,9 +34,9 @@ export const festa = p => p === "natal" || p === "ano"; // 26/12: Natalina e Car
 // adicionais avulsos da carta Padrão (order bump). A Premium já vem com todos.
 // "grandes" (fotos maiores) não é mais oferecido no site, mas continua valendo para os pedidos antigos.
 // A abertura de cinema já inclui as fotos a mais (4 polaroides), então "fotos" não é cobrado junto com "cine".
-export const EXTRAS = { esa: 3.99, /* 29/12: era 4,99 */ est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99, chave: 2.99 }; // 29/12: chave = abertura "Chave do coração", 2,99 em todas as cartas (1,99 na Premium, CHAVE_PREMIUM); // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
+export const EXTRAS = { esa: 3.99, /* 29/12: era 4,99 */ est: 4.99, vit: 3.99, filme: 3.99, cine: 4.99, fotos: 3.99, album: 2.99, cabine: 2.99, grandes: 1.99, audio: 3.99, chave: 2.99, baloes: 1.99 }; // 30/12: baloes = motivos em balões no lugar do pote (Padrão e Premium, 1,99) // 29/12: chave = abertura "Chave do coração", 2,99 em todas as cartas (1,99 na Premium, CHAVE_PREMIUM); // cabine e álbum: 1,99 desde 27/11 (eram 4,99); áudio 4,99 desde 06/12
 // adicionais cobrados também na Premium (06/12: mensagem em áudio)
-export const EXTRAS_PREMIUM = ["audio", "vit", "est", "esa", "chave"], EXTRAS_NATAL = ["audio", "vit", "album", "chave"], EXTRAS_ANO = ["audio", "vit", "chave"]; // 26/12: esa = Estética Ano Novo (3,99 na Padrão, 2,99 na Premium) // 09/12: "para sempre" virou adicional também na Premium
+export const EXTRAS_PREMIUM = ["audio", "vit", "est", "esa", "chave", "baloes"], EXTRAS_NATAL = ["audio", "vit", "album", "chave"], EXTRAS_ANO = ["audio", "vit", "chave"]; // 26/12: esa = Estética Ano Novo (3,99 na Padrão, 2,99 na Premium) // 09/12: "para sempre" virou adicional também na Premium
 export const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99, ESA_PREMIUM = 2.99; // 22/12: Estética Natalina (carta abre como a Carta de Natal): 4,99 na Padrão (EXTRAS.est), 2,99 na Premium
 export const CHAVE_PREMIUM = 1.99; // 29/12: Chave do coração na Premium (pedido do dono)
 export const AUDIO_PREMIUM = 2.99; // 09/12: voz na Premium por 2,99 (na Padrão segue EXTRAS.audio) // "para sempre" na Premium (na Padrão segue EXTRAS.vit)
@@ -47,6 +47,7 @@ export const extrasDe = (lista, plano) => {
   if (!Array.isArray(lista)) return [];
   if (planoDe(plano) === "ano") return EXTRAS_ANO.filter(k => lista.includes(k));
   if (planoDe(plano) === "natal") return EXTRAS_NATAL.filter(k => lista.includes(k)); // 21/12: Natalina: voz, para sempre e álbum de Natal
+  if (lista.includes("esa") || lista.includes("est")) lista = lista.filter(k => k !== "baloes"); // as estéticas já trocam o pote
   if (planoDe(plano) === "premium") return EXTRAS_PREMIUM.filter(k => lista.includes(k)); // a Natalina tem os mesmos adicionais da Premium (voz e para sempre)
   const v = Object.keys(EXTRAS).filter(k => lista.includes(k));
   return v.includes("cine") ? v.filter(k => k !== "fotos") : v;
@@ -345,7 +346,7 @@ export async function mandarNtfy(topico, q, { body, headers = {} }) {
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
-const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo", chave: "chave do coração" };
+const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo", chave: "chave do coração", baloes: "motivos em balões" };
 async function avisarDono(id, reg, tok) {
   const topico = (process.env.NTFY_TOPICO || "").trim();
   if (!topico) return;

@@ -63,7 +63,7 @@ export default async (req) => {
     if (!reg.pago) continue;
     const pagoEm = reg.pagoEm || reg.criado || 0;
     cartas.push({
-      id, chave: reg.chave, plano: reg.plano || null, extras: Array.isArray(reg.extras) ? (reg.plano === "padrao" ? reg.extras : reg.extras.filter(k => k === "audio" || k === "vit" || k === "chave" || (reg.plano === "natal" && k === "album"))) : [], pagoEm,
+      id, chave: reg.chave, plano: reg.plano || null, extras: Array.isArray(reg.extras) ? (reg.plano === "padrao" ? reg.extras : reg.extras.filter(k => k === "audio" || k === "vit" || k === "chave" || k === "baloes" || (reg.plano === "natal" && k === "album"))) : [], pagoEm,
       expira: temPrazo(reg) && !temRecurso(reg, "vit") ? inicioPrazo(reg) + diasDe(reg) * 864e5 : null, expirada: expirou(reg),
       editarAte: editarAteDe(id, pagoEm), emailOk: !!reg.emailOk,
       carta: cartaEntregue(reg),
