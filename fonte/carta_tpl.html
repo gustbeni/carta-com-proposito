@@ -273,7 +273,7 @@ const FEEDBACKS = [ /* [texto, @, foto em /img/clientes/] (15/12: o dono pediu @
   ['Muito bem feito, vale muita a pena,e o atendimento pós venda é muito prestativo,sua pessoa Amanda vai adorar... RECOMENDO!!!', '@owellcosta', 'owell'],
   ['É linda eu fiz !!! Amei', '@jullyyannnaa', 'jully'],
   ['Eu fiz ficou lindo recomendo muito', '@juanp_ablo8020', 'juan'],
-  ['Muito bom o trabalho de vcs', '@izaias_cabral01', 'izaias'],
+  ['Melhor carta da Internet, vcs estão de parabéns', '@renatorita49', 'renato'], /* 01/01: pedido do dono (comentário real no Instagram), no lugar de "Muito bom o trabalho de vcs" */
   ['Eu recomendo muito para quem estiver disposto a surpreender a pessoa que ama.🥰🥰', '@dhevidy_', 'dhevidy'], /* 30/12: pedido do dono (comentário real no Instagram), no lugar de "Perfeito" */
   ['Tive todo suporte para editar a carta, super recomendo, ficou linda!', '@jacqueline_oliv', 'jacqueline'], /* 31/12: pedido do dono (comentário real no Instagram), no lugar de "Muito bommmm" */
   ['Eu fiz e ficou perfeito super recomendo vcs fazer 🙌👏', '@gustavo9821mf', 'gustavo'],
@@ -365,9 +365,9 @@ const PREVIA_DONO = (/--carta-com-proposito\.netlify\.app$/.test(location.hostna
 const NATAL_VENDA = !PREVIA_DONO && Date.now() < Date.parse('2026-12-27T03:00:00Z'); /* 26/12 noite (pedido do dono): a troca para o Ano Novo é à meia-noite de 27/12 (Brasília); 26/12 manhã (pedido do dono, vendendo bem): à venda até o meio-dia de 27/12 (Brasília) e sai sozinha (antes: meio-dia de 26/12; 4h; meia-noite); para tirar antes: false */
 /* 26/12 (pedido do dono): Carta de Ano Novo (pacote único, igual à Natalina) e Estética Ano Novo (adicional esa: 3,99 na Padrão desde 29/12, era 4,99, 2,99 na Premium).
    Só o texto; o cobrado de verdade é PRECO_ANO, VIT_ANO, AUDIO_ANO, EXTRAS.esa e ESA_PREMIUM em netlify/lib/comum.mjs.
-   Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha em 02/01 às 18h (Brasília). Cartas de Ano Novo já pagas continuam abrindo. */
+   Entra à venda quando a Natalina sai (meio-dia de 27/12) e sai sozinha no fim de 06/01 (horário de MS). Cartas de Ano Novo já pagas continuam abrindo. */
 const PRICE_ANO = 25.99, VIT_ANO = 3.99, AUDIO_ANO = 3.99, ESA_PREMIUM = 2.99;
-const ANO_VENDA = PREVIA_DONO || (!NATAL_VENDA && Date.now() < Date.parse('2027-01-02T21:00:00Z')); /* 29/12 (pedido do dono): até 02/01 às 17h de MS (18h de Brasília), junto com os anúncios; antes, meio-dia de 1º/01 */
+const ANO_VENDA = PREVIA_DONO || (!NATAL_VENDA && Date.now() < Date.parse('2027-01-07T03:59:59Z')); /* 1º/01 (pedido do dono): até o fim de 06/01 (horário de MS), junto com o anúncio da retrospectiva; antes, 02/01 às 17h de MS */
 /* 29/12 (pedido do dono): enquanto a versão Ano Novo está à venda, a Premium fica sem a abertura de cinema (volta sozinha depois).
    Carta feita assim leva nc = 1 e segue sem cinema; as Premium pagas antes, com cinema, continuam com ele */
 const CINE_VENDA = !ANO_VENDA;

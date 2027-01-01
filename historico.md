@@ -826,3 +826,5 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 31/12 tarde: PUBLICADO: carta sem a roleta dos versículos a pedido do cliente: marca `sr: 1` na carta (só Carta de Ano Novo; `semRoleta`), posta pelo `/api/atualizar`; não se perde nas edições. Já marcada em `xoIwueW68bHx`.
 - 31/12 tarde: PUBLICADO: nomes próprios só na Retrospectiva da Carta de Ano Novo, a pedido do cliente (`rn: [nome, nome]` na carta, `nomesRetro`; não se perde nas edições). Já marcado em `xoIwueW68bHx`; música dela trocada (já no ar).
 - 31/12: PUBLICADO: faixa de comentários: entrou o da @jacqueline_oliv (comentário real no Instagram) no lugar de "Muito bommmm" (@joaopedrosp._), a pedido do dono.
+- 01/01: faixa de comentários: entrou o do @renatorita49 (comentário real no Instagram) no lugar de "Muito bom o trabalho de vcs" (@izaias_cabral01), a pedido do dono. PUBLICADO em 01/01 à meia-noite.
+- **01/01 (meia-noite):** Carta e Estética de Ano Novo ficam à venda até o fim de 06/01 (MS), por causa do anúncio novo da retrospectiva (vídeo `ads/video/ano_retrospectiva.mp4`, R$ 50 por dia). Renovação com a estética vai até a mesma data. PUBLICADO.
