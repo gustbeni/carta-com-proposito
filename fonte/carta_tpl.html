@@ -391,9 +391,10 @@ const EXTRAS = [
   { id: 'chave', preco: 2.99, t: 'Abertura Chave do coração 🗝️', d: '', separado: true },
   /* 07/12: a voz também entra na lista (paga junto; grava depois de pagar). Só ela leva "Novidade", com filete de ouro */
   { id: 'audio', preco: 3.99, t: 'Mensagem com a sua voz', d: 'Grave um recado de até 1 minuto e meio com a sua voz. Ele toca no pergaminho de ouro da carta, com a música baixinha ao fundo. <span class="voz-dica">Pode ser curtinho: só um “eu te amo” com a sua voz já emociona.</span>', novo: true },
-  { id: 'cabine', preco: 2.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
   /* 30/12 (pedido do dono): os motivos saem em balões de uma caixa de ouro, no lugar do pote. Na Padrão e na Premium; não aparece com a Estética Ano Novo/Natalina, que já trocam o pote */
-  { id: 'baloes', preco: 1.99, t: 'Motivos em balões 🎈', d: 'No lugar do pote, uma caixa de ouro se abre e solta balões que brilham. Cada balão guarda um motivo.', novo: true },
+  { id: 'baloes', preco: 2.99, t: 'Motivos em balões 🎈', d: 'No lugar do pote, uma caixa de ouro se abre e solta balões que brilham. Cada balão guarda um motivo.', novo: true },
+  /* 01/01 (pedido do dono): a cabine é a última da lista, pelo mesmo valor dos balões */
+  { id: 'cabine', preco: 2.99, t: 'Cabine de fotos', d: 'No fim da carta, no lugar da foto grande, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras. Você escolhe mais 4 fotos.' },
   { id: 'album', preco: 2.99, t: 'Álbum de ouro', d: 'As fotos da carta aparecem num álbum de ouro que abre e vira as páginas com luz e faíscas.', oculto: true }, // 22/12: fora de venda (pedido do dono); fica para as cartas que já compraram // 03/12: de volta à venda por 1,99 (de 27/11 a 03/12 ficou fora de venda)
   { id: 'vit', preco: 3.99, t: 'Carta para sempre', d: '<span class="bump-ouro">A carta funciona para sempre</span> (a Padrão fica no ar por 7 dias).', separado: true }, // desde 18/11 sai da lista e é oferecido na janelinha depois de "Seguir para pagamento" (vitSheet)
   { id: 'filme', preco: 3.99, t: 'Mini filme do casal', d: 'As fotos da carta e mais 3 viram um filminho com transições, frases, música e tela final.', oculto: true }, // tirado da venda em 16/11; fica para as cartas que já compraram
@@ -413,7 +414,7 @@ const temRec = (src, k) => { if (k === 'baloes') return !festa(src.plano) && (sr
 const polIdx = src => festa(src.plano) ? [0, 1, 2, 3, 4, 5, 6] : src.plano === 'premium' ? [0, 1, 2, 4, 5, 6] : temRec(src, 'cine') ? [0, 1, 2, 4, 5, 6, 14] : temRec(src, 'fotos') ? [0, 1, 2, 4, 5, 6] : [0, 1, 2];
 const bumpsVisiveis = ex => EXTRAS.filter(e => !e.oculto && e.id !== 'chave' && !(e.separado && !ex.includes(e.id)) && !(e.id === 'fotos' && ex.includes('cine')) && !(e.id === 'baloes' && (ex.includes('esa') || ex.includes('est'))) && !(e.id === 'audio' && !editavel())); /* 18/12 (pedido do dono): a voz saiu da lista de adicionais; ela é gravada na Mensagem e cobrada no Finalizar */ /* o separado (vitalícia) só aparece na lista se já foi escolhido, para dar para tirar */
 /* 09/12: "para sempre" também na Premium, por 2,99 (VIT_PREMIUM no servidor) */
-const BALOES_PREMIUM = 1.99; /* 30/12: Motivos em balões: 1,99 na Padrão (EXTRAS) e na Premium (EXTRAS.baloes no servidor) */
+const BALOES_PREMIUM = 1.99; /* Motivos em balões, fixos (01/01): 2,99 na Padrão (EXTRAS) e 1,99 na Premium (BALOES_PREMIUM também no servidor) */
 const CHAVE_PRECO = 2.99, CHAVE_PREMIUM = 1.99; /* 29/12: Chave do coração: 2,99 em todas as cartas e 1,99 na Premium (EXTRAS.chave e CHAVE_PREMIUM no servidor) */
 const chavePreco = () => S.plano === 'premium' ? CHAVE_PREMIUM : CHAVE_PRECO;
 const VIT_PREMIUM = 2.99, EST_PREMIUM = 2.99; /* 22/12: Estética Natalina por 2,99 na Premium (EXTRAS.est na Padrão) */
