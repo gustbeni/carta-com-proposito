@@ -38,7 +38,7 @@
   --ease:cubic-bezier(.2,.75,.25,1);
   --gut:max(20px, env(safe-area-inset-left, 0px));
   --gut-r:max(20px, env(safe-area-inset-right, 0px));
-  color-scheme:dark;
+  color-scheme:only dark; /* 01/01: avisa que o site já é escuro; quem ignora o aviso (Samsung) cai no html.escuro do montar.py */
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
