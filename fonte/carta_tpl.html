@@ -3642,7 +3642,7 @@ const STEPS = [
   { id: 'oracaoNatal', label: 'Oração', sec: 's-cover', so: () => festa(S.plano), ok: () => S.oraN !== 6 || !!(S.oraNPropria || '').trim(), summary: () => S.oraN === 6 ? 'Oração própria' : `Oração ${(S.oraN || 0) + 1}` },
   { id: 'extras', label: 'Fotos a mais', sec: 's-photos', so: () => temRec(S, 'fotos') || temRec(S, 'filme') || temRec(S, 'cabine'), optional: true, empty: () => ![4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].some(i => S.photos[i]), ok: () => true, summary: () => { const n = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ...CAB].filter(i => S.photos[i]).length; return n ? `${n} ${n > 1 ? 'fotos' : 'foto'}` : 'Sem fotos a mais'; } },
   /* 17/12: Carta Natalina: abrir agora ou só no Natal, à meia-noite (pedido do dono). No fim da lista para não mudar o número das outras etapas */
-  { id: 'aberturaNatal', label: 'Quando abrir', sec: 's-cover', so: () => festa(S.plano) && (podeTravar(S.plano) || S.plano === 'ano'), ok: () => true, summary: () => (S.travaNatal && podeTravar(S.plano) ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : 'Pode abrir agora') + (S.plano === 'ano' ? (temRec(S, 'chave') ? ' · Chave do coração' : '') : '') }
+  { id: 'aberturaNatal', get label() { return S.plano === 'ano' && !podeTravar('ano') ? 'Abertura' : 'Quando abrir'; }, /* 1º/01 (pedido do dono): sem trancar depois da virada */ sec: 's-cover', so: () => festa(S.plano) && (podeTravar(S.plano) || S.plano === 'ano'), ok: () => true, summary: () => (S.travaNatal && podeTravar(S.plano) ? (S.plano === 'ano' ? '🔒 Só na virada, à meia-noite' : '🔒 Só no Natal, à meia-noite') : S.plano === 'ano' && !podeTravar('ano') ? (temRec(S, 'chave') ? 'Chave do coração' : 'Fogos com o nome') : 'Pode abrir agora') + (S.plano === 'ano' && podeTravar('ano') ? (temRec(S, 'chave') ? ' · Chave do coração' : '') : '') }
 ];
 /* nem toda etapa vale para toda carta (Premium, carta já paga) */
 /* 17/12: a Carta Natalina tem só estes passos (um pacote só, sem Premium nem adicionais) */
@@ -3790,7 +3790,7 @@ const VIEWS = {
   },
   aberturaNatal() { /* 17/12: abrir agora ou só no Natal, à meia-noite (pedido do dono) */
     const t = !!S.travaNatal, nm = esc(toName());
-    if (S.plano === 'ano') return `<p class="eyebrow">Quando abrir 🎆</p>${podeTravar(S.plano) ? `<h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
+    if (S.plano === 'ano') return `<p class="eyebrow">${podeTravar(S.plano) ? 'Quando abrir' : 'Abertura'} 🎆</p>${podeTravar(S.plano) ? `<h1 class="h1" tabindex="-1">Quando ${nm} pode <em>abrir</em>?</h1>
       <p class="sub">A carta pode abrir assim que chegar, ou ficar trancada até a virada do ano, para ${nm} abrir junto com os fogos.</p>
       <div class="stack">
         <button class="pcard ab-op" data-ab="0" aria-pressed="${!t}"><span class="radio"></span><span><b>Pode abrir agora</b><small>Abre assim que ${nm} tocar no link.</small></span></button>
