@@ -233,8 +233,8 @@ export async function confirmarPagamento(id, reg, { email = true, fundo } = {}) 
 // ===== Renovar a carta Padrão que passou do prazo: "Tornar ela para sempre" (26/11) =====
 // Pix separado, com external_reference "<id>.renova". Pago: a carta ganha o "vit" e volta a abrir para sempre.
 export const PRECO_RENOVA = 9.97;
-export const ESA_RENOVA_ATE = Date.parse("2027-01-07T03:59:59Z"); // 28/12 (pedido do dono): renovar já com a Estética Ano Novo, enquanto ela está à venda
-export const podeEsaRenova = reg => !!reg && Date.now() < ESA_RENOVA_ATE && (planoDe(reg.plano) === "padrao" || planoDe(reg.plano) === "premium") && !temRecurso(reg, "esa");
+export const ANO_NO_AR = true; // 1º/01 (pedido do dono): Ano Novo sem data para acabar (renovar já com a Estética Ano Novo); para tirar: false aqui e em fonte/carta_tpl.html
+export const podeEsaRenova = reg => !!reg && ANO_NO_AR && (planoDe(reg.plano) === "padrao" || planoDe(reg.plano) === "premium") && !temRecurso(reg, "esa");
 export const ESA_RENOVA = 2.99; // 29/12 (pedido do dono): na renovação a Estética Ano Novo sai por 2,99 em qualquer carta (na Padrão era 4,99)
 export const precoEsaRenova = () => ESA_RENOVA;
 export const refRenova = id => id + "_renova"; // 06/12: era ".renova", mas o Mercado Pago não aceita ponto na referência (só letras, números, - e _)

@@ -834,3 +834,4 @@ Movido do CLAUDE.md em 20/11/2026 para economizar. Leia só quando precisar de n
 - 01/01 (10h19): Pix de teste do dono, pago e aprovado em menos de 1 min; **não conta nas vendas do dia**.
 - 01/01 (PUBLICADO): cliente com o navegador da Samsung em modo escuro via as letras de ouro apagadas (o navegador inverte fundos claros). Agora o site percebe (`html.escuro`/`html.forcado`, gerados no `montar.py`) e usa ouro sólido nas letras, envelope, roupa de Jesus, botões e pergaminho legíveis; nos outros celulares nada muda.
 - 01/01: 12 criativos em imagem (5 de Ano Novo, 7 da carta normal; casal do pôr do sol, telas reais, sem preço) em `ads/img/img0101_*.jpg`; pedido do dono: campanha Ano Novo R$ 35/dia e Carta normal R$ 50/dia.
+- 01/01: Ano Novo no site sem data para acabar (carta, estética, envelope, cartão da 1ª tela e oferta na renovação): fica até o dono pedir para tirar (`ANO_NO_AR`). PUBLICADO.
