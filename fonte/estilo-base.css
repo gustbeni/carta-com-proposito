@@ -1322,6 +1322,8 @@ body:has(.bar.com-prem) .builder{padding-bottom:calc(210px + env(safe-area-inset
 .ab-pg{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:translateZ(var(--z,0px)) rotateY(0deg);transition:transform 1.8s cubic-bezier(.45,.05,.2,1);will-change:transform}
 .ab-pg.virou{transform:translateZ(var(--z,0px)) rotateY(-178deg);pointer-events:none}
 .ab-pg.some{visibility:hidden}
+/* 02/01: no Chrome (Android) a foto da página às vezes só aparecia na hora de virar: as páginas de baixo, mesmo tapadas, atrapalhavam. Fica à mostra só a página aberta, a que vira e a capa */
+.ab-pg:not(.atual):not(.virando):not(.ab-capa){visibility:hidden}
 .ab-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(.1px);border-radius:3px 8px 8px 3px;overflow:hidden}
 .ab-verso{transform:rotateY(180deg) translateZ(.1px);border-radius:8px 3px 3px 8px;background:radial-gradient(circle at 50% 50%,rgba(226,176,74,.25) 0 2px,transparent 3px) 0 0/18px 18px,linear-gradient(135deg,#5a1a30,#3a0f22);box-shadow:inset 0 0 0 6px #C99A45,inset 0 0 0 7px #FFF0C2}
 .ab-face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,5,.35),transparent 30%,transparent 70%,rgba(255,250,230,.4));opacity:0;pointer-events:none}
