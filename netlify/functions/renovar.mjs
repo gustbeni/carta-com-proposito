@@ -8,7 +8,7 @@ function cartaPrevia(reg) {
   const c = { ...(reg.carta || {}) }, m = String(c.m || "").trim();
   if (m.length > 90) { const corte = m.slice(0, Math.min(110, Math.floor(m.length * .6))); c.m = (corte.includes(" ") ? corte.slice(0, corte.lastIndexOf(" ")) : corte).replace(/[\s.,;:!?…]+$/, "") + "…\n\n(o resto da mensagem volta quando a carta for renovada)"; }
   for (const k of ["ab", "au", "sa", "ml", "mt", "ora"]) delete c[k];
-  c.mu = 1;
+  c.mu = 1; c.sv = 1; // 01/01: sem nada escrito de virada de ano
   return cartaEntregue({ ...reg, extras: [...new Set([...(reg.extras || []), "esa"])] }, c);
 }
 
@@ -32,7 +32,7 @@ export default async (req) => {
       metodo: "POST", idem: refRenova(id) + "." + Date.now() + "." + min,
       corpo: {
         type: "online", processing_mode: "automatic", total_amount: valor, external_reference: refRenova(id),
-        description: DESCRICAO + " para sempre" + (comEsa ? " com Estética Ano Novo" : ""), payer: { email },
+        description: DESCRICAO + " para sempre" + (comEsa ? " com Estética Celebração" : ""), payer: { email },
         transactions: { payments: [{ amount: valor, payment_method: { id: "pix", type: "bank_transfer" }, expiration_time: "PT" + min + "M" }] },
       },
     });

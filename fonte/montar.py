@@ -7,7 +7,8 @@ carta_tpl.html .... página inteira (HTML + JS), com os marcadores {{CSS}} e {{D
 estilo-base.css ... CSS base, entra no lugar de {{CSS}}
 dados.json ........ versículos, orações e textos, entram no lugar de {{DADOS}}
 """
-import json, os, re
+import json, os, re, sys
+sys.dont_write_bytecode = True
 aqui = os.path.dirname(os.path.abspath(__file__))
 raiz = os.path.dirname(aqui)
 t = open(os.path.join(aqui, "carta_tpl.html"), encoding="utf-8").read()
@@ -114,6 +115,18 @@ if esb:
 os.makedirs(os.path.join(raiz, "public", "ano"), exist_ok=True)
 open(os.path.join(raiz, "public", "ano", "carta.html"), "w", encoding="utf-8").write(n)
 print("public/ano/carta.html montado:", len(n), "caracteres")
+
+# 01/01 (pedido do dono): a mesma página, com todos os efeitos e sem nada escrito de virada de ano (cartas novas, campo sv)
+sys.path.insert(0, aqui)
+from fogos import sem_virada
+n, sobra = sem_virada(open(os.path.join(aqui, "ano_tpl.html"), encoding="utf-8").read())
+if sobra: raise SystemExit("montar: a página fogos.html ainda fala de virada de ano: " + " | ".join(sobra))
+n = ouro_solido(n)
+if esb:
+    n = re.sub(r"(<script>)(.*?)(</script>)", lambda x: x.group(1) + compactar(x.group(2), "js").replace("</script", "<\\/script") + x.group(3), n, flags=re.S)
+    n = re.sub(r"(<style>)(.*?)(</style>)", lambda x: x.group(1) + compactar(x.group(2), "css") + x.group(3), n, flags=re.S)
+open(os.path.join(raiz, "public", "ano", "fogos.html"), "w", encoding="utf-8").write(n)
+print("public/ano/fogos.html montado:", len(n), "caracteres")
 
 # 26/12: música da virada sozinha, para a Estética Ano Novo da carta do site (carregada só quando a carta tem esse adicional)
 n0 = open(os.path.join(aqui, "ano_tpl.html"), encoding="utf-8").read()

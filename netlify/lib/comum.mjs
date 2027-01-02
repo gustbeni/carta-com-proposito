@@ -262,6 +262,7 @@ export async function confirmarRenovacao(id, reg) {
   if (temRecurso(atual, "vit")) return true;
   const valorPago = pago || PRECO_RENOVA, comEsa = !!(atual.renova && atual.renova.esa) && !temRecurso(atual, "esa") && valorPago >= (atual.renova.valor || 0) - 0.01; // um Pix antigo sem a estética renova, mas não dá a estética
   atual.extras = [...(Array.isArray(atual.extras) ? atual.extras : []), "vit", ...(comEsa ? ["esa"] : [])]; // 28/12: renovada com a Estética Ano Novo
+  if (comEsa && atual.carta) atual.carta.sv = 1; // 01/01: sem nada escrito de virada de ano
   atual.renova = { ...(atual.renova || {}), pagoEm: Date.now(), mpId: aprovado, valor: valorPago };
   await loja().setJSON("c/" + id, atual);
   try {
@@ -269,7 +270,7 @@ export async function confirmarRenovacao(id, reg) {
     if (topico) {
       const site = (process.env.URL || "https://cartacomproposito.com.br").replace(/\/$/, "");
       const q = new URLSearchParams({ title: "Obrigado Deus 💌🙏🏻", priority: "high", click: site + "/c/" + id });
-      await mandarNtfy(topico, q, { body: "Carta renovada para sempre" + (comEsa ? " com a Estética Ano Novo 🎆" : "") + " 💰R$ " + Number(valorPago).toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" });
+      await mandarNtfy(topico, q, { body: "Carta renovada para sempre" + (comEsa ? " com a Estética Celebração 🎆" : "") + " 💰R$ " + Number(valorPago).toFixed(2).replace(".", ",") + " 💸\nToque para ver 👀" });
     }
   } catch (e) { console.error("Aviso de renovação", e.message); }
   return true;
@@ -347,7 +348,7 @@ export async function mandarNtfy(topico, q, { body, headers = {} }) {
 // Toque no celular do dono a cada venda, pelo app ntfy (variável NTFY_TOPICO no Netlify).
 // Se o status e o webhook confirmarem ao mesmo tempo, só quem gravou por último avisa (avisoTok).
 // Não manda nome nem e-mail de quem comprou.
-const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética de Ano Novo", chave: "chave do coração", baloes: "motivos em balões" };
+const NOME_AD = { vit: "para sempre", audio: "voz", cabine: "cabine de fotos", album: "álbum de ouro", filme: "mini filme", fotos: "fotos extras", cine: "abertura de cinema", grandes: "fotos grandes", est: "estética de Natal", esa: "estética Celebração", chave: "chave do coração", baloes: "motivos em balões" };
 async function avisarDono(id, reg, tok) {
   const topico = (process.env.NTFY_TOPICO || "").trim();
   if (!topico) return;
@@ -364,7 +365,7 @@ async function avisarDono(id, reg, tok) {
     // 14/12: venda com o desconto do remarketing (?volta=1) ganha uma linha própria no aviso
     // 14/12: com o desconto do remarketing, a linha diz também quais adicionais a pessoa levou junto
     // 15/12: na Premium, diz cada adicional pelo nome ("Premium + voz + para sempre"); antes escrevia "+ áudio" para qualquer adicional
-    body: `${reg.plano === "ano" ? "🎆 Ano Novo" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}${reg.anuncio ? "\n📣 anúncio: " + reg.anuncio : ""}\nToque para ver 👀`,
+    body: `${reg.plano === "ano" ? "🎆 Celebração" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : reg.plano === "natal" ? "🎄 Natalina" + extrasDe(reg.extras, reg.plano).map(k => " + " + (k === "album" ? "álbum de Natal" : NOME_AD[k] || k)).join("") : premium ? "Premium" + extrasDe(reg.extras, reg.plano).map(k => " + " + (NOME_AD[k] || k)).join("") : nAd ? "Padrão + " + nAd + (nAd > 1 ? " adicionais" : " adicional") : "Padrão"} 💰R$ ${valor} 💸${reg.volta ? "\n🎁 com desconto do remarketing (−R$ " + DESCONTO_VOLTA + ")" + (nAd ? " + " + extrasDe(reg.extras, reg.plano).map(k => NOME_AD[k] || k).join(", ") : " · sem adicional") : ""}${reg.origem === "tiktok" ? "\n📱 veio do anúncio do TikTok" : ""}${reg.anuncio ? "\n📣 anúncio: " + reg.anuncio : ""}\nToque para ver 👀`,
   });
 }
 
@@ -413,7 +414,7 @@ async function avisarZap(id, reg, topico) {
   const q = new URLSearchParams({ title: "Pix não pago ⏳", tags: "hourglass", click: link });
   await mandarNtfy(topico, q, {
     headers: { Actions: "view, Mandar WhatsApp, " + link },
-    body: `Carta ${reg.plano === "ano" ? "de Ano Novo" : reg.plano === "natal" ? "Natalina" : premium ? "Premium" : "Padrão"} · R$ ${valor} · Pix gerado às ${hora} (Brasília) e ainda não pago. Ele vale até ${vale}.\nToque em "Mandar WhatsApp" para lembrar a pessoa.`,
+    body: `Carta ${reg.plano === "ano" ? "de Celebração" : reg.plano === "natal" ? "Natalina" : premium ? "Premium" : "Padrão"} · R$ ${valor} · Pix gerado às ${hora} (Brasília) e ainda não pago. Ele vale até ${vale}.\nToque em "Mandar WhatsApp" para lembrar a pessoa.`,
   });
 }
 

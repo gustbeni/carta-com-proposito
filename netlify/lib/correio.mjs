@@ -131,7 +131,7 @@ export async function enviarParaDono({ link, para, valor, plano, cartao, transpo
   });
   const nome = String(para || "").trim();
   const qr = await QRCode.toBuffer(link, { width: 480, margin: 2, errorCorrectionLevel: "M", color: { dark: "#221A17", light: "#FFFFFF" } });
-  const pl = plano === "premium" ? "Premium" : plano === "natal" ? "Natalina" : plano === "ano" ? "de Ano Novo" : "Padrão";
+  const pl = plano === "premium" ? "Premium" : plano === "natal" ? "Natalina" : plano === "ano" ? "de Celebração" : "Padrão";
   const vl = Number(valor || 0).toFixed(2).replace(".", ",");
   const msg = `${nome || "[ NOME]"}, preparei um presente especial pra você ❤️💌`;
   const assunto = `💌 Carta paga · ${pl} R$ ${vl}${nome ? " · para " + nome : ""}`;

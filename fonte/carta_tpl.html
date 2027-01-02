@@ -377,14 +377,14 @@ const semCinema = src => src.legado || (src.code && editavel()) ? !!src.semCine 
 const festa = p => p === 'natal' || p === 'ano'; /* Natalina e Carta de Ano Novo funcionam igual (7 fotos, desejo, oração, página própria) */
 const FESTA_VENDA = NATAL_VENDA ? 'natal' : ANO_VENDA ? 'ano' : '';
 const EST_K = ANO_VENDA ? 'esa' : 'est'; /* a estética que está à venda agora */
-const FT = { natal: { nome: 'Carta Natalina', emo: '🎄', festa: 'Natal' }, ano: { nome: 'Carta de Ano Novo', emo: '🎆', festa: 'Ano Novo' } };
+const FT = { natal: { nome: 'Carta Natalina', emo: '🎄', festa: 'Natal' }, ano: { nome: 'Carta de Celebração', emo: '🎆', festa: 'Celebração' } };
 const ft = p => FT[p === 'ano' ? 'ano' : 'natal'];
 const precoDe = plano => plano === 'ano' ? PRICE_ANO : plano === 'natal' ? PRICE_NATAL : plano === 'premium' ? PRICE_PREMIUM : PRICE;
 /* adicionais avulsos da carta Padrão (order bump na tela da carta pronta). O valor cobrado de verdade é EXTRAS em netlify/lib/comum.mjs.
    A Premium já vem com todos. */
 const EXTRAS = [
   /* 26/12 (pedido do dono): Estética Ano Novo: a carta abre como a Carta de Ano Novo (fogos com as fotos, taça das promessas, pergaminho e retrospectiva). Sai de venda junto com ela (ANO_VENDA) */
-  { id: 'esa', preco: 3.99, t: 'Estética Ano Novo 🎆', d: 'A carta vira uma carta de Ano Novo: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, com pergaminho e música da virada.', novo: true, oculto: !ANO_VENDA },
+  { id: 'esa', preco: 3.99, t: 'Estética Celebração 🎆', d: 'A carta vira uma carta de celebração: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, com pergaminho e música especial.', novo: true, oculto: !ANO_VENDA },
   /* 22/12 (pedido do dono): Estética Natalina: a carta abre como a Carta de Natal (árvore de fotos, pote de Natal, álbum de Natal e música de Natal). Sai de venda junto com a Natalina (NATAL_VENDA) */
   { id: 'est', preco: 4.99, t: 'Estética Natalina 🎄', d: 'A carta vira uma carta de Natal: as fotos viram enfeites da árvore de Natal e passam num álbum de Natal, e o pote dos motivos ganha neve, luzes e música de Natal.', novo: true, oculto: !NATAL_VENDA },
   /* 29/12 (pedido do dono): abertura "Chave do coração": escolhida no passo da cor, sem preço; o valor aparece no "Finalizar presente", com caixinha para tirar */
@@ -593,8 +593,8 @@ const OCCASIONS = {
     { id: 'natal_mae', label: 'Natal', title: 'Feliz Natal, mãe', parent: 'mae', verses: ['pv31_28', 'pv31_25', 'pv31_26', 'is66_13', 'tm1_5', 'pv31_29', 'pv31_10', 'ex20_12', 'pv1_8', 'pv31_30', 'nm6_24'] },
     { id: 'natal_pai', label: 'Natal', title: 'Feliz Natal, pai', parent: 'pai', verses: ['pv20_7', 'sl103_13', 'pv1_8', 'js24_15', 'pv23_24', 'pv14_26', 'ef6_2', 'ex20_12', 'pv17_6', 'nm6_24'] },
     /* 26/12: só da Carta de Ano Novo (fora da tela de ocasiões) */
-    { id: 'ano_mae', label: 'Ano Novo', title: 'Feliz Ano Novo, mãe', parent: 'mae', verses: ['pv31_28', 'pv31_25', 'pv31_26', 'is66_13', 'tm1_5', 'pv31_29', 'pv31_10', 'ex20_12', 'pv1_8', 'pv31_30', 'nm6_24'] },
-    { id: 'ano_pai', label: 'Ano Novo', title: 'Feliz Ano Novo, pai', parent: 'pai', verses: ['pv20_7', 'sl103_13', 'pv1_8', 'js24_15', 'pv23_24', 'pv14_26', 'ef6_2', 'ex20_12', 'pv17_6', 'nm6_24'] }
+    { id: 'ano_mae', label: 'Celebração', title: 'Obrigado por tudo, mãe', parent: 'mae', verses: ['pv31_28', 'pv31_25', 'pv31_26', 'is66_13', 'tm1_5', 'pv31_29', 'pv31_10', 'ex20_12', 'pv1_8', 'pv31_30', 'nm6_24'] },
+    { id: 'ano_pai', label: 'Celebração', title: 'Obrigado por tudo, pai', parent: 'pai', verses: ['pv20_7', 'sl103_13', 'pv1_8', 'js24_15', 'pv23_24', 'pv14_26', 'ef6_2', 'ex20_12', 'pv17_6', 'nm6_24'] }
   ],
   filhos: [
     { id: 'aniv_filho', label: 'Aniversário', title: 'Feliz aniversário', verses: ['sl20_4', 'nm6_24', 'jr29_11', 'sf3_17', 'sl91_11', 'fp1_6', 'pv23_25', 'rm8_28'] },
@@ -688,15 +688,15 @@ const OCC_MESSAGES = {
   natal_mae: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pela sua vida, pelo seu colo e por cada oração que você fez por mim.\n\nVocê me ensinou o caminho de Deus, e hoje eu vejo o amor d\'Ele em cada cuidado seu. Que o Menino Jesus encha o seu coração de paz e te dê muitos anos ao nosso lado.' },
   natal_pai: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus pela sua vida, pelos seus conselhos e pelo exemplo que você é para mim.\n\nVocê me ensinou, com atitudes, o que é amor de verdade. Que o Menino Jesus encha o seu coração de paz e te dê muitos anos ao nosso lado.' },
   aniv_pai: { label: 'Aniversário', text: 'Feliz aniversário, {para}! Hoje eu agradeço a Deus pelo dia em que você nasceu.\n\nQue este novo ano venha com saúde, paz e a alegria de ver as promessas dEle se cumprindo na sua vida. Eu te amo!' },
-  ano_mae: { label: 'Ano Novo', text: 'Feliz Ano Novo, {para}! Antes de começar um novo ano, eu quero agradecer a Deus pela sua vida, pelo seu colo e por cada oração que você fez por mim.\n\nVocê me ensinou o caminho de Deus, e eu vejo o amor d\'Ele em cada cuidado seu. Que 2027 venha com saúde, paz e muitos dias ao nosso lado.' },
-  ano_pai: { label: 'Ano Novo', text: 'Feliz Ano Novo, {para}! Antes de começar um novo ano, eu quero agradecer a Deus pela sua vida, pelos seus conselhos e pelo exemplo que você é para mim.\n\nVocê me ensinou, com atitudes, o que é amor de verdade. Que 2027 venha com saúde, força e muitos dias ao nosso lado.' }
+  ano_mae: { label: 'Celebração', text: '{para}, hoje eu quero agradecer a Deus pela sua vida, pelo seu colo e por cada oração que você fez por mim.\n\nVocê me ensinou o caminho de Deus, e eu vejo o amor d\'Ele em cada cuidado seu. Que cada dia venha com saúde, paz e muitos dias ao nosso lado.' },
+  ano_pai: { label: 'Celebração', text: '{para}, hoje eu quero agradecer a Deus pela sua vida, pelos seus conselhos e pelo exemplo que você é para mim.\n\nVocê me ensinou, com atitudes, o que é amor de verdade. Que cada dia venha com saúde, força e muitos dias ao nosso lado.' }
 };
 /* 20/12: na Carta Natalina, a primeira sugestão é uma mensagem de Natal para quem recebe (mãe e pai já têm a sua na ocasião) */
 /* 26/12: na Carta de Ano Novo, a primeira sugestão é uma mensagem de Ano Novo */
 const ANO_MSG = {
-  amor: { label: 'Ano Novo', text: 'Feliz Ano Novo, {para}! Olhando para este ano, eu só consigo agradecer a Deus por você. Cada dia ao seu lado foi um presente.\n\nQue em 2027 o Senhor continue escrevendo a nossa história, e que a gente viva cada dia de mãos dadas, com Ele no centro de tudo.' },
-  amigo: { label: 'Ano Novo', text: 'Feliz Ano Novo, {para}! Olhando para este ano, eu agradeço a Deus pela sua vida e pela nossa amizade.\n\nQue 2027 venha cheio de paz, de saúde e de sonhos realizados, e que a gente continue celebrando cada vitória juntos.' },
-  filhos: { label: 'Ano Novo', text: 'Feliz Ano Novo, {para}! Olhando para este ano, eu agradeço a Deus pelo presente que é a sua vida.\n\nQue em 2027 o Senhor guarde o seu coração, guie os seus passos e te mostre todos os dias o quanto você é amado por Deus e por mim.' }
+  amor: { label: 'Celebração', text: '{para}, olhando para a nossa história, eu só consigo agradecer a Deus por você. Cada dia ao seu lado foi um presente.\n\nQue o Senhor continue escrevendo a nossa história, e que a gente viva cada dia de mãos dadas, com Ele no centro de tudo.' },
+  amigo: { label: 'Celebração', text: '{para}, olhando para tudo o que vivemos, eu agradeço a Deus pela sua vida e pela nossa amizade.\n\nQue os seus dias sejam cheios de paz, de saúde e de sonhos realizados, e que a gente continue celebrando cada vitória juntos.' },
+  filhos: { label: 'Celebração', text: '{para}, olhando para a nossa caminhada, eu agradeço a Deus pelo presente que é a sua vida.\n\nQue o Senhor guarde o seu coração, guie os seus passos e te mostre todos os dias o quanto você é amado por Deus e por mim.' }
 };
 const NATAL_MSG = {
   amor: { label: 'Natal', text: 'Feliz Natal, {para}! Neste Natal eu agradeço a Deus por você e pela nossa história. Foi o Senhor quem guiou o meu caminho até o seu.\n\nQue o Menino Jesus seja sempre o centro do nosso amor, hoje e em todos os Natais que vamos viver juntos.' },
@@ -750,11 +750,11 @@ const REASONS = {
 
 /* 26/12 noite (pedido do dono): na Carta de Ano Novo os motivos prontos têm cara de virada e de esperança */
 const REASONS_ANO = {
-  amor: ['Você deixou o meu 2026 mais bonito', 'Com você eu não tenho medo do ano novo', 'Seu sorriso é a minha esperança', 'Você me faz sonhar com o futuro', 'Deus me deu você como resposta', 'Ao seu lado todo ano é recomeço', 'Sua fé renova a minha', 'Quero viver 2027 de mãos dadas com você', 'Você é a melhor parte de cada ano', 'Com você eu acredito em dias melhores'],
-  amigo: ['Você deixou o meu 2026 mais leve', 'Suas orações por mim este ano', 'Você esteve comigo nos dias difíceis', 'Com você eu acredito em dias melhores', 'Suas risadas que salvaram o meu ano', 'Seus conselhos que me fizeram crescer', 'Quero mais um ano da nossa amizade', 'Sua fé que me dá esperança', 'Você é um presente de Deus na minha vida', 'Os sonhos que vamos realizar em 2027'],
-  mae: ['Cada oração sua que me trouxe até aqui', 'Seu colo que renova as minhas forças', 'Com você eu começo o ano em paz', 'Sua fé que me ensina a esperar em Deus', 'Seu cuidado em cada dia de 2026', 'Você é a minha maior bênção', 'Seu abraço que é casa', 'Quero te dar mais alegrias em 2027', 'Seu amor que nunca desiste de mim', 'Você me ensinou a recomeçar'],
-  pai: ['Seu exemplo que me guia a cada ano', 'Cada sacrifício seu em 2026', 'Sua fé que me dá esperança', 'Com você eu me sinto seguro para recomeçar', 'Seus conselhos que me fizeram crescer', 'Você é a minha maior bênção', 'Seu abraço forte', 'Quero te dar mais orgulho em 2027', 'Seu amor que sustenta a nossa casa', 'Você me ensinou a nunca desistir'],
-  filhos: ['Você deixou o meu 2026 mais feliz', 'Cada conquista sua este ano', 'Seu sorriso é a minha esperança', 'Você é a resposta das minhas orações', 'Que orgulho de quem você está se tornando', 'Seu abraço apertado', 'Os sonhos que Deus tem para você em 2027', 'Você ilumina a nossa casa todo ano', 'Seu coração bondoso', 'Quero estar com você em cada passo de 2027']
+  amor: ['Você deixa a minha vida mais bonita', 'Com você eu não tenho medo do futuro', 'Seu sorriso é a minha esperança', 'Você me faz sonhar com o futuro', 'Deus me deu você como resposta', 'Ao seu lado todo dia é recomeço', 'Sua fé renova a minha', 'Quero viver cada dia de mãos dadas com você', 'Você é a melhor parte de cada dia', 'Com você eu acredito em dias melhores'],
+  amigo: ['Você deixa a minha vida mais leve', 'Suas orações por mim', 'Você esteve comigo nos dias difíceis', 'Com você eu acredito em dias melhores', 'Suas risadas que salvam o meu dia', 'Seus conselhos que me fizeram crescer', 'Quero muitos anos da nossa amizade', 'Sua fé que me dá esperança', 'Você é um presente de Deus na minha vida', 'Os sonhos que ainda vamos realizar'],
+  mae: ['Cada oração sua que me trouxe até aqui', 'Seu colo que renova as minhas forças', 'Com você eu começo o dia em paz', 'Sua fé que me ensina a esperar em Deus', 'Seu cuidado em cada dia', 'Você é a minha maior bênção', 'Seu abraço que é casa', 'Quero te dar mais alegrias', 'Seu amor que nunca desiste de mim', 'Você me ensinou a recomeçar'],
+  pai: ['Seu exemplo que me guia todos os dias', 'Cada sacrifício seu por nós', 'Sua fé que me dá esperança', 'Com você eu me sinto seguro para recomeçar', 'Seus conselhos que me fizeram crescer', 'Você é a minha maior bênção', 'Seu abraço forte', 'Quero te dar ainda mais orgulho', 'Seu amor que sustenta a nossa casa', 'Você me ensinou a nunca desistir'],
+  filhos: ['Você deixa a minha vida mais feliz', 'Cada conquista sua', 'Seu sorriso é a minha esperança', 'Você é a resposta das minhas orações', 'Que orgulho de quem você está se tornando', 'Seu abraço apertado', 'Os sonhos que Deus tem para você', 'Você ilumina a nossa casa', 'Seu coração bondoso', 'Quero estar com você em cada passo']
 };
 REASONS_ANO.pais = REASONS_ANO.mae;
 /* 20/12: motivos prontos da ocasião (mãe ou pai têm os seus) */
@@ -765,7 +765,7 @@ const THEMES = [
   { id: 'dourado', label: 'Púrpura', bg1: '#53164C', bg2: '#24092A', bg3: '#8A2E7A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   { id: 'ceu', label: 'Noite', bg1: '#2C2160', bg2: '#120D2E', bg3: '#4B3A96', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#23367A', sealHi: '#5A78C9', sealLo: '#0E1838' },
   /* 29/12 (pedido do dono): no lugar da azul, a miniatura da Carta de Ano Novo. Só troca o envelope (azul-noite com ouro e selo 2027): fundo, abertura e o resto seguem os da carta normal (cor rosa). Sem custo; só enquanto ANO_VENDA */
-  { id: 'ano', label: 'Ano Novo', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
+  { id: 'ano', label: 'Fogos', bg1: '#5E1238', bg2: '#2A0718', bg3: '#9A2A5E', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#8E1838', sealHi: '#D3466E', sealLo: '#44081B' },
   /* 20/12: cor da carta para mãe ou pai: veludo cor de café com ouro, aconchego de casa (só aparece para quem escolhe "Mãe ou pai") */
   { id: 'lar', label: 'Aconchego', so: 'pais', bg1: '#5A2C16', bg2: '#250F06', bg3: '#94532A', acc: '#E9BC5C', ink: '#F7E4B8', ink2: '#EBCFA3', gold: '#E2B04A', seal: '#7A1E22', sealHi: '#C2484A', sealLo: '#3A0A0C' }
 ];
@@ -1814,7 +1814,7 @@ function resolveLetter(src) {
     baloes: temRec(src, 'baloes'), /* 30/12: motivos em balões no lugar do pote */
     chave: temRec(src, 'chave'), chaveFoto: temRec(src, 'chave') ? chaveFotoDe(src) : null, chaveY: chavePosOk(src.chY) ? src.chY : null, /* 29/12: abertura Chave do coração */
     au: audioOk(src.au) ? src.au : '', soVoz: !!(audioOk(src.au) && src.auSo),
-    est: temRec(src, 'est') || temRec(src, 'esa'), esa: temRec(src, 'esa') /* 22/12: Estética Natalina: abre na página da Carta de Natal (natalDeEst); 26/12: esa = Estética Ano Novo (página da Carta de Ano Novo) */
+    est: temRec(src, 'est') || temRec(src, 'esa'), esa: temRec(src, 'esa'), sv: !src.virada /* 01/01 */ /* 22/12: Estética Natalina: abre na página da Carta de Natal (natalDeEst); 26/12: esa = Estética Ano Novo (página da Carta de Ano Novo) */
   };
 }
 /* 22/12: carta Padrão/Premium com a Estética Natalina, no formato da Carta de Natal: as fotos da carta (polaroides e a foto final) na árvore e no álbum de Natal,
@@ -1843,6 +1843,7 @@ function cartaParaServidor(fotos) {
   const L = resolveLetter(S);
   const P = { x: 2, r: L.r, oc: L.occ.id, p: L.to, d: L.from, v: L.verses.map(v => v.id), m: L.message, mot: L.reasons, th: L.envAno ? 'ano' : L.theme };
   if (L.premium) { if (!L.cine) P.nc = 1; S.semCine = !L.cine; save(); }
+  if (L.sv && (L.ano || L.esa || L.envAno)) P.sv = 1; /* 01/01: carta com fogos sem nada escrito de virada de ano */
   if (L.prayer) P.ora = L.prayer;
   if (L.date) P.dt = L.date;
   if (L.music === 'instrumental') P.mu = 1; else if (L.ml) { P.ml = L.ml; if (L.mt) P.mt = L.mt; }
@@ -1870,7 +1871,7 @@ function cartaDoServidor(P) {
     reasons: (Array.isArray(P.mot) ? P.mot : []).map(x => txt(x, 120)).filter(Boolean).slice(0, 20),
     photos: [fu[0] || null, fu[1] || null, fu[2] || null, nuvem(P.ffu), fu[3] || null, fu[4] || null, fu[5] || null].concat(mf, Array(7).fill(null)).slice(0, 14).concat(fu[6] || null, cb.concat(Array(4).fill(null)).slice(0, 4), nuvem(P.cf)),
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
-    plano: premium ? 'premium' : 'padrao', extras, legado: true, semCine: P.nc === 1,
+    plano: premium ? 'premium' : 'padrao', extras, legado: true, semCine: P.nc === 1, virada: P.sv !== 1,
     music: infoMusica(P.ml) ? 'link' : P.mu ? 'instrumental' : 'none', musicNome: txt(P.mt, 120), prayer: -1,
     chY: P.cp, au: audioOk(P.au) ? P.au : '', auSo: !!P.sa
   };
@@ -1957,7 +1958,10 @@ const ENV_FILIGRANA = (() => {
   </svg>`;
 })();
 /* 28/12 (pedido do dono): com a Estética Ano Novo, o envelope do começo fica igual ao da Carta de Ano Novo: azul-noite com fios de ouro, fogos de ouro e selo "2027" */
-const SEAL_ANO = '<b class="seal-ano">2027</b>';
+const SEAL_ANO = '<b class="seal-ano">2027</b>'; /* só nas cartas pagas até 01/01 (sem P.sv) */
+/* 01/01 (pedido do dono): nada escrito de virada de ano; os efeitos ficam. Carta nova (sv) tem o selo com coração e abre a página /ano/fogos.html */
+const SEAL_FOGOS = '<svg class="seal-cor" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.500C6.500 16.500 2.800 13.200 2.800 8.900 2.800 6 5 4 7.600 4c1.800 0 3.400 1 4.400 2.600C13 5 14.600 4 16.400 4c2.600 0 4.800 2 4.800 4.900 0 4.300-3.700 7.600-9.200 11.600Z"/></svg>';
+const selo = L => L.esa || L.envAno ? (L.sv ? SEAL_FOGOS : SEAL_ANO) : SEAL_EMBLEM, arqAno = sv => sv ? 'fogos' : 'carta';
 const ENV_FOGOS = (() => {
   const fogo = (x, y, r, n) => { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, c = Math.cos(a), s2 = Math.sin(a); d += `M${(x + c * r * .25).toFixed(1)} ${(y + s2 * r * .25).toFixed(1)}L${(x + c * r).toFixed(1)} ${(y + s2 * r).toFixed(1)}`; } return `<path d="${d}"/><circle cx="${x}" cy="${y}" r="1.4" stroke="none" fill="#FFF1C0"/>`; };
   const pts = []; for (let i = 0; i < 26; i++) { const x = 20 + (i * 97) % 262, y = 16 + (i * 53) % 168; pts.push(`<circle cx="${x}" cy="${y}" r="${(i % 3 ? .9 : 1.5)}"/>`); }
@@ -1980,7 +1984,7 @@ function envHTML(L, opts = {}) {
     <span class="env-ring"></span>
     <span class="env-ribbon" aria-hidden="true"><i></i><i></i></span>
     ${L.esa || L.envAno ? ENV_FOGOS : opts.prem ? ENV_FILIGRANA + '<span class="env-orbita" aria-hidden="true"><i></i><i></i><i></i></span>' : ''}
-    ${opts.static ? `<span class="seal env-seal"><span>${L.esa || L.envAno ? SEAL_ANO : SEAL_EMBLEM}</span></span>` : `<button class="seal env-seal" aria-label="Abrir a carta"><span>${L.esa || L.envAno ? SEAL_ANO : SEAL_EMBLEM}</span></button>`}
+    ${opts.static ? `<span class="seal env-seal"><span>${selo(L)}</span></span>` : `<button class="seal env-seal" aria-label="Abrir a carta"><span>${selo(L)}</span></button>`}
   </div>`;
 }
 /* 23/11: nome todo em MAIÚSCULAS fica ilegível na letra cursiva; mostra com só a primeira letra maiúscula */
@@ -2822,7 +2826,7 @@ function letterHTML(L, mode, opt = {}) {
   const estN = full && L.est;
   /* 22/12 (pedido do dono): as partes de Natal abrem por cima da carta, em tela cheia, como a prévia da Carta Natalina (estComecar);
      aqui fica só o lugar delas, com "Ver de novo" para quem voltar a rolar a carta */
-  const estLugar = parte => `<div class="est-lugar" data-parte="${parte}" data-pg="${L.esa ? 'ano' : 'natal'}" aria-hidden="true"></div>${SKIP}`; /* 26/12: data-pg: página da Carta de Natal ou de Ano Novo */ /* 22/12: só o lugar; depois que a parte de Natal acaba ele some da carta (o "Ver de novo" parecia que a árvore nem tinha aberto) */
+  const estLugar = parte => `<div class="est-lugar" data-parte="${parte}" data-pg="${L.esa ? 'ano' : 'natal'}" data-arq="${L.esa ? arqAno(L.sv) : 'carta'}" aria-hidden="true"></div>${SKIP}`; /* 26/12: data-pg: página da Carta de Natal ou de Ano Novo */ /* 22/12: só o lugar; depois que a parte de Natal acaba ele some da carta (o "Ver de novo" parecia que a árvore nem tinha aberto) */
   /* 22/12 (pedido do dono: nada pode sumir da carta): quando a parte de Natal acaba, fica na carta um resumo leve e parado (fotos, motivos)
      com "Ver de novo", que reabre a parte em tela cheia sem mexer no resto da carta */
   if (estN) h += sec('s-natal', 'l-natal', 'natal', estLugar('1'));
@@ -3095,8 +3099,8 @@ function bindLetter(root, L, mode, hooks = {}) {
     const parte = estParte(s); if (!parte || !hooks.host) return null;
     let c = camadas.get(parte); if (c) return c;
     c = document.createElement('div'); c.className = 'est-camada'; c.sec = s;
-    const pg = (s.querySelector('.est-lugar') || {}).dataset.pg === 'ano' ? 'ano' : 'natal';
-    c.innerHTML = `<iframe src="/${pg}/carta.html#trecho=${parte}" title="Parte especial da carta" allow="autoplay"></iframe>`;
+    const lgp = s.querySelector('.est-lugar').dataset, pg = lgp.pg === 'ano' ? 'ano' : 'natal', arq = lgp.arq === 'fogos' ? 'fogos' : 'carta';
+    c.innerHTML = `<iframe src="/${pg}/${arq}.html#trecho=${parte}" title="Parte especial da carta" allow="autoplay"></iframe>`;
     hooks.host.appendChild(c); camadas.set(parte, c); return c;
   }
   const estMandar = c => { try { c.firstChild.contentWindow.postMessage({ natal: 'comecar' }, '*'); } catch (e) {} };
@@ -3105,7 +3109,7 @@ function bindLetter(root, L, mode, hooks = {}) {
   function estFixo(s) {
     const lg = s && s.querySelector('.est-lugar'); if (!lg || lg.querySelector('iframe')) return lg;
     lg.classList.add('pre');
-    lg.innerHTML = `<iframe class="est-fixo" src="/${lg.dataset.pg === 'ano' ? 'ano' : 'natal'}/carta.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte especial da carta" scrolling="no" tabindex="-1"></iframe>`;
+    lg.innerHTML = `<iframe class="est-fixo" src="/${lg.dataset.pg === 'ano' ? 'ano' : 'natal'}/${lg.dataset.arq === 'fogos' ? 'fogos' : 'carta'}.html#trecho=${lg.dataset.parte}&fixo=1" title="Parte especial da carta" scrolling="no" tabindex="-1"></iframe>`;
     if (lg.dataset.h) lg.firstChild.style.height = lg.dataset.h + 'px';
     return lg;
   }
@@ -3530,9 +3534,9 @@ function abrirNatal(L, opt = {}) {
   window.__anoNumEx = ano && !L ? numerosAno({ date: NUM_EXEMPLO, stats: calcStats(NUM_EXEMPLO), r: 'amor' }) : '';
   let bottom = '';
   if (mode === 'preview' && opt.buy) bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-ghost" id="vwEdit">Editar</button><button class="btn btn-primary" id="vwBuy"><span>${opt.buyLabel || `Enviar para ${esc(L.to)}`}</span></button></div></div>`;
-  if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">${ano ? '🎆 Fazer a minha carta de Ano Novo' : '🎄 Fazer o meu presente natalino'}</button></div></div>`;
+  if (mode === 'example') bottom = `<div class="vw-bottom wait"><div class="vw-bottom-in"><button class="btn btn-primary" id="vwCreate">${ano ? '🎆 Fazer a minha carta de celebração' : '🎄 Fazer o meu presente natalino'}</button></div></div>`;
   v.dataset.theme = 'rosa';
-  v.innerHTML = `<iframe class="nt-frame${ano ? ' ano' : ''}" src="/${ano ? 'ano' : 'natal'}/carta.html" title="${ano ? 'Carta de Ano Novo' : 'Carta Natalina'}" allow="autoplay; encrypted-media"></iframe>
+  v.innerHTML = `<iframe class="nt-frame${ano ? ' ano' : ''}" src="/${ano ? 'ano/' + arqAno(!L || L.sv) : 'natal/carta'}.html" title="${ano ? 'Carta de Celebração' : 'Carta Natalina'}" allow="autoplay; encrypted-media"></iframe>
     ${mode === 'recipient' ? '' : `<div class="vw-top nt-vw-top"><button class="pill" id="vwClose">${ICON.x}<span>Voltar</span></button><span class="pill pill-tag">${mode === 'example' ? 'Exemplo' : 'Prévia'}</span></div>`}${bottom}`;
   v.hidden = false; document.documentElement.classList.add('noscroll'); $('#app').classList.add('pausa');
   if (mode === 'preview' && L && festa(S.plano) && S.travaNatal && podeTravar(S.plano)) nttMontar(v, { ab: new Date(festaAlvo(S.plano)).toISOString(), p: L.to, d: L.from, o: S.occasion }, true); /* 18/12: primeiro a carta trancada com a contagem, como quem recebe vai ver */
@@ -3583,7 +3587,7 @@ const podeTravar = (p = 'natal') => { const f = festaAlvo(p) - Date.now(); retur
 const ehTravaAno = ab => typeof ab === 'string' && /^\d{4}-01-01T03:00:00(\.000)?Z$/.test(ab);
 const ehTravaNatal = ab => typeof ab === 'string' && (/^\d{4}-12-25T03:00:00(\.000)?Z$/.test(ab) || ehTravaAno(ab));
 const meiaNoiteLocal = ab => { const y = +ab.slice(0, 4), an = ehTravaAno(ab); return Math.max(Date.parse(ab), new Date(y, an ? 0 : 11, an ? 1 : 25, 0, 0, 0).getTime()); };
-const BLANK = { step: 0, view: 'step', recipient: null, occasion: null, to: '', from: '', date: '', captions: ['', '', '', '', '', '', ''], plano: 'padrao', extras: [], verses: [], message: '', reasons: [], prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', musicNome: '', theme: null, email: '', semEmail: false, mailMe: true, pay: 'pix', code: null, au: '', auSo: false, auModo: 'escrever', desejo: '', oraN: 0, oraNPropria: '', travaNatal: false, chY: null };
+const BLANK = { virada: false, step: 0, view: 'step', recipient: null, occasion: null, to: '', from: '', date: '', captions: ['', '', '', '', '', '', ''], plano: 'padrao', extras: [], verses: [], message: '', reasons: [], prayer: 0, prayerCustom: '', music: 'instrumental', musicLink: '', musicNome: '', theme: null, email: '', semEmail: false, mailMe: true, pay: 'pix', code: null, au: '', auSo: false, auModo: 'escrever', desejo: '', oraN: 0, oraNPropria: '', travaNatal: false, chY: null };
 const S = loadDraft();
 const ui = { moreVerses: false, acesso: false, editando: false, tirados: new Set() };
 const desk = window.matchMedia('(min-width: 1040px)');
@@ -3684,8 +3688,8 @@ document.addEventListener('click', e => {
 
 /* 17/12: Carta Natalina em destaque no começo do site (pedido do dono) */
 const natalDestaque = () => FESTA_VENDA === 'ano' ? `<div class="nc-wrap"><div class="nc-card ano"><i class="nt-sn" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i>
-  <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎆</span>Carta de Ano Novo</span>
-  <span class="nc-s">Fogos com as fotos de vocês, balões com os motivos, brinde com taças, retrospectiva, música e oração da virada</span>
+  <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎆</span>Carta de Celebração</span>
+  <span class="nc-s">Fogos com as fotos de vocês, balões com os motivos, brinde com taças, retrospectiva, música e oração</span>
   <button type="button" class="nc-cta" id="natalComo">Ver como é essa carta</button></div></div>` : !NATAL_VENDA ? '' : `<div class="nc-wrap"><div class="nc-card"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i>
   <span class="nc-novo">Novidade</span><span class="nc-t"><span class="nc-arv" aria-hidden="true">🎄</span>Carta Natalina</span>
   <span class="nc-s">Árvore de Natal com foto de vocês, estrela dos desejos, mini filme, pote de motivos especiais, música, oração</span>
@@ -3724,7 +3728,7 @@ const NATAL_TROUXE = ['nomes', 'fotos', 'motivos', 'mensagem', 'musicaNatal'];
 function natalTrouxe() {
   if (!festa(S.plano) || editavel()) return;
   const card = openSheet(`<p class="eyebrow">${ft(S.plano).nome} ${ft(S.plano).emo}</p><h2 class="h2">Já trouxemos o que você fez</h2>
-    <p class="sub nt-trouxe-sub">Nada se perdeu. Toque no que quiser mudar, ou siga para o que é novo: ${S.plano === 'ano' ? 'o desejo para 2027' : 'o desejo da estrela'} e a oração.</p>
+    <p class="sub nt-trouxe-sub">Nada se perdeu. Toque no que quiser mudar, ou siga para o que é novo: ${S.plano === 'ano' ? 'o desejo' : 'o desejo da estrela'} e a oração.</p>
     <ul class="edit-list">${(S.plano === 'ano' ? [...NATAL_TROUXE.slice(0, 3), 'data', ...NATAL_TROUXE.slice(3)] : NATAL_TROUXE).map(id => { const i = idxPasso(id), st = STEPS[i]; return `<li><button data-go="${i}"><span style="min-width:0"><b>✓ ${st.label}</b><small>${esc(st.summary())}</small></span>${ICON.next}</button></li>`; }).join('')}</ul>
     <button class="btn btn-primary w nt-trouxe-ok" id="ntTrouxeOk">Seguir para o desejo ✨</button>`);
   const volta = S.step;
@@ -3745,7 +3749,7 @@ const VIEWS = {
   ocasiao() {
     return `<h1 class="h1" tabindex="-1">Qual é a <em>ocasião</em>?</h1>
       <div class="tiles">${occsNaTela(S.recipient).map((o, i) => `<button class="tile${OCC_COR[o.id] ? ' occ-' + OCC_COR[o.id] : ''}" data-occ="${o.id}" aria-pressed="${S.occasion === o.id}"><span class="occ-txt">${o.label}${OCC_EMO[o.id] ? ` <span class="occ-emo ${OCC_EMO[o.id][1]}" aria-hidden="true">${OCC_EMO[o.id][0]}</span>` : ''}</span></button>`).join('')}</div>
-      ${FESTA_VENDA && !festa(S.plano) && !editavel() ? `<button type="button" class="btn w nt-mudar nt-brilha occ-natal${FESTA_VENDA === 'ano' ? ' ano' : ''}" id="occNatal">${festaLuzes()}<span class="on-txt">${FESTA_VENDA === 'ano' ? '🎆 Carta de Ano Novo' : '🎄 Carta de Natal'}</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}`; /* 26/12: na virada, "Carta de Ano Novo" */ /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
+      ${FESTA_VENDA && !festa(S.plano) && !editavel() ? `<button type="button" class="btn w nt-mudar nt-brilha occ-natal${FESTA_VENDA === 'ano' ? ' ano' : ''}" id="occNatal">${festaLuzes()}<span class="on-txt">${FESTA_VENDA === 'ano' ? '🎆 Carta de Celebração' : '🎄 Carta de Natal'}</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}`; /* 26/12: na virada, "Carta de Ano Novo" */ /* 20/12 (pedido do dono): "Carta de Natal" no fim das ocasiões leva para a Natalina */
   },
   nomes() {
     const C = copyFor(S.recipient, curOcc());
@@ -3767,8 +3771,8 @@ const VIEWS = {
       <div id="relCor">${relogioCoracao()}</div>`;
   },
   fotos() {
-    if (S.plano === 'ano') return `<p class="eyebrow">Carta de Ano Novo 🎆</p><h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
-      <p class="sub">Até 7. Na carta, cada fogo de artifício que estoura revela uma foto, e elas passam na retrospectiva do ano.</p>
+    if (S.plano === 'ano') return `<p class="eyebrow">Carta de Celebração 🎆</p><h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
+      <p class="sub">Até 7. Na carta, cada fogo de artifício que estoura revela uma foto, e elas passam na retrospectiva.</p>
       <div class="photos">${[0, 1, 2, 3, 4, 5, 6].map(photoSlot).join('')}</div>`; /* 26/12: Carta de Ano Novo */
     if (S.plano === 'natal') return `<p class="eyebrow">Carta Natalina 🎄</p><h1 class="h1" tabindex="-1">Fotos de <em>vocês</em></h1>
       <p class="sub">Até 7. Elas viram os enfeites da árvore de Natal da carta e passam no mini filme. A última também aparece dentro do presente.</p>
@@ -3783,8 +3787,8 @@ const VIEWS = {
   oracaoNatal() { /* 17/12: quem dá a Carta Natalina escolhe a oração; na carta ela aparece depois do desejo e sobe para o céu */
     const k = S.oraN === 6 ? 6 : (S.oraN || 0);
     const ano = S.plano === 'ano';
-    return `<p class="eyebrow">${ano ? 'Oração da virada 🙏' : 'Oração de Natal 🙏'}</p><h1 class="h1" tabindex="-1">Uma <em>oração</em> ${S.recipient === 'amor' || !REC[S.recipient] ? 'por vocês' : S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'pelo seu pai' : 'pela sua mãe') : 'por ' + esc(toName())}</h1>
-      <p class="sub">${ano ? 'Escolha uma oração ou escreva a sua. Na carta, ela aparece no fim, na oração da virada, com um Amém com fogos.' : 'Escolha uma oração ou escreva a sua. Na carta, ela aparece depois do desejo da estrela e sobe sozinha até o céu.'}</p>
+    return `<p class="eyebrow">${ano ? 'A oração 🙏' : 'Oração de Natal 🙏'}</p><h1 class="h1" tabindex="-1">Uma <em>oração</em> ${S.recipient === 'amor' || !REC[S.recipient] ? 'por vocês' : S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'pelo seu pai' : 'pela sua mãe') : 'por ' + esc(toName())}</h1>
+      <p class="sub">${ano ? 'Escolha uma oração ou escreva a sua. Na carta, ela aparece no fim, com um Amém com fogos.' : 'Escolha uma oração ou escreva a sua. Na carta, ela aparece depois do desejo da estrela e sobe sozinha até o céu.'}</p>
       <div class="stack">
         ${oracoesNatal(S.recipient, S.occasion, S.plano).map((p, i) => `<button class="pcard" data-on="${i}" aria-pressed="${k === i}"><span class="radio"></span><span>${esc(p)}</span></button>`).join('')}
         <button class="pcard plain" data-on="6" aria-pressed="${k === 6}"><span class="radio"></span><span><b>Escrever a minha</b></span></button>
@@ -3814,7 +3818,7 @@ const VIEWS = {
     return `<p class="eyebrow">Música 🎶</p><h1 class="h1" tabindex="-1">A <em>música</em> da carta</h1>
       <p class="sub">Ela toca enquanto ${esc(toName())} vê a carta.</p>
       <div class="stack tight">
-        <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span>${S.plano === 'ano' ? '<b>Música da virada</b><small>Melodia de Ano Novo com sinos, cordas e coral</small>' : '<b>Música de Natal</b><small>Melodia natalina com sinos, violão e coral</small>'}</span></button></div>
+        <div class="mrow${S.music === 'instrumental' ? ' on' : ''}"><button class="mpick" data-m="instrumental" aria-pressed="${S.music === 'instrumental'}"><span class="radio"></span><span>${S.plano === 'ano' ? '<b>Música de celebração</b><small>Melodia com sinos, cordas e coral</small>' : '<b>Música de Natal</b><small>Melodia natalina com sinos, violão e coral</small>'}</span></button></div>
         <div class="mrow${S.music === 'link' ? ' on' : ''}"><button class="mpick" data-m="link" aria-pressed="${S.music === 'link'}"><span class="radio"></span><span><b>Uma música de vocês</b><small>Busque pelo nome ou cole o link do YouTube</small></span></button></div>
         ${S.music === 'link' ? `<div class="busca"><input class="input" id="fBusca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Nome da música ou do cantor" value="${esc(buscaMusica.q)}"><div class="sugs-yt" id="sugsYt" aria-live="polite"></div></div>
         <p class="hint busca-ou">ou cole o link:</p>
@@ -3825,9 +3829,9 @@ const VIEWS = {
   },
   desejo() { /* 17/12: no estilo do pote dos motivos: o desejo voa para dentro da estrela (pedido do dono) */
     const d = (S.desejo || '').trim(), sugs = desejosNatal(S.recipient, S.occasion, S.plano).map((t, i) => [t, i]).filter(([t]) => t !== d), ano = S.plano === 'ano';
-    return `<p class="eyebrow">${ano ? 'Desejo para 2027 🥂' : 'Estrela dos desejos ✨'}</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> ${S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'para o seu pai' : 'para a sua mãe') : 'para ' + esc(toName())}</h1>
-      <p class="sub">${ano ? 'Toque num desejo ou escreva o seu: ele vai para dentro das taças. Na carta, ' + esc(toName()) + ' toca nas taças, elas brindam e o seu desejo para 2027 aparece.' : 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.'}</p>
-      <div class="dj-escreve"><label class="dj-escreve-k" for="fDesejo">✍️ Escreva o seu próprio desejo</label><textarea class="input dj-campo${d ? ' trancado' : ''}" id="fDesejo" maxlength="300" rows="4" ${d ? 'disabled ' : ''}placeholder="${d ? '🔒 Você já escolheu o seu desejo' : 'Toque aqui e escreva com as suas palavras o seu desejo' + (ano ? ' para 2027' : '') + '…'}"></textarea><button class="btn btn-dark${d ? ' trancado' : ''}" id="djAdd"${d ? ' aria-disabled="true"' : ''}>${d ? '🔒 Desejo já escolhido' : ano ? 'Colocar na taça 🥂' : 'Colocar na estrela ✨'}</button></div>
+    return `<p class="eyebrow">${ano ? 'O seu desejo 🥂' : 'Estrela dos desejos ✨'}</p><h1 class="h1" tabindex="-1">Um <em>desejo</em> ${S.recipient === 'pais' ? (paiMae(S.occasion) === 'pai' ? 'para o seu pai' : 'para a sua mãe') : 'para ' + esc(toName())}</h1>
+      <p class="sub">${ano ? 'Toque num desejo ou escreva o seu: ele vai para dentro das taças. Na carta, ' + esc(toName()) + ' toca nas taças, elas brindam e o seu desejo aparece.' : 'Toque num desejo ou escreva o seu: ele voa para dentro da estrela. Na carta, a estrela cadente chega e revela o desejo.'}</p>
+      <div class="dj-escreve"><label class="dj-escreve-k" for="fDesejo">✍️ Escreva o seu próprio desejo</label><textarea class="input dj-campo${d ? ' trancado' : ''}" id="fDesejo" maxlength="300" rows="4" ${d ? 'disabled ' : ''}placeholder="${d ? '🔒 Você já escolheu o seu desejo' : 'Toque aqui e escreva com as suas palavras o seu desejo…'}"></textarea><button class="btn btn-dark${d ? ' trancado' : ''}" id="djAdd"${d ? ' aria-disabled="true"' : ''}>${d ? '🔒 Desejo já escolhido' : ano ? 'Colocar na taça 🥂' : 'Colocar na estrela ✨'}</button></div>
       ${d ? `<div class="dj-guardado"><span class="dj-g-t">${ano ? '🥂 Desejo na taça' : '✨ Desejo na estrela'}</span><p>${esc(d)}</p><button type="button" data-djx aria-label="${ano ? 'Tirar o desejo da taça' : 'Tirar o desejo da estrela'}">${ICON.x}</button></div>
       <p class="dj-trava" role="status">🔒 Os outros desejos estão bloqueados porque você já escolheu o seu. Quer trocar? Toque no <b>✕</b> do desejo escolhido.</p>` : ''}
       <p class="group-label">${d ? '🔒 Bloqueados: você já escolheu' : ano ? 'Toque para colocar na taça' : 'Toque para colocar na estrela'}</p>
@@ -3854,7 +3858,7 @@ const VIEWS = {
         ${item('Cabine de fotos', 'No fim, uma cabine com luzes e flashes revela 8 fotos de vocês em duas tiras.')}
       </ul>
       <button class="prem-ver prem-ver-dest" id="verPremium">${ICON.eye}VER COMO FICARIA NA VERSÃO PREMIUM</button>
-      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${FESTA_VENDA ? `<button class="btn w nt-mudar nt-brilha${FESTA_VENDA === 'ano' ? ' ano' : ''}" id="mudarNatal">${festaLuzes()}<span class="nc-novo">Novidade</span><span class="on-txt">${FESTA_VENDA === 'ano' ? '🎆 Quero mudar para a Carta de Ano Novo' : '🎄 Quero mudar para a Carta Natalina'}</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}</div>`;
+      <div class="prem-acoes"><button class="btn btn-ghost w" id="ficarPadrao">Não, quero continuar na versão Padrão</button>${FESTA_VENDA ? `<button class="btn w nt-mudar nt-brilha${FESTA_VENDA === 'ano' ? ' ano' : ''}" id="mudarNatal">${festaLuzes()}<span class="nc-novo">Novidade</span><span class="on-txt">${FESTA_VENDA === 'ano' ? '🎆 Quero mudar para a Carta de Celebração' : '🎄 Quero mudar para a Carta Natalina'}</span><i class="on-brilho" aria-hidden="true"></i></button>` : ''}</div>`;
   },
   adicionais() {
     if (!editavel() && (S.extras || []).includes('audio') && !audioOk(S.au)) { S.extras = S.extras.filter(k => k !== 'audio'); save(); } /* 18/12: a voz saiu desta lista: tira a marca antiga sem gravação */
@@ -3872,7 +3876,7 @@ const VIEWS = {
       ${partes.length > 1 ? `<p class="desca-aviso"><span class="da-seta" aria-hidden="true">👇</span><span>Desça a tela: tem <b>${partes.length} partes</b> para colocar fotos (${[f && 'polaroides', fm && (rt ? 'retrospectiva' : 'mini filme'), cb && 'cabine de fotos'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1')}).</span></p>` : ''}
       ${f ? `<p class="group-label">Mais ${nf} polaroides</p><p class="hint">${prem ? 'Elas entram no álbum de ouro junto com as outras.' : 'Elas ficam penduradas junto com as outras.'}</p>
       <div class="photos">${(prem ? [4, 5, 6] : polIdx(S).slice(3)).map(photoSlot).join('')}</div>` : ''}
-      ${fm && prem ? `${temRec(S, 'esa') ? '<p class="group-label">Retrospectiva 2026</p><p class="hint">Até 7 fotos que passam na retrospectiva do ano, com frases e música. Ela entra no lugar do mini filme. Se deixar vazio, usa as fotos da carta.</p>' : '<p class="group-label">Mini filme do casal</p><p class="hint">Até 7 fotos que viram um filminho com transições, frases românticas, música e uma tela final especial. Se deixar vazio, o filme usa as fotos da carta.</p>'}
+      ${fm && prem ? `${temRec(S, 'esa') ? '<p class="group-label">Nossa retrospectiva</p><p class="hint">Até 7 fotos que passam na retrospectiva, com frases e música. Ela entra no lugar do mini filme. Se deixar vazio, usa as fotos da carta.</p>' : '<p class="group-label">Mini filme do casal</p><p class="hint">Até 7 fotos que viram um filminho com transições, frases românticas, música e uma tela final especial. Se deixar vazio, o filme usa as fotos da carta.</p>'}
       <div class="photos film">${[7, 8, 9, 10, 11, 12, 13].map(photoSlot).join('')}</div>` : ''}
       ${fm && !prem ? `<p class="group-label">Mais 3 fotos para o mini filme</p><p class="hint">O filme passa as fotos da carta e mais estas 3, com transições, frases românticas, música e uma tela final especial. Se deixar vazio, ele usa só as fotos da carta.</p>
       <div class="photos film">${[7, 8, 9].map(photoSlot).join('')}</div>` : ''}
@@ -3885,7 +3889,7 @@ const VIEWS = {
     const podeVoz = (editavel() && (audioOk(S.au) || ui.vozCompra || vozPaga())) || (!editavel() && (S.extras || []).includes('audio') && (S.vozDaLista || audioOk(S.au))) || !editavel(), /* 18/12 (pedido do dono): a voz é oferecida aqui antes de pagar em toda carta (era só na Natalina); o valor só aparece no Finalizar, onde dá para tirar, e a voz segue junto se a pessoa mudar para a Natalina */ /* só depois do Continuar dos adicionais (ou já gravada) */ /* 07/12: marcou a voz nos adicionais */ modo = podeVoz ? (S.auModo || 'escrever') : 'escrever', voz = modo !== 'escrever', texto = modo !== 'gravar', taxa = ''; /* 06/12: sem o valor nos botões (pedido do dono); o preço aparece no botão de salvar */
     return `<h1 class="h1" tabindex="-1">${modo === 'gravar' ? 'Fale do seu <em>coração</em>' : 'Escreva do seu <em>coração</em>'}</h1>
       <p class="sub">${modo === 'gravar' ? `${esc(toName())} vai ouvir a sua voz no pergaminho de ouro.` : 'Sem pressão: toque numa sugestão e ajuste do seu jeito.'}</p>
-      ${!editavel() && !audioOk(S.au) ? `<p class="nt-voz-dica"><span aria-hidden="true">🎙️</span><span><b>Você também pode colocar a sua voz.</b> Ela fica embaixo do pergaminho${S.plano === 'natal' ? ' de Natal' : S.plano === 'ano' ? ' da virada' : ' de ouro'}, e ${esc(toName())} ouve com a música baixinha. Toque em <b>Só a voz</b> ou <b>Os dois</b>.</span></p>` : ''}
+      ${!editavel() && !audioOk(S.au) ? `<p class="nt-voz-dica"><span aria-hidden="true">🎙️</span><span><b>Você também pode colocar a sua voz.</b> Ela fica embaixo do pergaminho${S.plano === 'natal' ? ' de Natal' : S.plano === 'ano' ? ' azul e ouro' : ' de ouro'}, e ${esc(toName())} ouve com a música baixinha. Toque em <b>Só a voz</b> ou <b>Os dois</b>.</span></p>` : ''}
       ${podeVoz ? `<div class="msg-modo" role="radiogroup" aria-label="Como vai ser a mensagem">
         <button type="button" role="radio" aria-checked="${modo === 'escrever'}" class="mm${modo === 'escrever' ? ' on' : ''}" data-modo="escrever"><span class="mm-i" aria-hidden="true">✍️</span><b>Escrever</b></button>
         <button type="button" role="radio" aria-checked="${modo === 'gravar'}" class="mm${modo === 'gravar' ? ' on' : ''}" data-modo="gravar"><span class="mm-i" aria-hidden="true">🎙️</span><b>Só a voz</b>${taxa}</button>
@@ -3924,7 +3928,7 @@ const VIEWS = {
     return `<h1 class="h1" tabindex="-1">O toque <em>final</em></h1>
       <p class="sub">A cor da carta e a música que toca quando ${esc(toName())} quebrar o selo.</p>
       <p class="group-label">Cor</p>
-      <div class="themes">${temasDe(S.recipient).map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id === 'ano' ? 'rosa' : t.id}">${envHTML(t.id === 'ano' ? { ...sample, envAno: true } : sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
+      <div class="themes">${temasDe(S.recipient).map(t => `<button class="theme" data-th="${t.id}" aria-pressed="${th === t.id}"><span class="lt sw" data-theme="${t.id === 'ano' ? 'rosa' : t.id}">${envHTML(t.id === 'ano' ? { ...sample, envAno: true, sv: !S.virada } : sample, { static: true })}</span><b>${t.label}</b></button>`).join('')}</div>
       ${chaveCard()}
       <p class="group-label">Música</p>
       <div class="stack tight">
@@ -4049,108 +4053,108 @@ const ORACOES_NATAL_R = {
 /* 26/12: Carta de Ano Novo: orações da virada e desejos para 2027 (o mesmo jeito da Natalina) */
 const ORACOES_ANO_R = {
   amor: [
-    'Senhor, obrigado por cada dia deste ano ao lado de quem eu amo. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano o nosso amor seja guiado por Ti em cada escolha, em nome de Jesus Cristo, amém.',
+    'Senhor, obrigado por cada dia ao lado de quem eu amo. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que o nosso amor seja guiado por Ti em cada escolha, em nome de Jesus Cristo, amém.',
     'Senhor, renova as nossas forças e realiza os sonhos que sonhamos juntos, no Teu tempo, em nome de Jesus Cristo, amém.',
-    'Que em 2027 nunca falte entre nós paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha a nossa casa durante todo o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que o nosso amor cresça a cada dia de 2027 e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+    'Que nunca falte entre nós paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Pai, que a Tua paz encha a nossa casa todos os dias, em nome de Jesus Cristo, amém.',
+    'Que o nosso amor cresça a cada dia e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
   ],
   amigo: [
-    'Senhor, obrigado pela nossa amizade e por cada momento deste ano. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano Deus abra portas, guarde os seus passos e realize os sonhos do seu coração, em nome de Jesus Cristo, amém.',
-    'Senhor, renova as forças do meu amigo e enche de paz o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que em 2027 nunca falte entre nós lealdade, alegria e oração, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha a casa de quem eu amo durante todo o novo ano, em nome de Jesus Cristo, amém.',
-    'Que a nossa amizade cresça a cada dia de 2027 e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+    'Senhor, obrigado pela nossa amizade e por cada momento juntos. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que Deus abra portas, guarde os seus passos e realize os sonhos do seu coração, em nome de Jesus Cristo, amém.',
+    'Senhor, renova as forças do meu amigo e enche de paz os seus dias, em nome de Jesus Cristo, amém.',
+    'Que nunca falte entre nós lealdade, alegria e oração, em nome de Jesus Cristo, amém.',
+    'Pai, que a Tua paz encha a casa de quem eu amo todos os dias, em nome de Jesus Cristo, amém.',
+    'Que a nossa amizade cresça a cada dia e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
   ],
   pais: [
-    'Senhor, obrigado por cada cuidado que recebi neste ano. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano Deus dê saúde, alegria e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Senhor, obrigado por cada cuidado que recebi. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que Deus dê saúde, alegria e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
     'Senhor, renova as forças de quem me ensinou a Te amar, em nome de Jesus Cristo, amém.',
-    'Que em 2027 nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha o nosso lar durante todo o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que o amor da nossa família cresça a cada dia de 2027 e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+    'Que nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Pai, que a Tua paz encha o nosso lar todos os dias, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada dia e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
   ],
   mae: [
-    'Senhor, obrigado pela vida da minha mãe e por cada oração que ela fez por mim neste ano. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano Deus dê à minha mãe saúde, alegria e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Senhor, obrigado pela vida da minha mãe e por cada oração que ela fez por mim. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que Deus dê à minha mãe saúde, alegria e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
     'Senhor, renova as forças da mulher de fé que me ensinou a Te amar, em nome de Jesus Cristo, amém.',
     'Que o Senhor envolva a minha mãe com o mesmo colo e o mesmo cuidado que ela sempre me deu, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha o nosso lar durante todo o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que o amor da nossa família cresça a cada dia de 2027 e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+    'Pai, que a Tua paz encha o nosso lar todos os dias, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada dia e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
   ],
   pai: [
-    'Senhor, obrigado pela vida do meu pai e por cada sacrifício que ele fez por nós neste ano. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano Deus dê ao meu pai saúde, força e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
+    'Senhor, obrigado pela vida do meu pai e por cada sacrifício que ele fez por nós. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que Deus dê ao meu pai saúde, força e muitos dias ao nosso lado, em nome de Jesus Cristo, amém.',
     'Senhor, honra a vida do homem de fé que me ensinou a Te amar, em nome de Jesus Cristo, amém.',
     'Que o Senhor seja o refúgio e a força do meu pai, como ele sempre foi para nós, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha o nosso lar durante todo o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que o amor da nossa família cresça a cada dia de 2027 e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
+    'Pai, que a Tua paz encha o nosso lar todos os dias, em nome de Jesus Cristo, amém.',
+    'Que o amor da nossa família cresça a cada dia e seja reflexo do amor de Deus, em nome de Jesus Cristo, amém.'
   ],
   filhos: [
-    'Senhor, obrigado pela vida de quem eu amo tanto e por cada passo deste ano. Entregamos 2027 em Tuas mãos, em nome de Jesus Cristo, amém.',
-    'Que neste novo ano Deus guie os seus passos e realize os sonhos do seu coração, em nome de Jesus Cristo, amém.',
-    'Senhor, cobre a sua vida com a Tua proteção durante todo o ano que começa, em nome de Jesus Cristo, amém.',
-    'Que em 2027 nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
-    'Pai, que a Tua paz encha o nosso lar durante todo o novo ano, em nome de Jesus Cristo, amém.',
-    'Que você cresça a cada dia de 2027 na graça e no amor de Deus, em nome de Jesus Cristo, amém.'
+    'Senhor, obrigado pela vida de quem eu amo tanto e por cada passo até aqui. Entregamos os nossos dias em Tuas mãos, em nome de Jesus Cristo, amém.',
+    'Que Deus guie os seus passos e realize os sonhos do seu coração, em nome de Jesus Cristo, amém.',
+    'Senhor, cobre a sua vida com a Tua proteção todos os dias, em nome de Jesus Cristo, amém.',
+    'Que nunca falte na nossa família paciência, perdão e carinho, em nome de Jesus Cristo, amém.',
+    'Pai, que a Tua paz encha o nosso lar todos os dias, em nome de Jesus Cristo, amém.',
+    'Que você cresça a cada dia na graça e no amor de Deus, em nome de Jesus Cristo, amém.'
   ]
 };
 const DESEJOS_ANO_R = {
   amor: [
-    'Que 2027 seja o ano mais bonito da nossa história, com Deus no centro de tudo.',
-    'Que em 2027 a gente realize juntos os sonhos que Deus colocou no nosso coração.',
-    'Que neste novo ano nunca falte paz na nossa casa, e que eu continue ao seu lado em cada dia.',
-    'Que 2027 venha com saúde, alegria e muitos motivos para a gente agradecer a Deus.',
-    'Que neste novo ano o nosso amor seja ainda mais forte e cheio da graça de Deus.',
-    'Que em 2027 cada manhã ao seu lado seja um novo motivo de gratidão.',
-    'Que Deus abençoe cada plano nosso para 2027 e nos dê muitos recomeços felizes.'
+    'Que os nossos próximos dias sejam os mais bonitos da nossa história, com Deus no centro de tudo.',
+    'Que a gente realize juntos os sonhos que Deus colocou no nosso coração.',
+    'Que nunca falte paz na nossa casa, e que eu continue ao seu lado em cada dia.',
+    'Que cada dia venha com saúde, alegria e muitos motivos para a gente agradecer a Deus.',
+    'Que o nosso amor seja ainda mais forte e cheio da graça de Deus.',
+    'Que cada manhã ao seu lado seja um novo motivo de gratidão.',
+    'Que Deus abençoe cada plano nosso e nos dê muitos recomeços felizes.'
   ],
   amigo: [
-    'Que 2027 seja o ano mais bonito da sua vida, com Deus no centro de tudo.',
-    'Que em 2027 Deus realize os sonhos do seu coração, e que eu esteja por perto para celebrar com você.',
-    'Que neste novo ano nunca falte paz na sua casa nem alegria no seu coração.',
-    'Que 2027 venha com saúde, portas abertas e muitos motivos para agradecer a Deus.',
-    'Que neste novo ano a nossa amizade continue sendo presente de Deus.',
-    'Que 2027 traga respostas para cada oração sua e muita esperança.',
-    'Que Deus abra novos caminhos para você em 2027 e encha os seus dias de alegria.'
+    'Que os seus próximos dias sejam os mais bonitos da sua vida, com Deus no centro de tudo.',
+    'Que Deus realize os sonhos do seu coração, e que eu esteja por perto para celebrar com você.',
+    'Que nunca falte paz na sua casa nem alegria no seu coração.',
+    'Que cada dia venha com saúde, portas abertas e muitos motivos para agradecer a Deus.',
+    'Que a nossa amizade continue sendo presente de Deus.',
+    'Que Deus traga respostas para cada oração sua e muita esperança.',
+    'Que Deus abra novos caminhos para você e encha os seus dias de alegria.'
   ],
   pais: [
-    'Que 2027 venha com saúde, alegria e muitos dias ao nosso lado.',
-    'Que neste novo ano Deus retribua cada cuidado que você teve comigo.',
-    'Que em 2027 nunca falte paz na nossa casa, e que a nossa família continue firme n’Ele.',
-    'Que 2027 seja o ano mais bonito da sua vida, com Deus no centro de tudo.',
-    'Que neste novo ano eu possa te dar ainda mais alegrias e orgulho.',
-    'Que em 2027 Deus renove as suas forças a cada manhã.',
-    'Que este novo ano seja cheio de abraços, risadas e esperança na nossa família.'
+    'Que cada dia venha com saúde, alegria e muitos dias ao nosso lado.',
+    'Que Deus retribua cada cuidado que você teve comigo.',
+    'Que nunca falte paz na nossa casa, e que a nossa família continue firme n’Ele.',
+    'Que os seus próximos dias sejam os mais bonitos da sua vida, com Deus no centro de tudo.',
+    'Que eu possa te dar ainda mais alegrias e orgulho.',
+    'Que Deus renove as suas forças a cada manhã.',
+    'Que nunca faltem abraços, risadas e esperança na nossa família.'
   ],
   mae: [
-    'Que 2027 venha com saúde, alegria e muitos dias ao nosso lado, mãe.',
-    'Que neste novo ano Deus retribua cada cuidado e cada oração que você fez por mim.',
-    'Que em 2027 o seu sorriso nunca se apague e a paz de Deus encha o seu coração.',
-    'Que 2027 seja o ano mais bonito da sua vida, com Deus no centro de tudo.',
-    'Que neste novo ano eu possa te dar ainda mais alegrias e orgulho, mãe.',
-    'Que em 2027 Deus renove as suas forças e cuide de você como você cuida de nós.',
-    'Que este novo ano seja cheio de abraços, risadas e esperança na nossa família.'
+    'Que cada dia venha com saúde, alegria e muitos dias ao nosso lado, mãe.',
+    'Que Deus retribua cada cuidado e cada oração que você fez por mim.',
+    'Que o seu sorriso nunca se apague e a paz de Deus encha o seu coração.',
+    'Que os seus próximos dias sejam os mais bonitos da sua vida, com Deus no centro de tudo.',
+    'Que eu possa te dar ainda mais alegrias e orgulho, mãe.',
+    'Que Deus renove as suas forças e cuide de você como você cuida de nós.',
+    'Que nunca faltem abraços, risadas e esperança na nossa família.'
   ],
   pai: [
-    'Que 2027 venha com saúde, força e muitos dias ao nosso lado, pai.',
-    'Que neste novo ano Deus retribua cada sacrifício que você fez por nós.',
-    'Que em 2027 nunca te faltem forças, e que a paz de Deus encha o seu coração.',
-    'Que 2027 seja o ano mais bonito da sua vida, com Deus no centro de tudo.',
-    'Que neste novo ano eu possa te dar ainda mais orgulho, pai.',
-    'Que em 2027 Deus abençoe o seu trabalho e cada passo seu.',
-    'Que este novo ano seja cheio de abraços, risadas e esperança na nossa família.'
+    'Que cada dia venha com saúde, força e muitos dias ao nosso lado, pai.',
+    'Que Deus retribua cada sacrifício que você fez por nós.',
+    'Que nunca te faltem forças, e que a paz de Deus encha o seu coração.',
+    'Que os seus próximos dias sejam os mais bonitos da sua vida, com Deus no centro de tudo.',
+    'Que eu possa te dar ainda mais orgulho, pai.',
+    'Que Deus abençoe o seu trabalho e cada passo seu.',
+    'Que nunca faltem abraços, risadas e esperança na nossa família.'
   ],
   filhos: [
-    'Que 2027 seja o ano mais bonito da sua vida, com Deus no centro de tudo.',
-    'Que em 2027 Deus realize os sonhos do seu coração e guie cada passo seu.',
-    'Que neste novo ano você cresça cada dia mais firme n’Ele, cheio de paz e alegria.',
-    'Que 2027 venha com saúde, novas conquistas e muitos motivos para agradecer a Deus.',
-    'Que neste novo ano você descubra o quanto é amado por Deus e por mim.',
-    'Que em 2027 nunca te falte coragem para sonhar e fé para seguir em frente.',
-    'Que Deus te guarde em cada dia de 2027 e te encha de esperança.'
+    'Que os seus próximos dias sejam os mais bonitos da sua vida, com Deus no centro de tudo.',
+    'Que Deus realize os sonhos do seu coração e guie cada passo seu.',
+    'Que você cresça cada dia mais firme n’Ele, cheio de paz e alegria.',
+    'Que cada dia venha com saúde, novas conquistas e muitos motivos para agradecer a Deus.',
+    'Que você descubra o quanto é amado por Deus e por mim.',
+    'Que nunca te falte coragem para sonhar e fé para seguir em frente.',
+    'Que Deus te guarde em cada dia e te encha de esperança.'
   ]
 };
 const paiMae = oc => { const o = OCC[oc]; return o && o.parent; }; /* 20/12: mãe e pai têm orações e desejos próprios */
@@ -4473,7 +4477,7 @@ const estPreco = () => S.plano === 'premium' ? (EST_K === 'esa' ? ESA_PREMIUM : 
 function estCardHTML() {
   const on = (S.extras || []).includes(EST_K), ano = EST_K === 'esa';
   return `<label class="bump bump-est est-card${ano ? ' ano' : ''}${on ? ' on' : ''}"><input type="checkbox" id="estChk"${on ? ' checked' : ''}>${festaLuzes()}<span class="check-box" aria-hidden="true">${ICON.check}</span>
-    <span class="bump-txt"><i class="bump-novo">Novidade</i><b>${ano ? 'Estética Ano Novo 🎆' : 'Estética Natalina 🎄'}</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + (ano ? ' agora é de Ano Novo.' : ' agora é de Natal.') + ' Toque na carta acima para ver.' : ano ? 'A carta vira uma carta de Ano Novo, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música da virada.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
+    <span class="bump-txt"><i class="bump-novo">Novidade</i><b>${ano ? 'Estética Celebração 🎆' : 'Estética Natalina 🎄'}</b><small>${on ? 'Pronto: a carta de ' + esc(resolveLetter(S).to) + (ano ? ' agora é de celebração.' : ' agora é de Natal.') + ' Toque na carta acima para ver.' : ano ? 'A carta vira uma carta de celebração, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música especial.' : 'A carta vira uma carta de Natal, com árvore de fotos, álbum de Natal, pote de Natal e música de Natal.'}</small>
     ${on ? '' : `<button type="button" class="bump-previa" data-previa-est>${ICON.eye}Ver como fica</button>`}</span></label>
     <p class="hint">${NOTA_VALOR}</p>`;
 }
@@ -4600,14 +4604,14 @@ function previaEst() {
   etapa(ano ? 'previa-estetica-ano' : 'previa-estetica-natal');
   const ex = [...new Set((S.extras || []).concat(EST_K))];
   const L = resolveLetter({ ...S, extras: ex });
-  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: ano ? '🎆 Quero a carta de Ano Novo' : '🎄 Quero a carta de Natal',
+  openViewer(L, { mode: 'preview', buy: !editavel(), buyLabel: ano ? '🎆 Quero a carta de celebração' : '🎄 Quero a carta de Natal',
     onBuy: () => { S.extras = ex; save(); track(ano ? 'adicional_esa' : 'adicional_est'); if (S.view === 'ready') render(); else { render(); refreshBar(); } },
     onEdit: () => {} });
 }
 /* 17/12: miniatura da Carta Natalina (sem carregar a página dela) */
 function natalThumb(L) {
   const f = [0, 1, 2, 3, 4, 5, 6].map(i => (L.photos || [])[i]).find(Boolean);
-  if (L.ano || L.esa) return `<div class="nt-thumb ano"><i class="nt-sn" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i><span class="ntt-arv" aria-hidden="true">🎆</span>${f ? `<span class="ntt-foto"><img src="${f}" alt=""></span>` : ''}<span class="ntt-para">Feliz 2027</span><span class="ntt-nome">${esc(L.to)}</span><span class="ntt-de">com amor, ${esc(L.from)}</span></div>`; /* 26/12: Ano Novo */
+  if (L.ano || L.esa) return `<div class="nt-thumb ano"><i class="nt-sn" aria-hidden="true"><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i><span class="ntt-arv" aria-hidden="true">🎆</span>${f ? `<span class="ntt-foto"><img src="${f}" alt=""></span>` : ''}<span class="ntt-para">Para</span><span class="ntt-nome">${esc(L.to)}</span><span class="ntt-de">com amor, ${esc(L.from)}</span></div>`; /* 26/12: Ano Novo */
   return `<div class="nt-thumb"><i class="nt-sn" aria-hidden="true"><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b><b>❄</b></i><span class="ntt-arv" aria-hidden="true">🎄</span>${f ? `<span class="ntt-foto"><img src="${f}" alt=""></span>` : ''}<span class="ntt-para">Para</span><span class="ntt-nome">${esc(L.to)}</span><span class="ntt-de">com amor, ${esc(L.from)}</span></div>`;
 }
 /* order bump: adicionais avulsos para quem fica na Padrão. 16/12: saiu o quadro "Compensa mais a Premium" (a pedido do dono; com 27,98 mostrava "economiza −R$ 0,01"). Está no git antes de 16/12 */
@@ -4818,13 +4822,13 @@ function acessoView() {
 const msgPronta = (L, url) => `${L.to}, preparei um presente especial pra você ❤️💌\n\n${url}`;
 function cartaAcessoHTML(c, ehNovo) {
   const L = c.L, url = cartaUrl(c.id), link = url.replace(/^https?:\/\//, '');
-  const meta = c.expirada ? `<p class="ace-meta fim">Carta ${c.plano === 'ano' ? 'de Ano Novo' : c.plano === 'natal' ? 'Natalina' : c.plano === 'premium' ? 'Premium' : 'Padrão'} · o prazo acabou em ${esc(dataCurta(c.expira))}</p>`
+  const meta = c.expirada ? `<p class="ace-meta fim">Carta ${c.plano === 'ano' ? 'de Celebração' : c.plano === 'natal' ? 'Natalina' : c.plano === 'premium' ? 'Premium' : 'Padrão'} · o prazo acabou em ${esc(dataCurta(c.expira))}</p>`
     : c.plano === 'premium' && c.expira ? `<p class="ace-meta">✨ Premium · fica no ar até ${esc(dataCurta(c.expira))}</p>`
     : c.plano === 'premium' ? `<p class="ace-meta">✨ Premium · o link funciona para sempre</p>`
     : c.plano === 'padrao' && !c.expira ? `<p class="ace-meta">Padrão · vitalícia, o link funciona para sempre</p>`
     : c.plano === 'padrao' ? `<p class="ace-meta">Padrão · fica no ar até ${esc(dataCurta(c.expira))}</p>`
-    : c.plano === 'ano' && c.expira ? `<p class="ace-meta">🎆 Ano Novo · fica no ar até ${esc(dataCurta(c.expira))}</p>`
-    : c.plano === 'ano' ? `<p class="ace-meta">🎆 Ano Novo · o link funciona para sempre</p>`
+    : c.plano === 'ano' && c.expira ? `<p class="ace-meta">🎆 Celebração · fica no ar até ${esc(dataCurta(c.expira))}</p>`
+    : c.plano === 'ano' ? `<p class="ace-meta">🎆 Celebração · o link funciona para sempre</p>`
     : c.plano === 'natal' && c.expira ? `<p class="ace-meta">🎄 Natalina · fica no ar até ${esc(dataCurta(c.expira))}</p>` /* 18/12: a Natalina não tinha a linha do prazo no Meu acesso */
     : c.plano === 'natal' ? `<p class="ace-meta">🎄 Natalina · o link funciona para sempre</p>` : '';
   const edita = podeEditar(c);
@@ -5020,7 +5024,7 @@ function rascunhoDoServidor(P, plano, extras) {
     music: mus ? 'link' : P.mu ? 'instrumental' : 'none', musicLink: mus ? (mus.tipo === 'y' ? 'https://youtu.be/' + mus.id : 'https://open.spotify.com/' + mus.id) : '', musicNome: txt(P.mt, 120),
     theme: THEMES.some(t => t.id === P.th) ? P.th : null,
     captions: [0, 1, 2].map(i => txt(fc[i], 100)).concat(txt(P.ffc, 100), [3, 4, 5].map(i => txt(fc[i], 100)), Array(7).fill(''), txt(fc[6], 100)),
-    semCine: P.nc === 1, chY: chavePosOk(P.cp) ? P.cp : null, au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
+    semCine: P.nc === 1, virada: P.sv !== 1 && (plano === 'ano' || P.th === 'ano' || (extras || P.ex || []).includes('esa')), chY: chavePosOk(P.cp) ? P.cp : null, au: audioOk(P.au) ? P.au : '', auSo: audioOk(P.au) && !!P.sa, auModo: audioOk(P.au) ? (P.sa ? 'gravar' : 'ambos') : 'escrever'
   };
   if (festa(plano)) { /* 17/12: Carta Natalina: as 7 fotos ficam nas posições 0 a 6 (26/12: Ano Novo também) */
     caminhos.fill(null); fu.slice(0, 7).forEach((u, j) => { caminhos[j] = ok(u); }); caminhos[CH_FOTO] = ok(P.cf);
@@ -5227,7 +5231,7 @@ const ZAP_AJUDA = '5567991188014';
 const ajudaLinha = (txt, msg = 'Oi! Estou finalizando minha carta e preciso de ajuda.') => `<p class="ajuda-linha">${txt} Chame no <a href="https://ig.me/m/carta.comproposito" target="_blank" rel="noopener" data-ajuda="insta">Instagram</a> ou no <a href="https://wa.me/${ZAP_AJUDA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-ajuda="zap">WhatsApp</a></p>`;
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ajuda]'); if (a) etapa('ajuda-' + a.dataset.ajuda); });
 /* adicionais que entram na lista do Finalizar: os escolhidos, os que a pessoa tirou ali e o "para sempre" */
-const FZ_NOMES = { esa: 'Estética Ano Novo 🎆', est: 'Estética Natalina 🎄', cabine: 'Cabine de fotos 📸', album: 'Álbum de ouro 📖', chave: 'Chave do coração 🗝️', baloes: 'Motivos em balões 🎈', audio: 'Mensagem na sua voz 🎙️', vit: 'Carta para sempre ♾️' };
+const FZ_NOMES = { esa: 'Estética Celebração 🎆', est: 'Estética Natalina 🎄', cabine: 'Cabine de fotos 📸', album: 'Álbum de ouro 📖', chave: 'Chave do coração 🗝️', baloes: 'Motivos em balões 🎈', audio: 'Mensagem na sua voz 🎙️', vit: 'Carta para sempre ♾️' };
 function fzAdicionais() {
   const tem = extrasPedido(), base = precoTotal(S.plano, []);
   return EXTRAS.map(e => e.id).filter(id => tem.includes(id) || id === 'vit' || ui.tirados.has(id)).map(id => ({ id, on: tem.includes(id),
@@ -5280,7 +5284,7 @@ function emailSheet() {
   const atualizar = () => {
     { const dn = card.querySelector('#fzDono'); if (dn) dn.hidden = S.pay === 'card'; } /* só vale para o Pix */
     const pix = S.pay !== 'card'; valor = comRisco(precoFinal(S.plano, S.extras));
-    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : S.plano === 'ano' ? 'Pagar Carta de Ano Novo 🎆' : pix ? 'Pagar com Pix' : 'Pagar com cartão'} · ${valor}`;
+    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : S.plano === 'ano' ? 'Pagar Carta de Celebração 🎆' : pix ? 'Pagar com Pix' : 'Pagar com cartão'} · ${valor}`;
     card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
   };
   atualizar();
@@ -5335,7 +5339,7 @@ function zapSheet() {
   const fz = card.querySelector('#zpZap'), er = card.querySelector('#zpErr'), nao = card.querySelector('#zpNao'), ir = card.querySelector('#zpIr');
   const atualizar = () => {
     const pix = S.pay !== 'card';
-    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : S.plano === 'ano' ? 'Pagar Carta de Ano Novo 🎆' : pix ? 'Seguir para pagamento' : 'Pagar com cartão'} · ${valor}`;
+    ir.innerHTML = S.plano === 'premium' && PROMO_HOJE ? `<span class="ir-l1">${ICON.lock}Pagar presente Premium 💌 · <s>${brl(PROMO.de)}</s> ${valor}</span><small class="ir-promo">🔥 Promoção ${PROMO_FIM}</small>` : `${ICON.lock}${S.plano === 'premium' ? 'Pagar presente Premium 💌' : S.plano === 'natal' ? 'Pagar Carta Natalina 🎄' : S.plano === 'ano' ? 'Pagar Carta de Celebração 🎆' : pix ? 'Seguir para pagamento' : 'Pagar com cartão'} · ${valor}`;
     card.querySelectorAll('[data-shpay]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.shpay === 'card') === !pix));
   };
   atualizar();
@@ -5361,7 +5365,7 @@ function semFotosSheet() {
   const card = openSheet(`<div class="vit-sh sf-sh"><p class="eyebrow">Antes de finalizar</p>
     <span class="vit-ico" aria-hidden="true">📸</span>
     <h2 class="h2">Sua carta está <em>sem fotos</em></h2>
-    <p class="vit-txt">${S.plano === 'ano' ? 'Na <b>Carta de Ano Novo</b>, cada foto aparece num <b>fogo de artifício</b> e passa na <b>retrospectiva</b>. Sem elas, essas partes ficam de fora.' : S.plano === 'natal' ? 'Na <b>Carta Natalina</b>, as fotos viram os <b>enfeites da árvore de Natal</b> e passam no <b>mini filme</b>. Sem elas, essas partes ficam de fora.' : prem ? 'Na <b>Premium</b>, as fotos aparecem no <b>álbum de ouro</b>, no <b>mini filme</b> e na <b>cabine de fotos</b>. Sem elas, essas partes ficam vazias.' : 'As fotos ficam penduradas no <b>varal de ouro</b> e aparecem na <b>câmera</b> no final.'} É a parte que mais emociona ${esc(L.to || 'quem recebe')}.</p>
+    <p class="vit-txt">${S.plano === 'ano' ? 'Na <b>Carta de Celebração</b>, cada foto aparece num <b>fogo de artifício</b> e passa na <b>retrospectiva</b>. Sem elas, essas partes ficam de fora.' : S.plano === 'natal' ? 'Na <b>Carta Natalina</b>, as fotos viram os <b>enfeites da árvore de Natal</b> e passam no <b>mini filme</b>. Sem elas, essas partes ficam de fora.' : prem ? 'Na <b>Premium</b>, as fotos aparecem no <b>álbum de ouro</b>, no <b>mini filme</b> e na <b>cabine de fotos</b>. Sem elas, essas partes ficam vazias.' : 'As fotos ficam penduradas no <b>varal de ouro</b> e aparecem na <b>câmera</b> no final.'} É a parte que mais emociona ${esc(L.to || 'quem recebe')}.</p>
     <button class="btn btn-primary w" id="sfSim">📸 Colocar fotos agora</button>
     <button class="btn btn-ghost w" id="sfNao">Seguir sem fotos</button></div>`);
   card.querySelector('#sfSim').addEventListener('click', () => { etapa('sem-fotos-colocar'); closeSheet(); setTimeout(() => { S.view = 'step'; go(idxPasso('fotos')); }, 200); });
@@ -5528,10 +5532,10 @@ function esaPremiumSheet(seguir) {
   const vai = () => { if (feito) return; feito = true; setTimeout(seguir, 320); };
   const card = openSheet(`<div class="vit-sh est-sh ano">${ANO_LUZES}<p class="eyebrow">Sua carta agora é Premium ✨</p>
     <span class="vit-ico est-ico" aria-hidden="true">🎆</span>
-    <h2 class="h2">Quer a Premium <em>versão Ano Novo</em>?</h2>
-    <p class="vit-txt">A carta fica com cara de virada: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho e a música são de Ano Novo. <b>O mini filme vira a Retrospectiva 2026</b>, com as mesmas fotos. O resto da Premium continua igual.</p>
+    <h2 class="h2">Quer a Premium <em>versão Celebração</em>?</h2>
+    <p class="vit-txt">A carta vira uma celebração: as fotos explodem em fogos de artifício, os motivos saem em balões de uma caixa de ouro, as taças brindam ao seu desejo, e o pergaminho e a música também mudam. <b>O mini filme vira a nossa retrospectiva</b>, com as mesmas fotos. O resto da Premium continua igual.</p>
     <p class="vit-obs">${NOTA_VALOR}</p>
-    <button class="btn btn-primary w vit-sim" id="epSim">🎆 Sim, quero a versão Ano Novo</button>
+    <button class="btn btn-primary w vit-sim" id="epSim">🎆 Sim, quero a versão Celebração</button>
     <button class="btn btn-ghost w" id="epVer">${ICON.eye}Ver como fica</button>
     <button class="btn btn-ghost w vit-nao" id="epNao">Não, obrigado</button></div>`, vai);
   card.querySelector('#epSim').addEventListener('click', () => { etapa('esa-premium-sim'); track('adicional_esa'); S.extras = [...new Set((S.extras || []).concat('esa'))]; save(); refreshBar(); closeSheet(); });
@@ -5539,7 +5543,7 @@ function esaPremiumSheet(seguir) {
   card.querySelector('#epVer').addEventListener('click', () => {
     etapa('esa-premium-ver'); feito = true; closeSheet();
     const ex = [...new Set((S.extras || []).concat('esa'))];
-    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Ano Novo',
+    setTimeout(() => openViewer(resolveLetter({ ...S, extras: ex }), { mode: 'preview', buy: true, buyLabel: '🎆 Quero a versão Celebração',
       onBuy: () => { S.extras = ex; save(); track('adicional_esa'); refreshBar(); setTimeout(seguir, 200); },
       onEdit: () => setTimeout(seguir, 200), onClose: () => setTimeout(seguir, 200) }), 250);
   });
@@ -5549,7 +5553,7 @@ function vozPremiumSheet() {
   let feito = false;
   const seguir = () => { if (feito) return; feito = true; go(idxPasso('extras'), 'fwd'); };
   const nome = (S.to || '').trim();
-  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${(S.extras || []).includes('esa') ? 'Sua carta agora é Premium versão Ano Novo 🎆' : (S.extras || []).includes('est') ? 'Sua carta agora é Premium versão Natal 🎄' : 'Sua carta agora é Premium ✨'}</p>
+  const card = openSheet(`<div class="vit-sh"><p class="eyebrow">${(S.extras || []).includes('esa') ? 'Sua carta agora é Premium versão Celebração 🎆' : (S.extras || []).includes('est') ? 'Sua carta agora é Premium versão Natal 🎄' : 'Sua carta agora é Premium ✨'}</p>
     <span class="vit-ico" aria-hidden="true"><span class="vo-bal">${MIC}</span></span>
     <p><i class="bump-novo">Novidade</i></p>
     <h2 class="h2">Que tal ${nome ? esc(nome) + ' ouvir' : 'colocar'} <em>a sua voz</em>?</h2>
@@ -5760,7 +5764,7 @@ function caixaBaloesPasso(n, amor) { /* amor = Motivos em balões (carta comum):
       <rect x="48" y="150" width="104" height="80" rx="4" fill="url(#abxC)" stroke="url(#abxO)" stroke-width="2"/>
       <path d="M58 160l14 14M142 160l-14 14M58 220l14-14M142 220l-14-14" stroke="#F3D27A" stroke-opacity=".45" stroke-width="1"/>
       <rect x="92" y="150" width="16" height="80" fill="url(#${amor ? 'abxF' : 'abxO'})"/><rect x="48" y="182" width="104" height="12" fill="url(#${amor ? 'abxF' : 'abxO'})" opacity=".95"/>
-      <circle cx="100" cy="188" r="8" fill="url(#abxO)" stroke="#7A4E10" stroke-width=".8"/>${amor ? '<path d="M100 193.5c-5-3.6-6.6-5.4-6.6-7.8 0-2 1.500-3.200 3.200-3.200 1.400 0 2.600.7 3.400 2 .8-1.300 2-2 3.400-2 1.700 0 3.200 1.200 3.200 3.200 0 2.400-1.600 4.200-6.600 7.800z" fill="#8E1838"/>' : '<text x="100" y="191" text-anchor="middle" font-size="7" font-weight="700" fill="#5A3A08">2027</text>'}</g>
+      <circle cx="100" cy="188" r="8" fill="url(#abxO)" stroke="#7A4E10" stroke-width=".8"/>${amor ? '<path d="M100 193.5c-5-3.6-6.6-5.4-6.6-7.8 0-2 1.500-3.200 3.200-3.200 1.400 0 2.600.7 3.400 2 .8-1.300 2-2 3.400-2 1.700 0 3.200 1.200 3.200 3.200 0 2.400-1.600 4.200-6.600 7.800z" fill="#8E1838"/>' : '<text x="100" y="191" text-anchor="middle" font-size="7" font-weight="700" fill="#5A3A08">♥</text>'}</g>
     <path class="abx-sp" d="M30 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE7A0"/><path class="abx-sp" style="--d:-1.2s" d="M172 128l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#FFE7A0"/></svg>`;
   return `<div class="mot-pote abx" id="motPote" aria-hidden="true"><div class="jar">${svg}</div><span class="mot-n">${n ? `${n} ${n === 1 ? 'balão' : 'balões'} na caixa` : 'Caixa dos balões'}</span></div>`;
 }
@@ -6018,11 +6022,11 @@ function telaExpirada(id, j) {
     pingE('carta-expirada-vista');
     $('#renovaBtn').addEventListener('click', () => renovarCarta(id));
   const total = () => PRECO_RENOVA + (renovaComEsa ? RENOVA_ESA : 0);
-  const botao = () => { const b = $('#renovaBtn'); if (b && !b.disabled) b.innerHTML = `${ICON.heartFill}${renovaComEsa ? 'Renovar com Ano Novo' : 'Tornar ela para sempre'} · + ${brl(total())}`; };
+  const botao = () => { const b = $('#renovaBtn'); if (b && !b.disabled) b.innerHTML = `${ICON.heartFill}${renovaComEsa ? 'Renovar com Celebração' : 'Tornar ela para sempre'} · + ${brl(total())}`; };
   const caixa = () => {
     const bx = $('#renovaEsaBox'); if (!bx || !RENOVA_ESA) return;
     bx.innerHTML = `<label class="bump bump-est est-card ano renova-esa${renovaComEsa ? ' on' : ''}"><input type="checkbox" id="renovaEsaChk"${renovaComEsa ? ' checked' : ''}>${ANO_LUZES}<span class="check-box" aria-hidden="true">${ICON.check}</span>
-      <span class="bump-txt"><i class="bump-novo">Novidade</i><b>Renovar carta com estética de Ano Novo 🎆</b><small>${renovaComEsa ? 'Pronto: ela volta como uma carta de Ano Novo, e fica para sempre.' : 'Ela volta como uma carta de Ano Novo, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música da virada.'}</small>
+      <span class="bump-txt"><i class="bump-novo">Novidade</i><b>Renovar carta com a Estética Celebração 🎆</b><small>${renovaComEsa ? 'Pronto: ela volta como uma carta de celebração, e fica para sempre.' : 'Ela volta como uma carta de celebração, com fogos de artifício revelando as fotos, balões com os motivos, brinde com taças e música especial.'}</small>
       <button type="button" class="bump-previa" id="renovaEsaVer">${ICON.eye}Ver minha carta assim</button></span><strong>+ ${brl(RENOVA_ESA)}</strong></label>`;
     $('#renovaEsaChk').addEventListener('change', e => { renovaComEsa = e.target.checked; pingE(renovaComEsa ? 'renovar-esa-sim' : 'renovar-esa-nao'); caixa(); botao(); });
     $('#renovaEsaVer').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); verRenovada(id, j, e.currentTarget); });
@@ -6041,7 +6045,7 @@ async function verRenovada(id, j, bt) {
   const volta = () => telaExpirada(id, j);
   let L = null; try { if (c) L = cartaDoServidor(c); } catch (e) {}
   if (!L) return openViewer(resolveLetter({ ...EXAMPLE, photos: fotosExemplo('padrao'), plano: 'padrao', extras: ['esa'] }), { mode: 'example', onClose: volta });
-  openViewer(L, { mode: 'preview', buy: true, soComprar: true, buyLabel: `🎆 Renovar com Ano Novo · ${brl(PRECO_RENOVA + RENOVA_ESA)}`, onClose: volta,
+  openViewer(L, { mode: 'preview', buy: true, soComprar: true, buyLabel: `🎆 Renovar com Celebração · ${brl(PRECO_RENOVA + RENOVA_ESA)}`, onClose: volta,
     onBuy: () => { pingE('renovar-esa-previa-quis'); renovaComEsa = true; volta(); renovarCarta(id); } });
 }
 /* 26/11: carta Padrão que passou do prazo: "Tornar ela para sempre" (Pix de 9,97 em /api/renovar) */
@@ -6053,16 +6057,16 @@ async function renovarCarta(id) {
   let j = null;
   try { const r = await fetch(API + '/renovar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, esa: renovaComEsa }) }); j = await r.json().catch(() => null); } catch (e) {}
   const valorR = (j && +j.valor) || PRECO_RENOVA, comEsa = !!(j && j.esa);
-  if (b) { b.disabled = false; b.innerHTML = `${ICON.heartFill}${renovaComEsa ? 'Renovar com Ano Novo' : 'Tornar ela para sempre'} · + ${brl(PRECO_RENOVA + (renovaComEsa ? RENOVA_ESA : 0))}`; }
+  if (b) { b.disabled = false; b.innerHTML = `${ICON.heartFill}${renovaComEsa ? 'Renovar com Celebração' : 'Tornar ela para sempre'} · + ${brl(PRECO_RENOVA + (renovaComEsa ? RENOVA_ESA : 0))}`; }
   if (j && j.pago) return abrirCartaRecebida(id);
   if (!j || !j.pix || !j.pix.copia) { toast('Não conseguimos gerar o Pix agora. Tente de novo em instantes.'); return; }
   pingE('renovar-pix');
   const qr = String(j.pix.qr || '').replace(/[^A-Za-z0-9+/=]/g, ''), copia = String(j.pix.copia);
-  const jr = openSheet(`<p class="eyebrow">Pix · ${brl(valorR)}</p><h2 class="h2">${comEsa ? 'Renovar a carta com a estética de Ano Novo' : 'Tornar a carta para sempre'}</h2>
+  const jr = openSheet(`<p class="eyebrow">Pix · ${brl(valorR)}</p><h2 class="h2">${comEsa ? 'Renovar a carta com a Estética Celebração' : 'Tornar a carta para sempre'}</h2>
     ${faixaComentarios()}
     <div class="pix-qr">${qr ? `<img alt="QR code do Pix" src="data:image/png;base64,${qr}">` : ''}</div>
     <button class="btn btn-ghost w" id="copyPixR">${ICON.copy}Copiar código Pix</button>
-    <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta abre aqui na hora${comEsa ? ', de Ano Novo,' : ','} e fica no ar para sempre.</li></ol>
+    <ol class="steps-ol"><li>Abra o app do seu banco e escolha Pix.</li><li>Leia o QR code ou use o Pix Copia e Cola.</li><li>Pronto: a carta abre aqui na hora${comEsa ? ', com a Estética Celebração,' : ','} e fica no ar para sempre.</li></ol>
     <div class="waiting"><span class="spin"></span>Aguardando pagamento · o Pix vale por ${j.pix.min || 5} minutos</div>`);
   if (jr) fbFaixa(jr); /* 15/12: faixa de comentários também aqui (pedido do dono) */
   $('#copyPixR').addEventListener('click', () => copyText(copia, 'Código Pix copiado'));
@@ -6091,7 +6095,7 @@ function telaEspera(j) {
 /* 17/12: Carta Natalina trancada até a meia-noite do Natal (pedido do dono): noite de Natal, neve, presente com cadeado e a contagem */
 function telaNatalTrancada(j) {
   const nome = String(j.p || '').slice(0, 100), ano = ehTravaAno(j.ab);
-  document.title = ano ? (nome ? 'Uma carta de Ano Novo para ' + nome : 'Uma carta de Ano Novo para você') : nome ? 'Uma carta de Natal para ' + nome : 'Uma carta de Natal para você';
+  document.title = ano ? (nome ? 'Uma carta para ' + nome : 'Uma carta para você') : nome ? 'Uma carta de Natal para ' + nome : 'Uma carta de Natal para você';
   nttMontar($('#viewer'), j, false);
 }
 /* 29/12: presente trancado refeito (pedido do dono): caixa em perspectiva de veludo acolchoado com filigrana e frisos de ouro, laço de cetim cheio,

@@ -2986,6 +2986,7 @@ html.reduz .rc *,.rc.parado *{animation-play-state:paused}
 [data-theme="ano"] .env-ribbon i{background:linear-gradient(90deg,#FFF1C4 0 10%,#B8862C 10% 22%,#F4D27E 50%,#C99A3C 78%,#FFF1C4 78% 100%)}
 .env-fogos{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease}
 .env[data-state="opening"] .env-fogos,.env[data-state="open"] .env-fogos{opacity:0}
+.seal > span .seal-cor{width:calc(var(--s)*.4);height:calc(var(--s)*.4);color:#4A2E06;filter:drop-shadow(0 1px 0 rgba(255,246,214,.7))} /* 01/01: selo das cartas com fogos */
 .seal > span .seal-ano{font:italic 700 calc(var(--s)*.26)/1 var(--f-verse);color:#4A2E06;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,246,214,.7)}
 [data-theme="ano"] .seal{background:radial-gradient(circle at 35% 30%,#FFF4CF,#F4D27E 30%,#C99A3C 62%,#8E6418 100%)}
 /* 29/12: Chave do coração no passo da cor, e o exemplo em tela cheia */
